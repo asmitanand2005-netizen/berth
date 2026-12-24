@@ -1,0 +1,84 @@
+# CPU fallback: always one replica. The model and CPU limit are provisional until
+# the fallback test in PLAN.md has been decided.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llama-cpp
+spec:
+  replicas: 1
+  # The node has no room for two copies side by side.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: llama-cpp}
+  template:
+    metadata:
+      labels: {app: llama-cpp}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: llama-cpp
+          image: ghcr.io/ggml-org/llama.cpp:server-b13681
+          # llama-server takes "--flag value", not "--flag=value".
+          args:
+            - --host
+            - "0.0.0.0"
+            - --port
+            - "8080"
+            # Each slot has 512 prompt tokens plus 256 output tokens, the router's caps.
+            - --parallel
+            - "4"
+            - --no-kv-unified
+            - --ctx-size
+            - "3072"
+            # The default host-memory prompt cache is 8 GB, above the memory limit.
+            - --cache-ram
+            - "0"
+            - --load-mode
+            - "none"
+            # Qwen's own template, shared with vLLM. Thinking is off on both.
+            - --chat-template-file
+            - "/template/qwen3-chat-template.jinja"
+            - --reasoning
+            - "off"
+            - --no-ui
+          env:
+            - name: LLAMA_ARG_MODEL
+              value: /models/Qwen3-1.7B-Q4_K_M.gguf
+            - name: LLAMA_ARG_ALIAS
+              value: Qwen3-1.7B-Q4_K_M
+            # As many threads as CPUs. More would be throttled. --threads-batch
+            # defaults to the same number.
+            - name: LLAMA_ARG_THREADS
+              valueFrom:
+                resourceFieldRef: {resource: limits.cpu}
+          ports:
+            - {name: http, containerPort: 8080}
+          resources:
+            requests: {cpu: "2", memory: 2560Mi}
+            limits: {cpu: "2", memory: 2560Mi}
+          startupProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 2
+            failureThreshold: 90
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          volumeMounts:
+            - {name: models, mountPath: /models, readOnly: true}
+            - {name: template, mountPath: /template, readOnly: true}
+      volumes:
+        - name: models
+          hostPath: {path: /models, type: Directory}
+        - name: template
+          configMap: {name: qwen3-chat-template}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llama-cpp
+spec:
+  selector: {app: llama-cpp}
+  ports:
+    - {name: http, port: 8080, targetPort: http}

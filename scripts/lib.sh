@@ -68,6 +68,55 @@ ensure_tools() {
   chmod +x "$CACHE"/bin/{k3d,kubectl,helm}
 }
 
+# Weights are checked when they are downloaded, not on every run: hashing 1.5 GB
+# each time would make a no-op studio-up slow.
+ensure_models() {
+  local files urls shas i pids=() pid
+  read -ra files <<<"$MODEL_FILES"
+  read -ra urls <<<"$MODEL_URLS"
+  read -ra shas <<<"$MODEL_SHA256S"
+  for i in "${!files[@]}"; do
+    [[ -f "$CACHE/models/${files[i]}" ]] && continue
+    fetch "${urls[i]}" "${shas[i]}" "$CACHE/models/${files[i]}" &
+    pids+=("$!")
+  done
+  for pid in "${pids[@]}"; do wait "$pid" || die "could not download a model"; done
+}
+
+# --- router image ------------------------------------------------------------
+
+# Hash of everything that goes into the router image.
+router_tag() {
+  (cd "$ROOT/router" && sha256sum Dockerfile requirements.txt berth_router/*.py) |
+    sha256sum | cut -c1-12
+}
+
+deployed_router_tag() {
+  sed -n '/name: berth-router/{n;s/.*newTag: *//p}' "$ROOT/deploy/base/kustomization.yaml"
+}
+
+# Loads or builds the router image that deploy/base names, and archives it.
+ensure_router_image() {
+  local tag image tar
+  tag="$(router_tag)"
+  image="berth-router:$tag"
+  tar="$(archive_path "$image")"
+  [[ "$(deployed_router_tag)" == "$tag" ]] ||
+    die "deploy/base names router $(deployed_router_tag) but the source is $tag. Run: make router-tag"
+  if ! docker image inspect "$image" >/dev/null 2>&1; then
+    if [[ -f "$tar" ]]; then
+      docker load --quiet --input "$tar" >/dev/null
+    else
+      info "building $image"
+      docker build --quiet --tag "$image" "$ROOT/router" >/dev/null
+    fi
+  fi
+  if [[ ! -f "$tar" ]]; then
+    rm -f "$CACHE"/images/berth-router_*.tar
+    save_archive "$image"
+  fi
+}
+
 # --- image archives ----------------------------------------------------------
 
 # Full name as containerd reports it: grafana/grafana:1 -> docker.io/grafana/grafana:1
@@ -307,6 +356,8 @@ ensure_release() {
 
 ensure_overlay() {
   local rc=0
+  # kubectl diff fails if the namespace it needs does not exist yet.
+  kubectl apply --filename "$ROOT/deploy/base/namespace.yaml" >/dev/null
   kubectl diff --kustomize "$1" >/dev/null 2>&1 || rc=$?
   case "$rc" in
     0) info "$(basename "$1") overlay: up to date" ;;

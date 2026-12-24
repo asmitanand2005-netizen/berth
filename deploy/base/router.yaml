@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: router
+spec:
+  # One replica: CPU slots and the demand counter live in its memory.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: router}
+  template:
+    metadata:
+      labels: {app: router}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+    spec:
+      enableServiceLinks: false
+      # Long enough for four capped CPU answers to finish.
+      terminationGracePeriodSeconds: 90
+      containers:
+        - name: router
+          image: berth-router
+          env:
+            - {name: CPU_URL, value: "http://llama-cpp:8080"}
+            - {name: CPU_MODEL, value: Qwen3-1.7B-Q4_K_M}
+            - {name: CPU_MAX_PROMPT_TOKENS, value: "512"}
+            - {name: CPU_MAX_CONCURRENT, value: "4"}
+            - {name: CPU_MAX_OUTPUT_TOKENS, value: "256"}
+            - {name: GPU_CONTEXT_TOKENS, value: "4096"}
+            - {name: RETRY_AFTER_SECONDS, value: "5"}
+          ports:
+            - {name: http, containerPort: 8080}
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+            limits: {memory: 256Mi}
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 5
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: router
+spec:
+  # k3d maps 127.0.0.1:8080 on the Studio to this node port.
+  type: NodePort
+  selector: {app: router}
+  ports:
+    - {name: http, port: 8080, targetPort: http, nodePort: 30080}
