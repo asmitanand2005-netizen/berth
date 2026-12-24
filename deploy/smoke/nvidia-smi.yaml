@@ -1,0 +1,16 @@
+# Run and deleted by studio-up on the T4, never part of an overlay.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nvidia-smi-smoke
+  namespace: berth
+spec:
+  restartPolicy: Never
+  runtimeClassName: nvidia
+  containers:
+    - name: nvidia-smi
+      image: nvcr.io/nvidia/cuda:12.4.1-base-ubuntu22.04
+      command: ["nvidia-smi"]
+      resources:
+        limits:
+          nvidia.com/gpu: 1
