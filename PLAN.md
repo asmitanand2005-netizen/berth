@@ -1,0 +1,227 @@
+# Berth build plan
+
+Scale-to-zero LLM serving on Kubernetes. A small CPU copy of the model answers
+immediately while the GPU pod wakes from zero.
+
+**Status: nothing is built.** Work through the milestones in order. Do not start
+one until the previous "Done when" list passes. About 60 hands-on hours, solo.
+
+## Environment
+
+- Lightning AI Studio. M1 to M4 run on the CPU machine. M5 and M6 need the T4.
+- Verified by hand: k3d, a custom `k3s-gpu` image and the NVIDIA device plugin.
+  A pod ran `nvidia-smi` on the T4. Serving, autoscaling and recovery after a
+  machine switch are not verified.
+- Credit: 25 credits at about 0.55 an hour, so about 45 T4-hours.
+- The Studio bills for the whole T4 session, including time at zero GPU pods.
+- Assume a machine switch destroys the cluster. Keep manifests, model weights,
+  image archives and results on the persistent Studio disk, outside the cluster.
+
+T4-hour ceilings (limits, not targets):
+
+| Use | Hours |
+| --- | ---: |
+| M5 bootstrap and serving | 8 |
+| M6 cold-start cycles | 12 |
+| M6 load and fallback tests | 15 |
+| Reserve | 10 |
+
+## Design
+
+Everything runs inside one k3d cluster on the Studio, including the router.
+That keeps internet delay out of TTFT and lets Prometheus scrape the router.
+
+```text
+client -> router -> llama.cpp (CPU, always 1 replica)
+                 -> vLLM (T4, 0 or 1 replica)
+router /metrics -> Prometheus -> KEDA -> vLLM Deployment
+Git -> Argo CD -> all manifests
+```
+
+1. A request arrives while vLLM is at zero.
+2. The router sends it to llama.cpp at once and counts it as demand.
+3. KEDA scales vLLM from 0 to 1.
+4. vLLM loads weights, starts and answers a warm-up request. Its readiness probe
+   passes only after that.
+5. New requests go to vLLM. Requests already on CPU finish on CPU.
+6. After 5 quiet minutes KEDA scales vLLM back to 0.
+
+### The router
+
+Breakwater does not exist yet, so Berth ships a small stand-in: an async Python
+service with an OpenAI-compatible API. Breakwater replaces it later. Keep the
+HTTP contract and metric names stable, and add no features beyond this plan.
+
+### Wake signal
+
+vLLM has no metrics at zero replicas, so demand must come from the router.
+
+- Scale on a **windowed increase** of requests, including those served by CPU.
+  A raw counter stays positive forever and would block scale-down.
+- Make the window longer than one scrape plus one KEDA poll. Otherwise one fast
+  CPU reply can be missed.
+- Export the counter at 0 on start-up. Prometheus cannot see an increase if the
+  series first appears with the first request.
+- Add a second trigger on requests in flight on the GPU, so an active stream is
+  never cut by scale-down. Set a termination grace period as well.
+
+Optional, only after M6: replace this with a KEDA external push scaler over gRPC.
+
+### Rules
+
+- Never move a running answer between backends.
+- Leave `replicas` out of the vLLM manifest and have Argo CD ignore that field.
+  Otherwise Argo CD undoes KEDA's scaling.
+- Cap CPU fallback prompts at 512 tokens and limit concurrency. Beyond that,
+  return 503 with `Retry-After`.
+- Use the same chat template and the same thinking setting on both backends.
+  Qwen3 can emit thinking tokens, which would distort TTFT and quality results.
+
+## Defaults (confirm with me before M1)
+
+| Item | Default |
+| --- | --- |
+| GPU model | Qwen3-1.7B on vLLM, `--dtype float16` (T4 has no native bfloat16), thinking off |
+| CPU fallback | Qwen3-1.7B, 4-bit GGUF, on llama.cpp |
+| Fallback test | Keep it only if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit |
+| If it fails | Qwen3-0.6B, 4-bit GGUF, named in every result, with its quality gap |
+| Autoscaling | min 0, max 1, 300 s cooldown |
+
+## Layout
+
+```text
+berth/
+  CLAUDE.md  PLAN.md  README.md  Makefile
+  router/            service and tests
+  mock_gpu/          OpenAI-compatible stand-in with a start-up delay
+  images/            k3s-gpu Dockerfile and notes
+  deploy/base/       llama.cpp, vLLM, router, ScaledObject
+  deploy/overlays/   local (mock GPU), gpu (real vLLM)
+  deploy/argocd/     Application manifests
+  bench/             TTFT client, cold-start timer, load scripts, results/
+```
+
+## Milestones
+
+### M1: one-command cluster (10 h, CPU)
+
+`make studio-up` must:
+
+1. Detect a CPU or T4 machine and pick the `local` or `gpu` overlay.
+2. Create or reconcile the k3d cluster. On T4, use the `k3s-gpu` image and
+   install the device plugin.
+3. Install Prometheus, Grafana, KEDA and Argo CD at pinned versions.
+4. Restore cached images and model weights from the Studio disk.
+5. Wait for readiness. On T4, require one allocatable GPU and run an
+   `nvidia-smi` smoke pod, then release the GPU.
+
+Done when:
+
+- [ ] `make studio-down && make studio-up` gives a healthy cluster on CPU with no
+      manual step
+- [ ] Running `make studio-up` twice in a row changes nothing
+
+The T4 path is tested in M5.
+
+### M2: CPU backend and router (12 h, CPU)
+
+- llama.cpp server: one replica, CPU requests equal to limits.
+- Router: `POST /v1/chat/completions` (streaming and not), `/healthz`, `/metrics`.
+- Metrics: demand counter, in-flight per backend, backend chosen, TTFT, refusals.
+- Pass streamed chunks through unbuffered. Cancel upstream when the client leaves.
+- Run the fallback test above and record which model passes. Repeat it on the T4
+  machine in M6, because its CPU may differ.
+
+Done when:
+
+- [ ] The official OpenAI Python client works by changing only `base_url`
+- [ ] Tests cover streaming, cancellation, over-long prompts and overload
+- [ ] The fallback model is chosen from a saved result file
+
+### M3: scale to zero with a mock GPU (12 h, CPU)
+
+- `mock_gpu` waits 90 s before it is ready and sits behind the same Service name
+  as vLLM.
+- Add the ScaledObject with both triggers.
+
+Done when:
+
+- [ ] A single request that finishes on CPU in under a second still wakes the GPU pod
+- [ ] 10 cold-warm-cold cycles run and every admitted request finishes on the
+      backend it started on
+- [ ] A stream longer than the cooldown is not cut
+- [ ] With no traffic the pod returns to zero and stays there
+
+### M4: GitOps and faults (8 h, CPU)
+
+- Argo CD deploys every cluster change from Git, including model settings.
+- Faults: kill the GPU pod under load, make its start-up fail, stop KEDA.
+- Grafana dashboard: replicas, backend used, TTFT.
+
+Done when:
+
+- [ ] A Git commit alone changes a running setting
+- [ ] New requests are answered from CPU in all three faults
+- [ ] Streams lost when the GPU pod is killed are counted and reported
+
+### M5: real vLLM on the T4 (8 h, at most 8 T4-hours)
+
+- Pin the vLLM image, request `nvidia.com/gpu: 1`, and set the context limit, GPU
+  memory share and served model name.
+- Time each cold-start phase: KEDA reaction, scheduling, image pull, weight load,
+  engine start, warm-up.
+
+Done when:
+
+- [ ] `make studio-up` recovers the cluster after CPU to T4 and T4 to CPU, with no
+      manual `kubectl`
+- [ ] M3's checks pass against real vLLM
+
+### M6: benchmarks (8 h hands-on, at most 27 T4-hours)
+
+Write and rehearse every script against `mock_gpu` on CPU first.
+
+1. **Cold start.** 20 runs on a running T4 Studio, GPU pod at zero, fallback off.
+   Report median and worst, split by phase, and whether weights and image were
+   cached. This excludes the Studio's own start-up, so say so.
+2. **TTFT while cold.** On the T4 machine, hold the GPU pod at zero. Send at least
+   1,000 requests at each of 1, 2 and 4 concurrent. Report p95 with prompt length
+   and concurrency. Report TTFT seen during real wake cycles separately.
+3. **vLLM throughput.** Its own serving benchmark at 1, 4, 8, 16, 32 and 64
+   concurrent. Set the p99 TTFT limit first, then report the best output tokens/s
+   under it. Use at least 1,000 requests per level, and 10,000 at the level
+   you publish if hours allow.
+4. **Quality.** 200 fixed prompts from a small public test to both backends.
+5. **Cost.** `credits_per_hour / (output_tokens_per_s * 3600 * utilisation) * 1e6`
+   at full and 10% load. Convert to dollars only with a documented price. Compare
+   with a hosted API only if one serves the same model.
+
+Every run writes `bench/results/<date>-<git-sha>.json` with hardware, CPU limits,
+versions, config and raw samples.
+
+Done when one `make bench-*` command reproduces each published number.
+
+### M7: README (3 h)
+
+Summary, diagram, quickstart, results table and limitations.
+
+## Resume claims
+
+Letters stay as placeholders until a file in `bench/results` supports them.
+
+- Held p95 time to first token at F s with the GPU pod scaled to zero, versus an
+  S s median GPU cold start, by serving from a warm 4-bit CPU copy of [model]
+  while KEDA scales up the vLLM pod.
+- Served [model] with vLLM on a T4 inside k3s and llama.cpp on CPU, with KEDA
+  scaling the GPU deployment from zero on gateway demand and Argo CD applying
+  every change from Git.
+- Sustained T output tokens/s at N concurrent requests with L ms p99 time to
+  first token.
+
+Wording limits:
+
+- Say "GPU **pod** scaled to zero". The Studio keeps billing, so never claim that
+  GPU cost falls to zero.
+- Do not name Breakwater until it has replaced the router and M6 test 2 has been
+  run again.
+- If the fallback is Qwen3-0.6B, say "smaller model", not "copy of".
