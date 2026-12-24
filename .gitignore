@@ -1,0 +1,6 @@
+.env
+kubeconfig*
+*.tar
+*.gguf
+*.safetensors
+__pycache__/

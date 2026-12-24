@@ -1,0 +1,18 @@
+# Server plus kube-state-metrics only. The dashboard needs replica counts from
+# kube-state-metrics; nothing in PLAN.md needs the rest.
+alertmanager:
+  enabled: false
+prometheus-pushgateway:
+  enabled: false
+prometheus-node-exporter:
+  enabled: false
+kube-state-metrics:
+  enabled: true
+server:
+  retention: 2d
+  # The cluster is disposable, so metrics are too. Results live in bench/results.
+  persistentVolume:
+    enabled: false
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {memory: 1Gi}

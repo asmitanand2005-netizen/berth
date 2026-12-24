@@ -1,0 +1,33 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: berth
+servers: 1
+agents: 0
+image: "@NODE_IMAGE@"
+kubeAPI:
+  hostIP: "127.0.0.1"
+  hostPort: "6550"
+volumes:
+  # Weights stay on the Studio disk and are only mounted, never copied in.
+  - volume: "@CACHE@/models:/models:ro"
+    nodeFilters: ["server:0"]
+options:
+  k3d:
+    wait: true
+    timeout: "180s"
+    disableLoadbalancer: true
+  k3s:
+    extraArgs:
+      - arg: "--disable=traefik"
+        nodeFilters: ["server:0"]
+      - arg: "--disable=servicelb"
+        nodeFilters: ["server:0"]
+  kubeconfig:
+    updateDefaultKubeconfig: false
+    switchCurrentContext: false
+  runtime:
+    gpuRequest: "@GPUS@"
+    labels:
+      - label: "berth.config-hash=@HASH@"
+        nodeFilters: ["server:0"]

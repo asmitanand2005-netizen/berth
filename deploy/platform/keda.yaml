@@ -1,0 +1,8 @@
+# Chart requests are kept; only memory limits are lowered for a 15 GB Studio.
+resources:
+  operator:
+    limits: {cpu: 1, memory: 512Mi}
+  metricServer:
+    limits: {cpu: 1, memory: 512Mi}
+  webhooks:
+    limits: {cpu: 1, memory: 256Mi}

@@ -1,0 +1,5 @@
+# One replica of each part, no SSO and no notifications.
+dex:
+  enabled: false
+notifications:
+  enabled: false
