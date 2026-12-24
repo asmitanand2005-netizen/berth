@@ -29,7 +29,10 @@ print(f"streaming: {text!r}, {len(arrivals)} chunks over {arrivals[-1] - arrival
 assert arrivals[-1] - arrivals[0] > 0.3, "the stream was buffered"
 
 long = client.chat.completions.create(
-    model="berth", messages=[{"role": "user", "content": "Count from 1 to 500."}], max_tokens=2000
+    model="berth",
+    messages=[{"role": "user", "content": "Count from 1 to 500."}],
+    max_tokens=2000,
+    extra_body={"ignore_eos": True},  # otherwise the model may stop before the cap
 )
 print("asked for 2000 tokens:", long.usage.completion_tokens, long.choices[0].finish_reason)
 assert (long.usage.completion_tokens, long.choices[0].finish_reason) == (256, "length")
