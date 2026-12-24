@@ -55,6 +55,28 @@ check "Dockerfile changes the image tag" yes "$([[ "$b" != "$(build_hash "$tmp/c
 r="$(release_hash keda)"
 check "chart checksum changes the release hash" yes "$([[ "$r" != "$(KEDA_SHA256=other release_hash keda)" ]] && echo yes)"
 
+# where the node image comes from, with a fake docker that logs its first argument
+node_image_steps() ( # LOADED(yes/no) MACHINE
+  # shellcheck disable=SC2317,SC2329
+  docker() {
+    case "$1" in
+      image) [[ "$loaded" == yes ]] ;;
+      save) echo save >>"$tmp/steps"; touch "$3" ;;
+      *) echo "$1" >>"$tmp/steps" ;;
+    esac
+  }
+  loaded="$1"
+  : >"$tmp/steps"
+  ensure_node_image "$2" >/dev/null
+  xargs <"$tmp/steps"
+)
+check "first CPU run pulls, tags and archives" "pull tag save" "$(node_image_steps no local)"
+check "after a switch the archive is loaded" "load" "$(node_image_steps no local)"
+check "a loaded image is left alone" "" "$(node_image_steps yes local)"
+check "first T4 run builds and archives" "build save" "$(node_image_steps no gpu)"
+check "after a switch the k3s-gpu archive is loaded" "load" "$(node_image_steps no gpu)"
+check "known-good builds separately" "build save" "$(K3S_GPU_VARIANT=known-good node_image_steps no gpu)"
+
 # downloads
 echo good >"$tmp/src"
 sum="$(sha256sum "$tmp/src" | cut -d' ' -f1)"

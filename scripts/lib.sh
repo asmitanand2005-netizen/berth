@@ -345,6 +345,8 @@ gpu_smoke() {
     sleep 2
   done
   [[ "$gpus" == 1 ]] || { echo "expected 1 allocatable GPU, found '${gpus:-0}'" >&2; return 1; }
+  # A new namespace gets its default service account a moment later.
+  kubectl wait serviceaccount/default -n berth --for=create --timeout=60s >/dev/null || return 1
   kubectl delete --filename "$pod" --ignore-not-found --wait >/dev/null
   kubectl apply --filename "$pod" >/dev/null
   kubectl wait --filename "$pod" --for=jsonpath='{.status.phase}'=Succeeded --timeout=180s >/dev/null || rc=1
