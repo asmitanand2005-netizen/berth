@@ -8,6 +8,7 @@ Git is put back at the end.
 
 import argparse
 import asyncio
+import fcntl
 import json
 import math
 import os
@@ -260,6 +261,13 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=ROOT / "bench/results")
     args = parser.parse_args()
     runs = [(m, int(cpu), int(c)) for m, cpu, c in (r.split(":") for r in args.runs.split(","))]
+
+    # Two runs at once would fill each other's slots and spoil both results.
+    lock = open(CACHE / "bench.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit("another benchmark is running")
 
     now = datetime.now(UTC)
     sha = sh("git", "-C", str(ROOT), "rev-parse", "--short", "HEAD")
