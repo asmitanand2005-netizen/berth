@@ -77,6 +77,9 @@ check "first T4 run builds and archives" "build save" "$(node_image_steps no gpu
 check "after a switch the k3s-gpu archive is loaded" "load" "$(node_image_steps no gpu)"
 check "known-good builds separately" "build save" "$(K3S_GPU_VARIANT=known-good node_image_steps no gpu)"
 
+# router image tag
+check "deploy/base names the current router source" "$(router_tag)" "$(deployed_router_tag)"
+
 # downloads
 echo good >"$tmp/src"
 sum="$(sha256sum "$tmp/src" | cut -d' ' -f1)"

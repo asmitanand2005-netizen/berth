@@ -18,6 +18,11 @@ log "Tools"
 ensure_tools
 info "k3d $K3D_VERSION, kubectl $KUBECTL_VERSION, Helm $HELM_VERSION"
 
+log "Models and router image"
+ensure_models
+ensure_router_image
+info "models are in $CACHE/models, router is $(router_tag)"
+
 log "Node image"
 ensure_node_image "$machine"
 
@@ -50,6 +55,6 @@ if [[ "$machine" == gpu ]]; then
   gpu_smoke || { diagnose; die "the GPU smoke test failed"; }
 fi
 
-printf '\nCluster is healthy. To use it from your shell:\n'
+printf '\nCluster is healthy. The router is at http://127.0.0.1:8080/v1\nTo use kubectl from your shell:\n'
 echo "  export KUBECONFIG=$KUBECONFIG PATH=$CACHE/bin:\$PATH"
 push_reminder
