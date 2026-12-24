@@ -43,9 +43,11 @@ source of truth for scope, defaults and "Done when" checks.
 
 ## Commands
 
-Planned. Keep this list in step with the Makefile.
+Keep this list in step with the Makefile.
 
 - `make studio-up`: create or repair the cluster for the current machine
 - `make studio-down`: delete the cluster and keep the Studio disk
-- `make test`: router unit and integration tests
-- `make bench-cold`, `make bench-ttft`, `make bench-load`, `make bench-quality`
+- Images, charts, tools, weights and the kubeconfig live in `~/berth-cache`
+- `make test`: shell unit tests and ShellCheck (router tests are added in M2)
+- `tests/idempotent.sh`: run `studio-up` again and fail if anything changed
+- Planned for M6: `make bench-cold`, `make bench-ttft`, `make bench-load`, `make bench-quality`

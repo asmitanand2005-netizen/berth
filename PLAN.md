@@ -3,7 +3,7 @@
 Scale-to-zero LLM serving on Kubernetes. A small CPU copy of the model answers
 immediately while the GPU pod wakes from zero.
 
-**Status: nothing is built.** Work through the milestones in order. Do not start
+**Status: M1 is done on CPU. Its T4 path is written but untested until M5.** Work through the milestones in order. Do not start
 one until the previous "Done when" list passes. About 60 hands-on hours, solo.
 
 ## Environment
@@ -77,14 +77,14 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 - Use the same chat template and the same thinking setting on both backends.
   Qwen3 can emit thinking tokens, which would distort TTFT and quality results.
 
-## Defaults (confirm with me before M1)
+## Defaults (confirmed 2026-12-24)
 
 | Item | Default |
 | --- | --- |
 | GPU model | Qwen3-1.7B on vLLM, `--dtype float16` (T4 has no native bfloat16), thinking off |
-| CPU fallback | Qwen3-1.7B, 4-bit GGUF, on llama.cpp |
+| CPU fallback | Qwen3-1.7B, 4-bit GGUF, on llama.cpp. Use `Q4_K_M` from `unsloth/Qwen3-1.7B-GGUF`: Qwen's own GGUF repos only have Q8_0 |
 | Fallback test | Keep it only if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit |
-| If it fails | Qwen3-0.6B, 4-bit GGUF, named in every result, with its quality gap |
+| If it fails | Qwen3-0.6B, 4-bit GGUF (`Q4_K_M` from `unsloth/Qwen3-0.6B-GGUF`), named in every result, with its quality gap |
 | Autoscaling | min 0, max 1, 300 s cooldown |
 
 ## Layout
@@ -94,7 +94,13 @@ berth/
   CLAUDE.md  PLAN.md  README.md  Makefile
   router/            service and tests
   mock_gpu/          OpenAI-compatible stand-in with a start-up delay
-  images/            k3s-gpu Dockerfile and notes
+  versions.env       every version pin
+  scripts/           studio-up and studio-down
+  tests/             shell tests and the idempotency check
+  images/            k3s-gpu Dockerfile, notes and the known-good original
+  deploy/k3d/        cluster config
+  deploy/platform/   Helm values for Prometheus, Grafana, KEDA and Argo CD
+  deploy/smoke/      nvidia-smi pod, run by studio-up on the T4
   deploy/base/       llama.cpp, vLLM, router, ScaledObject
   deploy/overlays/   local (mock GPU), gpu (real vLLM)
   deploy/argocd/     Application manifests
@@ -117,11 +123,16 @@ berth/
 
 Done when:
 
-- [ ] `make studio-down && make studio-up` gives a healthy cluster on CPU with no
+- [x] `make studio-down && make studio-up` gives a healthy cluster on CPU with no
       manual step
-- [ ] Running `make studio-up` twice in a row changes nothing
+- [x] Running `make studio-up` twice in a row changes nothing
 
-The T4 path is tested in M5.
+Every version is pinned in `versions.env`. k3s is v1.36 on both machines because
+it is the newest release that both KEDA 2.21 and Argo CD 3.6 are tested on.
+
+The T4 path is tested in M5. Until then `images/known-good` keeps the original
+k3s-gpu Dockerfile (k3s v1.28.8, device plugin v0.15.0-rc.2). Use it with
+`K3S_GPU_VARIANT=known-good make studio-up`.
 
 ### M2: CPU backend and router (12 h, CPU)
 
