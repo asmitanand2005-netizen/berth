@@ -72,8 +72,13 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 - Never move a running answer between backends.
 - Leave `replicas` out of the vLLM manifest and have Argo CD ignore that field.
   Otherwise Argo CD undoes KEDA's scaling.
-- Cap CPU fallback prompts at 512 tokens and limit concurrency. Beyond that,
-  return 503 with `Retry-After`.
+- Cap CPU fallback prompts at 512 tokens and limit concurrency to 4. Beyond that,
+  return 503 with `Retry-After`. These requests still count as demand.
+- Cap CPU answers at 256 tokens, so one long answer cannot hold a slot. A longer
+  `max_tokens` is lowered to 256 and the answer ends with `finish_reason: length`.
+- Return 400, and do not count demand, for a malformed request or one that does not
+  fit the GPU model either: prompt plus requested output over 4,096 tokens. That
+  context limit is provisional until M5 sets vLLM's.
 - Use the same chat template and the same thinking setting on both backends.
   Qwen3 can emit thinking tokens, which would distort TTFT and quality results.
 
@@ -86,6 +91,16 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 | Fallback test | Keep it only if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit |
 | If it fails | Qwen3-0.6B, 4-bit GGUF (`Q4_K_M` from `unsloth/Qwen3-0.6B-GGUF`), named in every result, with its quality gap |
 | Autoscaling | min 0, max 1, 300 s cooldown |
+
+## Open risks
+
+- **CPU and memory on the T4 machine (M5).** With llama.cpp at 2 CPUs, pods request
+  2.75 of the 4 CPUs here and 3.4 GiB of memory, which leaves 1.25 CPUs for vLLM.
+  vLLM needs CPU while it loads, and that is when the fallback is busiest. The T4
+  machine's CPU count, memory and CPU model have not been checked. Before M5,
+  record them, then set vLLM's requests and measure TTFT during a real wake-up.
+- **The T4 machine's CPU may be slower.** The CPU here has AMX, which speeds up
+  prompt processing. The fallback choice must be tested again there in M6.
 
 ## Layout
 
@@ -145,8 +160,8 @@ k3s-gpu Dockerfile (k3s v1.28.8, device plugin v0.15.0-rc.2). Use it with
 
 Done when:
 
-- [ ] The official OpenAI Python client works by changing only `base_url`
-- [ ] Tests cover streaming, cancellation, over-long prompts and overload
+- [x] The official OpenAI Python client works by changing only `base_url`
+- [x] Tests cover streaming, cancellation, over-long prompts and overload
 - [ ] The fallback model is chosen from a saved result file
 
 ### M3: scale to zero with a mock GPU (12 h, CPU)

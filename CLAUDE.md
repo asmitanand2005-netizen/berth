@@ -48,6 +48,9 @@ Keep this list in step with the Makefile.
 - `make studio-up`: create or repair the cluster for the current machine
 - `make studio-down`: delete the cluster and keep the Studio disk
 - Images, charts, tools, weights and the kubeconfig live in `~/berth-cache`
-- `make test`: shell unit tests and ShellCheck (router tests are added in M2)
+- `make test`: shell, router and benchmark tests, plus lint
+- `make test-live`: checks against the running cluster
+- `make router-tag`: run after changing `router/`, so deploy/base names the new image
 - `tests/idempotent.sh`: run `studio-up` again and fail if anything changed
+- `make bench-fallback`: choose the CPU model
 - Planned for M6: `make bench-cold`, `make bench-ttft`, `make bench-load`, `make bench-quality`
