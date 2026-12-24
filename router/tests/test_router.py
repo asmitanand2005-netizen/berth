@@ -1,0 +1,404 @@
+"""Router tests against fake backends on real sockets, so that streaming,
+buffering and disconnects behave as they do in the cluster."""
+
+import asyncio
+import contextlib
+import json
+
+import httpx
+import openai
+import pytest
+import uvicorn
+from starlette.applications import Starlette
+from starlette.requests import Request
+from starlette.responses import JSONResponse, Response, StreamingResponse
+from starlette.routing import Route
+
+from berth_router.app import FirstToken, create_app
+from berth_router.config import Config
+
+pytestmark = pytest.mark.asyncio
+
+
+class FakeBackend:
+    """Counts one token per word. `gate` holds back everything after the first token."""
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+        self.healthy = True
+        self.bodies: list[dict] = []
+        self.cancelled = 0
+        self.gate = asyncio.Event()
+        self.gate.set()
+        self.before_first = asyncio.Event()
+        self.before_first.set()
+        self.status = 200
+        self.app = Starlette(
+            routes=[
+                Route("/health", self.health),
+                Route("/v1/chat/completions/input_tokens", self.count, methods=["POST"]),
+                Route("/v1/chat/completions", self.chat, methods=["POST"]),
+            ]
+        )
+
+    async def health(self, _: Request) -> Response:
+        return Response(status_code=200 if self.healthy else 503)
+
+    async def count(self, request: Request) -> Response:
+        messages = (await request.json())["messages"]
+        return JSONResponse({"input_tokens": sum(len(m["content"].split()) for m in messages)})
+
+    async def chat(self, request: Request) -> Response:
+        body = await request.json()
+        self.bodies.append(body)
+        if self.status != 200:
+            return JSONResponse({"error": {"message": "bad"}}, self.status)
+        if body.get("stream"):
+            return StreamingResponse(self.stream(), media_type="text/event-stream")
+        waiter = asyncio.create_task(self.gate.wait())
+        while not waiter.done():
+            if await request.is_disconnected():
+                self.cancelled += 1
+                waiter.cancel()
+                break
+            await asyncio.sleep(0.01)
+        message = {"role": "assistant", "content": f"from {self.name}"}
+        choice = {"index": 0, "message": message, "finish_reason": "stop"}
+        return JSONResponse(
+            {"id": "1", "object": "chat.completion", "created": 1, "model": self.name}
+            | {"choices": [choice]}
+        )
+
+    async def stream(self):
+        def chunk(delta: dict) -> bytes:
+            data = {"id": "1", "object": "chat.completion.chunk", "created": 1, "model": self.name}
+            data["choices"] = [{"index": 0, "delta": delta, "finish_reason": None}]
+            return b"data: " + json.dumps(data).encode() + b"\n\n"
+
+        try:
+            yield chunk({"role": "assistant", "content": None})
+            await self.before_first.wait()
+            yield chunk({"content": "from "})
+            await self.gate.wait()
+            yield chunk({"content": self.name})
+            yield b"data: [DONE]\n\n"
+        except asyncio.CancelledError:
+            self.cancelled += 1
+            raise
+
+
+@contextlib.asynccontextmanager
+async def serve(app):
+    server = uvicorn.Server(
+        uvicorn.Config(app, port=0, log_level="warning", timeout_graceful_shutdown=1)
+    )
+    task = asyncio.create_task(server.serve())
+    while not server.started:
+        await asyncio.sleep(0.005)
+    try:
+        yield f"http://127.0.0.1:{server.servers[0].sockets[0].getsockname()[1]}"
+    finally:
+        server.should_exit = True
+        await task
+
+
+class Stack:
+    def __init__(self, cpu, gpu, app, url, client):
+        self.cpu, self.gpu, self.app, self.url, self.client = cpu, gpu, app, url, client
+
+    async def post(self, content="hi there", **extra) -> httpx.Response:
+        return await self.client.post("/v1/chat/completions", json=payload(content, **extra))
+
+    async def metric(self, name: str) -> float:
+        for line in (await self.client.get("/metrics")).text.splitlines():
+            if line.startswith(name + " "):
+                return float(line.split()[-1])
+        raise AssertionError(f"{name} is not exported")
+
+
+def payload(content="hi there", **extra) -> dict:
+    return {"model": "any", "messages": [{"role": "user", "content": content}], **extra}
+
+
+@contextlib.asynccontextmanager
+async def stack(gpu_ready=False, **settings):
+    cpu, gpu = FakeBackend("cpu"), FakeBackend("gpu")
+    gpu.healthy = gpu_ready
+    async with serve(cpu.app) as cpu_url, serve(gpu.app) as gpu_url:
+        config = Config(
+            cpu_url=cpu_url,
+            cpu_model="cpu-model",
+            gpu_url=gpu_url,
+            gpu_model="gpu-model",
+            gpu_poll_seconds=0.02,
+            **settings,
+        )
+        app = create_app(config)
+        async with serve(app) as url, httpx.AsyncClient(base_url=url, timeout=5) as client:
+            if gpu_ready:
+                await until(lambda: app.state.router.gpu_ready)
+            try:
+                yield Stack(cpu, gpu, app, url, client)
+            finally:
+                cpu.gate.set(), gpu.gate.set(), cpu.before_first.set()
+
+
+async def until(condition):
+    async with asyncio.timeout(2):
+        while not condition():
+            await asyncio.sleep(0.005)
+
+
+# --- API ----------------------------------------------------------------------
+
+
+async def test_official_openai_client_works_with_only_base_url_changed():
+    async with stack() as s:
+        client = openai.AsyncOpenAI(base_url=f"{s.url}/v1", api_key="unused")
+        messages = [{"role": "user", "content": "hi"}]
+        whole = await client.chat.completions.create(model="any", messages=messages)
+        assert whole.choices[0].message.content == "from cpu"
+        parts = await client.chat.completions.create(model="any", messages=messages, stream=True)
+        assert "".join([p.choices[0].delta.content or "" async for p in parts]) == "from cpu"
+
+
+async def test_every_series_starts_at_zero():
+    async with stack() as s:
+        assert await s.metric("berth_demand_requests_total") == 0
+        for backend in ("cpu", "gpu"):
+            assert await s.metric(f'berth_inflight_requests{{backend="{backend}"}}') == 0
+            assert await s.metric(f'berth_backend_requests_total{{backend="{backend}"}}') == 0
+            assert await s.metric(f'berth_ttft_seconds_count{{backend="{backend}"}}') == 0
+        assert await s.metric('berth_refused_requests_total{reason="overloaded"}') == 0
+        assert (await s.client.get("/healthz")).status_code == 200
+
+
+async def test_thinking_is_forced_off_and_model_is_set():
+    async with stack() as s:
+        await s.post(chat_template_kwargs={"enable_thinking": True, "other": 1})
+        assert s.cpu.bodies[0]["chat_template_kwargs"] == {"enable_thinking": False, "other": 1}
+        assert s.cpu.bodies[0]["model"] == "cpu-model"
+
+
+# --- streaming ----------------------------------------------------------------
+
+
+async def test_chunks_arrive_before_the_answer_is_finished():
+    async with stack() as s:
+        s.cpu.gate.clear()
+        async with s.client.stream(
+            "POST", "/v1/chat/completions", json=payload(stream=True)
+        ) as reply:
+            chunks = reply.aiter_raw()
+            seen = b""
+            async with asyncio.timeout(2):
+                while b"from " not in seen:
+                    seen += await anext(chunks)
+            assert b"[DONE]" not in seen
+            assert await s.metric('berth_inflight_requests{backend="cpu"}') == 1
+            s.cpu.gate.set()
+            async for chunk in chunks:
+                seen += chunk
+        assert seen.endswith(b"data: [DONE]\n\n")
+        assert await s.metric('berth_inflight_requests{backend="cpu"}') == 0
+
+
+async def test_ttft_ignores_the_empty_role_chunk():
+    async with stack() as s:
+        s.cpu.before_first.clear()
+        async with s.client.stream(
+            "POST", "/v1/chat/completions", json=payload(stream=True)
+        ) as reply:
+            chunks = reply.aiter_raw()
+            await anext(chunks)
+            assert await s.metric('berth_ttft_seconds_count{backend="cpu"}') == 0
+            await asyncio.sleep(0.2)
+            s.cpu.before_first.set()
+            async for _ in chunks:
+                pass
+        assert await s.metric('berth_ttft_seconds_count{backend="cpu"}') == 1
+        assert await s.metric('berth_ttft_seconds_sum{backend="cpu"}') >= 0.2
+
+
+async def test_first_token_split_across_chunks():
+    first = FirstToken()
+    assert not first.feed(b'data: {"choices":[{"delta":{"content":""}}]}\n\ndata: {"cho')
+    assert not first.feed(b'ices":[{"delta":{"content":"x"}}]}')
+    assert first.feed(b"\n")
+    assert not first.feed(b'data: {"choices":[{"delta":{"content":"y"}}]}\n')
+
+
+# --- cancellation -------------------------------------------------------------
+
+
+@pytest.mark.parametrize("stage", ["before first token", "mid-answer", "not streaming"])
+async def test_leaving_cancels_upstream_and_frees_the_slot(stage):
+    async with stack(cpu_max_concurrent=1) as s:
+        s.cpu.gate.clear()
+        if stage == "before first token":
+            s.cpu.before_first.clear()
+
+        async def ask():
+            body = payload(stream=stage != "not streaming")
+            async with s.client.stream("POST", "/v1/chat/completions", json=body) as reply:
+                async for _ in reply.aiter_raw():
+                    pass
+
+        task = asyncio.create_task(ask())
+        await until(lambda: s.cpu.bodies)
+        await asyncio.sleep(0.05)
+        assert (await s.post()).status_code == 503
+        task.cancel()
+        await until(lambda: s.cpu.cancelled == 1)
+        await until(lambda: s.app.state.router.inflight["cpu"] == 0)
+        assert await s.metric('berth_inflight_requests{backend="cpu"}') == 0
+        s.cpu.gate.set(), s.cpu.before_first.set()
+        assert (await s.post()).status_code == 200
+
+
+# --- limits -------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("words", "status", "demand", "reason"),
+    [
+        (512, 200, 1, None),
+        (513, 503, 1, "prompt_too_long"),
+        (4095, 503, 1, "prompt_too_long"),
+        (4096, 400, 0, "context_exceeded"),
+    ],
+)
+async def test_prompt_limits(words, status, demand, reason):
+    async with stack() as s:
+        reply = await s.post("w " * words)
+        assert reply.status_code == status
+        assert ("retry-after" in reply.headers) == (status == 503)
+        assert await s.metric("berth_demand_requests_total") == demand
+        if reason:
+            assert reply.json()["error"]["code"] == reason
+            assert await s.metric(f'berth_refused_requests_total{{reason="{reason}"}}') == 1
+            assert not s.cpu.bodies
+
+
+async def test_requested_output_counts_towards_the_gpu_context():
+    async with stack() as s:
+        assert (await s.post("w " * 100, max_tokens=3996)).status_code == 200
+        assert (await s.post("w " * 100, max_tokens=3997)).status_code == 400
+
+
+async def test_overload_is_refused_and_counts_as_demand():
+    async with stack(cpu_max_concurrent=2) as s:
+        s.cpu.gate.clear()
+        running = [asyncio.create_task(s.post()) for _ in range(2)]
+        await until(lambda: len(s.cpu.bodies) == 2)
+        reply = await s.post()
+        assert (reply.status_code, reply.headers["retry-after"]) == (503, "5")
+        assert reply.json()["error"]["code"] == "overloaded"
+        s.cpu.gate.set()
+        assert [r.status_code for r in await asyncio.gather(*running)] == [200, 200]
+        assert await s.metric("berth_demand_requests_total") == 3
+
+
+@pytest.mark.parametrize("stream", [True, False])
+async def test_the_slot_is_free_once_the_client_sees_the_end(stream):
+    async with stack(cpu_max_concurrent=1) as s:
+        for _ in range(50):
+            async with s.client.stream(
+                "POST", "/v1/chat/completions", json=payload(stream=stream)
+            ) as reply:
+                assert reply.status_code == 200
+                async for chunk in reply.aiter_raw():
+                    if b"[DONE]" in chunk:
+                        break  # like the OpenAI client, do not wait for the end of the body
+
+
+@pytest.mark.parametrize(
+    ("extra", "sent"),
+    [
+        ({}, 256),
+        ({"max_tokens": 64}, 64),
+        ({"max_tokens": 1000}, 256),
+        ({"max_completion_tokens": 1000}, 256),
+        ({"n_predict": 1000}, 256),
+    ],
+)
+async def test_cpu_output_is_capped(extra, sent):
+    async with stack() as s:
+        assert (await s.post(**extra)).status_code == 200
+        assert s.cpu.bodies[0]["max_tokens"] == sent
+        assert not {"n_predict", "max_completion_tokens"} & s.cpu.bodies[0].keys()
+
+
+# --- malformed ----------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        b"not json",
+        b"[]",
+        b'{"messages":[{"role":"user","content":"x"}]}',
+        b'{"model":"m"}',
+        b'{"model":"m","messages":[]}',
+        b'{"model":"m","messages":"x"}',
+        b'{"model":"m","messages":[{"role":"wizard","content":"x"}]}',
+        b'{"model":"m","messages":[{"role":"user"}]}',
+        b'{"model":"m","messages":[{"role":"user","content":[{"type":"image_url"}]}]}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"temperature":"hot"}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"max_tokens":0}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"max_tokens":true}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"n":2}',
+    ],
+)
+async def test_malformed_is_400_and_not_demand(raw):
+    async with stack() as s:
+        reply = await s.client.post("/v1/chat/completions", content=raw)
+        assert reply.status_code == 400
+        assert reply.json()["error"]["type"] == "invalid_request_error"
+        assert await s.metric("berth_demand_requests_total") == 0
+        assert await s.metric('berth_refused_requests_total{reason="invalid_request"}') == 1
+
+
+# --- backends -----------------------------------------------------------------
+
+
+async def test_ready_gpu_takes_new_requests_without_cpu_limits():
+    async with stack(gpu_ready=True) as s:
+        assert (await s.post("w " * 1000, max_tokens=1000)).json()["model"] == "gpu"
+        assert s.gpu.bodies[0]["max_tokens"] == 1000
+        assert s.gpu.bodies[0]["model"] == "gpu-model"
+        assert await s.metric("berth_demand_requests_total") == 1
+        s.gpu.status = 400
+        assert (await s.post()).status_code == 400
+        assert await s.metric("berth_demand_requests_total") == 1
+
+
+async def test_running_answer_stays_on_cpu_when_the_gpu_becomes_ready():
+    async with stack() as s:
+        s.cpu.gate.clear()
+        old = asyncio.create_task(s.post())
+        await until(lambda: s.cpu.bodies)
+        s.gpu.healthy = True
+        await until(lambda: s.app.state.router.gpu_ready)
+        assert (await s.post()).json()["model"] == "gpu"
+        s.cpu.gate.set()
+        assert (await old).json()["model"] == "cpu"
+
+
+async def test_cpu_takes_over_when_the_gpu_connection_is_refused():
+    async with stack(gpu_ready=True) as s:
+        config = s.app.state.router.config
+        object.__setattr__(config, "gpu_url", "http://127.0.0.1:1")
+        s.app.state.router.gpu_ready = True
+        assert (await s.post()).json()["model"] == "cpu"
+        assert await s.metric("berth_demand_requests_total") == 1
+
+
+async def test_no_backend_is_503_and_still_demand():
+    config = Config(cpu_url="http://127.0.0.1:1", cpu_model="x")
+    app = create_app(config)
+    async with serve(app) as url, httpx.AsyncClient(base_url=url) as client:
+        reply = await client.post("/v1/chat/completions", json=payload())
+        assert reply.status_code == 503
+        assert reply.json()["error"]["code"] == "backend_unavailable"
+        assert "berth_demand_requests_total 1.0" in (await client.get("/metrics")).text

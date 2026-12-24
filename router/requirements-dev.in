@@ -1,0 +1,8 @@
+-c requirements.txt
+-r requirements.in
+openai==3.76.1
+pytest==9.2.0
+pytest-asyncio==1.5.0
+pytest-xdist==3.8.0
+ruff==0.17.8
+tokenizers==1.0.0
