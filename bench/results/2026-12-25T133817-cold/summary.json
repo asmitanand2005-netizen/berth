@@ -1,0 +1,48 @@
+{
+ "backends": {
+  "cpu_model": "Qwen3-0.6B-Q4_K_M",
+  "gpu_model": "mock-gpu",
+  "gpu_image": "mock-gpu:9802bd195e95",
+  "gpu": "mock GPU, not a real one"
+ },
+ "starts": 2,
+ "successful": 2,
+ "total_s": {
+  "median": 105.97,
+  "worst": 106.37,
+  "n": 2
+ },
+ "phases_s": {
+  "keda_reaction": {
+   "median": 8.81,
+   "worst": 9.82,
+   "n": 2
+  },
+  "scheduling_and_image": {
+   "median": -0.49,
+   "worst": -0.45,
+   "n": 2
+  },
+  "imports_and_weights": null,
+  "engine_start": null,
+  "server_start": null,
+  "warm_up_and_readiness": {
+   "median": 95.31,
+   "worst": 95.56,
+   "n": 2
+  },
+  "until_the_router_uses_it": {
+   "median": 1.29,
+   "worst": 2.14,
+   "n": 2
+  }
+ },
+ "not_included": "the start-up of the Studio, the cluster and the image import",
+ "checks": {
+  "every_start_succeeded": true
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": true
+}

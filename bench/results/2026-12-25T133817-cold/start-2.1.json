@@ -1,0 +1,29 @@
+{
+ "piece": "start-2",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-25T13:41:50.691+00:00",
+ "cluster": "c243b94528c6",
+ "total_s": 106.37,
+ "phases_s": {
+  "keda_reaction": 9.82,
+  "scheduling_and_image": -0.53,
+  "imports_and_weights": null,
+  "engine_start": null,
+  "server_start": null,
+  "warm_up_and_readiness": 95.56,
+  "until_the_router_uses_it": 0.43
+ },
+ "reported_by_vllm_s": {},
+ "image": [
+  "Container image \"mock-gpu:9802bd195e95\" already present on machine and can be accessed by the pod"
+ ],
+ "restarts": 0,
+ "checks": {
+  "the_cpu_answered_the_first_request": true,
+  "the_gpu_answered_completely": true,
+  "no_container_restarted": true
+ },
+ "passed": true,
+ "ended": "2026-12-25T13:43:37.248+00:00"
+}
