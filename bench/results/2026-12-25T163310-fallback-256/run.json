@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-25T163310-fallback-256",
+ "test": "fallback-256",
+ "started": "2026-12-25T16:33:10.946+00:00",
+ "config": {
+  "runs": "0.6B:2:2,0.6B:2:1",
+  "prompt_tokens": 256,
+  "output_tokens": 64,
+  "requests_per_run": 200,
+  "requests_per_piece": 50,
+  "keep_two_at_once_up_to_s": 2.5,
+  "seed": 1,
+  "measured_at": "client on the Studio, through the router"
+ },
+ "commit": "9be0d4e822fc84a2fb100c64c777d1b87be0027b",
+ "pieces": [
+  "0.6B-2cpu-2at-once-1",
+  "0.6B-2cpu-2at-once-2",
+  "0.6B-2cpu-2at-once-3",
+  "0.6B-2cpu-2at-once-4",
+  "0.6B-2cpu-1at-once-1",
+  "0.6B-2cpu-1at-once-2",
+  "0.6B-2cpu-1at-once-3",
+  "0.6B-2cpu-1at-once-4"
+ ],
+ "code": "60e83b8b18d2",
+ "hardware": {
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8488C",
+  "vcpus": 4,
+  "cpu_flags": [
+   "avx2",
+   "avx512f",
+   "avx512_vnni",
+   "avx512_bf16",
+   "amx_int8",
+   "amx_bf16"
+  ],
+  "memory_bytes": 16468975616,
+  "kernel": "6.8.0-1076-aws",
+  "gpu": null
+ }
+}
