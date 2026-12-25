@@ -4,4 +4,4 @@ Every T4 session, from the switch to the T4 until the switch back. The Studio bi
 
 | Date | Start (UTC) | End (UTC) | Hours | Used for |
 | --- | --- | --- | ---: | --- |
-| none yet | | | 0 | |
+| 2026-12-25 | 17:37 (about) | running | | M5, runbook steps 1 to 6 |
