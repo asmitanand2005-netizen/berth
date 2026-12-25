@@ -1,0 +1,15 @@
+{
+ "piece": "zero-2",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-25T11:56:33.334+00:00",
+ "cluster": "0d847b67532c",
+ "observations": 59,
+ "seconds_since_zero": 603.5,
+ "checks": {
+  "never_scaled": true,
+  "watched_for_long_enough": true
+ },
+ "passed": true,
+ "ended": "2026-12-25T12:01:30.589+00:00"
+}
