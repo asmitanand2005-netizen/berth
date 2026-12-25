@@ -1,0 +1,69 @@
+# M2 verification, 2026-12-25T06:34:09Z, commit 39c3045
+
+## make test
+ok    no nvidia-smi is local
+ok    T4 is gpu
+ok    another GPU is an error
+ok    failing nvidia-smi is an error
+ok    short name
+ok    Docker Hub name
+ok    other registry
+ok    registry with port
+ok    images from a manifest
+ok    config hash is 16 hex digits
+ok    config hash is stable
+ok    node image changes the hash
+ok    GPU request changes the hash
+ok    no placeholder is left
+ok    build arg changes the image tag
+ok    Dockerfile changes the image tag
+ok    chart checksum changes the release hash
+ok    first CPU run pulls, tags and archives
+ok    after a switch the archive is loaded
+ok    a loaded image is left alone
+ok    first T4 run builds and archives
+ok    after a switch the k3s-gpu archive is loaded
+ok    known-good builds separately
+ok    deploy/base names the current router source
+ok    fetch keeps a matching file
+ok    fetch rejects a bad checksum
+26 passed, 0 failed
+Unable to find image 'koalaman/shellcheck:v0.12.0@sha256:58f379f5dc85dd049c9795f66706745f7cf9c8638f5149f4a5b87c0d42de4149' locally
+docker.io/koalaman/shellcheck@sha256:58f379f5dc85dd049c9795f66706745f7cf9c8638f5149f4a5b87c0d42de4149: Pulling from koalaman/shellcheck
+7d186d5568a6: Pulling fs layer
+7371854b259b: Pulling fs layer
+7d186d5568a6: Verifying Checksum
+7d186d5568a6: Download complete
+7371854b259b: Verifying Checksum
+7371854b259b: Download complete
+7d186d5568a6: Pull complete
+7371854b259b: Pull complete
+Digest: sha256:58f379f5dc85dd049c9795f66706745f7cf9c8638f5149f4a5b87c0d42de4149
+Status: Downloaded newer image for koalaman/shellcheck@sha256:58f379f5dc85dd049c9795f66706745f7cf9c8638f5149f4a5b87c0d42de4149
+ShellCheck clean
+All checks passed!
+9 files already formatted
+bringing up nodes...
+bringing up nodes...
+
+............................................                             [100%]
+44 passed in 11.12s
+
+## make test-live
+not streaming: 'Three primary colors are **red, blue and yellow**.' from Qwen3-0.6B-Q4_K_M
+streaming: 'Three primary colours are red, blue and yellow.', 10 chunks over 0.35 s
+asked for 2000 tokens: 256 length
+600 words: 503, demand +1, {'message': 'the prompt has 613 tokens and only the GPU backend, which is not ready, takes more than 512', 'type': 'server_error', 'param': None, 'code': 'prompt_too_long'}
+5000 words: 400, demand +0, {'message': '5013 prompt tokens plus 1 output tokens exceed the 4096-token context', 'type': 'invalid_request_error', 'param': None, 'code': 'context_exceeded'}
+third request: 503 overloaded 5
+after both left: slots free, next answer in 0.04 s
+LIVE CHECKS PASSED
+
+## llama.cpp CPU backend
+/app/libggml-cpu-sapphirerapids.so
+
+## benchmark summaries (complete runs, from bench/results)
+bench/results/2026-12-25T0543-c72546b-fallback.json
+["Qwen3-0.6B-Q4_K_M",2,2,256,{"requests":200,"ok":200,"refused":0,"failed":0,"ttft_p50_s":1.2452,"ttft_p95_s":1.9289,"ttft_max_s":2.1901,"total_p95_s":6.6594,"passes":true,"planned_requests":200,"stopped_early":false,"duration_s":582.57,"output_tokens_per_s":21.97,"cpus_used":1.95,"throttled_share_of_periods":0.1236}]
+bench/results/2026-12-25T0554-c72546b-fallback.json
+["Qwen3-0.6B-Q4_K_M",2,2,512,{"requests":50,"ok":50,"refused":0,"failed":0,"ttft_p50_s":2.1373,"ttft_p95_s":4.1201,"ttft_max_s":4.1388,"total_p95_s":8.9949,"passes":null,"planned_requests":50,"stopped_early":false,"duration_s":220.6,"output_tokens_per_s":14.51,"cpus_used":1.96,"throttled_share_of_periods":0.0974}]
