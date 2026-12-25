@@ -56,6 +56,6 @@ On CPU first:
 4. Update PLAN.md, HANDOFF.md and the runbook: limit 1, the import time, "nothing has run on a T4".
 
 Then, in a second T4 session, follow "A second session" in the runbook: steps 1, 4, 6, 7, 8.
-Allow about 15 minutes for the image import. All 17 pieces of step 7 are still to do.
+Allow about 15 minutes for the image import. All 18 pieces of step 7 are still to do.
 
 Cold starts are only 12 s under the 240 s rule. KEDA gives up after about 360 s, so they fit today.
