@@ -1,4 +1,4 @@
-"""Fallback test: is a CPU model fast enough to answer while the GPU wakes up?
+"""Fallback benchmark: how fast does the CPU model answer while the GPU wakes up?
 
 Sends streaming requests through the router and measures TTFT at the client, from
 just before the request is sent to the first nonempty content token. That includes
@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 import httpx
-from cluster import CACHE, argo_paused, gpu_held_at_zero, kubectl
+from cluster import CACHE, argo_paused, gpu_hardware, gpu_held_at_zero, kubectl
 from pieces import RESULTS, Attempt, Piece, attempts, requests
 from pieces import main as run_pieces
 from tokenizers import CompiledTokenizer, Tokenizer
@@ -23,9 +23,8 @@ from tokenizers import CompiledTokenizer, Tokenizer
 MODELS = {"1.7B": "Qwen3-1.7B-Q4_K_M", "0.6B": "Qwen3-0.6B-Q4_K_M"}
 PROMPT_TOKENS = 256
 OUTPUT_TOKENS = 64
-LIMIT_SECONDS = 2.0
-DECIDING_CONCURRENCY = 2
-MIN_SAMPLES = 40
+KEEP_TWO_SECONDS = 2.5
+DECIDING_REQUESTS = 200
 
 
 class Prompts:
@@ -68,7 +67,6 @@ def summarise(samples: list[dict]) -> dict:
         "ttft_p95_s": finite(p95),
         "ttft_max_s": finite(max(ttft)),
         "total_p95_s": finite(percentile([s["total_s"] for s in ok], 95)) if ok else None,
-        "passes": p95 < LIMIT_SECONDS,
     }
 
 
@@ -76,16 +74,21 @@ def finite(value: float) -> float | None:
     return round(value, 4) if math.isfinite(value) else None
 
 
-def cannot_pass(samples: list[dict], planned: int, prompt_tokens: int = PROMPT_TOKENS) -> bool:
-    """True once the p95 of all planned requests is certain to miss the limit.
+def rule(runs: dict[str, dict], prompt_tokens: int, on_t4: bool) -> dict | None:
+    """How many requests the router may send to the CPU at once (DECISIONS.md, D18).
 
-    The limit is only defined for 256-token prompts, so other lengths never stop early.
+    Fixed before any T4 result. It decides on the T4 machine; elsewhere it only shows what
+    the rule would say. router/tests/test_bench.py holds the router to it.
     """
-    if prompt_tokens != PROMPT_TOKENS:
-        return False
-    allowed = planned - math.ceil(0.95 * planned)
-    misses = sum(s["error"] is not None or s["ttft_s"] >= LIMIT_SECONDS for s in samples)
-    return len(samples) >= MIN_SAMPLES and misses > allowed
+    two = [run for key, run in runs.items() if key.startswith("0.6B-2cpu-2at-once")]
+    if prompt_tokens != PROMPT_TOKENS or not two:
+        return None
+    p95 = two[0]["ttft_p95_s"]  # None: too many requests failed to have a p95
+    return {
+        "rule": f"2 at once if their p95 is {KEEP_TWO_SECONDS} s or less, otherwise 1",
+        "cpu_max_concurrent": 2 if p95 is not None and p95 <= KEEP_TWO_SECONDS else 1,
+        "decides": on_t4 and two[0]["requests"] >= DECIDING_REQUESTS,
+    }
 
 
 async def ask(client: httpx.AsyncClient, prompt: str) -> dict:
@@ -176,7 +179,6 @@ async def run(
     concurrency: int,
     prompt_tokens: int,
     count: int,
-    planned: int,
     url: str,
     seed: int,
 ) -> dict:
@@ -193,7 +195,7 @@ async def run(
     async with httpx.AsyncClient(base_url=url, timeout=300) as client:
 
         async def worker(tag: str, target: list[dict], left: list[str]) -> None:
-            while left and not cannot_pass(target, planned, prompt_tokens):
+            while left:
                 n = attempt.sent(tag)
                 target.append(await ask(client, left.pop()) | {"tag": tag})
                 attempt.ended(n, target[-1])
@@ -210,7 +212,6 @@ async def run(
 
     check_samples(warmup + samples, MODELS[model], prompt_tokens)
     summary = summarise(samples)
-    del summary["passes"]  # one piece does not decide, all requests together do
     cpu = {key: after[key] - before[key] for key in before}
     return {
         "model": MODELS[model],
@@ -224,7 +225,6 @@ async def run(
         "summary": summary
         | {
             "planned_requests": count,
-            "stopped_early": len(samples) < count,
             "duration_s": round(seconds, 2),
             "output_tokens_per_s": round(
                 sum(s["error"] is None for s in samples) * OUTPUT_TOKENS / seconds, 2
@@ -264,19 +264,16 @@ def combine(folder: Path, done: dict[str, dict], prompt_tokens: int, count: int)
     for key, group in groups.items():
         summary = summarise(group["samples"]) | {
             "planned_requests": count,
-            "stopped_early": len(group["samples"]) < count,
             "requests_cut_off_by_interruptions": group["lost"],
         }
-        if prompt_tokens != PROMPT_TOKENS:
-            summary["passes"] = None  # the limit is only defined for 256-token prompts
         runs[key] = summary | {"pieces": group["pieces"]}
     return {
         "runs": runs,
         "versions": versions(),
+        "concurrency_rule": rule(runs, prompt_tokens, gpu_hardware() is not None),
         "checks": {
-            f"{key}: p95 under {LIMIT_SECONDS} s": run["passes"]
+            f"{key}: every planned request was sent": run["requests"] == count
             for key, run in runs.items()
-            if run["passes"] is not None
         },
     }
 
@@ -285,12 +282,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--runs",
-        default="0.6B:2:2",
+        default="0.6B:2:2,0.6B:2:1",
         help="comma-separated MODEL:CPUS:CONCURRENCY (default: %(default)s)",
     )
     parser.add_argument("--prompt-tokens", type=int, default=PROMPT_TOKENS)
     parser.add_argument("--requests", type=int, default=200, help="per run")
-    parser.add_argument("--piece", type=int, default=100, help="requests per piece")
+    parser.add_argument("--piece", type=int, default=50, help="requests per piece")
     parser.add_argument("--url", default="http://127.0.0.1:8080")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--out", type=Path, default=RESULTS)
@@ -307,7 +304,6 @@ def main() -> None:
                     concurrency,
                     args.prompt_tokens,
                     count,
-                    args.requests,
                     args.url,
                     seed,
                 )
@@ -330,8 +326,7 @@ def main() -> None:
         "output_tokens": OUTPUT_TOKENS,
         "requests_per_run": args.requests,
         "requests_per_piece": args.piece,
-        "ttft_limit_s": LIMIT_SECONDS,
-        "deciding_concurrency": DECIDING_CONCURRENCY,
+        "keep_two_at_once_up_to_s": KEEP_TWO_SECONDS,
         "seed": args.seed,
         "measured_at": "client on the Studio, through the router",
     }

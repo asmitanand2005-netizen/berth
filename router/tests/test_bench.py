@@ -1,6 +1,5 @@
 import importlib.util
 import json
-import math
 import re
 import sys
 from pathlib import Path
@@ -25,39 +24,63 @@ def test_percentile_is_a_measured_value():
 
 def test_failures_count_against_p95():
     good = [sample(1.0) for _ in range(95)]
-    assert fallback.summarise(good + [sample(None, "x", 500)] * 5)["passes"]
+    assert fallback.summarise(good + [sample(None, "x", 500)] * 5)["ttft_p95_s"] == 1.0
     bad = fallback.summarise(good[:94] + [sample(None, "x", 503)] * 6)
-    assert (bad["passes"], bad["ttft_p95_s"], bad["refused"]) == (False, None, 6)
-    assert not fallback.summarise([sample(2.0)])["passes"]
-    assert math.isclose(fallback.summarise([sample(1.9999)])["ttft_p95_s"], 1.9999)
+    assert (bad["ttft_p95_s"], bad["refused"]) == (None, 6)
 
 
-def test_a_run_stops_early_only_when_a_pass_is_impossible():
-    slow, fast = sample(2.0), sample(1.0)
-    assert not fallback.cannot_pass([slow] * 39, 200)
-    assert not fallback.cannot_pass([slow] * 10 + [fast] * 100, 200)
-    assert fallback.cannot_pass([slow] * 11 + [fast] * 100, 200)
-    assert not fallback.summarise([slow] * 11 + [fast] * 189)["passes"]
-    assert fallback.summarise([slow] * 10 + [fast] * 190)["passes"]
+@pytest.mark.parametrize(
+    ("p95", "allowed"), [(1.93, 2), (2.12, 2), (2.5, 2), (2.5001, 1), (4.0, 1), (None, 1)]
+)
+def test_the_rule_for_the_t4_is_the_one_the_owner_fixed(p95, allowed):
+    runs = {
+        "0.6B-2cpu-1at-once": {"ttft_p95_s": 0.1, "requests": 200},
+        "0.6B-2cpu-2at-once": {"ttft_p95_s": p95, "requests": 200},
+    }
+    assert fallback.rule(runs, 256, True)["cpu_max_concurrent"] == allowed
+    assert fallback.rule(runs, 256, True)["decides"]
+    assert not fallback.rule(runs, 256, False)["decides"]
+    assert fallback.rule(runs, 512, True) is None
+    runs["0.6B-2cpu-2at-once"]["requests"] = 50
+    assert not fallback.rule(runs, 256, True)["decides"]
 
 
-def test_the_deployment_matches_the_saved_result_that_plan_names():
+def decided(results: Path) -> int:
+    """What the first deciding run says. A second try for a better number does not count."""
+    for path in sorted(results.glob("*-fallback-256/summary.json")):
+        found = json.loads(path.read_text()).get("concurrency_rule")
+        if found and found["decides"]:
+            return found["cpu_max_concurrent"]
+    return 2
+
+
+def test_only_the_first_deciding_run_counts(tmp_path):
+    def save(name, allowed, decides):
+        (tmp_path / f"{name}-fallback-256").mkdir()
+        found = {"concurrency_rule": {"cpu_max_concurrent": allowed, "decides": decides}}
+        (tmp_path / f"{name}-fallback-256/summary.json").write_text(json.dumps(found))
+
+    save("1", 1, False)
+    assert decided(tmp_path) == 2
+    save("2", 1, True)
+    save("3", 2, True)
+    assert decided(tmp_path) == 1
+
+
+def test_the_deployment_matches_the_measured_setup_and_the_rule():
     root = PATH.parents[1]
     name = re.search(r"bench/results/(\S+-fallback\.json)", (root / "PLAN.md").read_text())[1]
-    result = json.loads((root / "bench/results" / name).read_text())
-    [run] = [r for r in result["runs"] if r["summary"]["passes"]]
+    [run] = json.loads((root / "bench/results" / name).read_text())["runs"]
     assert run["summary"]["requests"] == 200
-    assert run["concurrency"] == result["config"]["deciding_concurrency"]
-    args = result["config"]["llama_args"]
-    assert args[args.index("--parallel") + 1] == str(run["concurrency"])
 
     llama = (root / "deploy/base/llama-cpp.yaml").read_text()
     router = (root / "deploy/base/router.yaml").read_text()
     assert f"value: /models/{run['model']}.gguf" in llama
     assert f'limits: {{cpu: "{run["cpu_limit"]}"' in llama
-    assert f'- --parallel\n            - "{run["concurrency"]}"' in llama
     assert f"CPU_MODEL, value: {run['model']}" in router
-    assert f'CPU_MAX_CONCURRENT, value: "{run["concurrency"]}"' in router
+    # llama.cpp keeps two slots either way, as in the benchmark. The router sets the limit.
+    assert '- --parallel\n            - "2"' in llama
+    assert f'CPU_MAX_CONCURRENT, value: "{decided(root / "bench/results")}"' in router
 
 
 def test_a_reused_prompt_cache_stops_the_run():

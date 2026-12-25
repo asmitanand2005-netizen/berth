@@ -200,6 +200,8 @@ async def cycle(attempt: Attempt, cooldown: int) -> dict:
                 if sample["backends"] == [traffic.gpu]:
                     first.append(sample["sent"])
                     on_gpu.set()
+                elif traffic.refused(sample):
+                    await asyncio.sleep(1)  # with one CPU slot, one worker is always refused
 
         await asyncio.gather(*(worker(n) for n in range(2)))
         await asyncio.gather(*(traffic.ask(30, "warm") for _ in range(4)))

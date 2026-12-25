@@ -44,7 +44,7 @@ test-scale-idle: venv ## Back to zero at the cooldown in Git, then 10 quiet minu
 test-faults: venv ## Crash, delete, freeze, failed start-up, KEDA stopped, 5 pieces
 	@~/berth-cache/venv/bin/python tests/faults.py $(ARGS)
 
-bench-fallback: venv ## TTFT of the CPU model, 2 pieces. ARGS="--help" for options
+bench-fallback: venv ## TTFT of the CPU model, 2 at once, then 1, 8 pieces. ARGS="--help" for options
 	@~/berth-cache/venv/bin/python bench/fallback.py $(ARGS)
 
 bench-cold: venv ## Cold starts split by phase, one per piece. ARGS="--count 3"

@@ -141,7 +141,7 @@ def test_a_long_preparation_leaves_the_piece_for_the_next_call(run):
 
 def test_p95_comes_from_all_requests_not_from_the_pieces(tmp_path):
     done = {}
-    # 11 slow requests in 200 miss the limit, although one piece alone is fine.
+    # 11 slow requests in 200 decide the p95, although one piece alone is fine.
     for number, slow in ((1, 0), (2, 11)):
         name = f"m-{number}"
         attempt = pieces.Attempt(tmp_path / f"{name}.1.jsonl")
@@ -152,8 +152,10 @@ def test_p95_comes_from_all_requests_not_from_the_pieces(tmp_path):
         attempt.ended(attempt.sent("warm-up"), {"tag": "warm-up"})
         done[name] = {"attempt": 1, "checks": {}}
     fallback.versions = dict
-    (result,) = fallback.combine(tmp_path, done, 256, 200)["runs"].values()
-    assert (result["requests"], result["ttft_p95_s"], result["passes"]) == (200, 3.0, False)
+    found = fallback.combine(tmp_path, done, 256, 200)
+    (result,) = found["runs"].values()
+    assert (result["requests"], result["ttft_p95_s"]) == (200, 3.0)
+    assert all(found["checks"].values())  # slow is a result, not a failure
 
 
 def test_cold_start_phases_add_up_and_missing_ones_are_not_guessed():
