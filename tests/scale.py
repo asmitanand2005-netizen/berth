@@ -173,12 +173,16 @@ async def full(client: httpx.AsyncClient, cooldown: int, window: int, result: di
     scaled = await until(lambda s: s["wanted"] == 1, 120, "scale-up")
     ready = await until(lambda s: s["ready"] == 1, 300, "readiness")
     await asyncio.sleep(3)
-    # The mock sends about 10 tokens/s, so this outlasts window plus cooldown.
-    tokens = (window + cooldown + 60) * 10
+    # The mock sends at most 10 tokens/s, so this outlasts window plus cooldown. It
+    # must also fit the 4,096-token context together with the prompt.
+    tokens = (window + cooldown + 20) * 10
     log(f"warm, starting one {tokens}-token stream")
     long = await ask(client, tokens, "long stream")
     quiet = now()
     log(f"long stream took {long['ended'] - long['sent']:.0f} s, problem: {long['problem']}")
+    if long["problem"]:
+        result["samples"] = [wake, long]
+        raise SystemExit("the long stream failed")
     zero = await until(lambda s: s["wanted"] == 0, 900, "scale-down")
     await until(lambda s: s["pods"] == 0, 120, "the pod to go")
     log("at zero, watching for 10 minutes")
