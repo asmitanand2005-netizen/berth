@@ -1,11 +1,8 @@
 # Status
 
-Read this first after a restart, then run `make studio-up`.
+Read this first after a restart, then run `make studio-up` on `main`.
 
-- **M1, M2, M3:** done and on `main`. Evidence is in `docs/verification/`.
-- **M4:** on branch `m4-gitops`, checked out in the worktree `~/berth-cache/m4`. Written but
-  not yet run on a cluster. Next: merge `main` into it, `make studio-down`, `make studio-up`
-  from the worktree, `tests/idempotent.sh`, `make test-live`, the Git-commit check,
-  `make test-faults`, then an independent check.
-- **To repeat before the end:** `make bench-fallback`, because M3 and M4 add
-  background work on the CPU.
+- **M1 to M4:** done and on `main`. Evidence is in `docs/verification/`.
+- **Now:** repeating `make bench-fallback` on `main` with Argo CD, KEDA and the mock in
+  place (200 requests at 256 tokens, 50 at 512, 2 concurrent).
+- **Next:** write HANDOFF.md, then stop. M5 needs the owner's OK and a T4.

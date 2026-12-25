@@ -1,0 +1,31 @@
+# After the independent check of M4, 2026-12-25, commit a518434
+
+## leftover pauses, as after a killed test
+scaledobject.keda.sh/vllm annotated
+application.argoproj.io/root patched
+application.argoproj.io/berth patched
+application.argoproj.io/keda patched
+application.argoproj.io/root configured
+    removing a leftover pause of the GPU
+    root prometheus grafana keda berth: synced and healthy at a518434
+Cluster is healthy. The router is at http://127.0.0.1:8080/v1
+berth automated=true Synced Healthy
+grafana automated=true Synced Healthy
+keda automated=true Synced Healthy
+prometheus automated=true Synced Healthy
+root automated=true Synced Healthy
+pause annotation: null
+IDEMPOTENT: 139 items compared, none changed
+IDEMPOTENT: 139 items compared, none changed
+IDEMPOTENT: 139 items compared, none changed
+IDEMPOTENT: 139 items compared, none changed
+IDEMPOTENT: 139 items compared, none changed
+IDEMPOTENT: 139 items compared, none changed
+600 words: 503, demand +1, {'message': 'the prompt has 613 tokens and only the GPU backend, which is not ready, takes more than 512', 'type': 'server_error', 'param': None, 'code': 'prompt_too_long'}
+5000 words: 400, demand +0, {'message': '5013 prompt tokens plus 1 output tokens exceed the 4096-token context', 'type': 'invalid_request_error', 'param': None, 'code': 'context_exceeded'}
+LIVE CHECKS PASSED
+DASHBOARD CHECKS PASSED
+   426.4s  cycle 0: {'requests': 21, 'admitted': 21, 'refused_503': 0, 'failed_with_error': 0, 'admitted_with_problem': 0, 'no_answer': 0, 'on_cpu': 15, 'on_gpu': 6} {'cycle': 0, 'lone_wake': True, 'wake_request_s': 0.19, 'reaction_s': 9.06, 'first_gpu_answer_s': 102.3, 'container_restarts': 0, 'idle_before_zero_s': 114.04}
+   656.3s  cycle 1: {'requests': 82, 'admitted': 82, 'refused_503': 0, 'failed_with_error': 0, 'admitted_with_problem': 0, 'no_answer': 0, 'on_cpu': 72, 'on_gpu': 10} {'cycle': 1, 'lone_wake': False, 'wake_request_s': 0.41, 'reaction_s': 9.93, 'first_gpu_answer_s': 105.49, 'container_restarts': 0, 'idle_before_zero_s': 116.5}
+   659.9s  {"every_admitted_request_finished_where_it_started": true, "no_container_restarted": true, "one_cpu_request_under_1s_woke_the_pod": true, "never_scaled_down_before_the_cooldown": true}
+PASSED, wrote /tmp/claude-1000/s/084501091842/scratchpad/m4cycles/2026-12-25T0941-a518434-scale-cycles.json
