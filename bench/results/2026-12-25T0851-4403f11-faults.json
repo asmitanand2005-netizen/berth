@@ -1,0 +1,6376 @@
+{
+ "test": "faults",
+ "backend": "mock GPU, not a real one",
+ "started": "2026-12-25T08:51:46+00:00",
+ "git_sha": "4403f11",
+ "completed": true,
+ "faults": {
+  "crash": {
+   "killed_at": 10.49,
+   "gpu_back_after_s": 94.76,
+   "streams_started": 8,
+   "streams_lost": 8,
+   "streams_completed": 0,
+   "tokens_before_loss": [
+    101,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "new_requests_running_at_the_kill": {
+    "requests": 2,
+    "admitted": 2,
+    "refused_503": 0,
+    "failed_with_error": 0,
+    "admitted_with_problem": 2,
+    "no_answer": 0,
+    "on_cpu": 0,
+    "on_gpu": 2
+   },
+   "new_requests_first_5_s": {
+    "requests": 6,
+    "admitted": 6,
+    "refused_503": 0,
+    "failed_with_error": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 6,
+    "on_gpu": 0
+   },
+   "new_requests_after_that": {
+    "requests": 141,
+    "admitted": 124,
+    "refused_503": 17,
+    "failed_with_error": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 123,
+    "on_gpu": 1
+   },
+   "new_requests_while_down": {
+    "requests": 132,
+    "admitted": 116,
+    "refused_503": 16,
+    "failed_with_error": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 116,
+    "on_gpu": 0
+   },
+   "samples": [
+    {
+     "tag": "stream",
+     "sent": 0.49,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 101,
+     "ended": 10.75,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 0.49,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 100,
+     "ended": 10.75,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 0.49,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 100,
+     "ended": 10.75,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 0.49,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 100,
+     "ended": 10.75,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 0.49,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 100,
+     "ended": 10.75,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 0.49,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 100,
+     "ended": 10.75,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 0.49,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 100,
+     "ended": 10.75,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 0.49,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 100,
+     "ended": 10.75,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 0.49,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 2.94,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 0.49,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 2.94,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 3.14,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 5.58,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 3.14,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 5.58,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 5.78,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 8.21,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 5.78,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 8.21,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 8.41,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 22,
+     "ended": 10.72,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 8.41,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 22,
+     "ended": 10.75,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 10.92,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 12.89,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 10.95,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 12.94,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 13.09,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 14.33,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 13.14,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 14.39,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 14.53,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 15.73,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 14.6,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 15.84,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 15.93,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 17.11,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 16.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 17.23,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 17.31,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 18.51,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 17.43,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 18.6,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 18.71,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 19.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 18.8,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 20.09,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 20.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 21.26,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 20.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 21.47,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 21.46,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 22.57,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 21.67,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 22.82,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 22.77,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 24.05,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 23.02,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 24.23,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 24.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 25.34,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 24.44,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 25.67,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 25.54,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 26.72,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 25.87,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 26.98,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 26.92,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 28.16,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 27.18,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 28.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 28.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 29.47,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 28.57,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 29.68,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 29.67,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 30.87,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 29.88,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 31.06,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 31.07,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 32.24,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 31.26,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 32.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 32.44,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 33.7,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 32.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 34.01,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 33.9,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 35.11,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 34.22,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 35.29,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 35.31,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 36.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 35.5,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 36.67,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 36.7,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 38.19,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 36.87,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 38.29,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 38.39,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 39.54,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 38.5,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 39.66,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 39.74,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 41.1,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 39.86,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 41.19,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 41.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 42.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 41.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 42.63,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 42.83,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 42.84,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 43.04,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 43.05,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 42.73,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 43.89,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 43.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 44.44,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 44.09,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 45.27,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 44.64,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 45.83,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 45.48,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 46.74,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 46.03,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 47.29,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 46.94,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 48.19,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 47.49,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 48.65,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 48.39,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 49.64,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 48.85,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 50.03,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 50.23,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 50.23,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 49.84,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 51.03,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 50.44,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 51.63,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 51.23,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 52.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 51.83,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 53.03,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 52.57,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 53.84,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 53.23,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 54.44,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 54.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 55.15,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 54.64,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 55.84,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 55.35,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 56.49,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 56.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 57.17,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 56.7,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 58.04,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 57.37,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 58.55,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 58.24,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 59.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 59.57,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 59.58,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 58.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 59.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 59.78,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 60.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 60.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 61.32,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 61.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 62.42,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 61.52,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 62.64,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 62.63,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 63.92,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 62.85,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 64.19,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 64.12,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 65.23,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 64.39,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 65.54,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 65.74,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 65.76,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 65.96,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 65.97,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 65.43,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 66.55,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 66.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 67.27,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 66.76,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 68.09,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 67.47,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 68.64,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 68.29,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 69.42,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 68.84,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 70.09,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 69.62,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 70.81,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 70.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 71.52,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 71.01,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 72.27,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 71.72,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 72.98,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 73.18,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 73.18,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 72.47,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 73.73,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 73.38,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 74.68,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 73.94,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 75.11,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 75.31,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 75.32,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 75.52,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 75.52,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 74.88,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 76.01,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 75.73,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 77.06,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 76.21,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 77.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 77.65,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 77.66,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 77.26,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 78.41,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 77.86,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 79.09,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 78.61,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 79.7,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 79.9,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 79.94,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 80.14,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 80.14,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 79.29,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 80.36,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 80.34,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 81.49,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 80.56,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 81.68,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 81.69,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 82.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 81.88,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 83.13,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 83.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 84.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 83.33,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 84.59,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 84.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 85.82,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 84.79,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 85.99,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 86.03,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 87.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 87.42,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 87.43,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 86.19,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 87.46,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 87.63,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 88.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 87.66,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 89.01,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 89.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 90.47,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 89.22,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 90.54,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 90.67,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 91.96,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 90.74,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 92.03,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 92.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 93.48,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 92.23,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 93.6,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 93.8,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 93.81,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 93.68,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 94.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 95.17,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 95.19,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 94.01,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 95.33,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 95.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 96.57,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 95.53,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 96.74,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 96.77,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 97.96,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 96.94,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 98.13,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 98.33,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 98.34,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 98.16,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 99.29,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 98.54,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 99.66,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 99.49,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 100.7,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 99.86,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 101.15,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 100.9,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 102.06,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 101.35,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 102.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 102.73,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 102.75,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 102.26,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 103.56,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 102.95,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 104.34,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 103.76,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 105.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 104.54,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 107.0,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    }
+   ],
+   "checks": {
+    "streams_were_running_on_the_gpu": true,
+    "new_requests_were_answered_from_cpu": false,
+    "no_new_request_failed_after_that": false
+   }
+  },
+  "delete": {
+   "killed_at": 117.61,
+   "gpu_back_after_s": 94.85,
+   "streams_started": 8,
+   "streams_lost": 8,
+   "streams_completed": 0,
+   "tokens_before_loss": [
+    129,
+    129,
+    129,
+    129,
+    129,
+    129,
+    129,
+    129
+   ],
+   "new_requests_running_at_the_kill": {
+    "requests": 2,
+    "admitted": 2,
+    "refused_503": 0,
+    "failed_with_error": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 0,
+    "on_gpu": 2
+   },
+   "new_requests_first_5_s": {
+    "requests": 4,
+    "admitted": 4,
+    "refused_503": 0,
+    "failed_with_error": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 2,
+    "on_gpu": 2
+   },
+   "new_requests_after_that": {
+    "requests": 137,
+    "admitted": 125,
+    "refused_503": 12,
+    "failed_with_error": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 123,
+    "on_gpu": 2
+   },
+   "new_requests_while_down": {
+    "requests": 126,
+    "admitted": 116,
+    "refused_503": 10,
+    "failed_with_error": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 116,
+    "on_gpu": 0
+   },
+   "samples": [
+    {
+     "tag": "stream",
+     "sent": 107.61,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 129,
+     "ended": 120.73,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 107.61,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 129,
+     "ended": 120.72,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 107.61,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 129,
+     "ended": 120.72,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 107.61,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 129,
+     "ended": 120.69,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 107.61,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 129,
+     "ended": 120.72,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 107.61,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 129,
+     "ended": 120.73,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 107.61,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 129,
+     "ended": 120.72,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "stream",
+     "sent": 107.61,
+     "status": 200,
+     "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')",
+     "tokens": 129,
+     "ended": 120.73,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 107.61,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 110.05,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 107.61,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 110.05,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 110.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 112.68,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 110.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 112.68,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 112.88,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 115.31,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 112.88,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 115.31,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 115.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 117.94,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 115.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 117.94,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 118.14,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 120.58,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 118.14,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 120.58,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-flflq"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 120.78,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 122.52,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 120.78,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 122.55,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 122.72,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 124.04,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 122.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 124.07,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 124.24,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 125.44,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 124.27,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 125.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 125.64,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 126.98,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 125.7,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 127.12,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 127.18,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 128.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 127.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 128.55,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 128.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 129.89,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 128.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 130.0,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 130.09,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 131.31,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 130.2,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 131.43,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 131.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 132.7,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 131.64,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 132.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 132.9,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 134.15,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 133.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 134.34,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 134.35,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 135.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 134.54,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 135.67,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 135.73,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 137.01,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 135.88,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 137.16,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 137.21,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 138.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 137.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 138.49,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 138.57,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 139.75,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 138.69,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 139.9,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 139.95,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 141.2,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 140.1,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 141.35,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 141.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 142.51,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 141.55,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 142.67,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 142.71,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 144.0,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 142.87,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 144.12,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 144.2,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 145.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 144.33,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 145.57,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 145.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 146.8,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 145.77,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 147.02,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 147.0,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 148.13,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 147.22,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 148.35,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 148.33,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 149.56,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 148.55,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 149.78,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 149.76,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 150.95,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 149.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 151.2,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 151.15,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 152.25,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 151.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 152.49,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 152.45,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 153.76,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 153.96,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 153.97,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 152.69,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 154.11,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 154.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 155.33,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 154.31,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 155.49,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 155.53,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 156.66,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 155.69,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 157.25,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 156.86,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 158.38,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 157.45,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 158.58,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 158.59,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 159.78,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 158.78,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 160.01,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 160.21,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 160.22,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 159.98,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 161.17,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 161.37,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 161.37,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 160.42,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 161.68,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 161.57,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 162.75,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 161.88,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 163.17,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 162.95,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 164.18,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 163.37,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 164.55,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 164.75,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 164.77,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 164.38,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 165.61,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 164.97,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 166.21,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 165.81,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 166.95,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 166.41,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 167.54,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 167.15,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 168.4,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 167.74,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 169.04,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 168.6,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 169.69,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 169.24,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 170.41,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 169.89,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 171.1,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 170.61,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 171.73,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 171.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 172.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 171.93,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 173.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 172.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 173.95,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 174.15,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 174.16,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 173.42,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 174.63,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 174.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 175.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 174.83,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 176.02,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 175.73,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 177.02,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 176.23,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 177.44,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 177.22,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 178.44,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 177.64,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 178.91,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 178.64,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 179.83,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 179.11,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 180.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 180.43,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 180.43,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 180.03,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 181.23,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 180.63,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 181.84,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 181.43,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 182.62,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 182.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 183.24,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 182.82,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 184.08,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 183.44,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 184.67,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 184.28,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 185.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 185.73,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 185.74,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 184.87,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 186.11,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 185.94,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 187.55,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 186.31,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 187.93,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 187.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 189.31,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 188.13,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 189.59,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 189.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 190.64,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 189.79,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 191.2,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 190.84,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 192.21,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 191.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 192.64,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 192.41,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 193.79,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 193.99,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 193.99,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 192.84,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 194.16,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 194.19,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 195.41,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 194.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 195.6,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 195.61,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 196.82,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 195.8,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 197.17,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 197.37,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 197.38,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 197.02,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 198.17,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 197.58,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 198.71,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 198.37,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 199.6,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 198.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 200.08,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 199.8,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 201.02,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 200.28,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 201.46,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 201.66,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 201.67,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 201.23,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 202.33,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 201.87,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 203.05,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 202.53,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 203.79,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 203.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 204.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 203.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 205.16,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 204.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 205.87,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 205.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 206.48,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 206.07,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 207.21,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 206.69,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 208.01,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 207.41,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 208.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 208.73,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 208.74,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 208.94,
+     "status": 503,
+     "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}",
+     "tokens": 0,
+     "code": "overloaded",
+     "ended": 208.95,
+     "backends": [],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 208.21,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 209.27,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 209.15,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 210.35,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 209.47,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 210.62,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 210.55,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 211.76,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 210.82,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 212.07,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 211.96,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 214.44,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-79sbg"
+     ]
+    },
+    {
+     "tag": "new",
+     "sent": 212.27,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 214.7,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-79sbg"
+     ]
+    }
+   ],
+   "checks": {
+    "streams_were_running_on_the_gpu": true,
+    "new_requests_were_answered_from_cpu": false,
+    "no_new_request_failed_after_that": false
+   }
+  },
+  "start-up": {
+   "restarts": [
+    3
+   ],
+   "last_exit_codes": [
+    1
+   ],
+   "gpu_back_after_repair_s": 91.62,
+   "new_requests": {
+    "requests": 104,
+    "admitted": 104,
+    "refused_503": 0,
+    "failed_with_error": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 104,
+    "on_gpu": 0
+   },
+   "samples": [
+    {
+     "tag": "new",
+     "sent": 228.61,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 230.48,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 228.61,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 230.51,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 230.68,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 232.24,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 230.71,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 232.27,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 232.44,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 233.65,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 232.47,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 233.69,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 233.85,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 235.15,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 233.89,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 235.18,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 235.35,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 236.57,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 235.38,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 236.61,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 236.77,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 238.19,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 236.81,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 238.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 238.39,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 239.58,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 238.42,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 239.61,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 239.78,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 241.12,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 239.81,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 241.15,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 241.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 242.49,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 241.35,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 242.52,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 242.69,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 244.07,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 242.73,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 244.1,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 244.27,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 245.79,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 244.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 245.82,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 245.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 248.09,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 246.03,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 248.16,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 248.29,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 249.49,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 248.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 249.59,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 249.69,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 250.85,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 249.79,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 250.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 251.05,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 252.32,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 251.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 252.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 252.52,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 253.7,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 252.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 253.88,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 253.9,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 255.05,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 254.08,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 255.3,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 255.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 256.35,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 255.5,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 256.73,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 256.55,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 257.81,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 256.93,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 258.12,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 258.01,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 259.14,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 258.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 259.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 259.34,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 260.48,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 259.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 260.78,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 260.68,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 261.85,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 260.98,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 262.14,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 262.05,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 263.2,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 262.34,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 263.56,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 263.41,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 264.57,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 263.76,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 264.89,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 264.77,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 265.99,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 265.09,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 266.21,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 266.19,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 267.3,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 266.41,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 267.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 267.5,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 268.57,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 267.73,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 268.83,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 268.78,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 269.94,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 269.03,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 270.16,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 270.15,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 271.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 270.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 271.6,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 271.57,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 272.76,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 271.8,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 273.01,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 272.96,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 274.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 273.21,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 274.73,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 274.7,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 275.81,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 274.93,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 276.18,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 276.01,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 277.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 276.38,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 277.76,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 277.57,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 278.7,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 277.96,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 279.12,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 278.9,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 280.1,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 279.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 280.43,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 280.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 281.4,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 280.63,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 281.76,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 281.6,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 282.82,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 281.96,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 283.16,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 283.02,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 284.23,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 283.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 284.57,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 284.44,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 285.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 284.77,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 285.99,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 285.74,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 286.94,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 286.19,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 287.38,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 287.14,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 288.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 287.58,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 289.0,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 288.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 289.83,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 289.21,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 290.4,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 290.03,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 291.15,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 290.6,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 291.69,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 291.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 292.49,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 291.89,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 293.14,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 292.69,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 293.89,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 293.34,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 294.51,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 294.09,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 295.23,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 294.71,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 295.86,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 295.43,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 296.54,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 296.06,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 297.2,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 296.74,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 297.92,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 297.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 298.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 298.12,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 299.26,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 298.73,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 299.88,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 299.46,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 300.57,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 300.09,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 301.27,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 300.78,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 301.98,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 301.47,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 302.65,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 302.18,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 303.48,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 302.85,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 303.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    }
+   ],
+   "checks": {
+    "the_server_kept_crashing": true,
+    "new_requests_were_answered_from_cpu": true
+   }
+  },
+  "keda": {
+   "gpu_back_after_repair_s": 112.14,
+   "gpu_during_the_fault": {
+    "wanted": 0,
+    "ready": 0,
+    "pods": 0,
+    "restarts": 0
+   },
+   "new_requests": {
+    "requests": 88,
+    "admitted": 88,
+    "refused_503": 0,
+    "failed_with_error": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 88,
+    "on_gpu": 0
+   },
+   "samples": [
+    {
+     "tag": "new",
+     "sent": 414.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 416.09,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 414.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 416.09,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 416.29,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 417.67,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 416.29,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 417.69,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 417.87,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 419.13,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 417.9,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 419.16,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 419.33,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 420.54,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 419.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 420.62,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 420.74,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 421.94,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 420.82,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 422.0,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 422.15,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 423.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 422.2,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 423.52,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 423.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 424.83,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 423.73,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 424.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 425.03,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 426.13,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 425.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 426.3,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 426.34,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 427.48,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 426.5,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 427.66,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 427.68,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 428.89,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 427.86,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 429.1,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 429.09,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 430.16,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 429.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 430.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 430.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 431.51,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 430.57,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 431.73,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 431.71,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 432.92,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 431.93,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 433.15,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 433.12,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 434.28,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 433.35,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 434.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 434.48,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 435.61,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 434.7,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 435.86,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 435.81,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 437.06,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 436.06,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 437.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 437.26,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 438.38,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 437.42,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 438.54,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 438.58,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 439.7,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 438.74,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 439.89,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 439.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 441.08,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 440.09,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 441.24,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 441.28,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 442.36,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 441.44,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 442.55,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 442.56,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 443.75,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 442.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 444.0,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 443.95,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 445.05,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 444.2,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 445.32,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 445.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 446.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 445.52,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 446.65,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 446.57,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 447.71,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 446.85,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 448.13,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 447.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 449.02,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 448.33,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 449.44,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 449.22,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 450.34,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 449.64,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 450.79,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 450.55,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 451.66,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 450.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 452.12,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 451.86,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 453.08,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 452.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 453.56,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 453.28,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 454.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 453.76,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 454.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 454.7,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 455.85,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 455.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 456.33,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 456.05,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 457.38,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 456.53,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 458.0,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 457.58,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 458.73,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 458.2,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 459.32,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 458.93,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 460.12,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 459.52,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 460.67,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 460.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 461.44,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 460.87,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 462.03,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 461.64,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 462.88,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 462.23,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 463.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 463.08,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 464.2,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 463.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 464.78,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 464.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 465.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 464.98,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 466.08,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 465.7,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 466.84,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 466.28,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 467.39,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 467.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 468.25,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 467.59,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 468.81,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 468.45,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 469.61,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 469.01,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 470.14,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 469.81,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 471.05,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 470.34,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 471.48,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 471.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 472.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 471.68,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 472.93,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 472.58,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 473.75,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 473.13,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 474.28,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 473.95,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 475.11,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "new",
+     "sent": 474.48,
+     "status": 200,
+     "problem": null,
+     "tokens": 24,
+     "ended": 475.52,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    }
+   ],
+   "checks": {
+    "demand_did_not_start_the_gpu": true,
+    "new_requests_were_answered_from_cpu": true
+   }
+  }
+ }
+}

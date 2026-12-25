@@ -69,6 +69,14 @@ def delete() -> None:
     kubectl("delete", "pod", "-l", "app=vllm", "--grace-period=1", "--wait=false")
 
 
+def gpu_again(samples: list[dict], after: float) -> float | None:
+    """When the first request sent after that time and answered by the GPU was sent."""
+    return min(
+        (s["sent"] for s in samples if s["sent"] > after and s["backends"] == [GPU_MODEL]),
+        default=None,
+    )
+
+
 async def kill_under_load(client: httpx.AsyncClient, kill) -> dict:
     await gpu_answers(client)
     streams = [asyncio.create_task(ask(client, 600, "stream")) for _ in range(STREAMS)]
@@ -79,18 +87,26 @@ async def kill_under_load(client: httpx.AsyncClient, kill) -> dict:
         await asyncio.to_thread(kill)
         log("killed the GPU")
         cut = await asyncio.gather(*streams)
-        await asyncio.sleep(30)
-        back = await gpu_answers(client)
+        # Watch the two clients instead of adding a third: CPU has only two slots.
+        deadline = time.perf_counter() + 300
+        while not (back := gpu_again(samples, killed + SETTLE)):
+            if time.perf_counter() > deadline:
+                raise SystemExit("the GPU did not come back")
+            await asyncio.sleep(0.5)
+    everything = [*cut, *samples]
     after = [s for s in samples if s["sent"] >= killed]
     early = [s for s in after if s["sent"] < killed + SETTLE]
     late = [s for s in after if s["sent"] >= killed + SETTLE]
-    down = [s for s in late if s["ended"] < back - 5]
+    down = [s for s in late if s["sent"] < back]
     return {
         "killed_at": killed,
         "gpu_back_after_s": round(back - killed, 2),
         "streams_started": len(cut),
         "streams_lost": sum(s["problem"] is not None for s in cut),
         "streams_completed": sum(s["problem"] is None for s in cut),
+        "all_requests_lost": sum(
+            s["status"] != 503 and s["problem"] is not None for s in everything
+        ),
         "tokens_before_loss": [s["tokens"] for s in cut],
         "new_requests_running_at_the_kill": summarise(
             [s for s in samples if s["sent"] < killed <= s["ended"]]
@@ -98,7 +114,7 @@ async def kill_under_load(client: httpx.AsyncClient, kill) -> dict:
         f"new_requests_first_{SETTLE}_s": summarise(early),
         "new_requests_after_that": summarise(late),
         "new_requests_while_down": summarise(down),
-        "samples": [*cut, *samples],
+        "samples": everything,
         "checks": {
             "streams_were_running_on_the_gpu": all(s["backends"] == [GPU_MODEL] for s in cut),
             "new_requests_were_answered_from_cpu": bool(down)
