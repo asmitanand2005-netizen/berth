@@ -88,7 +88,7 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 | --- | --- |
 | GPU model | Qwen3-1.7B on vLLM, `--dtype float16` (T4 has no native bfloat16), thinking off |
 | CPU fallback | Qwen3-0.6B, a smaller model than the GPU's, on llama.cpp with 2 CPUs and 2 slots. 4-bit `Q4_K_M` from `unsloth/Qwen3-0.6B-GGUF`: Qwen's own GGUF repos only have Q8_0 |
-| Fallback test | Passes if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit. Passed narrowly at 2 concurrent, p95 1.93 s: `bench/results/2026-12-25T0543-c72546b-fallback.json`. At 512 tokens p95 is 4.12 s: `bench/results/2026-12-25T0554-c72546b-fallback.json` |
+| Fallback test | Passes if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit. Passed narrowly at 2 concurrent, p95 1.93 s: `bench/results/2026-12-25T0543-c72546b-fallback.json`. At 512 tokens p95 is 4.12 s: `bench/results/2026-12-25T0554-c72546b-fallback.json`. Repeated with the M4 stack: 1.93 s (`2026-12-25T0955-9701768`) and 4.11 s (`2026-12-25T1005-9701768`) |
 | Why not 1.7B | It failed at 1 concurrent with 2 CPUs and at 4 with 2 and 3 CPUs (`bench/results/2026-12-24T1130-69512b1-fallback.json`). Every result names the 0.6B model, and M6 measures its quality gap |
 | Autoscaling | min 0, max 1, 300 s cooldown |
 
