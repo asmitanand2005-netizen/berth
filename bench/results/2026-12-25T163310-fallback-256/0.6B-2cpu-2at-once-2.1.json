@@ -1,0 +1,40 @@
+{
+ "piece": "0.6B-2cpu-2at-once-2",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-25T16:35:53.261+00:00",
+ "cluster": "5615163d1bbf",
+ "model": "Qwen3-0.6B-Q4_K_M",
+ "cpu_limit": 2,
+ "llama_threads": 2,
+ "llama_cpu_library": "libggml-cpu-sapphirerapids.so",
+ "concurrency": 2,
+ "prompt_tokens": 256,
+ "summary": {
+  "requests": 50,
+  "ok": 50,
+  "refused": 0,
+  "failed": 0,
+  "ttft_p50_s": 0.9505,
+  "ttft_p95_s": 1.8032,
+  "ttft_max_s": 1.8379,
+  "total_p95_s": 5.8688,
+  "planned_requests": 50,
+  "duration_s": 141.17,
+  "output_tokens_per_s": 22.67,
+  "cpus_used": 1.95,
+  "throttled_share_of_periods": 0.1438
+ },
+ "cpu_stat": {
+  "usage_usec": 275587877,
+  "nr_periods": 1412,
+  "nr_throttled": 203,
+  "throttled_usec": 272923
+ },
+ "warmup_requests": 4,
+ "checks": {
+  "every_answer_had_the_planned_size": true
+ },
+ "passed": true,
+ "ended": "2026-12-25T16:38:41.681+00:00"
+}
