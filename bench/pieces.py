@@ -30,6 +30,8 @@ from cluster import CACHE, ROOT, git, hardware, sh
 RESULTS = ROOT / "bench/results"
 LIMIT_SECONDS = 450  # leaves half a minute of the eight to clean up, save and push
 CODE = ("router", "mock_gpu", "deploy", "bench", "tests", "scripts", "images", "versions.env")
+# Results are not code: an interrupted run leaves files that are not committed yet.
+CODE_PATHS = (*CODE, ":!bench/results")
 
 
 class Redo(Exception):
@@ -77,7 +79,7 @@ def utc() -> str:
 
 def code_hash() -> str:
     """Names the code, not the commit: every saved piece is a new commit."""
-    tree = git("ls-files", "-s", "--", *CODE, ":!bench/results")
+    tree = git("ls-files", "-s", "--", *CODE_PATHS)
     return hashlib.sha256(tree.encode()).hexdigest()[:12]
 
 
@@ -203,7 +205,7 @@ def main(
 ) -> None:
     """Run the next piece of the test. Exits with 0 (all passed), 1 (failed) or 3 (more to do)."""
     published = out == RESULTS
-    if published and git("status", "--porcelain", "--", *CODE):
+    if published and git("status", "--porcelain", "--", *CODE_PATHS):
         sys.exit("commit your changes first: a published result must name the code that made it")
     # Two tests at once would spoil both.
     with open(CACHE / "bench.lock", "w") as lock:

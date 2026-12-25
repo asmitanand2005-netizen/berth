@@ -79,6 +79,17 @@ def test_an_interrupted_piece_is_repeated_and_its_lost_requests_are_counted(run)
     assert (found["interrupted_attempts"], found["requests_cut_off_by_interruptions"]) == (1, 1)
 
 
+def test_files_of_an_interrupted_run_do_not_count_as_changed_code(tmp_path, monkeypatch):
+    git = lambda *args: pieces.sh("git", "-C", str(tmp_path), *args)  # noqa: E731
+    monkeypatch.setattr(pieces, "git", git)
+    git("init", "--quiet")
+    (tmp_path / "bench/results").mkdir(parents=True)
+    (tmp_path / "bench/results/left.json").write_text("{}")
+    assert not git("status", "--porcelain", "--", *pieces.CODE_PATHS)
+    (tmp_path / "bench/new.py").write_text("")
+    assert git("status", "--porcelain", "--", *pieces.CODE_PATHS)
+
+
 def test_a_half_written_last_line_is_ignored(tmp_path):
     (tmp_path / "a.1.jsonl").write_text('{"n": 1, "tag": "x"}\n{"n": 1, "sam')
     assert pieces.requests(tmp_path, "a", 1) == ([], 1)
