@@ -1,0 +1,32 @@
+{
+ "piece": "start-3",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-25T18:48:21.169+00:00",
+ "cluster": "99c4e9dae7ef",
+ "total_s": 219.77,
+ "phases_s": {
+  "keda_reaction": 7.3,
+  "scheduling_and_image": 0.51,
+  "imports_and_weights": 78.7,
+  "engine_start": 124.26,
+  "server_start": 2.27,
+  "warm_up_and_readiness": 6.63,
+  "until_the_router_uses_it": 0.1
+ },
+ "reported_by_vllm_s": {
+  "weights_loaded": 11.74,
+  "engine_started": 117.99
+ },
+ "image": [
+  "Container image \"vllm/vllm-openai:v0.32.0-x86_64-cu129\" already present on machine and can be accessed by the pod"
+ ],
+ "restarts": 0,
+ "checks": {
+  "the_cpu_answered_the_first_request": true,
+  "the_gpu_answered_completely": true,
+  "no_container_restarted": true
+ },
+ "passed": true,
+ "ended": "2026-12-25T18:52:01.254+00:00"
+}

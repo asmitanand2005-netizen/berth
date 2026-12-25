@@ -1,0 +1,60 @@
+{
+ "backends": {
+  "cpu_model": "Qwen3-0.6B-Q4_K_M",
+  "gpu_model": "Qwen3-1.7B",
+  "gpu_image": "vllm/vllm-openai:v0.32.0-x86_64-cu129",
+  "gpu": "real vLLM"
+ },
+ "starts": 3,
+ "successful": 3,
+ "total_s": {
+  "median": 219.77,
+  "worst": 227.88,
+  "n": 3
+ },
+ "phases_s": {
+  "keda_reaction": {
+   "median": 7.3,
+   "worst": 8.81,
+   "n": 3
+  },
+  "scheduling_and_image": {
+   "median": 0.51,
+   "worst": 1.15,
+   "n": 3
+  },
+  "imports_and_weights": {
+   "median": 78.7,
+   "worst": 86.13,
+   "n": 3
+  },
+  "engine_start": {
+   "median": 123.69,
+   "worst": 124.26,
+   "n": 3
+  },
+  "server_start": {
+   "median": 2.15,
+   "worst": 2.27,
+   "n": 3
+  },
+  "warm_up_and_readiness": {
+   "median": 5.39,
+   "worst": 6.63,
+   "n": 3
+  },
+  "until_the_router_uses_it": {
+   "median": 0.14,
+   "worst": 1.54,
+   "n": 3
+  }
+ },
+ "not_included": "the start-up of the Studio, the cluster and the image import",
+ "checks": {
+  "every_start_succeeded": true
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": true
+}
