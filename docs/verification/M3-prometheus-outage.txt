@@ -1,0 +1,46 @@
+# Prometheus outage during a GPU stream, 2026-12-25, mock GPU, cooldown 60 s for the test
+
+   101.6s  270 s stream started
+   111.7s  Prometheus stopped
+   261.8s  150 s without Prometheus: {'wanted': 0, 'ready': 0, 'pods': 1}
+   261.9s  Ready=False TriggerError; Active=False ScalerNotActive; Fallback=False NoFallbackFound; Paused=False ScaledObjectUnpaused; HPAActive=True ScalingDisabled;
+   261.9s  Prometheus back, empty
+   373.4s  {"tag": "stream", "sent": 101.6, "status": 200, "problem": null, "tokens": 2700, "ended": 373.35, "backends": ["mock-gpu"], "pods": ["vllm-75db4c8769-9btps"]}
+   373.5s  at stream end: {'wanted': 1, 'ready': 0, 'pods': 2}
+   430.5s  scaled to zero
+
+[exited with code 0]
+
+## KEDA operator log: scaling decisions
+2026-12-25T08:34:38Z	INFO	scaleexecutor	Successfully updated ScaleTarget	{"scaledobject.Name": "vllm", "scaledObject.Namespace": "berth", "scaleTarget.Name": "vllm", "Original Replicas Count": 0, "New Replicas Count": 1}
+2026-12-25T08:37:33Z	INFO	scaleexecutor	Successfully set ScaleTarget replicas count to ScaledObject minReplicaCount	{"scaledobject.Name": "vllm", "scaledObject.Namespace": "berth", "scaleTarget.Name": "vllm", "Original Replicas Count": 1, "New Replicas Count": 0}
+2026-12-25T08:39:28Z	INFO	scaleexecutor	Successfully updated ScaleTarget	{"scaledobject.Name": "vllm", "scaledObject.Namespace": "berth", "scaleTarget.Name": "vllm", "Original Replicas Count": 0, "New Replicas Count": 1}
+2026-12-25T08:41:43Z	INFO	scaleexecutor	Successfully set ScaleTarget replicas count to ScaledObject minReplicaCount	{"scaledobject.Name": "vllm", "scaledObject.Namespace": "berth", "scaleTarget.Name": "vllm", "Original Replicas Count": 1, "New Replicas Count": 0}
+
+## The first failed query
+2026-12-25T08:36:31Z	ERROR	prometheus_scaler	error executing prometheus query	{"type": "ScaledObject", "namespace": "berth", "name": "vllm", "error": "Get \"http://prometheus-server.monitoring.svc/api/v1/query?query=sum%28berth_inflight_requests%7Bbackend%3D%22gpu%22%7D%29&time=2026-12-25T08:36:28Z\": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)"}
+
+## The test
+"""Prometheus disappears for 150 s, then restarts empty, while one GPU stream runs (cooldown 60 s)."""
+import asyncio, json, sys
+sys.path[:0] = ["/teamspace/studios/this_studio/berth/tests", "/teamspace/studios/this_studio/berth/bench"]
+import httpx
+from cluster import kubectl
+from scale import ask, log, state, until
+cool = lambda n: kubectl("patch", "scaledobject/vllm", "--type=merge", "-p", json.dumps({"spec": {"cooldownPeriod": n}}))
+prom = lambda n: kubectl("scale", "deployment/prometheus-server", f"--replicas={n}", namespace="monitoring")
+async def main():
+    async with httpx.AsyncClient(base_url="http://127.0.0.1:8080", timeout=900) as c:
+        cool(60)
+        try:
+            await ask(c, 4, "wake"); await until(lambda s: s["ready"] == 1, 300, "ready"); await asyncio.sleep(3)
+            stream = asyncio.create_task(ask(c, 2700, "stream")); log("270 s stream started")
+            await asyncio.sleep(10); prom(0); log("Prometheus stopped")
+            await asyncio.sleep(150); log(f"150 s without Prometheus: {state()}")
+            log(kubectl("get", "scaledobject/vllm", "-o", "jsonpath={range .status.conditions[*]}{.type}={.status} {.reason}; {end}"))
+            prom(1); log("Prometheus back, empty")
+            r = await stream; log(json.dumps(r)); log(f"at stream end: {state()}")
+            await until(lambda s: s["wanted"] == 0, 300, "scale-down"); log("scaled to zero")
+        finally:
+            prom(1); cool(300)
+asyncio.run(main())
