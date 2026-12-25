@@ -189,13 +189,13 @@ probably slower to start. Times are rounded up to whole minutes.
 | --- | ---: | --- |
 | 1. Record the machine | 2 | its limit |
 | 2. Cluster without the GPU | 4 | 194 s for a rebuild |
-| 3. Fallback | 16 | 330 s for a piece of 99 requests, 267 s for the 512-token piece |
+| 3. Fallback | 17 | 330 s for a piece of 99 requests, 267 s for 50 at 512 tokens, one more set-up |
 | 4. Real cluster | 10 | the same 194 s, and 366 s to import the vLLM image |
-| 5. Three cold starts | 11 | 197 and 214 s |
+| 5. Three cold starts | 11 | 6 calls of 106 to 108 s |
 | 6. Idempotency, live checks | 3 | 99 and 29 s |
-| 7. M3's checks | 79 | 271 s a cycle, 324 s for the drain, 148 s long, 962 s idle |
+| 7. M3's checks | 80 | 271 s a cycle, 324 s for the drain, 148 s long, 966 s idle |
 | 8. Save and leave | 5 | its limit |
-| **Sum** | **130** | about 2.2 hours if nothing breaks |
+| **Sum** | **132** | about 2.2 hours if nothing breaks |
 | Fixing what breaks | 60 to 120 | a guess |
 
 So expect **3 to 4.5 T4-hours**. The stop at 4 hours above still counts.

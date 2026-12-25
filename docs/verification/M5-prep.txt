@@ -390,3 +390,32 @@ Filesystem      Size  Used Avail Use% Mounted on
 lightning       387G   58G  329G  15% /teamspace/studios/this_studio
 [exit 0, 0 s]
 Fri Dec 25 12:50:03 UTC 2026
+
+=== 5. After the independent review ===
+
+A second reviewer ran the checks again and recomputed the published numbers. They matched.
+Fixed because of the review:
+ - with a longer cooldown, the idle test could never finish within 8 minutes: now two pieces
+ - a cold start over about 345 s lost its phases: now up to 410 s, and a failure keeps them
+ - the known-good node image deploys the mock: the tests now refuse a mock on a GPU machine,
+   and the runbook says to stop there
+ - BLOCKED.md cleared "my code" without testing the router: tested, see the diagnosis folder
+ - no test noticed when one stall did not end every waiting request: added, and it fails
+   when that line is removed
+Not run on a T4, like everything here. The refusal of a mock on a GPU machine has no test.
+
+Fri Dec 25 13:44:02 UTC 2026
+37 passed, 0 failed
+ShellCheck clean
+All checks passed!
+23 files already formatted
+114 passed in 23.39s
+again.log:### test-scale-idle  call took 184 s, make exit 2
+again.log:### test-scale-idle  call took 178 s, make exit 2
+again.log:### test-scale-idle  call took 304 s, make exit 2
+again.log:PASSED, wrote bench/results/2026-12-25T132205-scale-idle/summary.json
+again.log:### test-scale-idle  call took 300 s, make exit 0
+cold.log:### bench-cold --count 2 call took 107 s, make exit 2
+cold.log:### bench-cold --count 2 call took 106 s, make exit 2
+cold.log:PASSED, wrote bench/results/2026-12-25T133817-cold/summary.json
+cold.log:### bench-cold --count 2 call took 108 s, make exit 0

@@ -47,10 +47,10 @@ that the scaling, routing and recovery work. They say nothing about a real GPU.
 - [2 cycles and a drain](bench/results/2026-12-25T112603-scale-cycles/summary.json): 135 of
   135 requests finished where they started.
   [Long stream](bench/results/2026-12-25T114303-scale-long/summary.json) (141 s, 60 s cooldown)
-  not cut. [Idle](bench/results/2026-12-25T114530-scale-idle/summary.json) at 300 s cooldown:
+  not cut. [Idle](bench/results/2026-12-25T132205-scale-idle/summary.json) at 300 s cooldown:
   stayed at zero for 10 minutes.
-- [Cold start of the mock](bench/results/2026-12-25T120132-cold/summary.json): 2 of 2, worst
-  107.37 s. This only tests the timer.
+- [Cold start of the mock](bench/results/2026-12-25T133817-cold/summary.json): 2 of 2, worst
+  106.37 s. This only tests the timer.
 
 **GitOps:** a commit changed the running model's context size 63 s after the push. The
 revert took 193 s. [Evidence](docs/verification/M4-git-commit.txt)
