@@ -3,8 +3,7 @@
 Scale-to-zero LLM serving on Kubernetes. A smaller model on the CPU answers
 immediately while the GPU pod wakes from zero.
 
-**Status: M1 to M4 are done on CPU. M5 is prepared there, but nothing has run on a T4. The
-fallback missed its 2 s limit in its latest run, see BLOCKED.md.** Work through the milestones in order. Do not start
+**Status: M1 to M4 are done on CPU. M5 is prepared there, but nothing has run on a T4.** Work through the milestones in order. Do not start
 one until the previous "Done when" list passes. About 60 hands-on hours, solo.
 
 ## Environment
@@ -73,8 +72,9 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 - Never move a running answer between backends.
 - Leave `replicas` out of the vLLM manifest and have Argo CD ignore that field.
   Otherwise Argo CD undoes KEDA's scaling.
-- Cap CPU fallback prompts at 512 tokens and limit concurrency to 2. Beyond that,
-  return 503 with `Retry-After`. These requests still count as demand.
+- Cap CPU fallback prompts at 512 tokens and limit concurrency to 2, or to 1
+  if the T4 machine's CPU needs it (D18). Beyond that, return 503 with `Retry-After`. These requests
+  still count as demand.
 - Cap CPU answers at 256 tokens, so one long answer cannot hold a slot. A longer
   `max_tokens` is lowered to 256 and the answer ends with `finish_reason: length`.
 - Return 400, and do not count demand, for a malformed request or one that does not
@@ -89,8 +89,8 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 | --- | --- |
 | GPU model | Qwen3-1.7B on vLLM, `--dtype float16` (T4 has no native bfloat16), thinking off |
 | CPU fallback | Qwen3-0.6B, a smaller model than the GPU's, on llama.cpp with 2 CPUs and 2 slots. 4-bit `Q4_K_M` from `unsloth/Qwen3-0.6B-GGUF`: Qwen's own GGUF repos only have Q8_0 |
-| Fallback test | Passes if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit. Passed narrowly at 2 concurrent, p95 1.93 s: `bench/results/2026-12-25T0543-c72546b-fallback.json`. At 512 tokens p95 is 4.12 s: `bench/results/2026-12-25T0554-c72546b-fallback.json`. Repeated with the M4 stack: 1.93 s (`2026-12-25T0955-9701768`) and 4.11 s (`2026-12-25T1005-9701768`). **The latest run failed: p95 2.12 s** (`2026-12-25T120923-fallback-256`), see BLOCKED.md |
-| Why not 1.7B | It failed at 1 concurrent with 2 CPUs and at 4 with 2 and 3 CPUs (`bench/results/2026-12-24T1130-69512b1-fallback.json`). Every result names the 0.6B model, and M6 measures its quality gap |
+| Fallback speed | p95 TTFT with 256-token prompts and 2 concurrent, on the CPU machine, four runs: 1.93 s (`bench/results/2026-12-25T0543-c72546b-fallback.json`), 1.93 s (`2026-12-25T0955-9701768`), 2.12 s (`2026-12-25T120923-fallback-256`) and 1.83 s (`2026-12-25T163310-fallback-256`). At 1 concurrent: 1.00 s (the last file). At 512 tokens: 4.12, 4.11 and 4.29 s (`2026-12-25T0554-c72546b`, `2026-12-25T1005-9701768`, `2026-12-25T121925-fallback-512`). The number to publish comes from the T4 machine, by the rule in D18 |
+| Why not 1.7B | Too slow on 2 CPUs: p95 2.19 s at 1 concurrent and 8.87 s at 4 (`bench/results/2026-12-24T1130-69512b1-fallback.json`). Every result names the 0.6B model, and M6 measures its quality gap |
 | Autoscaling | min 0, max 1, 300 s cooldown |
 
 ## Open risks
@@ -113,10 +113,8 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
   vLLM has never loaded the model with it.
 - **Draining delays the next wake (M5).** The T4 fits one pod, so a new one stays
   Pending until the old one has finished its last answer.
-- **The T4 machine's CPU may be slower.** The CPU here has AMX, which speeds up
-  prompt processing. The
-  fallback is at its limit even here (p95 1.93 s twice, then 2.12 s, against 2 s), so M5
-  tests it again before anything else.
+- **The T4 machine's CPU may be slower.** The CPU here has AMX, which speeds up prompt
+  processing. M5 measures the fallback there before anything else and applies D18's rule.
 
 ## Layout
 
@@ -171,7 +169,7 @@ k3s-gpu Dockerfile (k3s v1.28.8, device plugin v0.15.0-rc.2). Use it with
 - Router: `POST /v1/chat/completions` (streaming and not), `/healthz`, `/metrics`.
 - Metrics: demand counter, in-flight per backend, backend chosen, TTFT, refusals.
 - Pass streamed chunks through unbuffered. Cancel upstream when the client leaves.
-- Run the fallback test above and record which model passes. Repeat it on the T4
+- Run the fallback benchmark above and choose the model from it. Repeat it on the T4
   machine as the first step of M5, because its CPU may differ.
 
 Done when:
@@ -220,7 +218,11 @@ crash cut off 10 of 10 running requests and a pod deletion 8 of 10. A third clie
 ### M5: real vLLM on the T4 (8 h, at most 8 T4-hours)
 
 - First T4 step: record the CPU model, CPU count and memory, then run
-  `make bench-fallback`. If p95 is 2 s or more there, stop and decide again.
+  `make bench-fallback`: 2 concurrent, then 1. Record both and go on to vLLM whatever the
+  result. If p95 at 2 concurrent is 2.5 s or less, keep 2 and publish that number. If it is
+  higher, switch to 1. This rule was fixed before any T4 result (D18).
+- If M3's checks have not started after 3 hours, save, push and stop. Finish in a second
+  session.
 - Pin the vLLM image, request `nvidia.com/gpu: 1`, and set the context limit, GPU
   memory share and served model name.
 - Time each cold-start phase: KEDA reaction, scheduling, image pull, weight load,
@@ -240,7 +242,7 @@ Write and rehearse every script against `mock_gpu` on CPU first.
    Report median and worst, split by phase, and whether weights and image were
    cached. This excludes the Studio's own start-up, so say so.
 2. **TTFT while cold.** On the T4 machine, hold the GPU pod at zero. Send at least
-   1,000 requests at each of 1 and 2 concurrent, the CPU limit. Report p95 with prompt length
+   1,000 requests at 1 concurrent, and at 2 if D18's rule kept 2. Report p95 with prompt length
    and concurrency. Report TTFT seen during real wake cycles separately.
 3. **vLLM throughput.** Its own serving benchmark at 1, 4, 8, 16, 32 and 64
    concurrent. Set the p99 TTFT limit first, then report the best output tokens/s

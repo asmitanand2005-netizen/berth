@@ -234,6 +234,31 @@ are one line each at the end.
 - **Against it:** KEDA then depends on the router, and a router restart reads as "not busy".
 - **Reviewer:** the same proposal.
 
+## D18. The CPU fallback keeps two at once, and the 2 s limit goes (M5)
+
+- **Decided by the owner on 2026-12-25, before any T4 result.**
+- **Context:** PLAN.md asked for a p95 under 2 s at 2 concurrent. Three full runs on the CPU
+  machine gave 1.93 s (`2026-12-25T0543-c72546b`), 1.93 s (`2026-12-25T0955-9701768`) and
+  2.12 s (`2026-12-25T120923-fallback-256`, 178 of 200 requests, then it stopped itself).
+  Ordinary activity on the machine was enough to decide between pass and fail.
+- **Options:** (A) one request at a time. (B) 3 CPUs for llama.cpp. (C) keep 2 and publish what
+  is measured.
+- **Choice:** C. Keep Qwen3-0.6B, 2 CPUs and 2 concurrent. No claim says "under 2 s" any more.
+- **Reason:** refusing a second user is worse than a slightly slower first token.
+- **The rule for the T4 machine:** measure 2 concurrent, then 1, and record both. If p95 at 2 is
+  **2.5 s or less**, keep 2 and publish that number. If it is higher, switch to 1. The rule does
+  not change after the data is seen.
+- **How it is held:** the benchmark no longer stops early, so it always measures the real p95.
+  It writes down what the rule says. `make test` fails if the router disagrees with the first
+  complete run on a machine with a GPU, so a second try for a better number does not count.
+- **Rehearsed on the CPU machine:** p95 1.83 s at 2 and 1.00 s at 1, 200 of 200 each
+  (`2026-12-25T163310-fallback-256`). With the limit set to 1 for a trial, the live checks and a
+  scaling cycle passed (`docs/verification/M5-fallback-rule.txt`).
+- **Trade-off:** a slower first token than PLAN.md first promised. When two prompts arrive
+  together, both wait for both.
+- **My view before the decision:** I had recommended A.
+- **Undo:** `CPU_MAX_CONCURRENT` in `deploy/base/router.yaml`.
+
 ## Small choices
 
 - 2026-12-25: M2's final benchmark was not run again. `autopilot.md` says it was

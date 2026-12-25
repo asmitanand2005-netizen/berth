@@ -1,0 +1,21 @@
+The fallback rule (D18), checked on the CPU machine, 2026-12-25
+
+=== Runbook step 3, every call ===
+### bench-fallback call 1 took 163 s, make exit 2
+### bench-fallback call 2 took 170 s, make exit 2
+### bench-fallback call 3 took 174 s, make exit 2
+### bench-fallback call 4 took 173 s, make exit 2
+### bench-fallback call 5 took 209 s, make exit 2
+### bench-fallback call 6 took 222 s, make exit 2
+### bench-fallback call 7 took 209 s, make exit 2
+PASSED, wrote bench/results/2026-12-25T163310-fallback-256/summary.json
+### bench-fallback call 8 took 214 s, make exit 0
+
+=== Trial with CPU_MAX_CONCURRENT=1: tests/live.py, then one scaling cycle (mock GPU) ===
+Argo CD put the 2 back afterwards. Refused: the second client, as expected.
+LIVE CHECKS PASSED (third request: 503 overloaded)
+cycle: 42 requests, 20 admitted, 22 refused with 503, 0 failed, 0 cut off, 14 on CPU, 6 on the GPU; all 4 checks true
+
+=== make test, and the same with the limit set to 1 without a T4 result ===
+122 passed
+FAILED tests/test_bench.py::test_the_deployment_matches_the_measured_setup_and_the_rule

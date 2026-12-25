@@ -17,17 +17,14 @@ here starts or stops one.
 - **The result must say `real vLLM`** under `backends` in steps 5 to 7. The tests refuse to run
   against the mock on a machine with a GPU.
 - **Benchmarks run alone.** No second terminal with other work.
-- **Budget:** 8 T4-hours for M5. **Stop at 4 hours** if step 7 has not passed, save
-  everything and switch back to CPU.
+- **Budget:** 8 T4-hours for M5. **If step 7 has not started 3 hours after the switch**, save,
+  push and stop (step 8). Finish in a [second session](#a-second-session).
 - Write the start and end time in `bench/GPU_LOG.md`.
 
 If a time limit passes, press Ctrl+C, save the output, and apply the stop rule. Do not just
 wait: the T4 costs the same when it does nothing.
 
 ## Before the switch, on CPU
-
-**First decide [BLOCKED.md](../BLOCKED.md).** The fallback missed 2 s here in its latest run, so step 3 may
-well stop the session on the T4 too.
 
 ```sh
 cd ~/berth && git switch main && git pull --ff-only && git status --short   # prints nothing
@@ -51,7 +48,7 @@ git add docs && git commit -m "Record the T4 machine" && git push
 | --- | --- |
 | No `Tesla T4` | **Stop.** Wrong machine. |
 | `CUDA Version` in `nvidia-smi` is 12.9 or higher | Go on. |
-| CUDA version lower, driver 535, 550, 560, 565 or 570 | Go on. Before step 4, add `{name: VLLM_ENABLE_CUDA_COMPATIBILITY, value: "1"}` to `env` in `deploy/overlays/gpu/vllm.yaml`, commit and push. |
+| CUDA version lower, driver 535, 550, 560, 565 or 570 | Go on. After step 3, add `{name: VLLM_ENABLE_CUDA_COMPATIBILITY, value: "1"}` to `env` in `deploy/overlays/gpu/vllm.yaml`, commit and push. |
 | Any other driver | **Stop.** The pinned image does not support it. |
 | Fewer than 4 CPUs, or less than 15 GB of memory | **Stop.** vLLM does not fit beside the CPU model. |
 
@@ -67,33 +64,39 @@ time BERTH_MACHINE=local make studio-up
 This uses the mock GPU, so vLLM cannot disturb step 3.
 **Stop** if it is not healthy after a second try.
 
-## 3. Fallback benchmark (*repeat*, limit 8 minutes a piece, 4 pieces)
+## 3. Fallback benchmark (*repeat*, limit 8 minutes a piece, 8 pieces)
 
 ```sh
-make bench-fallback                                              # 200 requests, 2 pieces
-make bench-fallback ARGS="--prompt-tokens 512 --requests 50 --piece 25"     # 2 pieces
+make bench-fallback      # 200 requests at 2 at once, then 200 at 1 at once
 ```
 
-The first one decides. It passes only if p95 is **under 2 s** over all 200 requests.
+**Whatever the result, go on to step 4.** Slow is a result, not a failure. `PASSED` only means
+that every request was sent and measured what it should.
 
-### If p95 is 2 s or more
+The rule was fixed before any T4 result (D18 in DECISIONS.md). **Do not change it after seeing
+the numbers, and do not run the benchmark again for better ones.** `concurrency_rule` in
+`summary.json` says what it means:
 
-**Stop. Do not start vLLM.** Save the result, switch back to CPU and decide there, where
-time is free. Do not raise the limit and do not try again for a luckier run.
+| p95 at 2 at once | What to do |
+| --- | --- |
+| 2.5 s or less | Keep 2. Publish this number. |
+| Over 2.5 s, or too many failed requests to have one | Switch to 1, see below. Publish the number at 1. |
 
-1. Look at `llama_cpu_library` in the piece files. If it names a generic build, llama.cpp
-   did not recognise the CPU. That is a bug to fix, and then the test is run again.
-2. Look at `throttled_share_of_periods` and `cpus_used`. The CPU machine had 0.11 and 1.96.
-3. Otherwise the CPU is too slow. The options, each measured with a new full run:
+To switch to 1, after both halves are done:
 
-| Option | Command to test it | What it costs |
-| --- | --- | --- |
-| One request at a time | `ARGS="--runs 0.6B:2:1"` | Half the fallback capacity, more 503s |
-| 3 CPUs for llama.cpp | `ARGS="--runs 0.6B:3:2"` | Leaves about 0.25 CPU for vLLM while it loads |
-| Shorter prompts on CPU | `ARGS="--prompt-tokens 128"` | Weakens the claim: PLAN.md defines the limit at 256 tokens |
+```sh
+sed -i 's/CPU_MAX_CONCURRENT, value: "2"/CPU_MAX_CONCURRENT, value: "1"/' deploy/base/router.yaml
+make test                # fails if the router does not follow the rule
+git commit -am "Allow one CPU request at a time, as D18's rule says" && git push
+```
 
-My suggestion is the first. PLAN.md, the README claim and the router's limit change with it,
-so **the owner decides**.
+Step 4 deploys it. Change the limit in PLAN.md and HANDOFF.md later, on CPU.
+
+| Problem | What to do |
+| --- | --- |
+| A piece ends with `TimeoutError` | This CPU is less than half as fast as the CPU machine's. Note it and go on. If it was a piece at 2 at once, the rule says 1. |
+| A piece ends with any other error, for example from `kubectl` | The test broke, not the CPU, so it decides nothing (`"decides": false`). Fix the cause, then run it again with `ARGS="--new"`. |
+| `llama_cpu_library` in a piece file names a generic build | llama.cpp did not recognise the CPU. Note it and go on. Look into it on CPU. |
 
 ## 4. Real cluster (limit 8 minutes each)
 
@@ -180,6 +183,12 @@ time make studio-up 2>&1 | tee docs/verification/M5-back-on-cpu.txt
 
 That is the second half of "recovers after CPU to T4 and T4 to CPU".
 
+## A second session
+
+Only if step 7 did not start or finish in the first one. Do the CPU checks and step 1 again,
+skip steps 2, 3 and 5, and go on with steps 4, 6, 7 and 8. The tests of step 7 continue at the next
+piece, unless the code or the machine changed: then they say so and need `ARGS="... --new"`.
+
 ## Expected time
 
 From the rehearsal on the CPU machine with the mock GPU, which starts in 90 s. Real vLLM is
@@ -189,16 +198,18 @@ probably slower to start. Times are rounded up to whole minutes.
 | --- | ---: | --- |
 | 1. Record the machine | 2 | its limit |
 | 2. Cluster without the GPU | 4 | 194 s for a rebuild |
-| 3. Fallback | 17 | 330 s for a piece of 99 requests, 267 s for 50 at 512 tokens, one more set-up |
+| 3. Fallback | 26 | 8 calls, 1,534 s in total |
 | 4. Real cluster | 10 | the same 194 s, and 366 s to import the vLLM image |
 | 5. Three cold starts | 11 | 6 calls of 106 to 108 s |
 | 6. Idempotency, live checks | 3 | 99 and 29 s |
 | 7. M3's checks | 80 | 271 s a cycle, 324 s for the drain, 148 s long, 966 s idle |
 | 8. Save and leave | 5 | its limit |
-| **Sum** | **132** | about 2.2 hours if nothing breaks |
+| **Sum** | **141** | about 2.4 hours if nothing breaks |
 | Fixing what breaks | 60 to 120 | a guess |
 
-So expect **3 to 4.5 T4-hours**. The stop at 4 hours above still counts.
+So expect **3.4 to 4.4 T4-hours**. Steps 1 to 6 are 56 of these minutes, which leaves about two
+hours for fixes before the 3-hour rule sends step 7 to a second session. That one needs steps 1,
+4, 6, 7 and 8 again: about 100 minutes.
 
 ## M6 in pieces of 8 minutes
 
@@ -207,8 +218,8 @@ cannot destroy one. All of them use `bench/pieces.py`.
 
 | Test | Pieces | Exists |
 | --- | --- | --- |
-| 20 cold starts | `make bench-cold`: one per piece, 20 pieces | yes |
-| TTFT while cold, 1,000 requests at 1 and at 2 concurrent | `make bench-fallback ARGS="--runs 0.6B:2:1,0.6B:2:2 --requests 1000 --piece 50"`: 40 pieces | yes |
+| 20 cold starts | `make bench-cold`: one per piece, 20 pieces, two calls each | yes |
+| TTFT while cold, 1,000 requests at 1 concurrent, and at 2 if step 3 kept 2 | `make bench-fallback ARGS="--requests 1000"`: 40 pieces. After a switch to 1: `ARGS="--runs 0.6B:2:1 --requests 1000"`, 20 pieces | yes |
 | Throughput at 1, 4, 8, 16, 32, 64 | One level in blocks of requests, sized in a rehearsal to stay under 6 minutes. Hold the pod at 1 replica: requests sent straight to vLLM are invisible to KEDA | no, M6 |
 | Quality, 200 prompts, 2 backends | 50 prompts per piece and backend, 8 pieces | no, M6 |
 

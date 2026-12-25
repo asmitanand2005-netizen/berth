@@ -33,16 +33,24 @@ def test_failures_count_against_p95():
     ("p95", "allowed"), [(1.93, 2), (2.12, 2), (2.5, 2), (2.5001, 1), (4.0, 1), (None, 1)]
 )
 def test_the_rule_for_the_t4_is_the_one_the_owner_fixed(p95, allowed):
+    full = {"requests": 200, "planned_requests": 200, "piece_errors": []}
     runs = {
-        "0.6B-2cpu-1at-once": {"ttft_p95_s": 0.1, "requests": 200},
-        "0.6B-2cpu-2at-once": {"ttft_p95_s": p95, "requests": 200},
+        "0.6B-2cpu-1at-once": full | {"ttft_p95_s": 0.1},
+        "0.6B-2cpu-2at-once": full | {"ttft_p95_s": p95},
     }
     assert fallback.rule(runs, 256, True)["cpu_max_concurrent"] == allowed
     assert fallback.rule(runs, 256, True)["decides"]
     assert not fallback.rule(runs, 256, False)["decides"]
     assert fallback.rule(runs, 512, True) is None
-    runs["0.6B-2cpu-2at-once"]["requests"] = 50
+    runs["0.6B-2cpu-2at-once"] |= {"requests": 50, "planned_requests": 50}
     assert not fallback.rule(runs, 256, True)["decides"]
+
+
+@pytest.mark.parametrize(("error", "decides"), [("TimeoutError()", True), ("kubectl", False)])
+def test_a_piece_out_of_time_means_one_and_a_broken_one_decides_nothing(error, decides):
+    two = {"requests": 180, "planned_requests": 200, "ttft_p95_s": 2.4, "piece_errors": [error]}
+    found = fallback.rule({"0.6B-2cpu-2at-once": two}, 256, True)
+    assert (found["cpu_max_concurrent"], found["decides"]) == (1, decides)
 
 
 def decided(results: Path) -> int:

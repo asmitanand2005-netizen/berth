@@ -1,17 +1,18 @@
 # Handoff, 2026-12-25
 
-M1 to M4 are done and M5 is prepared, all on the CPU machine. **The CPU fallback missed its 2 s
-limit in the latest run: see BLOCKED.md.** The GPU in every M3 and M4 result
+M1 to M4 are done and M5 is prepared, all on the CPU machine. The GPU in every M3 and M4 result
 is a mock that waits 90 s and then sends about 10 tokens a second. Those results show
 that the scaling, routing and recovery work. They say nothing about a real GPU.
 
 ## Results
 
-**CPU fallback** (Qwen3-0.6B `Q4_K_M`, 2 CPUs, 2 concurrent, time to first token)
+**CPU fallback** (Qwen3-0.6B `Q4_K_M`, 2 CPUs, 2 concurrent unless noted, time to first token)
 
 | Prompt | Answered | p50 | p95 | Max | File |
 | --- | --- | ---: | ---: | ---: | --- |
-| 256 tokens | 178 of 178, stopped early | 1.68 s | **2.12 s, failed** | 2.25 s | [M5 router](bench/results/2026-12-25T120923-fallback-256/summary.json) |
+| 256 tokens | 200 of 200 | 1.49 s | 1.83 s | 2.81 s | [latest](bench/results/2026-12-25T163310-fallback-256/summary.json) |
+| 256 tokens, **1 concurrent** | 200 of 200 | 0.77 s | 1.00 s | 1.21 s | [latest](bench/results/2026-12-25T163310-fallback-256/summary.json) |
+| 256 tokens | 178 of 178, stopped early | 1.68 s | 2.12 s | 2.25 s | [M5 router](bench/results/2026-12-25T120923-fallback-256/summary.json) |
 | 256 tokens | 200 of 200 | 1.06 s | 1.93 s | 2.02 s | [M4 stack](bench/results/2026-12-25T0955-9701768-fallback.json) |
 | 256 tokens | 200 of 200 | 1.25 s | 1.93 s | 2.19 s | [M2 stack](bench/results/2026-12-25T0543-c72546b-fallback.json) |
 | 512 tokens | 50 of 50 | 2.99 s | 4.29 s | 5.68 s | [M5 router](bench/results/2026-12-25T121925-fallback-512/summary.json) |
@@ -61,7 +62,8 @@ clients for two CPU slots.
 
 ## The five decisions that matter most
 
-1. **A smaller model on CPU, not a copy** (PLAN.md). The 1.7B model missed the 2 s limit.
+1. **A smaller model on CPU, not a copy** (PLAN.md). The 1.7B model needed 2.19 s (p95) even for
+   one request at a time.
 2. **Wake on a windowed increase, stay up on requests in flight** (D1). The first notices a
    fast CPU answer, the second protects a long one.
 3. **Fail readiness first, then shut down** (D5). Kubernetes keeps sending new requests to
@@ -74,7 +76,8 @@ clients for two CPU slots.
 
 ## Known weaknesses
 
-- **The fallback is at its limit:** p95 1.93 s twice, then 2.12 s. At 512 tokens p95 is over
+- **Two CPU requests slow each other down.** p95 was between 1.83 and 2.12 s in four
+  runs, and 1.00 s for one request at a time. The T4 machine decides whether two stay (D18). At 512 tokens p95 is over
   4 s, and the router accepts prompts that long.
 - **CPU takes two requests at a time.** A third gets a 503, also during a fault.
 - **A frozen GPU server costs up to 30 s** for the requests it holds. They fail, and new ones
@@ -112,4 +115,5 @@ clients for two CPU slots.
 
 Everything that needs no GPU is prepared. [docs/M5_RUNBOOK.md](docs/M5_RUNBOOK.md) has the
 commands, time limits and stop rules. [docs/verification/M5-prep.txt](docs/verification/M5-prep.txt)
-has the evidence and the list of what could not be tested. **Decide BLOCKED.md first.**
+has the evidence and the list of what could not be tested. The rule for the CPU
+fallback there is fixed in D18.

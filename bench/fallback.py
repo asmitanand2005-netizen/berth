@@ -83,11 +83,15 @@ def rule(runs: dict[str, dict], prompt_tokens: int, on_t4: bool) -> dict | None:
     two = [run for key, run in runs.items() if key.startswith("0.6B-2cpu-2at-once")]
     if prompt_tokens != PROMPT_TOKENS or not two:
         return None
-    p95 = two[0]["ttft_p95_s"]  # None: too many requests failed to have a p95
+    # A piece that ran out of time left requests unsent: this CPU is far too slow for two.
+    # Any other error says nothing about speed, so such a run decides nothing.
+    errors = [error for error in two[0]["piece_errors"] if "TimeoutError" not in error]
+    unsent = two[0]["requests"] < two[0]["planned_requests"]
+    p95 = None if unsent else two[0]["ttft_p95_s"]  # also None if too many requests failed
     return {
         "rule": f"2 at once if their p95 is {KEEP_TWO_SECONDS} s or less, otherwise 1",
         "cpu_max_concurrent": 2 if p95 is not None and p95 <= KEEP_TWO_SECONDS else 1,
-        "decides": on_t4 and two[0]["requests"] >= DECIDING_REQUESTS,
+        "decides": on_t4 and two[0]["planned_requests"] >= DECIDING_REQUESTS and not errors,
     }
 
 
@@ -257,6 +261,7 @@ def combine(folder: Path, done: dict[str, dict], prompt_tokens: int, count: int)
         group = groups.setdefault(name.rsplit("-", 1)[0], {"samples": [], "pieces": {}})
         group["samples"] += measured
         group["pieces"][name] = piece.get("summary")
+        group.setdefault("errors", []).extend([piece["error"]] if "error" in piece else [])
         group["lost"] = group.get("lost", 0) + sum(
             a.get("requests_cut_off", 0) for a in attempts(folder, name)
         )
@@ -265,6 +270,7 @@ def combine(folder: Path, done: dict[str, dict], prompt_tokens: int, count: int)
         summary = summarise(group["samples"]) | {
             "planned_requests": count,
             "requests_cut_off_by_interruptions": group["lost"],
+            "piece_errors": group["errors"],
         }
         runs[key] = summary | {"pieces": group["pieces"]}
     return {
