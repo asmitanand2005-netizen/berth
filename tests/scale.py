@@ -23,6 +23,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bench"))
 from cluster import ROOT, git, kubectl  # noqa: E402
 from cluster import gpu_state as state  # noqa: E402
 
+# The only refusals the router should give this traffic: the CPU slots are taken, or only
+# the GPU could take the prompt. Any other error is a failure.
+ALLOWED_REFUSALS = {"overloaded", "prompt_too_long"}
+# The demand window (60 s) runs before the cooldown. Prometheus can see the last
+# request up to 10 s before the test does, and an increase needs two scrapes.
+WINDOW_MARGIN = 45
 CPU_MODEL, GPU_MODEL = "Qwen3-0.6B-Q4_K_M", "mock-gpu"
 STARTED = time.perf_counter()
 
@@ -60,6 +66,8 @@ async def ask(client: httpx.AsyncClient, max_tokens: int, tag: str) -> dict:
             sample["status"] = reply.status_code
             if reply.status_code != 200:
                 sample["problem"] = (await reply.aread()).decode()[:200]
+                error = json.loads(sample["problem"]).get("error", {})
+                sample["code"] = error.get("code")
             else:
                 async for line in reply.aiter_lines():
                     if line == "data: [DONE]":
@@ -85,10 +93,9 @@ async def ask(client: httpx.AsyncClient, max_tokens: int, tag: str) -> dict:
     return sample
 
 
-async def cycle(client: httpx.AsyncClient, i: int, lone_wake: bool) -> dict:
+async def cycle(client: httpx.AsyncClient, result: dict) -> None:
     """Start cold, wake with one request, keep traffic up through the switch, go cold."""
-    samples: list[dict] = []
-    result = {"cycle": i, "lone_wake": lone_wake, "samples": samples}
+    samples, lone_wake = result["samples"], result["lone_wake"]
 
     wake = await ask(client, 4, "wake")
     samples.append(wake)
@@ -115,17 +122,23 @@ async def cycle(client: httpx.AsyncClient, i: int, lone_wake: bool) -> dict:
     await asyncio.wait_for(asyncio.gather(*(traffic(n) for n in range(2))), 240)
     samples += await asyncio.gather(*(ask(client, 30, "warm") for _ in range(4)))
     quiet = now()
+    result["container_restarts"] = state()["restarts"]
     zero = await until(lambda s: s["wanted"] == 0, 900, "scale-down")
     result["idle_before_zero_s"] = round(zero - quiet, 2)
-    return result
+
+
+def refused(sample: dict) -> bool:
+    return sample["status"] == 503 and sample.get("code") in ALLOWED_REFUSALS
 
 
 def summarise(samples: list[dict]) -> dict:
     admitted = [s for s in samples if s["status"] == 200]
+    answered = [s for s in samples if s["status"] is not None]
     return {
         "requests": len(samples),
         "admitted": len(admitted),
-        "refused_503": sum(s["status"] == 503 for s in samples),
+        "refused_503": sum(refused(s) for s in samples),
+        "failed_with_error": sum(s["status"] != 200 and not refused(s) for s in answered),
         "admitted_with_problem": sum(s["problem"] is not None for s in admitted),
         "no_answer": sum(s["status"] is None for s in samples),
         "on_cpu": sum(s["backends"] == [CPU_MODEL] for s in admitted),
@@ -144,23 +157,30 @@ async def cycles(client: httpx.AsyncClient, count: int, cooldown: int, result: d
             await asyncio.sleep(75)
             if state()["wanted"] != 0:
                 raise SystemExit("the pod woke up without traffic")
-        done = await cycle(client, i, lone_wake)
-        summary = summarise(done["samples"])
-        log(f"cycle {i}: { {k: v for k, v in done.items() if k != 'samples'} } {summary}")
+        # Stored first, so a cycle that fails still leaves its requests in the file.
+        done: dict = {"cycle": i, "lone_wake": lone_wake, "samples": []}
+        result["cycles"].append(done)
+        await cycle(client, done)
+        done["summary"] = summary = summarise(done["samples"])
+        log(
+            f"cycle {i}: {summary} "
+            f"{ {k: v for k, v in done.items() if k not in ('samples', 'summary')} }"
+        )
         for bad in (s for s in done["samples"] if s["problem"]):
             log(f"  problem: {bad}")
-        result["cycles"].append(done | {"summary": summary})
     total = summarise([s for c in result["cycles"] for s in c["samples"]])
     result["summary"] = total
     lone = [c for c in result["cycles"] if c["lone_wake"]]
     checks = {
         "every_admitted_request_finished_where_it_started": total["admitted_with_problem"] == 0
-        and total["no_answer"] == 0,
+        and total["no_answer"] == 0
+        and total["failed_with_error"] == 0,
+        "no_container_restarted": all(c["container_restarts"] == 0 for c in result["cycles"]),
         "one_cpu_request_under_1s_woke_the_pod": all(
             c["wake_request_s"] < 1 and c["samples"][0]["backends"] == [CPU_MODEL] for c in lone
         ),
         "never_scaled_down_before_the_cooldown": all(
-            c["idle_before_zero_s"] >= cooldown for c in result["cycles"]
+            c["idle_before_zero_s"] >= cooldown + WINDOW_MARGIN for c in result["cycles"]
         ),
     }
     result["checks"] = checks

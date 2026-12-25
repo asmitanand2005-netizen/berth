@@ -178,11 +178,17 @@ Done when:
 
 Done when:
 
-- [ ] A single request that finishes on CPU in under a second still wakes the GPU pod
-- [ ] 10 cold-warm-cold cycles run and every admitted request finishes on the
+- [x] A single request that finishes on CPU in under a second still wakes the GPU pod
+- [x] 10 cold-warm-cold cycles run and every admitted request finishes on the
       backend it started on
-- [ ] A stream longer than the cooldown is not cut
-- [ ] With no traffic the pod returns to zero and stays there
+- [x] A stream longer than the cooldown is not cut
+- [x] With no traffic the pod returns to zero and stays there
+
+Results: `bench/results/2026-12-25T0648-af3e019-scale-cycles.json` (60 s cooldown) and
+`bench/results/2026-12-25T0751-82f16c4-scale-full.json` (300 s, as shipped). All 10 cycles
+started a new pod. Five began with no pod at all; in the other five the first request came
+while the old pod was still draining, to test that too. These numbers describe KEDA and the
+router. The mock's start-up time is made up.
 
 ### M4: GitOps and faults (8 h, CPU)
 
