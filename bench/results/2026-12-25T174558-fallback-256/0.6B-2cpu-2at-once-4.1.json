@@ -1,0 +1,40 @@
+{
+ "piece": "0.6B-2cpu-2at-once-4",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-25T18:02:52.591+00:00",
+ "cluster": "e992d62397b4",
+ "model": "Qwen3-0.6B-Q4_K_M",
+ "cpu_limit": 2,
+ "llama_threads": 2,
+ "llama_cpu_library": "libggml-cpu-cascadelake.so",
+ "concurrency": 2,
+ "prompt_tokens": 256,
+ "summary": {
+  "requests": 50,
+  "ok": 50,
+  "refused": 0,
+  "failed": 0,
+  "ttft_p50_s": 2.9228,
+  "ttft_p95_s": 5.3703,
+  "ttft_max_s": 5.4661,
+  "total_p95_s": 12.265,
+  "planned_requests": 50,
+  "duration_s": 284.23,
+  "output_tokens_per_s": 11.26,
+  "cpus_used": 1.8,
+  "throttled_share_of_periods": 0.0485
+ },
+ "cpu_stat": {
+  "usage_usec": 511240088,
+  "nr_periods": 2843,
+  "nr_throttled": 138,
+  "throttled_usec": 151345
+ },
+ "warmup_requests": 4,
+ "checks": {
+  "every_answer_had_the_planned_size": true
+ },
+ "passed": true,
+ "ended": "2026-12-25T18:08:15.887+00:00"
+}
