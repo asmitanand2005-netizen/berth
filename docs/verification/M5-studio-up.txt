@@ -161,4 +161,4 @@ Fri Dec 25 18:36:39 2026
 |  No running processes found                                                             |
 +-----------------------------------------------------------------------------------------+
 
-The first vLLM pod (from the Deployment's initial replica) was scaled down by KEDA while it was starting. It then hung, and still held the GPU 7 minutes later. It was ended by hand with kubectl delete --grace-period=1. Its log: M5-vllm-stuck-while-terminating.txt
+The first vLLM pod (from the Deployment's initial replica) was scaled down by KEDA while it was starting. It then hung and held the GPU for about 600 s, until its grace period ran out. A manual kubectl delete --grace-period=1 did not end it sooner. Its log: M5-vllm-stuck-while-terminating.txt
