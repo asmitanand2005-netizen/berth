@@ -92,6 +92,16 @@ check "the root Application has no placeholder left" "" "$(render_root some-bran
 check "Git never sets the GPU replica count" "" \
   "$(grep -rlE '^ *name: vllm$' "$ROOT/deploy" | xargs grep -nE '^ *replicas:')"
 
+# Without a namespace, vLLM would be deployed next to the mock's name in "default".
+check "vLLM is deployed to the namespace of the ScaledObject" berth \
+  "$(sed -n '/^kind: Deployment/,/^spec:/s/^  namespace: //p' "$ROOT/deploy/overlays/gpu/vllm.yaml")"
+check "Git and versions.env agree on the vLLM image" "$VLLM_IMAGE" \
+  "$(sed -nE 's/^ *image: (vllm\/.*)/\1/p' "$ROOT/deploy/overlays/gpu/vllm.yaml")"
+check "vLLM loads the cached model" "/models/$VLLM_MODEL" \
+  "$(sed -nE 's/^ *- (\/models\/.*)/\1/p' "$ROOT/deploy/overlays/gpu/vllm.yaml")"
+check "BERTH_MACHINE=local wins over a GPU" local "$(BERTH_MACHINE=local detect_machine)"
+check "BERTH_MACHINE cannot fake a GPU" 1 "$(BERTH_MACHINE=gpu detect_machine >/dev/null 2>&1; echo $?)"
+
 # downloads
 echo good >"$tmp/src"
 sum="$(sha256sum "$tmp/src" | cut -d' ' -f1)"

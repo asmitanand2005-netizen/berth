@@ -3,6 +3,8 @@
 import contextlib
 import json
 import os
+import platform
+import shutil
 import subprocess
 import time
 from collections.abc import Iterator
@@ -10,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = Path(os.environ.get("BERTH_CACHE", Path.home() / "berth-cache"))
+CPU_FLAGS = ("avx2", "avx512f", "avx512_vnni", "avx512_bf16", "amx_int8", "amx_bf16")
 PAUSE = "autoscaling.keda.sh/paused-replicas"
 
 
@@ -30,11 +33,55 @@ def kubectl(*args: str, namespace: str = "berth") -> str:
     return done.stdout.strip()
 
 
+def gpu_hardware() -> str | None:
+    if not shutil.which("nvidia-smi"):
+        return None
+    query = "--query-gpu=name,driver_version,memory.total"
+    return sh("nvidia-smi", query, "--format=csv,noheader")
+
+
+def hardware() -> dict:
+    info = Path("/proc/cpuinfo").read_text()
+    field = lambda name: next(  # noqa: E731
+        line.split(":", 1)[1].strip() for line in info.splitlines() if line.startswith(name)
+    )
+    flags = field("flags").split()
+    return {
+        "cpu_model": field("model name"),
+        "vcpus": os.cpu_count(),
+        "cpu_flags": [f for f in CPU_FLAGS if f in flags],
+        "memory_bytes": os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES"),
+        "kernel": platform.release(),
+        "gpu": gpu_hardware(),
+    }
+
+
+def backends() -> dict:
+    """Which models answer right now, and whether the GPU is real."""
+    router = json.loads(kubectl("get", "deployment/router", "-o", "json"))
+    env = {e["name"]: e.get("value") for e in _container(router)["env"]}
+    image = _container(json.loads(kubectl("get", "deployment/vllm", "-o", "json")))["image"]
+    mock = image.startswith("mock-gpu:")
+    return {
+        "cpu_model": env["CPU_MODEL"],
+        "gpu_model": env["GPU_MODEL"],
+        "gpu_image": image,
+        "gpu": "mock GPU, not a real one" if mock else "real vLLM",
+    }
+
+
+def _container(deployment: dict) -> dict:
+    return deployment["spec"]["template"]["spec"]["containers"][0]
+
+
 def gpu_state() -> dict:
     """Wanted replicas, ready pods and all pods (including terminating ones)."""
     deployment = json.loads(kubectl("get", "deployment/vllm", "-o", "json"))
     pods = json.loads(kubectl("get", "pods", "-l", "app=vllm", "-o", "json"))["items"]
     return {
+        "uid": deployment["metadata"]["uid"],
+        # Goes up with every change of the spec, so with every scaling too.
+        "generation": deployment["metadata"]["generation"],
         "wanted": deployment["spec"]["replicas"],
         "ready": deployment["status"].get("readyReplicas", 0),
         "pods": len(pods),

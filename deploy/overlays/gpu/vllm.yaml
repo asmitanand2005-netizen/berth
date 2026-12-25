@@ -3,6 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: vllm
+  namespace: berth
 spec:
   # A single GPU cannot hold an old and a new pod.
   strategy:
@@ -90,6 +91,12 @@ spec:
             - {name: template, mountPath: /template, readOnly: true}
             - {name: probe, mountPath: /probe, readOnly: true}
             - {name: shm, mountPath: /dev/shm}
+            # This release ships a CUDA 13 build of torchcodec in its CUDA 12.9 image, and
+            # vLLM crashes on importing it (vllm issue 63121). It only decodes audio and
+            # video, so hide it: vLLM carries on when the package is missing.
+            - name: no-torchcodec
+              mountPath: /usr/local/lib/python3.12/dist-packages/torchcodec
+              readOnly: true
       volumes:
         - name: models
           hostPath: {path: /models, type: Directory}
@@ -100,3 +107,5 @@ spec:
         # Counts towards the memory limit.
         - name: shm
           emptyDir: {medium: Memory, sizeLimit: 1Gi}
+        - name: no-torchcodec
+          emptyDir: {}

@@ -1,7 +1,10 @@
-.PHONY: studio-up studio-down test test-shell test-router test-live test-scale test-scale-full test-faults image-tags venv bench-fallback
+.PHONY: studio-up studio-down test test-shell test-router test-live test-scale test-scale-long test-scale-idle test-faults image-tags venv bench-fallback bench-cold check-cache
 
 studio-up: ## Create or repair the cluster for the current machine
 	@scripts/studio-up.sh
+
+check-cache: ## Check every cached weight and the vLLM image against its checksum
+	@bash -c 'set -euo pipefail; source scripts/lib.sh; check_cache'
 
 studio-down: ## Delete the cluster, keep the Studio disk
 	@scripts/studio-down.sh
@@ -26,14 +29,23 @@ test-live: venv ## Checks against the running cluster
 	@~/berth-cache/venv/bin/python tests/live.py
 	@~/berth-cache/venv/bin/python tests/dashboard.py
 
-test-scale: venv ## 10 cold-warm-cold cycles with a short cooldown, about 45 minutes
+# The tests below run in pieces of at most 8 minutes. One call runs one piece, saves it
+# and pushes it. Repeat the same command until it says PASSED or FAILED.
+
+test-scale: venv ## 10 cold-warm-cold cycles and a drain, 11 pieces. ARGS="--count 3"
 	@~/berth-cache/venv/bin/python tests/scale.py cycles $(ARGS)
 
-test-scale-full: venv ## One cycle at the 300 s cooldown, about 25 minutes
-	@~/berth-cache/venv/bin/python tests/scale.py full
+test-scale-long: venv ## Answers longer than the cooldown, 1 piece
+	@~/berth-cache/venv/bin/python tests/scale.py long $(ARGS)
 
-test-faults: venv ## Kill the GPU pod, break its start-up, stop KEDA. About 15 minutes
-	@~/berth-cache/venv/bin/python tests/faults.py
+test-scale-idle: venv ## Back to zero at the cooldown in Git, then 10 quiet minutes, 3 pieces
+	@~/berth-cache/venv/bin/python tests/scale.py idle $(ARGS)
 
-bench-fallback: venv ## Choose the CPU model. ARGS="--help" for options
+test-faults: venv ## Crash, delete, freeze, failed start-up, KEDA stopped, 5 pieces
+	@~/berth-cache/venv/bin/python tests/faults.py $(ARGS)
+
+bench-fallback: venv ## TTFT of the CPU model, 2 pieces. ARGS="--help" for options
 	@~/berth-cache/venv/bin/python bench/fallback.py $(ARGS)
+
+bench-cold: venv ## Cold starts split by phase, one per piece. ARGS="--count 3"
+	@~/berth-cache/venv/bin/python bench/cold.py $(ARGS)

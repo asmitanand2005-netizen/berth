@@ -2,25 +2,22 @@
 
 Sends streaming requests through the router and measures TTFT at the client, from
 just before the request is sent to the first nonempty content token. That includes
-the router's token count. Each run patches the llama-cpp Deployment; the version in
-Git is put back at the end.
+the router's token count. Each piece patches the llama-cpp Deployment; the version in
+Git is put back at the end. pieces.py explains how a run is split and continued.
 """
 
 import argparse
 import asyncio
-import fcntl
 import json
 import math
-import os
-import platform
 import random
-import sys
 import time
-from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
-from cluster import CACHE, ROOT, argo_paused, git, gpu_held_at_zero, kubectl
+from cluster import CACHE, argo_paused, gpu_held_at_zero, kubectl
+from pieces import RESULTS, Attempt, Piece, attempts, requests
+from pieces import main as run_pieces
 from tokenizers import CompiledTokenizer, Tokenizer
 
 MODELS = {"1.7B": "Qwen3-1.7B-Q4_K_M", "0.6B": "Qwen3-0.6B-Q4_K_M"}
@@ -29,7 +26,6 @@ OUTPUT_TOKENS = 64
 LIMIT_SECONDS = 2.0
 DECIDING_CONCURRENCY = 2
 MIN_SAMPLES = 40
-CPU_FLAGS = ("avx2", "avx512f", "avx512_vnni", "avx512_bf16", "amx_int8", "amx_bf16")
 
 
 class Prompts:
@@ -143,7 +139,7 @@ def check_samples(samples: list[dict], model: str, prompt_tokens: int = PROMPT_T
         if sample["error"] is None:
             got = {key: sample.get(key) for key in want}
             if got != want:
-                raise SystemExit(f"invalid sample, expected {want}, got {got}")
+                raise ValueError(f"invalid sample, expected {want}, got {got}")
 
 
 def cpu_library() -> str:
@@ -174,7 +170,15 @@ def deploy(model: str, cpus: int) -> None:
 
 
 async def run(
-    model: str, cpus: int, concurrency: int, prompt_tokens: int, count: int, url: str, seed: int
+    attempt: Attempt,
+    model: str,
+    cpus: int,
+    concurrency: int,
+    prompt_tokens: int,
+    count: int,
+    planned: int,
+    url: str,
+    seed: int,
 ) -> dict:
     deploy(model, cpus)
     prompts = Prompts(
@@ -188,24 +192,25 @@ async def run(
 
     async with httpx.AsyncClient(base_url=url, timeout=300) as client:
 
-        async def worker(target: list[dict], left: list[str]) -> None:
-            while left and not cannot_pass(target, count, prompt_tokens):
-                target.append(await ask(client, left.pop()))
+        async def worker(tag: str, target: list[dict], left: list[str]) -> None:
+            while left and not cannot_pass(target, planned, prompt_tokens):
+                n = attempt.sent(tag)
+                target.append(await ask(client, left.pop()) | {"tag": tag})
+                attempt.ended(n, target[-1])
 
-        async def load(left: list[str]) -> list[dict]:
+        async def load(tag: str, left: list[str]) -> list[dict]:
             target: list[dict] = []
-            await asyncio.gather(*(worker(target, left) for _ in range(concurrency)))
+            await asyncio.gather(*(worker(tag, target, left) for _ in range(concurrency)))
             return target
 
-        warmup = await load(texts[count:])
+        warmup = await load("warm-up", texts[count:])
         before, started = cpu_stat(), time.perf_counter()
-        samples = await load(texts[:count])
+        samples = await load("measured", texts[:count])
         seconds, after = time.perf_counter() - started, cpu_stat()
 
     check_samples(warmup + samples, MODELS[model], prompt_tokens)
     summary = summarise(samples)
-    if prompt_tokens != PROMPT_TOKENS:
-        summary["passes"] = None  # the limit is only defined for 256-token prompts
+    del summary["passes"]  # one piece does not decide, all requests together do
     cpu = {key: after[key] - before[key] for key in before}
     return {
         "model": MODELS[model],
@@ -229,23 +234,50 @@ async def run(
         },
         "cpu_stat": cpu,
         "warmup_requests": len(warmup),
-        "samples": samples,
+        # A piece fails only if it measured something else than planned.
+        "checks": {"every_answer_had_the_planned_size": True},
     }
 
 
-def hardware() -> dict:
-    info = Path("/proc/cpuinfo").read_text()
-    field = lambda name: next(  # noqa: E731
-        line.split(":", 1)[1].strip() for line in info.splitlines() if line.startswith(name)
-    )
-    flags = field("flags").split()
+def versions() -> dict:
+    image = "jsonpath={.spec.template.spec.containers[0].image}"
     return {
-        "cpu_model": field("model name"),
-        "vcpus": os.cpu_count(),
-        "cpu_flags": [f for f in CPU_FLAGS if f in flags],
-        "memory_bytes": os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES"),
-        "kernel": platform.release(),
-        "gpu": None,
+        "llama_cpp_image": kubectl("get", "deploy/llama-cpp", "-o", image),
+        "router_image": kubectl("get", "deploy/router", "-o", image),
+        "kubernetes": json.loads(kubectl("version", "-o", "json"))["serverVersion"]["gitVersion"],
+    }
+
+
+def combine(folder: Path, done: dict[str, dict], prompt_tokens: int, count: int) -> dict:
+    """One result per model and concurrency, from every single request of its pieces."""
+    groups: dict[str, dict] = {}
+    for name, piece in done.items():
+        samples, _ = requests(folder, name, piece["attempt"])
+        measured = [s for s in samples if s["tag"] == "measured"]
+        group = groups.setdefault(name.rsplit("-", 1)[0], {"samples": [], "pieces": {}})
+        group["samples"] += measured
+        group["pieces"][name] = piece.get("summary")
+        group["lost"] = group.get("lost", 0) + sum(
+            a.get("requests_cut_off", 0) for a in attempts(folder, name)
+        )
+    runs = {}
+    for key, group in groups.items():
+        summary = summarise(group["samples"]) | {
+            "planned_requests": count,
+            "stopped_early": len(group["samples"]) < count,
+            "requests_cut_off_by_interruptions": group["lost"],
+        }
+        if prompt_tokens != PROMPT_TOKENS:
+            summary["passes"] = None  # the limit is only defined for 256-token prompts
+        runs[key] = summary | {"pieces": group["pieces"]}
+    return {
+        "runs": runs,
+        "versions": versions(),
+        "checks": {
+            f"{key}: p95 under {LIMIT_SECONDS} s": run["passes"]
+            for key, run in runs.items()
+            if run["passes"] is not None
+        },
     }
 
 
@@ -258,87 +290,59 @@ def main() -> None:
     )
     parser.add_argument("--prompt-tokens", type=int, default=PROMPT_TOKENS)
     parser.add_argument("--requests", type=int, default=200, help="per run")
+    parser.add_argument("--piece", type=int, default=100, help="requests per piece")
     parser.add_argument("--url", default="http://127.0.0.1:8080")
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--out", type=Path, default=ROOT / "bench/results")
+    parser.add_argument("--out", type=Path, default=RESULTS)
+    parser.add_argument("--new", action="store_true", help="do not continue an unfinished run")
     args = parser.parse_args()
-    runs = [(m, int(cpu), int(c)) for m, cpu, c in (r.split(":") for r in args.runs.split(","))]
 
-    # Two runs at once would fill each other's slots and spoil both results.
-    lock = open(CACHE / "bench.lock", "w")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        sys.exit("another benchmark is running")
-
-    now = datetime.now(UTC)
-    sha = git("rev-parse", "--short", "HEAD")
-    dirty = bool(git("status", "--porcelain", "--untracked-files=no"))
-    if dirty and args.out == ROOT / "bench/results":
-        sys.exit("commit your changes first: a published result must name the code that made it")
-    result = {
-        "benchmark": "fallback",
-        "started": now.isoformat(timespec="seconds"),
-        "git_sha": sha,
-        "git_dirty": dirty,
-        "hardware": hardware(),
-        "versions": {
-            "llama_cpp_image": kubectl(
-                "get",
-                "deploy/llama-cpp",
-                "-o",
-                "jsonpath={.spec.template.spec.containers[0].image}",
-            ),
-            "router_image": kubectl(
-                "get", "deploy/router", "-o", "jsonpath={.spec.template.spec.containers[0].image}"
-            ),
-            "kubernetes": json.loads(kubectl("version", "-o", "json"))["serverVersion"][
-                "gitVersion"
-            ],
-        },
-        "config": {
-            "prompt_tokens": args.prompt_tokens,
-            "output_tokens": OUTPUT_TOKENS,
-            "requests_per_run": args.requests,
-            "ttft_limit_s": LIMIT_SECONDS,
-            "deciding_concurrency": DECIDING_CONCURRENCY,
-            "seed": args.seed,
-            "measured_at": "client on the Studio, through the router",
-            "llama_args": json.loads(
-                kubectl(
-                    "get",
-                    "deploy/llama-cpp",
-                    "-o",
-                    "jsonpath={.spec.template.spec.containers[0].args}",
+    def piece(name: str, model: str, cpus: int, concurrency: int, count: int, seed: int) -> Piece:
+        async def go(attempt: Attempt, _: dict) -> dict:
+            with argo_paused("berth"), gpu_held_at_zero():
+                return await run(
+                    attempt,
+                    model,
+                    cpus,
+                    concurrency,
+                    args.prompt_tokens,
+                    count,
+                    args.requests,
+                    args.url,
+                    seed,
                 )
-            ),
-        },
-        "runs": [],
+
+        return Piece(name, go)
+
+    pieces = []
+    for spec in args.runs.split(","):
+        model, cpus, concurrency = spec.split(":")
+        for i, start in enumerate(range(0, args.requests, args.piece), 1):
+            count = min(args.piece, args.requests - start)
+            name = f"{model}-{cpus}cpu-{concurrency}at-once-{i}"
+            # Another seed for every piece, so no prompt comes back.
+            pieces.append(
+                piece(name, model, int(cpus), int(concurrency), count, args.seed + len(pieces))
+            )
+    config = {
+        "runs": args.runs,
+        "prompt_tokens": args.prompt_tokens,
+        "output_tokens": OUTPUT_TOKENS,
+        "requests_per_run": args.requests,
+        "requests_per_piece": args.piece,
+        "ttft_limit_s": LIMIT_SECONDS,
+        "deciding_concurrency": DECIDING_CONCURRENCY,
+        "seed": args.seed,
+        "measured_at": "client on the Studio, through the router",
     }
-    args.out.mkdir(parents=True, exist_ok=True)
-    path = args.out / f"{now:%Y-%m-%dT%H%M}-{sha}-fallback.json"
-    try:
-        with argo_paused("berth"), gpu_held_at_zero():
-            for i, (model, cpus, concurrency) in enumerate(runs):
-                print(f"{model}, {cpus} CPUs, {concurrency} concurrent ...", flush=True)
-                done = asyncio.run(
-                    run(
-                        model,
-                        cpus,
-                        concurrency,
-                        args.prompt_tokens,
-                        args.requests,
-                        args.url,
-                        args.seed + i,
-                    )
-                )
-                print(f"  {json.dumps(done['summary'])}", flush=True)
-                result["runs"].append(done)
-                path.write_text(json.dumps(result, indent=1) + "\n")
-    finally:
-        # Argo CD has put the version in Git back by now.
-        kubectl("rollout", "status", "deployment/llama-cpp", "--timeout=180s")
-    print(f"wrote {path}")
+    run_pieces(
+        f"fallback-{args.prompt_tokens}",
+        config,
+        pieces,
+        lambda folder, done: combine(folder, done, args.prompt_tokens, args.requests),
+        new=args.new,
+        out=args.out,
+    )
 
 
 if __name__ == "__main__":

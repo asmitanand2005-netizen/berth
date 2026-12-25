@@ -1,0 +1,177 @@
+"""Long tests in pieces: nothing may get lost, repeated or mixed."""
+
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / "bench"), str(ROOT / "tests")]
+import cold  # noqa: E402
+import fallback  # noqa: E402
+import pieces  # noqa: E402
+import scale  # noqa: E402
+from pieces import Piece  # noqa: E402
+
+GOOD = {"checks": {"fine": True}}
+
+
+@pytest.fixture
+def run(tmp_path, monkeypatch):
+    here = {"code": "a", "cluster": "c1"}
+    monkeypatch.setattr(pieces, "code_hash", lambda: here["code"])
+    monkeypatch.setattr(pieces, "cluster_id", lambda: here["cluster"])
+    monkeypatch.setattr(pieces, "CACHE", tmp_path)
+
+    def call(plan, config=None, **options):
+        def combine(folder, done):
+            return {"checks": {}, "seen": sorted(done)}
+
+        with pytest.raises(SystemExit) as end:
+            pieces.main("t", config or {}, plan, combine, out=tmp_path / "out", **options)
+        return end.value.code
+
+    call.here, call.out = here, tmp_path / "out"
+    return call
+
+
+def step(name, *results, before=None):
+    """A piece that returns or raises the given results, one per attempt."""
+    left = list(results)
+
+    async def go(attempt, done):
+        n = attempt.sent("x")
+        result = left.pop(0)
+        if isinstance(result, BaseException):
+            raise result
+        attempt.ended(n, {"ok": True})
+        return result
+
+    return Piece(name, go, before, 0)
+
+
+def summary(run):
+    (path,) = run.out.glob("*/summary.json")
+    return json.loads(path.read_text())
+
+
+def test_one_call_runs_one_piece_and_the_next_call_continues(run):
+    plan = [step("a", GOOD), step("b", GOOD)]
+    assert (run(plan), run(plan)) == (3, 0)
+    assert summary(run)["passed"] and summary(run)["seen"] == ["a", "b"]
+
+
+def test_a_failed_piece_counts_and_is_not_repeated(run):
+    plan = [step("a", RuntimeError("no"), GOOD), step("b", GOOD)]
+    assert (run(plan), run(plan)) == (3, 1)
+    assert summary(run)["failed_pieces"] == ["a"]
+
+
+def test_an_interrupted_piece_is_repeated_and_its_lost_requests_are_counted(run):
+    plan = [step("a", KeyboardInterrupt(), GOOD)]
+    with pytest.raises(KeyboardInterrupt):
+        run(plan)
+    assert run(plan) == 0
+    found = summary(run)
+    assert found["passed"]
+    assert (found["interrupted_attempts"], found["requests_cut_off_by_interruptions"]) == (1, 1)
+
+
+def test_a_half_written_last_line_is_ignored(tmp_path):
+    (tmp_path / "a.1.jsonl").write_text('{"n": 1, "tag": "x"}\n{"n": 1, "sam')
+    assert pieces.requests(tmp_path, "a", 1) == ([], 1)
+
+
+def test_pieces_of_different_code_are_never_mixed(run):
+    plan = [step("a", GOOD), step("b", GOOD)]
+    run(plan)
+    run.here["code"] = "b"
+    assert "another code" in run(plan)
+    assert run([step("a", GOOD), step("b", GOOD)], new=True) == 3
+    assert len(list(run.out.glob("*/run.json"))) == 2
+
+
+def test_another_config_is_another_run(run):
+    assert run([step("a", GOOD), step("b")], {"n": 1}) == 3
+    assert run([step("a", GOOD)], {"n": 2}) == 0
+
+
+def test_a_piece_that_needs_the_old_cluster_repeats_the_earlier_one(run):
+    async def same(setup, done):
+        if done["a"]["cluster"] != run.here["cluster"]:
+            raise pieces.Redo("a", "gone")
+
+    plan = [step("a", GOOD, GOOD), step("b", GOOD, before=same)]
+    run(plan)
+    run.here["cluster"] = "c2"
+    assert [run(plan) for _ in range(3)] == [3, 3, 0]
+    assert summary(run)["interrupted_attempts"] == 1
+
+
+def test_a_piece_over_the_time_limit_fails(run):
+    async def slow(attempt, done):
+        await asyncio.sleep(5)
+
+    assert run([Piece("a", slow, None, 0)], limit=0.1) == 1
+
+
+def test_a_long_preparation_leaves_the_piece_for_the_next_call(run):
+    async def before(setup, done):
+        await asyncio.sleep(0.1)
+
+    async def go(attempt, done):
+        return GOOD
+
+    assert run([Piece("a", go, before, 10)], limit=10) == 3
+    assert not list(run.out.glob("*/a.*.json"))
+
+
+def test_p95_comes_from_all_requests_not_from_the_pieces(tmp_path):
+    done = {}
+    # 11 slow requests in 200 miss the limit, although one piece alone is fine.
+    for number, slow in ((1, 0), (2, 11)):
+        name = f"m-{number}"
+        attempt = pieces.Attempt(tmp_path / f"{name}.1.jsonl")
+        for i in range(100):
+            sample = {"ttft_s": 3.0 if i < slow else 1.0, "total_s": 4.0}
+            sample |= {"error": None, "status": 200, "tag": "measured"}
+            attempt.ended(attempt.sent("measured"), sample)
+        attempt.ended(attempt.sent("warm-up"), {"tag": "warm-up"})
+        done[name] = {"attempt": 1, "checks": {}}
+    fallback.versions = dict
+    (result,) = fallback.combine(tmp_path, done, 256, 200)["runs"].values()
+    assert (result["requests"], result["ttft_p95_s"], result["passes"]) == (200, 3.0, False)
+
+
+def test_cold_start_phases_add_up_and_missing_ones_are_not_guessed():
+    log = (
+        "2026-12-25T10:00:20.123456789Z (EngineCore) INFO Loading weights took 7.51 seconds\n"
+        "2026-12-25T10:00:50.5Z INFO init engine (profile, create kv cache, warmup model) "
+        "took 28.10 s (compilation: 9.00 s)\n"
+        "2026-12-25T10:00:52Z INFO:     Application startup complete.\n"
+    )
+    marks, took = cold.read_log(log)
+    assert took == {"weights_loaded": 7.51, "engine_started": 28.1}
+    start = cold.epoch("2026-12-25T10:00:00Z")
+    at = marks | {"sent": start, "scaled": start + 5, "container_started": start + 7}
+    at |= {"ready": start + 55, "gpu_answered": start + 56}
+    phases = cold.split(at)
+    assert sum(phases.values()) == pytest.approx(56, abs=0.05)
+    del at["engine_started"]
+    assert cold.split(at)["engine_start"] is None
+
+
+def test_a_lost_answer_is_never_clean():
+    ok = {"status": 200, "problem": None, "backends": ["c"]}
+    assert scale.clean(scale.summarise([ok], "c", "g"))
+    for bad in (
+        ok | {"problem": "cut off"},
+        ok | {"status": None},
+        ok | {"status": 503, "code": "gpu_stalled"},
+        ok | {"status": 500},
+    ):
+        assert not scale.clean(scale.summarise([ok, bad], "c", "g"))
+    refused = ok | {"status": 503, "code": "overloaded"}
+    assert scale.clean(scale.summarise([refused], "c", "g"))

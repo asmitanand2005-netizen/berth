@@ -1,12 +1,11 @@
-"""Scale-to-zero checks against the running cluster with the mock GPU.
+"""Scale-to-zero checks against the running cluster, with the mock GPU or real vLLM.
 
-  cycles: cold -> warm -> cold, many times, with a short cooldown and traffic
-          during every switch of backend.
-  full:   one cycle at the cooldown in Git, with a stream longer than the
-          cooldown, then ten quiet minutes at zero.
+  cycles: cold -> warm -> cold, many times, with a short cooldown and traffic during
+          every switch of backend, then requests that arrive while the pod is draining
+  long:   answers that take longer than the demand window plus the cooldown
+  idle:   back to zero at the cooldown in Git, then ten quiet minutes at zero
 
-Writes bench/results/<date>-<sha>-scale-<mode>.json. The timings describe KEDA and
-Kubernetes. They say nothing about a real GPU.
+One call runs one piece of at most eight minutes. See bench/pieces.py.
 """
 
 import argparse
@@ -14,22 +13,24 @@ import asyncio
 import json
 import sys
 import time
-from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bench"))
-from cluster import ROOT, argo_paused, git, kubectl  # noqa: E402
+from cluster import argo_paused, backends, kubectl  # noqa: E402
 from cluster import gpu_state as state  # noqa: E402
+from pieces import RESULTS, Attempt, Piece, Redo, cluster_id, requests, setup_requests  # noqa: E402
+from pieces import main as run_pieces  # noqa: E402
 
 # The only refusals the router should give this traffic: the CPU slots are taken, or only
 # the GPU could take the prompt. Any other error is a failure.
 ALLOWED_REFUSALS = {"overloaded", "prompt_too_long"}
-# The demand window (60 s) runs before the cooldown. Prometheus can see the last
-# request up to 10 s before the test does, and an increase needs two scrapes.
+WINDOW = 60  # the demand window in deploy/base/scaledobject.yaml
+# The demand window runs before the cooldown. Prometheus can see the last request up to
+# 10 s before the test does, and an increase needs two scrapes.
 WINDOW_MARGIN = 45
-CPU_MODEL, GPU_MODEL = "Qwen3-0.6B-Q4_K_M", "mock-gpu"
+URL = "http://127.0.0.1:8080"
 STARTED = time.perf_counter()
 
 
@@ -47,242 +48,325 @@ async def until(condition, seconds: float, what: str) -> float:
         if condition(await asyncio.to_thread(state)):
             return now()
         await asyncio.sleep(0.5)
-    raise SystemExit(f"timed out after {seconds:.0f} s waiting for {what}: {state()}")
+    raise RuntimeError(f"timed out after {seconds:.0f} s waiting for {what}: {state()}")
 
 
-async def ask(client: httpx.AsyncClient, max_tokens: int, tag: str) -> dict:
-    """One streamed request. `problem` is set unless it ended on the backend it began on."""
-    sample = {"tag": tag, "sent": now(), "status": None, "problem": None, "tokens": 0}
-    body = {
-        "model": "berth",
-        "messages": [{"role": "user", "content": "Tell me about harbours."}],
-        "max_tokens": max_tokens,
-        "ignore_eos": True,
-        "stream": True,
-    }
-    sources, done, finish = set(), False, None
-    try:
-        async with client.stream("POST", "/v1/chat/completions", json=body) as reply:
-            sample["status"] = reply.status_code
-            if reply.status_code != 200:
-                sample["problem"] = (await reply.aread()).decode()[:200]
-                error = json.loads(sample["problem"]).get("error", {})
-                sample["code"] = error.get("code")
-            else:
-                async for line in reply.aiter_lines():
-                    if line == "data: [DONE]":
-                        done = True
-                    elif line.startswith("data: {"):
-                        event = json.loads(line[6:])
-                        sources.add((event["model"], event.get("system_fingerprint")))
-                        for choice in event["choices"]:
-                            sample["tokens"] += bool(choice["delta"].get("content"))
-                            finish = choice["finish_reason"] or finish
-    except (httpx.HTTPError, LookupError, ValueError) as error:
-        sample["problem"] = repr(error)
-    sample["ended"] = now()
-    sample["backends"] = sorted({model for model, _ in sources})
-    sample["pods"] = sorted({str(pod) for model, pod in sources if model == GPU_MODEL})
-    if sample["problem"] is None:
-        if len(sources) != 1:
-            sample["problem"] = f"answered by {sorted(map(str, sources))}"
-        elif not done or finish != "length":
-            sample["problem"] = f"cut off: done={done}, finish_reason={finish}"
-        elif sources and GPU_MODEL in sample["backends"] and sample["tokens"] != max_tokens:
-            sample["problem"] = f"{sample['tokens']} of {max_tokens} tokens arrived"
-    return sample
+def is_cold(s: dict) -> bool:
+    return s["wanted"] == 0 and s["pods"] == 0
 
 
-async def cycle(client: httpx.AsyncClient, result: dict) -> None:
-    """Start cold, wake with one request, keep traffic up through the switch, go cold."""
-    samples, lone_wake = result["samples"], result["lone_wake"]
+class Traffic:
+    """Sends requests and writes every one of them down."""
 
-    wake = await ask(client, 4, "wake")
-    samples.append(wake)
-    result["wake_request_s"] = round(wake["ended"] - wake["sent"], 2)
-    if not lone_wake:
-        # The old pod may still be draining. Requests right now must survive that.
-        samples += [await ask(client, 8, "during drain") for _ in range(3)]
-    scaled = await until(lambda s: s["wanted"] == 1, 120, "scale-up")
-    result["reaction_s"] = round(scaled - wake["sent"], 2)
+    def __init__(self, attempt: Attempt) -> None:
+        self.attempt = attempt
+        self.samples: list[dict] = []
+        names = backends()
+        self.cpu, self.gpu = names["cpu_model"], names["gpu_model"]
+        self.client = httpx.AsyncClient(base_url=URL, timeout=900)
 
-    on_gpu = asyncio.Event()
+    async def __aenter__(self) -> Traffic:
+        return self
 
-    async def traffic(worker: int) -> None:
-        while not on_gpu.is_set():
-            sample = await ask(client, 48, f"during wake {worker}")
-            samples.append(sample)
-            if sample["backends"] == [GPU_MODEL]:
-                result.setdefault("first_gpu_answer_s", round(sample["sent"] - wake["sent"], 2))
-                on_gpu.set()
+    async def __aexit__(self, *_) -> None:
+        await self.client.aclose()
 
-    if lone_wake:
-        # No more traffic until the pod is nearly up, to prove one request was enough.
-        await asyncio.sleep(75)
-    await asyncio.wait_for(asyncio.gather(*(traffic(n) for n in range(2))), 240)
-    samples += await asyncio.gather(*(ask(client, 30, "warm") for _ in range(4)))
-    quiet = now()
-    result["container_restarts"] = state()["restarts"]
-    zero = await until(lambda s: s["wanted"] == 0, 900, "scale-down")
-    result["idle_before_zero_s"] = round(zero - quiet, 2)
+    async def ask(self, max_tokens: int, tag: str) -> dict:
+        n = self.attempt.sent(tag)
+        sample = await self._ask(max_tokens, tag)
+        self.samples.append(sample)
+        self.attempt.ended(n, sample)
+        return sample
+
+    async def _ask(self, max_tokens: int, tag: str) -> dict:
+        """One streamed request. `problem` is set unless it ended where it began."""
+        sample = {"tag": tag, "sent": now(), "status": None, "problem": None, "tokens": 0}
+        body = {
+            "model": "berth",
+            "messages": [{"role": "user", "content": "Tell me about harbours."}],
+            "max_tokens": max_tokens,
+            "ignore_eos": True,
+            "stream": True,
+            "stream_options": {"include_usage": True},
+        }
+        models, pods, done, finish = set(), set(), False, None
+        try:
+            async with self.client.stream("POST", "/v1/chat/completions", json=body) as reply:
+                sample["status"] = reply.status_code
+                if reply.status_code != 200:
+                    sample["problem"] = (await reply.aread()).decode()[:200]
+                    sample["code"] = json.loads(sample["problem"]).get("error", {}).get("code")
+                else:
+                    async for line in reply.aiter_lines():
+                        if line == "data: [DONE]":
+                            done = True
+                        elif line.startswith("data: {"):
+                            event = json.loads(line[6:])
+                            models.add(event["model"])
+                            # vLLM names its pod only at the end, the mock in every chunk.
+                            if pod := event.get("system_fingerprint"):
+                                pods.add(pod)
+                            for choice in event["choices"]:
+                                if choice["delta"].get("content"):
+                                    sample.setdefault("first_token", now())
+                                finish = choice["finish_reason"] or finish
+                            if event.get("usage"):
+                                # Not the number of chunks: vLLM may put several tokens in one.
+                                sample["tokens"] = event["usage"]["completion_tokens"]
+        except (httpx.HTTPError, LookupError, ValueError) as error:
+            sample["problem"] = repr(error)
+        sample |= {"ended": now(), "backends": sorted(models), "pods": sorted(pods)}
+        if sample["problem"] is None:
+            if len(models) != 1 or len(pods) != 1:
+                sample["problem"] = f"answered by {sorted(models)}, {sorted(pods)}"
+            elif not done or finish != "length":
+                sample["problem"] = f"cut off: done={done}, finish_reason={finish}"
+            elif sample["tokens"] != max_tokens:
+                sample["problem"] = f"{sample['tokens']} of {max_tokens} tokens arrived"
+        return sample
+
+    def refused(self, sample: dict) -> bool:
+        return sample["status"] == 503 and sample.get("code") in ALLOWED_REFUSALS
+
+    def summarise(self, samples: list[dict]) -> dict:
+        return summarise(samples, self.cpu, self.gpu)
+
+    async def wake(self, seconds: float = 420) -> None:
+        """Keep asking until the GPU answers."""
+        deadline = time.perf_counter() + seconds
+        while (await self.ask(4, "waking the GPU"))["backends"] != [self.gpu]:
+            if time.perf_counter() > deadline:
+                raise RuntimeError("the GPU did not wake up")
+            await asyncio.sleep(1)
 
 
-def refused(sample: dict) -> bool:
-    return sample["status"] == 503 and sample.get("code") in ALLOWED_REFUSALS
-
-
-def summarise(samples: list[dict]) -> dict:
+def summarise(samples: list[dict], cpu: str, gpu: str) -> dict:
     admitted = [s for s in samples if s["status"] == 200]
+    refused = [s for s in samples if s["status"] == 503 and s.get("code") in ALLOWED_REFUSALS]
     answered = [s for s in samples if s["status"] is not None]
     return {
         "requests": len(samples),
         "admitted": len(admitted),
-        "refused_503": sum(refused(s) for s in samples),
-        "failed_with_error": sum(s["status"] != 200 and not refused(s) for s in answered),
+        "refused_503": len(refused),
+        "failed_with_error": len(answered) - len(admitted) - len(refused),
         "admitted_with_problem": sum(s["problem"] is not None for s in admitted),
-        "no_answer": sum(s["status"] is None for s in samples),
-        "on_cpu": sum(s["backends"] == [CPU_MODEL] for s in admitted),
-        "on_gpu": sum(s["backends"] == [GPU_MODEL] for s in admitted),
+        "no_answer": len(samples) - len(answered),
+        "on_cpu": sum(s["backends"] == [cpu] for s in admitted),
+        "on_gpu": sum(s["backends"] == [gpu] for s in admitted),
     }
 
 
-async def cycles(client: httpx.AsyncClient, count: int, cooldown: int, result: dict) -> bool:
-    await until(lambda s: s["wanted"] == 0 and s["pods"] == 0, 900, "a cold start")
-    result["cycles"] = []
-    for i in range(count):
-        lone_wake = i % 2 == 0
-        if lone_wake:
-            # Let the pod and the previous cycle's demand window disappear completely.
-            await until(lambda s: s["pods"] == 0, 120, "the old pod to go")
-            await asyncio.sleep(75)
-            if state()["wanted"] != 0:
-                raise SystemExit("the pod woke up without traffic")
-        # Stored first, so a cycle that fails still leaves its requests in the file.
-        done: dict = {"cycle": i, "lone_wake": lone_wake, "samples": []}
-        result["cycles"].append(done)
-        await cycle(client, done)
-        done["summary"] = summary = summarise(done["samples"])
-        log(
-            f"cycle {i}: {summary} "
-            f"{ {k: v for k, v in done.items() if k not in ('samples', 'summary')} }"
-        )
-        for bad in (s for s in done["samples"] if s["problem"]):
-            log(f"  problem: {bad}")
-    total = summarise([s for c in result["cycles"] for s in c["samples"]])
-    result["summary"] = total
-    lone = [c for c in result["cycles"] if c["lone_wake"]]
-    checks = {
-        "every_admitted_request_finished_where_it_started": total["admitted_with_problem"] == 0
-        and total["no_answer"] == 0
-        and total["failed_with_error"] == 0,
-        "no_container_restarted": all(c["container_restarts"] == 0 for c in result["cycles"]),
-        "one_cpu_request_under_1s_woke_the_pod": all(
-            c["wake_request_s"] < 1 and c["samples"][0]["backends"] == [CPU_MODEL] for c in lone
-        ),
-        "never_scaled_down_before_the_cooldown": all(
-            c["idle_before_zero_s"] >= cooldown + WINDOW_MARGIN for c in result["cycles"]
-        ),
-    }
-    result["checks"] = checks
-    return all(checks.values())
+def clean(summary: dict) -> bool:
+    return not (
+        summary["admitted_with_problem"] or summary["no_answer"] or summary["failed_with_error"]
+    )
 
 
-async def full(client: httpx.AsyncClient, cooldown: int, window: int, result: dict) -> bool:
-    await until(lambda s: s["wanted"] == 0 and s["pods"] == 0, 900, "a cold start")
-    wake = await ask(client, 4, "wake")
-    scaled = await until(lambda s: s["wanted"] == 1, 120, "scale-up")
-    ready = await until(lambda s: s["ready"] == 1, 300, "readiness")
-    await asyncio.sleep(3)
-    # The mock sends at most 10 tokens/s, so this outlasts window plus cooldown. It
-    # must also fit the 4,096-token context together with the prompt.
-    tokens = (window + cooldown + 20) * 10
-    log(f"warm, starting one {tokens}-token stream")
-    long = await ask(client, tokens, "long stream")
-    quiet = now()
-    log(f"long stream took {long['ended'] - long['sent']:.0f} s, problem: {long['problem']}")
-    if long["problem"]:
-        result["samples"] = [wake, long]
-        raise SystemExit("the long stream failed")
-    zero = await until(lambda s: s["wanted"] == 0, 900, "scale-down")
-    await until(lambda s: s["pods"] == 0, 120, "the pod to go")
-    log("at zero, watching for 10 minutes")
-    stayed, seen = True, 0
-    while now() - zero < 600:
-        stayed &= (await asyncio.to_thread(state))["wanted"] == 0
-        seen += 1
-        await asyncio.sleep(5)
-    result |= {
-        "samples": [wake, long],
+async def cold(*_) -> None:
+    await until(is_cold, 440, "a cold start")
+    # A request in the last demand window would wake the pod within one KEDA poll.
+    await asyncio.sleep(25)
+    if not is_cold(state()):
+        raise RuntimeError("the pod woke up without traffic")
+
+
+async def warm(setup: Attempt, *_) -> None:
+    async with Traffic(setup) as traffic:
+        await traffic.wake()
+
+
+async def cycle(attempt: Attempt, cooldown: int) -> dict:
+    """Start cold, wake with one request, keep traffic up through the switch, go cold."""
+    async with Traffic(attempt) as traffic:
+        wake = await traffic.ask(4, "wake")
+        scaled = await until(lambda s: s["wanted"] == 1, 120, "scale-up")
+        # No more traffic until the pod is nearly up, to prove one request was enough.
+        await asyncio.sleep(75)
+        on_gpu = asyncio.Event()
+        first: list[float] = []
+
+        async def worker(number: int) -> None:
+            while not on_gpu.is_set():
+                sample = await traffic.ask(48, f"during wake {number}")
+                if sample["backends"] == [traffic.gpu]:
+                    first.append(sample["sent"])
+                    on_gpu.set()
+
+        await asyncio.gather(*(worker(n) for n in range(2)))
+        await asyncio.gather(*(traffic.ask(30, "warm") for _ in range(4)))
+        quiet, restarts = now(), state()["restarts"]
+        zero = await until(lambda s: s["wanted"] == 0, 400, "scale-down")
+        await until(is_cold, 60, "the pod to go")
+        summary = traffic.summarise(traffic.samples)
+    return {
+        "summary": summary,
+        "wake_request_s": round(wake["ended"] - wake["sent"], 2),
         "reaction_s": round(scaled - wake["sent"], 2),
-        "ready_after_s": round(ready - wake["sent"], 2),
-        "long_stream_s": round(long["ended"] - long["sent"], 2),
+        "first_gpu_answer_s": round(min(first) - wake["sent"], 2),
         "idle_before_zero_s": round(zero - quiet, 2),
-        "quiet_observations": seen,
+        "checks": {
+            "every_admitted_request_finished_where_it_started": clean(summary),
+            "no_container_restarted": restarts == 0,
+            "one_cpu_request_under_1s_woke_the_pod": wake["ended"] - wake["sent"] < 1
+            and wake["backends"] == [traffic.cpu],
+            "not_scaled_down_before_the_cooldown": zero - quiet >= cooldown + WINDOW_MARGIN,
+        },
     }
-    result["checks"] = {
-        "stream_longer_than_cooldown_was_not_cut": long["problem"] is None
-        and long["backends"] == [GPU_MODEL]
-        and long["ended"] - long["sent"] > cooldown,
-        "returned_to_zero_after_the_cooldown": zero - quiet >= cooldown,
-        "stayed_at_zero_for_10_minutes": stayed,
+
+
+async def drain(attempt: Attempt) -> dict:
+    """Requests that arrive while the old pod is draining must survive, and wake a new one."""
+    async with Traffic(attempt) as traffic:
+        await traffic.ask(4, "warm")
+        await until(lambda s: s["wanted"] == 0, 400, "scale-down")
+        draining = state()["pods"]
+        for _ in range(4):
+            await traffic.ask(8, "during drain")
+        await until(lambda s: s["wanted"] == 1, 120, "scale-up")
+        await traffic.wake()
+        summary = traffic.summarise(traffic.samples)
+        started_on = {pod for s in traffic.samples if s["tag"] == "warm" for pod in s["pods"]}
+        ended_on = set(traffic.samples[-1]["pods"])
+    return {
+        "summary": summary,
+        "checks": {
+            "a_pod_was_draining": draining == 1,
+            "every_admitted_request_finished_where_it_started": clean(summary),
+            "a_new_pod_took_over": bool(started_on) and not started_on & ended_on,
+        },
     }
-    return all(result["checks"].values())
+
+
+async def long_streams(attempt: Attempt, cooldown: int, streams: int, tokens: int) -> dict:
+    """All sent at once, so that only the in-flight trigger holds the pod later on."""
+    async with Traffic(attempt) as traffic:
+        answers = await asyncio.gather(*(traffic.ask(tokens, "long") for _ in range(streams)))
+        at_the_end = state()
+    longest = max(s["ended"] - s["sent"] for s in answers)
+    return {
+        "summary": traffic.summarise(answers),
+        "longest_s": round(longest, 2),
+        "shortest_s": round(min(s["ended"] - s["sent"] for s in answers), 2),
+        "checks": {
+            "no_stream_was_cut": all(s["problem"] is None for s in answers),
+            "all_on_the_gpu": all(s["backends"] == [traffic.gpu] for s in answers),
+            "longer_than_window_plus_cooldown": longest > WINDOW + cooldown,
+            "the_pod_was_still_wanted": at_the_end["wanted"] == 1,
+        },
+    }
+
+
+async def to_zero(attempt: Attempt, cooldown: int) -> dict:
+    async with Traffic(attempt) as traffic:
+        last = await traffic.ask(4, "last request")
+        zero = await until(lambda s: s["wanted"] == 0, 440, "scale-down")
+    found = state()
+    return {
+        "idle_before_zero_s": round(zero - last["ended"], 2),
+        "zero": {"at": time.time(), "uid": found["uid"], "generation": found["generation"]},
+        "checks": {
+            "the_gpu_answered": last["problem"] is None and last["backends"] == [traffic.gpu],
+            "returned_to_zero_after_the_cooldown": zero - last["ended"] >= cooldown,
+        },
+    }
+
+
+async def same_cluster(_: Attempt, done: dict[str, dict]) -> None:
+    for name in ("zero-1", "idle"):
+        if name in done and done[name]["cluster"] != cluster_id():
+            raise Redo(name, "the cluster was restarted since the GPU went to zero")
+
+
+async def still_zero(done: dict[str, dict], seconds: float, wait: float) -> dict:
+    """The generation goes up with every scaling, so it also covers the time between pieces."""
+    zero, stayed, seen = done["idle"]["zero"], True, 0
+    stop = min(zero["at"] + seconds, time.time() + wait)
+    while True:
+        found = await asyncio.to_thread(state)
+        same = (found["uid"], found["generation"]) == (zero["uid"], zero["generation"])
+        stayed &= same and found["wanted"] == 0
+        seen += 1
+        if time.time() >= stop:
+            break
+        await asyncio.sleep(5)
+    after = round(time.time() - zero["at"], 1)
+    return {
+        "observations": seen,
+        "seconds_since_zero": after,
+        "checks": {"never_scaled": stayed, "watched_for_long_enough": after >= seconds},
+    }
+
+
+def combine(folder: Path, done: dict[str, dict], names: dict) -> dict:
+    samples = [s for n, r in done.items() for s in requests(folder, n, r["attempt"])[0]]
+    keys = ("wake_request_s", "reaction_s", "first_gpu_answer_s", "idle_before_zero_s")
+    cpu_gpu = (names["cpu_model"], names["gpu_model"])
+    return {
+        "backends": names,
+        "summary": summarise(samples, *cpu_gpu),
+        "set_up_requests": summarise(setup_requests(folder), *cpu_gpu),
+        "pieces": {
+            n: {k: r[k] for k in (*keys, "longest_s", "seconds_since_zero") if k in r}
+            for n, r in done.items()
+        },
+        "checks": {
+            f"{n}: {c}": ok for n, r in done.items() for c, ok in r.get("checks", {}).items()
+        },
+    }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("mode", choices=["cycles", "full"])
-    parser.add_argument("--count", type=int, default=10)
-    parser.add_argument("--cooldown", type=int, default=60, help="cycles only")
-    parser.add_argument("--out", type=Path, default=ROOT / "bench/results")
+    parser.add_argument("mode", choices=["cycles", "long", "idle"])
+    parser.add_argument("--count", type=int, default=10, help="cycles")
+    parser.add_argument("--cooldown", type=int, default=60, help="not for idle")
+    parser.add_argument("--streams", type=int, help="long: how many at once")
+    parser.add_argument("--out", type=Path, default=RESULTS)
+    parser.add_argument("--new", action="store_true", help="do not continue an unfinished run")
     args = parser.parse_args()
-    dirty = bool(git("status", "--porcelain", "--untracked-files=no"))
-    if dirty and args.out == ROOT / "bench/results":
-        sys.exit("commit your changes first: a published result must name the code that made it")
+    names = backends()
+    mock = names["gpu_model"] == "mock-gpu"
+    # The mock sends 10 tokens/s. A T4 is much faster, so there many streams share it.
+    streams = args.streams or (1 if mock else 16)
+    tokens = (WINDOW + args.cooldown + 20) * 10 if mock else 3800
+    in_git = json.loads(kubectl("get", "scaledobject/vllm", "-o", "json"))["spec"]["cooldownPeriod"]
 
-    spec = json.loads(kubectl("get", "scaledobject/vllm", "-o", "json"))["spec"]
-    in_git = spec["cooldownPeriod"]
-    cooldown = args.cooldown if args.mode == "cycles" else in_git
-    sha = git("rev-parse", "--short", "HEAD")
-    started = datetime.now(UTC)
-    result: dict = {
-        "test": f"scale-{args.mode}",
-        "backend": "mock GPU, not a real one",
-        "started": started.isoformat(timespec="seconds"),
-        "git_sha": sha,
-        "git_dirty": dirty,
-        "cooldown_s": cooldown,
-        "cooldown_in_git_s": in_git,
-        "scaledobject": spec,
-    }
+    def short(step):
+        """Run it with the short cooldown. Argo CD restores the one in Git afterwards."""
 
-    def patch(seconds: int) -> None:
-        change = json.dumps({"spec": {"cooldownPeriod": seconds}})
-        kubectl("patch", "scaledobject/vllm", "--type=merge", "--patch", change)
-
-    async def go() -> bool:
-        async with httpx.AsyncClient(base_url="http://127.0.0.1:8080", timeout=900) as client:
-            if args.mode == "cycles":
-                return await cycles(client, args.count, cooldown, result)
-            return await full(client, cooldown, 60, result)
-
-    args.out.mkdir(parents=True, exist_ok=True)
-    path = args.out / f"{started:%Y-%m-%dT%H%M}-{sha}-scale-{args.mode}.json"
-    passed = False
-    try:
-        if cooldown == in_git:
-            passed = asyncio.run(go())
-        else:
-            # Argo CD would undo the change, and undoes it when the test is over.
+        async def go(*given):
             with argo_paused("berth"):
-                patch(cooldown)
-                passed = asyncio.run(go())
-    finally:
-        result["completed"] = "checks" in result
-        path.write_text(json.dumps(result, indent=1) + "\n")
-    log(json.dumps(result["checks"]))
-    print(f"{'PASSED' if passed else 'FAILED'}, wrote {path}")
-    sys.exit(not passed)
+                change = json.dumps({"spec": {"cooldownPeriod": args.cooldown}})
+                kubectl("patch", "scaledobject/vllm", "--type=merge", "--patch", change)
+                return await step(*given)
+
+        return go
+
+    config = {"mode": args.mode, "backends": names}
+    if args.mode == "cycles":
+        config |= {"count": args.count, "cooldown_s": args.cooldown}
+        one = short(lambda attempt, _: cycle(attempt, args.cooldown))
+        pieces = [Piece(f"cycle-{i}", one, short(cold)) for i in range(1, args.count + 1)]
+        pieces.append(Piece("drain", short(lambda attempt, _: drain(attempt)), warm))
+    elif args.mode == "long":
+        config |= {"cooldown_s": args.cooldown, "streams": streams, "tokens": tokens}
+        go = short(lambda attempt, _: long_streams(attempt, args.cooldown, streams, tokens))
+        pieces = [Piece("long", go, warm, 200)]
+    else:
+        config |= {"cooldown_s": in_git, "cooldown": "as in Git"}
+        pieces = [
+            Piece("idle", lambda attempt, _: to_zero(attempt, in_git), warm, in_git + 100),
+            Piece("zero-1", lambda _, done: still_zero(done, 300, 300), same_cluster),
+            Piece("zero-2", lambda _, done: still_zero(done, 600, 420), same_cluster),
+        ]
+    run_pieces(
+        f"scale-{args.mode}",
+        config,
+        pieces,
+        lambda folder, done: combine(folder, done, names),
+        new=args.new,
+        out=args.out,
+    )
 
 
 if __name__ == "__main__":

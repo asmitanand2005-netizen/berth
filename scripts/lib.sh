@@ -26,6 +26,12 @@ die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 # back to local on a T4 machine would hide a driver problem.
 detect_machine() {
   local gpus
+  # On the T4 machine this runs the CPU steps of M5 before anything uses the GPU.
+  if [[ "${BERTH_MACHINE:-}" == local ]]; then
+    echo local
+    return
+  fi
+  [[ -z "${BERTH_MACHINE:-}" ]] || { echo "BERTH_MACHINE can only be 'local'" >&2; return 1; }
   if ! command -v nvidia-smi >/dev/null 2>&1; then
     echo local
     return
@@ -71,7 +77,7 @@ ensure_tools() {
 # Weights are checked when they are downloaded, not on every run: hashing 1.5 GB
 # each time would make a no-op studio-up slow.
 ensure_models() {
-  local files urls shas i pids=() pid
+  local files urls shas i pids=() pid entry
   read -ra files <<<"$MODEL_FILES"
   read -ra urls <<<"$MODEL_URLS"
   read -ra shas <<<"$MODEL_SHA256S"
@@ -80,7 +86,40 @@ ensure_models() {
     fetch "${urls[i]}" "${shas[i]}" "$CACHE/models/${files[i]}" &
     pids+=("$!")
   done
+  mkdir -p "$CACHE/models/$VLLM_MODEL"
+  for entry in $VLLM_MODEL_FILES; do
+    [[ -f "$CACHE/models/$VLLM_MODEL/${entry%%:*}" ]] && continue
+    fetch "$VLLM_MODEL_URL/${entry%%:*}" "${entry#*:}" "$CACHE/models/$VLLM_MODEL/${entry%%:*}" &
+    pids+=("$!")
+  done
   for pid in "${pids[@]}"; do wait "$pid" || die "could not download a model"; done
+}
+
+# Reads every byte of the weights and the vLLM image, about 18 GB.
+check_cache() {
+  local files shas i entry
+  read -ra files <<<"$MODEL_FILES"
+  read -ra shas <<<"$MODEL_SHA256S"
+  {
+    for i in "${!files[@]}"; do echo "${shas[i]}  ${files[i]}"; done
+    for entry in $VLLM_MODEL_FILES; do echo "${entry#*:}  $VLLM_MODEL/${entry%%:*}"; done
+  } | (cd "$CACHE/models" && sha256sum --check) || return 1
+  vllm_archive_ok || { echo "the vLLM archive is missing or is not $VLLM_DIGEST" >&2; return 1; }
+  # In this format every blob is named after its own checksum.
+  python3 - "$(archive_path "$VLLM_IMAGE")" <<'PY'
+import hashlib, sys, tarfile
+
+checked = 0
+with tarfile.open(sys.argv[1]) as tar:
+    for member in tar:
+        if member.isfile() and member.name.startswith("blobs/sha256/"):
+            with tar.extractfile(member) as blob:
+                found = hashlib.file_digest(blob, "sha256").hexdigest()
+            if found != member.name.rsplit("/", 1)[1]:
+                sys.exit(f"damaged: {member.name}")
+            checked += 1
+print(f"vLLM image: {checked} blobs OK")
+PY
 }
 
 # --- our own images ----------------------------------------------------------
@@ -158,7 +197,29 @@ save_archive() {
   mv "$tar.tmp" "$tar"
 }
 
+vllm_archive_ok() {
+  local tar
+  tar="$(archive_path "$VLLM_IMAGE")"
+  # index.json is near the front of the file, so tar can stop early.
+  [[ -f "$tar" ]] && tar --occurrence=1 -xOf "$tar" index.json | grep -qF "\"$VLLM_DIGEST\""
+}
+
+# vLLM's image is 11 GB. The node pulls it, not Docker, which would unpack a second copy
+# and drop the digest. Needs a running cluster.
+ensure_vllm_archive() {
+  local tar ctr=(docker exec -i "$NODE" ctr --namespace k8s.io)
+  if vllm_archive_ok; then return; fi
+  tar="$(archive_path "$VLLM_IMAGE")"
+  info "pulling and archiving $VLLM_IMAGE, 11 GB"
+  "${ctr[@]}" content fetch --platform linux/amd64 \
+    "docker.io/${VLLM_IMAGE%%:*}@$VLLM_DIGEST" >/dev/null
+  "${ctr[@]}" images tag --force "docker.io/${VLLM_IMAGE%%:*}@$VLLM_DIGEST" "docker.io/$VLLM_IMAGE" >/dev/null
+  "${ctr[@]}" images export --platform linux/amd64 - "docker.io/$VLLM_IMAGE" >"$tar.tmp"
+  mv "$tar.tmp" "$tar"
+}
+
 ensure_archive() {
+  if [[ "$1" == "$VLLM_IMAGE" ]]; then ensure_vllm_archive; return; fi
   [[ -f "$(archive_path "$1")" ]] && return
   info "pulling and archiving $1"
   docker image inspect "$1" >/dev/null 2>&1 || docker pull --quiet "$1" >/dev/null
@@ -460,6 +521,23 @@ wait_ready() {
   done
   kubectl wait apiservice/v1beta1.external.metrics.k8s.io \
     --for=condition=Available --timeout=120s >/dev/null
+}
+
+# Once per cluster, before Argo CD deploys vLLM: that pod would hold the only GPU.
+# Argo CD takes over the device plugin afterwards, from the same file.
+ensure_gpu() {
+  local mark="berth/gpu-smoke"
+  if [[ "$(kubectl get node "$NODE" -o json | jq -r --arg m "$mark" '.metadata.annotations[$m] // ""')" == passed ]]; then
+    info "the GPU already passed its smoke test on this cluster"
+    return
+  fi
+  kubectl wait runtimeclass/nvidia --for=create --timeout=120s >/dev/null || return 1
+  if [[ "${K3S_GPU_VARIANT:-current}" != known-good ]]; then
+    kubectl apply --filename "$ROOT/deploy/overlays/gpu/device-plugin.yaml" >/dev/null || return 1
+  fi
+  kubectl get namespace berth >/dev/null 2>&1 || kubectl create namespace berth >/dev/null
+  gpu_smoke || return 1
+  kubectl annotate node "$NODE" "$mark=passed" >/dev/null
 }
 
 # Needs exactly one allocatable GPU, then proves a pod can use it and frees it.

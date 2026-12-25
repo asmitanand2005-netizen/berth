@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Create or repair the Berth cluster for the current machine. Safe to run again.
+# UNTIL=cluster or UNTIL=images stops after that part, to split a long first run on the T4:
+# importing the vLLM image alone took 6 minutes on the CPU machine.
 set -euo pipefail
 # shellcheck source=lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
@@ -32,6 +34,7 @@ ensure_node_image "$machine"
 
 log "Cluster"
 ensure_cluster "$gpus"
+if [[ "${UNTIL:-}" == cluster ]]; then exit 0; fi
 
 log "Images"
 refs=()
@@ -44,10 +47,16 @@ mapfile -t -O "${#refs[@]}" refs < <(
 )
 import_images "${refs[@]}"
 info "${#refs[@]} images present"
+if [[ "${UNTIL:-}" == images ]]; then exit 0; fi
 
 log "Argo CD"
 ensure_release argocd argocd
 ensure_grafana_secret
+
+if [[ "$machine" == gpu ]]; then
+  log "GPU"
+  ensure_gpu || { diagnose; die "the GPU smoke test failed"; }
+fi
 
 log "Everything else, from Git"
 render_root "$branch" "$overlay" | kubectl apply --filename -
@@ -58,9 +67,6 @@ log "Readiness"
 wait_ready || { diagnose; die "the cluster did not become ready"; }
 record_system_images
 info "all workloads are ready"
-if [[ "$machine" == gpu ]]; then
-  gpu_smoke || { diagnose; die "the GPU smoke test failed"; }
-fi
 
 printf '\nCluster is healthy. The router is at http://127.0.0.1:8080/v1\nTo use kubectl from your shell:\n'
 echo "  export KUBECONFIG=$KUBECONFIG PATH=$CACHE/bin:\$PATH"
