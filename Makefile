@@ -38,7 +38,7 @@ test-scale: venv ## 10 cold-warm-cold cycles and a drain, 11 pieces. ARGS="--cou
 test-scale-long: venv ## Answers longer than the cooldown, 1 piece
 	@~/berth-cache/venv/bin/python tests/scale.py long $(ARGS)
 
-test-scale-idle: venv ## Back to zero at the cooldown in Git, then 10 quiet minutes, 3 pieces
+test-scale-idle: venv ## Back to zero at the cooldown in Git, then 10 quiet minutes, 4 pieces
 	@~/berth-cache/venv/bin/python tests/scale.py idle $(ARGS)
 
 test-faults: venv ## Crash, delete, freeze, failed start-up, KEDA stopped, 5 pieces

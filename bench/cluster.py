@@ -62,6 +62,9 @@ def backends() -> dict:
     env = {e["name"]: e.get("value") for e in _container(router)["env"]}
     image = _container(json.loads(kubectl("get", "deployment/vllm", "-o", "json")))["image"]
     mock = image.startswith("mock-gpu:")
+    if mock and gpu_hardware():
+        # The known-good node image and BERTH_MACHINE=local both deploy the mock on a T4.
+        raise SystemExit("this machine has a GPU, but the cluster runs the mock, not vLLM")
     return {
         "cpu_model": env["CPU_MODEL"],
         "gpu_model": env["GPU_MODEL"],

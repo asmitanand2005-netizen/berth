@@ -41,7 +41,8 @@ that the scaling, routing and recovery work. They say nothing about a real GPU.
 **The same checks again with the M5 code, in resumable pieces** (mock GPU, real probes)
 
 - Faults: running requests lost were 10 of 10 in a crash, 8 of 10 in a deletion, and 10 of 10
-  in a freeze, which is new. All 583 new requests while the GPU was out were answered on
+  in a freeze, which is new. An earlier freeze run was interrupted on purpose, continued and
+  [passed](bench/results/2026-12-25T110937-faults/summary.json) too, with 10 requests cut off by the interruption. All 583 new requests while the GPU was out were answered on
   CPU. [File](bench/results/2026-12-25T111309-faults/summary.json)
 - [2 cycles and a drain](bench/results/2026-12-25T112603-scale-cycles/summary.json): 135 of
   135 requests finished where they started.

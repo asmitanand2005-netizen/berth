@@ -12,6 +12,7 @@ import re
 import statistics
 import sys
 import time
+import urllib.parse
 from datetime import datetime
 from pathlib import Path
 
@@ -28,6 +29,8 @@ LOG_MARKS = {
     "engine_started": r"init engine \(.*?\) took ([\d.]+) s",
     "server_started": r"Application startup complete",
 }
+# With the clean-up it stays under the limit of a piece.
+START_LIMIT = 410
 PHASES = {
     "keda_reaction": ("sent", "scaled"),
     "scheduling_and_image": ("scaled", "container_started"),
@@ -65,7 +68,19 @@ def split(at: dict[str, float]) -> dict[str, float | None]:
     }
 
 
+def quiet() -> bool:
+    """At zero, and Prometheus sees no demand that could start the pod."""
+    query = urllib.parse.quote("sum(increase(berth_demand_requests_total[1m]))")
+    path = "/api/v1/namespaces/monitoring/services/prometheus-server:80/proxy/api/v1/query"
+    found = json.loads(kubectl("get", "--raw", f"{path}?query={query}"))["data"]["result"]
+    return is_cold(gpu_state()) and bool(found) and float(found[0]["value"][1]) == 0
+
+
 async def before(*_) -> None:
+    # Getting quiet takes about 100 s, and the start then runs in the next call, so that
+    # even a slow one has nearly the whole time limit.
+    if quiet():
+        return
     with gpu_held_at_zero():
         await asyncio.sleep(75)  # until the last demand has left the 60 s window
     await asyncio.sleep(15)
@@ -73,31 +88,58 @@ async def before(*_) -> None:
         raise RuntimeError("the pod woke up without traffic")
 
 
-async def cold_start(attempt: Attempt, _: dict) -> dict:
+def look_at_pod(at: dict[str, float]) -> tuple[dict, dict[str, float]]:
+    """Adds to `at` what the pod and its log say. Returns the pod and vLLM's own times."""
+    pod = json.loads(kubectl("get", "pods", "-l", "app=vllm", "-o", "json"))["items"][0]
+    running = pod["status"]["containerStatuses"][0]["state"]["running"]
+    at["container_started"] = epoch(running["startedAt"])
+    marks, took = read_log(kubectl("logs", pod["metadata"]["name"], "--timestamps"))
+    at |= marks
+    return pod, took
+
+
+def failed_start(at: dict[str, float], why: str) -> dict:
+    """A start that did not finish still tells how far it got."""
+    seconds, took = round(time.time() - at["sent"], 2), {}
+    try:
+        _, took = look_at_pod(at)
+    except (LookupError, TypeError, RuntimeError) as error:
+        why += f". Its pod could not be read: {error!r}"
+    return {
+        "error": why,
+        "gave_up_after_s": seconds,
+        "phases_s": split(at),
+        "reported_by_vllm_s": took,
+        "checks": {"the_gpu_became_ready": False},
+    }
+
+
+async def cold_start(attempt: Attempt, _: dict, limit: float = START_LIMIT) -> dict:
     at = {"sent": time.time()}
     async with Traffic(attempt) as traffic:
         first = asyncio.create_task(traffic.ask(4, "wake"))
         while (found := await asyncio.to_thread(gpu_state))["wanted"] != 1:
+            if time.time() - at["sent"] > limit:
+                return failed_start(at, "KEDA did not start the pod")
             await asyncio.sleep(0.2)
         at["scaled"] = time.time()
         while (found := await asyncio.to_thread(gpu_state))["ready"] != 1:
             if found["wanted"] != 1:
-                raise RuntimeError("KEDA removed the pod before it was ready")
+                return failed_start(at, "KEDA removed the pod before it was ready")
+            if time.time() - at["sent"] > limit:
+                return failed_start(at, f"not ready after {limit} s")
             await asyncio.sleep(0.5)
         at["ready"] = time.time()
         while (last := await traffic.ask(4, "is it the GPU?"))["backends"] != [traffic.gpu]:
             await asyncio.sleep(0.2)
         at["gpu_answered"] = time.time()
         wake = await first
-    pod = json.loads(kubectl("get", "pods", "-l", "app=vllm", "-o", "json"))["items"][0]
+    pod, took = look_at_pod(at)
     container = pod["status"]["containerStatuses"][0]
-    at["container_started"] = epoch(container["state"]["running"]["startedAt"])
     name = pod["metadata"]["name"]
     # Exact words matter: "already present on machine" means the image was cached.
     selector = f"involvedObject.name={name},reason=Pulled"
     events = json.loads(kubectl("get", "events", "--field-selector", selector, "-o", "json"))
-    marks, took = read_log(kubectl("logs", name, "--timestamps"))
-    at |= marks
     return {
         "total_s": round(at["gpu_answered"] - at["sent"], 2),
         "phases_s": split(at),
@@ -144,7 +186,7 @@ def main() -> None:
     run_pieces(
         "cold",
         {"count": args.count, "backends": names},
-        [Piece(f"start-{i}", cold_start, before) for i in range(1, args.count + 1)],
+        [Piece(f"start-{i}", cold_start, before, 430) for i in range(1, args.count + 1)],
         lambda folder, done: combine(folder, done, names),
         new=args.new,
         out=args.out,

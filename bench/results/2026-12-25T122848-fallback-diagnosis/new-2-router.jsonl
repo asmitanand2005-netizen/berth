@@ -1,0 +1,208 @@
+{"n": 1, "tag": "warm-up", "at": "2026-12-25T13:10:38.558+00:00"}
+{"n": 2, "tag": "warm-up", "at": "2026-12-25T13:10:38.559+00:00"}
+{"n": 2, "sample": {"status": 200, "error": null, "ttft_s": 1.7357, "total_s": 5.6805, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "warm-up"}}
+{"n": 3, "tag": "warm-up", "at": "2026-12-25T13:10:44.240+00:00"}
+{"n": 1, "sample": {"status": 200, "error": null, "ttft_s": 1.7371, "total_s": 5.6827, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "warm-up"}}
+{"n": 4, "tag": "warm-up", "at": "2026-12-25T13:10:44.241+00:00"}
+{"n": 3, "sample": {"status": 200, "error": null, "ttft_s": 0.8019, "total_s": 5.4375, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "warm-up"}}
+{"n": 4, "sample": {"status": 200, "error": null, "ttft_s": 1.6692, "total_s": 5.4774, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "warm-up"}}
+{"n": 5, "tag": "measured", "at": "2026-12-25T13:10:49.813+00:00"}
+{"n": 6, "tag": "measured", "at": "2026-12-25T13:10:49.814+00:00"}
+{"n": 6, "sample": {"status": 200, "error": null, "ttft_s": 1.6622, "total_s": 5.6587, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 7, "tag": "measured", "at": "2026-12-25T13:10:55.473+00:00"}
+{"n": 5, "sample": {"status": 200, "error": null, "ttft_s": 1.6622, "total_s": 5.6603, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 8, "tag": "measured", "at": "2026-12-25T13:10:55.474+00:00"}
+{"n": 7, "sample": {"status": 200, "error": null, "ttft_s": 0.8062, "total_s": 5.5349, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 9, "tag": "measured", "at": "2026-12-25T13:11:01.008+00:00"}
+{"n": 8, "sample": {"status": 200, "error": null, "ttft_s": 1.7071, "total_s": 5.5839, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 10, "tag": "measured", "at": "2026-12-25T13:11:01.059+00:00"}
+{"n": 9, "sample": {"status": 200, "error": null, "ttft_s": 0.8412, "total_s": 5.4814, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 11, "tag": "measured", "at": "2026-12-25T13:11:06.490+00:00"}
+{"n": 10, "sample": {"status": 200, "error": null, "ttft_s": 1.7235, "total_s": 5.4735, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 12, "tag": "measured", "at": "2026-12-25T13:11:06.533+00:00"}
+{"n": 11, "sample": {"status": 200, "error": null, "ttft_s": 0.9222, "total_s": 5.4556, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 13, "tag": "measured", "at": "2026-12-25T13:11:11.946+00:00"}
+{"n": 12, "sample": {"status": 200, "error": null, "ttft_s": 1.7483, "total_s": 5.4626, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 14, "tag": "measured", "at": "2026-12-25T13:11:11.996+00:00"}
+{"n": 13, "sample": {"status": 200, "error": null, "ttft_s": 0.8758, "total_s": 5.4313, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 15, "tag": "measured", "at": "2026-12-25T13:11:17.378+00:00"}
+{"n": 14, "sample": {"status": 200, "error": null, "ttft_s": 1.731, "total_s": 5.4279, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 16, "tag": "measured", "at": "2026-12-25T13:11:17.424+00:00"}
+{"n": 15, "sample": {"status": 200, "error": null, "ttft_s": 0.8765, "total_s": 5.4088, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 17, "tag": "measured", "at": "2026-12-25T13:11:22.787+00:00"}
+{"n": 16, "sample": {"status": 200, "error": null, "ttft_s": 1.6942, "total_s": 5.4105, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 18, "tag": "measured", "at": "2026-12-25T13:11:22.835+00:00"}
+{"n": 17, "sample": {"status": 200, "error": null, "ttft_s": 0.9348, "total_s": 5.6758, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 19, "tag": "measured", "at": "2026-12-25T13:11:28.463+00:00"}
+{"n": 18, "sample": {"status": 200, "error": null, "ttft_s": 1.9589, "total_s": 5.6717, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 20, "tag": "measured", "at": "2026-12-25T13:11:28.507+00:00"}
+{"n": 19, "sample": {"status": 200, "error": null, "ttft_s": 0.871, "total_s": 5.4995, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 21, "tag": "measured", "at": "2026-12-25T13:11:33.963+00:00"}
+{"n": 20, "sample": {"status": 200, "error": null, "ttft_s": 1.7861, "total_s": 5.5144, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 22, "tag": "measured", "at": "2026-12-25T13:11:34.022+00:00"}
+{"n": 21, "sample": {"status": 200, "error": null, "ttft_s": 0.8542, "total_s": 5.4702, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 23, "tag": "measured", "at": "2026-12-25T13:11:39.434+00:00"}
+{"n": 22, "sample": {"status": 200, "error": null, "ttft_s": 1.6522, "total_s": 5.4515, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 24, "tag": "measured", "at": "2026-12-25T13:11:39.474+00:00"}
+{"n": 23, "sample": {"status": 200, "error": null, "ttft_s": 0.9031, "total_s": 5.425, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 25, "tag": "measured", "at": "2026-12-25T13:11:44.859+00:00"}
+{"n": 24, "sample": {"status": 200, "error": null, "ttft_s": 1.7163, "total_s": 5.4299, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 26, "tag": "measured", "at": "2026-12-25T13:11:44.905+00:00"}
+{"n": 25, "sample": {"status": 200, "error": null, "ttft_s": 0.8634, "total_s": 5.9631, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 27, "tag": "measured", "at": "2026-12-25T13:11:50.822+00:00"}
+{"n": 26, "sample": {"status": 200, "error": null, "ttft_s": 1.7631, "total_s": 5.9655, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 28, "tag": "measured", "at": "2026-12-25T13:11:50.871+00:00"}
+{"n": 27, "sample": {"status": 200, "error": null, "ttft_s": 0.8678, "total_s": 5.4965, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 29, "tag": "measured", "at": "2026-12-25T13:11:56.319+00:00"}
+{"n": 28, "sample": {"status": 200, "error": null, "ttft_s": 1.6952, "total_s": 5.4889, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 30, "tag": "measured", "at": "2026-12-25T13:11:56.360+00:00"}
+{"n": 29, "sample": {"status": 200, "error": null, "ttft_s": 0.8806, "total_s": 5.4729, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 31, "tag": "measured", "at": "2026-12-25T13:12:01.793+00:00"}
+{"n": 30, "sample": {"status": 200, "error": null, "ttft_s": 1.7122, "total_s": 5.4777, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 32, "tag": "measured", "at": "2026-12-25T13:12:01.838+00:00"}
+{"n": 31, "sample": {"status": 200, "error": null, "ttft_s": 0.8598, "total_s": 5.4715, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 33, "tag": "measured", "at": "2026-12-25T13:12:07.266+00:00"}
+{"n": 32, "sample": {"status": 200, "error": null, "ttft_s": 1.7341, "total_s": 5.4807, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 34, "tag": "measured", "at": "2026-12-25T13:12:07.320+00:00"}
+{"n": 33, "sample": {"status": 200, "error": null, "ttft_s": 0.8912, "total_s": 5.4935, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 35, "tag": "measured", "at": "2026-12-25T13:12:12.760+00:00"}
+{"n": 34, "sample": {"status": 200, "error": null, "ttft_s": 1.7118, "total_s": 5.4873, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 36, "tag": "measured", "at": "2026-12-25T13:12:12.808+00:00"}
+{"n": 35, "sample": {"status": 200, "error": null, "ttft_s": 0.9042, "total_s": 5.465, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 37, "tag": "measured", "at": "2026-12-25T13:12:18.226+00:00"}
+{"n": 36, "sample": {"status": 200, "error": null, "ttft_s": 1.7394, "total_s": 5.4605, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 38, "tag": "measured", "at": "2026-12-25T13:12:18.269+00:00"}
+{"n": 37, "sample": {"status": 200, "error": null, "ttft_s": 0.8196, "total_s": 5.4618, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 39, "tag": "measured", "at": "2026-12-25T13:12:23.688+00:00"}
+{"n": 38, "sample": {"status": 200, "error": null, "ttft_s": 1.7237, "total_s": 5.4589, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 40, "tag": "measured", "at": "2026-12-25T13:12:23.729+00:00"}
+{"n": 39, "sample": {"status": 200, "error": null, "ttft_s": 0.87, "total_s": 5.5416, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 41, "tag": "measured", "at": "2026-12-25T13:12:29.230+00:00"}
+{"n": 40, "sample": {"status": 200, "error": null, "ttft_s": 1.7357, "total_s": 5.5394, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 42, "tag": "measured", "at": "2026-12-25T13:12:29.268+00:00"}
+{"n": 41, "sample": {"status": 200, "error": null, "ttft_s": 0.8895, "total_s": 5.5408, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 43, "tag": "measured", "at": "2026-12-25T13:12:34.771+00:00"}
+{"n": 42, "sample": {"status": 200, "error": null, "ttft_s": 1.7557, "total_s": 5.5597, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 44, "tag": "measured", "at": "2026-12-25T13:12:34.829+00:00"}
+{"n": 43, "sample": {"status": 200, "error": null, "ttft_s": 0.8996, "total_s": 5.5412, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 45, "tag": "measured", "at": "2026-12-25T13:12:40.313+00:00"}
+{"n": 44, "sample": {"status": 200, "error": null, "ttft_s": 1.7245, "total_s": 5.5269, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 46, "tag": "measured", "at": "2026-12-25T13:12:40.356+00:00"}
+{"n": 45, "sample": {"status": 200, "error": null, "ttft_s": 1.1263, "total_s": 8.1246, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 47, "tag": "measured", "at": "2026-12-25T13:12:48.439+00:00"}
+{"n": 46, "sample": {"status": 200, "error": null, "ttft_s": 2.3822, "total_s": 8.1303, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 48, "tag": "measured", "at": "2026-12-25T13:12:48.487+00:00"}
+{"n": 47, "sample": {"status": 200, "error": null, "ttft_s": 1.1969, "total_s": 7.0151, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 49, "tag": "measured", "at": "2026-12-25T13:12:55.454+00:00"}
+{"n": 48, "sample": {"status": 200, "error": null, "ttft_s": 2.2073, "total_s": 7.0333, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 50, "tag": "measured", "at": "2026-12-25T13:12:55.522+00:00"}
+{"n": 49, "sample": {"status": 200, "error": null, "ttft_s": 1.0912, "total_s": 5.7924, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 51, "tag": "measured", "at": "2026-12-25T13:13:01.247+00:00"}
+{"n": 50, "sample": {"status": 200, "error": null, "ttft_s": 1.9288, "total_s": 5.7653, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 52, "tag": "measured", "at": "2026-12-25T13:13:01.288+00:00"}
+{"n": 51, "sample": {"status": 200, "error": null, "ttft_s": 0.827, "total_s": 5.3804, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 53, "tag": "measured", "at": "2026-12-25T13:13:06.628+00:00"}
+{"n": 52, "sample": {"status": 200, "error": null, "ttft_s": 1.645, "total_s": 5.3817, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 54, "tag": "measured", "at": "2026-12-25T13:13:06.670+00:00"}
+{"n": 53, "sample": {"status": 200, "error": null, "ttft_s": 0.8922, "total_s": 5.5573, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 55, "tag": "measured", "at": "2026-12-25T13:13:12.186+00:00"}
+{"n": 54, "sample": {"status": 200, "error": null, "ttft_s": 1.7405, "total_s": 5.5711, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 56, "tag": "measured", "at": "2026-12-25T13:13:12.242+00:00"}
+{"n": 55, "sample": {"status": 200, "error": null, "ttft_s": 0.8749, "total_s": 5.3961, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 57, "tag": "measured", "at": "2026-12-25T13:13:17.582+00:00"}
+{"n": 56, "sample": {"status": 200, "error": null, "ttft_s": 1.7004, "total_s": 5.3826, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 58, "tag": "measured", "at": "2026-12-25T13:13:17.625+00:00"}
+{"n": 57, "sample": {"status": 200, "error": null, "ttft_s": 0.8576, "total_s": 5.5284, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 59, "tag": "measured", "at": "2026-12-25T13:13:23.111+00:00"}
+{"n": 58, "sample": {"status": 200, "error": null, "ttft_s": 1.6986, "total_s": 5.5316, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 60, "tag": "measured", "at": "2026-12-25T13:13:23.157+00:00"}
+{"n": 59, "sample": {"status": 200, "error": null, "ttft_s": 0.8341, "total_s": 5.3913, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 61, "tag": "measured", "at": "2026-12-25T13:13:28.503+00:00"}
+{"n": 60, "sample": {"status": 200, "error": null, "ttft_s": 1.6514, "total_s": 5.4028, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 62, "tag": "measured", "at": "2026-12-25T13:13:28.560+00:00"}
+{"n": 61, "sample": {"status": 200, "error": null, "ttft_s": 0.9223, "total_s": 5.5818, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 63, "tag": "measured", "at": "2026-12-25T13:13:34.085+00:00"}
+{"n": 62, "sample": {"status": 200, "error": null, "ttft_s": 1.766, "total_s": 5.5793, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 64, "tag": "measured", "at": "2026-12-25T13:13:34.140+00:00"}
+{"n": 63, "sample": {"status": 200, "error": null, "ttft_s": 0.8235, "total_s": 5.3722, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 65, "tag": "measured", "at": "2026-12-25T13:13:39.458+00:00"}
+{"n": 64, "sample": {"status": 200, "error": null, "ttft_s": 1.6633, "total_s": 5.3681, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 66, "tag": "measured", "at": "2026-12-25T13:13:39.509+00:00"}
+{"n": 65, "sample": {"status": 200, "error": null, "ttft_s": 0.9215, "total_s": 5.4524, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 67, "tag": "measured", "at": "2026-12-25T13:13:44.911+00:00"}
+{"n": 66, "sample": {"status": 200, "error": null, "ttft_s": 1.7475, "total_s": 5.4438, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 68, "tag": "measured", "at": "2026-12-25T13:13:44.953+00:00"}
+{"n": 67, "sample": {"status": 200, "error": null, "ttft_s": 0.8597, "total_s": 5.5853, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 69, "tag": "measured", "at": "2026-12-25T13:13:50.497+00:00"}
+{"n": 68, "sample": {"status": 200, "error": null, "ttft_s": 1.7212, "total_s": 5.5882, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 70, "tag": "measured", "at": "2026-12-25T13:13:50.541+00:00"}
+{"n": 69, "sample": {"status": 200, "error": null, "ttft_s": 0.8626, "total_s": 5.5313, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 71, "tag": "measured", "at": "2026-12-25T13:13:56.028+00:00"}
+{"n": 70, "sample": {"status": 200, "error": null, "ttft_s": 1.7227, "total_s": 5.5527, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 72, "tag": "measured", "at": "2026-12-25T13:13:56.096+00:00"}
+{"n": 71, "sample": {"status": 200, "error": null, "ttft_s": 0.8636, "total_s": 5.7329, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 73, "tag": "measured", "at": "2026-12-25T13:14:01.762+00:00"}
+{"n": 72, "sample": {"status": 200, "error": null, "ttft_s": 1.6694, "total_s": 5.7111, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 74, "tag": "measured", "at": "2026-12-25T13:14:01.808+00:00"}
+{"n": 73, "sample": {"status": 200, "error": null, "ttft_s": 0.8788, "total_s": 5.4364, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 75, "tag": "measured", "at": "2026-12-25T13:14:07.199+00:00"}
+{"n": 74, "sample": {"status": 200, "error": null, "ttft_s": 1.6907, "total_s": 5.4319, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 76, "tag": "measured", "at": "2026-12-25T13:14:07.241+00:00"}
+{"n": 75, "sample": {"status": 200, "error": null, "ttft_s": 0.81, "total_s": 5.3884, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 77, "tag": "measured", "at": "2026-12-25T13:14:12.588+00:00"}
+{"n": 76, "sample": {"status": 200, "error": null, "ttft_s": 1.6753, "total_s": 5.3961, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 78, "tag": "measured", "at": "2026-12-25T13:14:12.637+00:00"}
+{"n": 77, "sample": {"status": 200, "error": null, "ttft_s": 0.8788, "total_s": 5.3871, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 79, "tag": "measured", "at": "2026-12-25T13:14:17.976+00:00"}
+{"n": 78, "sample": {"status": 200, "error": null, "ttft_s": 1.7044, "total_s": 5.3873, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 80, "tag": "measured", "at": "2026-12-25T13:14:18.025+00:00"}
+{"n": 79, "sample": {"status": 200, "error": null, "ttft_s": 0.8359, "total_s": 5.5322, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 81, "tag": "measured", "at": "2026-12-25T13:14:23.508+00:00"}
+{"n": 80, "sample": {"status": 200, "error": null, "ttft_s": 1.7054, "total_s": 5.5546, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 82, "tag": "measured", "at": "2026-12-25T13:14:23.580+00:00"}
+{"n": 81, "sample": {"status": 200, "error": null, "ttft_s": 0.9263, "total_s": 5.4574, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 83, "tag": "measured", "at": "2026-12-25T13:14:28.966+00:00"}
+{"n": 82, "sample": {"status": 200, "error": null, "ttft_s": 1.7099, "total_s": 5.4358, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 84, "tag": "measured", "at": "2026-12-25T13:14:29.017+00:00"}
+{"n": 83, "sample": {"status": 200, "error": null, "ttft_s": 0.9252, "total_s": 5.5233, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 85, "tag": "measured", "at": "2026-12-25T13:14:34.490+00:00"}
+{"n": 84, "sample": {"status": 200, "error": null, "ttft_s": 1.7251, "total_s": 5.5148, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 86, "tag": "measured", "at": "2026-12-25T13:14:34.532+00:00"}
+{"n": 85, "sample": {"status": 200, "error": null, "ttft_s": 0.862, "total_s": 5.4291, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 87, "tag": "measured", "at": "2026-12-25T13:14:39.920+00:00"}
+{"n": 86, "sample": {"status": 200, "error": null, "ttft_s": 1.7029, "total_s": 5.4306, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 88, "tag": "measured", "at": "2026-12-25T13:14:39.963+00:00"}
+{"n": 87, "sample": {"status": 200, "error": null, "ttft_s": 0.867, "total_s": 5.4258, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 89, "tag": "measured", "at": "2026-12-25T13:14:45.346+00:00"}
+{"n": 88, "sample": {"status": 200, "error": null, "ttft_s": 1.7161, "total_s": 5.4248, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 90, "tag": "measured", "at": "2026-12-25T13:14:45.389+00:00"}
+{"n": 89, "sample": {"status": 200, "error": null, "ttft_s": 0.8461, "total_s": 5.6088, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 91, "tag": "measured", "at": "2026-12-25T13:14:50.956+00:00"}
+{"n": 90, "sample": {"status": 200, "error": null, "ttft_s": 1.8131, "total_s": 5.6231, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 92, "tag": "measured", "at": "2026-12-25T13:14:51.013+00:00"}
+{"n": 91, "sample": {"status": 200, "error": null, "ttft_s": 0.8731, "total_s": 5.3829, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 93, "tag": "measured", "at": "2026-12-25T13:14:56.339+00:00"}
+{"n": 92, "sample": {"status": 200, "error": null, "ttft_s": 1.6955, "total_s": 5.3651, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 94, "tag": "measured", "at": "2026-12-25T13:14:56.379+00:00"}
+{"n": 93, "sample": {"status": 200, "error": null, "ttft_s": 0.8979, "total_s": 5.522, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 95, "tag": "measured", "at": "2026-12-25T13:15:01.861+00:00"}
+{"n": 94, "sample": {"status": 200, "error": null, "ttft_s": 1.7439, "total_s": 5.5242, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 96, "tag": "measured", "at": "2026-12-25T13:15:01.904+00:00"}
+{"n": 95, "sample": {"status": 200, "error": null, "ttft_s": 0.8894, "total_s": 5.5117, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 97, "tag": "measured", "at": "2026-12-25T13:15:07.373+00:00"}
+{"n": 96, "sample": {"status": 200, "error": null, "ttft_s": 1.7619, "total_s": 5.5162, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 98, "tag": "measured", "at": "2026-12-25T13:15:07.420+00:00"}
+{"n": 97, "sample": {"status": 200, "error": null, "ttft_s": 0.8686, "total_s": 5.5476, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 99, "tag": "measured", "at": "2026-12-25T13:15:12.921+00:00"}
+{"n": 98, "sample": {"status": 200, "error": null, "ttft_s": 1.7436, "total_s": 5.5732, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 100, "tag": "measured", "at": "2026-12-25T13:15:12.994+00:00"}
+{"n": 99, "sample": {"status": 200, "error": null, "ttft_s": 1.141, "total_s": 5.697, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 101, "tag": "measured", "at": "2026-12-25T13:15:18.619+00:00"}
+{"n": 100, "sample": {"status": 200, "error": null, "ttft_s": 1.9527, "total_s": 5.6699, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 102, "tag": "measured", "at": "2026-12-25T13:15:18.666+00:00"}
+{"n": 101, "sample": {"status": 200, "error": null, "ttft_s": 0.8633, "total_s": 5.6158, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 103, "tag": "measured", "at": "2026-12-25T13:15:24.236+00:00"}
+{"n": 102, "sample": {"status": 200, "error": null, "ttft_s": 1.7855, "total_s": 5.6201, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 104, "tag": "measured", "at": "2026-12-25T13:15:24.287+00:00"}
+{"n": 103, "sample": {"status": 200, "error": null, "ttft_s": 0.8214, "total_s": 5.3896, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}
+{"n": 104, "sample": {"status": 200, "error": null, "ttft_s": 1.6336, "total_s": 5.3941, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "tag": "measured"}}

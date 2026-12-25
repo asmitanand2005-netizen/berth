@@ -19,9 +19,12 @@ The last run had 200 requests planned. It stopped early because it could no long
 
 - **The time was lost inside llama.cpp.** Its own log shows a prompt p95 of 1.20 s, against
   1.03 s at 09:55. The median did not change (0.92 s). It was the same process on the same CPU.
-- **Not my new code, as far as four short runs can show.** Old and new benchmark code,
-  alternating, both with the new router: p95 1.82, 1.80, 1.80 and 1.82 s.
+- **No sign that my new code causes it.** Eight short runs, one thing swapped at a time:
+  p95 was 1.80 to 1.82 s with the old and the new benchmark code, 1.81 and 1.85 s with the old
+  router, 1.80 and 1.81 s with the new one.
   [Data](bench/results/2026-12-25T122848-fallback-diagnosis/README.md)
+- **The p50 says little here.** Requests fall into a fast group (about 0.9 s) and a slow one
+  (about 1.7 s) of similar size, so the median jumps between them.
 - **llama.cpp got less CPU in the failed run:** 1.93 CPUs, against 1.96 at 09:55 and 1.98 to
   1.99 in the short runs.
 - **Not proven:** what took that CPU. Kubernetes, the editor and the monitoring share these

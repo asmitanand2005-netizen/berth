@@ -3,7 +3,8 @@
   cycles: cold -> warm -> cold, many times, with a short cooldown and traffic during
           every switch of backend, then requests that arrive while the pod is draining
   long:   answers that take longer than the demand window plus the cooldown
-  idle:   back to zero at the cooldown in Git, then ten quiet minutes at zero
+  idle:   back to zero at the cooldown in Git, then ten quiet minutes at zero. Waiting for
+          the cooldown is two pieces, so that a longer cooldown fits too
 
 One call runs one piece of at most eight minutes. See bench/pieces.py.
 """
@@ -264,25 +265,48 @@ async def long_streams(attempt: Attempt, cooldown: int, streams: int, tokens: in
     }
 
 
-async def to_zero(attempt: Attempt, cooldown: int) -> dict:
+async def last_request(attempt: Attempt, seconds: float) -> dict:
+    """One request, and then the pod must stay for the first part of the cooldown."""
     async with Traffic(attempt) as traffic:
         last = await traffic.ask(4, "last request")
-        zero = await until(lambda s: s["wanted"] == 0, 440, "scale-down")
-    found = state()
+    ended, stayed = time.time(), True
+    while time.time() < ended + seconds:
+        found = await asyncio.to_thread(state)
+        stayed &= found["wanted"] == 1
+        await asyncio.sleep(2)
     return {
-        "idle_before_zero_s": round(zero - last["ended"], 2),
-        "zero": {"at": time.time(), "uid": found["uid"], "generation": found["generation"]},
+        "last_request_ended": ended,
         "checks": {
             "the_gpu_answered": last["problem"] is None and last["backends"] == [traffic.gpu],
-            "returned_to_zero_after_the_cooldown": zero - last["ended"] >= cooldown,
+            "the_pod_stayed": stayed,
         },
     }
 
 
+async def before_zero(cooldown: int, _: Attempt, done: dict[str, dict]) -> None:
+    await same_cluster(_, done)
+    late = time.time() - done["quiet"]["last_request_ended"] >= cooldown
+    # At zero before the cooldown is a failure for to_zero to report. After it, the moment
+    # was missed between two calls.
+    if late and state()["wanted"] == 0:
+        raise Redo("quiet", "the GPU went to zero while no piece was watching")
+
+
+async def to_zero(done: dict[str, dict], cooldown: int) -> dict:
+    await until(lambda s: s["wanted"] == 0, 440, "scale-down")
+    zero, found = time.time(), state()
+    idle = zero - done["quiet"]["last_request_ended"]
+    return {
+        "idle_before_zero_s": round(idle, 2),
+        "zero": {"at": zero, "uid": found["uid"], "generation": found["generation"]},
+        "checks": {"returned_to_zero_after_the_cooldown": idle >= cooldown},
+    }
+
+
 async def same_cluster(_: Attempt, done: dict[str, dict]) -> None:
-    for name in ("zero-1", "idle"):
+    for name in ("zero-1", "idle", "quiet"):
         if name in done and done[name]["cluster"] != cluster_id():
-            raise Redo(name, "the cluster was restarted since the GPU went to zero")
+            raise Redo(name, "the cluster was restarted since that piece")
 
 
 async def still_zero(done: dict[str, dict], seconds: float, wait: float) -> dict:
@@ -362,8 +386,14 @@ def main() -> None:
         pieces = [Piece("long", go, warm, 200)]
     else:
         config |= {"cooldown_s": in_git, "cooldown": "as in Git"}
+        hold = max(0, in_git - 120)  # leaves two minutes and the window to start the next call
         pieces = [
-            Piece("idle", lambda attempt, _: to_zero(attempt, in_git), warm, in_git + 100),
+            Piece("quiet", lambda attempt, _: last_request(attempt, hold), warm, hold + 20),
+            Piece(
+                "idle",
+                lambda _, done: to_zero(done, in_git),
+                lambda attempt, done: before_zero(in_git, attempt, done),
+            ),
             Piece("zero-1", lambda _, done: still_zero(done, 300, 300), same_cluster),
             Piece("zero-2", lambda _, done: still_zero(done, 600, 420), same_cluster),
         ]

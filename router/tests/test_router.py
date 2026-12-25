@@ -637,6 +637,18 @@ async def test_a_non_streaming_answer_that_freezes_halfway_is_a_503():
         await assert_stalled(s, await s.post())
 
 
+async def test_one_stall_ends_every_waiting_request_at_once():
+    async with stack(gpu_ready=True, gpu_idle_seconds=2.0, gpu_token_seconds=30) as s:
+        s.gpu.accepts.clear()
+        first = asyncio.create_task(s.post())
+        await asyncio.sleep(1.3)
+        second = asyncio.create_task(s.post())  # alone it would wait until 3.3 s
+        assert (await first).status_code == 503
+        started = time.perf_counter()
+        assert (await second).json()["error"]["code"] == "gpu_stalled"
+        assert time.perf_counter() - started < 0.8
+
+
 async def test_a_slow_first_token_is_fine_while_the_gpu_works_for_others():
     async with stack(gpu_ready=True, **FROZEN) as s:
         s.gpu.gate.clear()

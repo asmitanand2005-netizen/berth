@@ -14,6 +14,8 @@ here starts or stops one.
 - **A failed piece is a result.** Do not repeat it for a better number. Fix the cause, push
   the fix, then start again with `ARGS="... --new"`. The failed run stays in Git.
 - **No code changes during a run.** Pieces of different code are refused.
+- **The result must say `real vLLM`** under `backends` in steps 5 to 7. The tests refuse to run
+  against the mock on a machine with a GPU.
 - **Benchmarks run alone.** No second terminal with other work.
 - **Budget:** 8 T4-hours for M5. **Stop at 4 hours** if step 7 has not passed, save
   everything and switch back to CPU.
@@ -32,6 +34,8 @@ cd ~/berth && git switch main && git pull --ff-only && git status --short   # pr
 make test
 make check-cache          # reads 18 GB, checks every checksum
 ```
+
+In every new terminal, first run `set -o pipefail`. Otherwise `| tee` hides a failure.
 
 **Stop** if one of them fails. Now switch the machine to the T4 by hand.
 
@@ -63,11 +67,11 @@ time BERTH_MACHINE=local make studio-up
 This uses the mock GPU, so vLLM cannot disturb step 3.
 **Stop** if it is not healthy after a second try.
 
-## 3. Fallback benchmark (*repeat*, limit 8 minutes a piece, 3 pieces)
+## 3. Fallback benchmark (*repeat*, limit 8 minutes a piece, 4 pieces)
 
 ```sh
 make bench-fallback                                              # 200 requests, 2 pieces
-make bench-fallback ARGS="--prompt-tokens 512 --requests 50"     # 1 piece
+make bench-fallback ARGS="--prompt-tokens 512 --requests 50 --piece 25"     # 2 pieces
 ```
 
 The first one decides. It passes only if p95 is **under 2 s** over all 200 requests.
@@ -103,24 +107,27 @@ Keep the output in `docs/verification/M5-studio-up.txt`.
 
 | Problem | What to do |
 | --- | --- |
-| No allocatable GPU, or `nvidia-smi` fails in the pod | Try once: `K3S_GPU_VARIANT=known-good`, for all three commands. If that fails too, **stop**. |
+| No allocatable GPU, or `nvidia-smi` fails in the pod | Run `K3S_GPU_VARIANT=known-good make studio-up` once, only to learn where the fault is, and save the output. It deploys the mock, not vLLM, so **stop** in any case. If the GPU works there, the fault is in our node image: fix that on CPU. |
 | The import takes over 8 minutes | Let it finish once and write the time down. Every new cluster needs it. |
 | vLLM pod `Pending` | `kubectl describe pod -n berth -l app=vllm`. Not enough CPU: lower its request in Git to what is free. |
 | `OOMKilled` | Check `free -h`. Raise the limit in Git only if the memory exists. |
 | CUDA out of memory | Lower `--gpu-memory-utilization` to 0.80 in Git. |
 | vLLM crashes for another reason | Save `kubectl logs -n berth -l app=vllm --previous`. After **two** different fixes, **stop**. |
 
-## 5. First cold starts, split by phase (*repeat*, limit 8 minutes a piece, 3 pieces)
+## 5. First cold starts, split by phase (*repeat*, limit 8 minutes a call, 6 calls)
 
 ```sh
 make bench-cold ARGS="--count 3"
 ```
 
+Each start needs two calls: the first one waits until everything is quiet and then says so.
+
 | Worst total | What to do |
 | --- | --- |
 | Under 240 s | Go on. |
 | 240 s or more, or "KEDA removed the pod before it was ready" | KEDA drops a pod that is not ready about 360 s after a single request. In `deploy/base/scaledobject.yaml` set `cooldownPeriod` to the worst start plus 120 s, push, `make studio-up`, and repeat this step with `--new`. Say so in PLAN.md: it changes the "5 quiet minutes". |
-| Over 400 s | **Stop.** A piece no longer fits into 8 minutes. Read the phases on CPU first. |
+| `not ready after 410 s` | **Stop.** A start no longer fits into 8 minutes. The piece file has the phases it reached. Read them on CPU first. |
+| Any other error | Save `kubectl logs -n berth -l app=vllm`. After **two** different fixes, **stop**. |
 
 If the pod is removed before you can see how long it needs, hold it for one measurement:
 
@@ -145,7 +152,7 @@ Do not go on until both pass.
 ```sh
 make test-scale ARGS="--count 1"   # 2 pieces: a quick look
 make test-scale-long               # 1 piece: 16 long answers at once
-make test-scale-idle               # 3 pieces: 300 s cooldown, then 10 minutes at zero
+make test-scale-idle               # 4 pieces, one right after the other: 300 s cooldown, then 10 minutes at zero
 make test-scale                    # 11 pieces: 10 cycles and a drain
 ```
 
@@ -201,7 +208,7 @@ cannot destroy one. All of them use `bench/pieces.py`.
 | Test | Pieces | Exists |
 | --- | --- | --- |
 | 20 cold starts | `make bench-cold`: one per piece, 20 pieces | yes |
-| TTFT while cold, 1,000 requests at 1 and at 2 concurrent | `make bench-fallback ARGS="--runs 0.6B:2:1,0.6B:2:2 --requests 1000"`: 100 per piece, 20 pieces | yes |
+| TTFT while cold, 1,000 requests at 1 and at 2 concurrent | `make bench-fallback ARGS="--runs 0.6B:2:1,0.6B:2:2 --requests 1000 --piece 50"`: 40 pieces | yes |
 | Throughput at 1, 4, 8, 16, 32, 64 | One level in blocks of requests, sized in a rehearsal to stay under 6 minutes. Hold the pod at 1 replica: requests sent straight to vLLM are invisible to KEDA | no, M6 |
 | Quality, 200 prompts, 2 backends | 50 prompts per piece and backend, 8 pieces | no, M6 |
 

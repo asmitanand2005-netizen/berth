@@ -186,3 +186,70 @@ def test_a_lost_answer_is_never_clean():
         assert not scale.clean(scale.summarise([ok, bad], "c", "g"))
     refused = ok | {"status": 503, "code": "overloaded"}
     assert scale.clean(scale.summarise([refused], "c", "g"))
+
+
+def test_a_failed_cold_start_keeps_the_phases_it_reached(tmp_path, monkeypatch):
+    class Quiet:
+        cpu, gpu = "c", "g"
+
+        def __init__(self, _):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_):
+            pass
+
+        async def ask(self, *_):
+            return {"problem": None, "backends": ["c"]}
+
+    states = [{"wanted": 1, "ready": 0}] * 3 + [{"wanted": 0, "ready": 0}]
+    monkeypatch.setattr(cold, "Traffic", Quiet)
+    monkeypatch.setattr(cold, "gpu_state", lambda: states.pop(0))
+
+    def look(at):
+        at["container_started"] = at["scaled"] + 2
+        return {}, {}
+
+    monkeypatch.setattr(cold, "look_at_pod", look)
+    result = asyncio.run(cold.cold_start(None, {}))
+    assert "KEDA removed" in result["error"] and not all(result["checks"].values())
+    assert result["phases_s"]["scheduling_and_image"] == 2
+    assert result["phases_s"]["engine_start"] is None
+    done = {"start-1": result | {"passed": False}}
+    assert cold.combine(tmp_path, done, {})["successful"] == 0
+
+
+@pytest.mark.parametrize("cooldown", [300, 420, 500])
+def test_the_idle_test_fits_any_cooldown_the_runbook_allows(cooldown, run, monkeypatch):
+    seen = {}
+
+    def stop(test, config, plan, combine, **_):
+        seen.update({p.name: p for p in plan})
+
+    monkeypatch.setattr(scale, "run_pieces", stop)
+    monkeypatch.setattr(scale, "backends", lambda: {"gpu_model": "g", "cpu_model": "c"})
+    in_git = json.dumps({"spec": {"cooldownPeriod": cooldown}})
+    monkeypatch.setattr(scale, "kubectl", lambda *_: in_git)
+    monkeypatch.setattr(sys, "argv", ["scale", "idle"])
+    scale.main()
+    assert list(seen) == ["quiet", "idle", "zero-1", "zero-2"]
+    # The preparation is instant on a warm GPU, and to_zero sees the rest of the cooldown.
+    assert seen["quiet"].seconds + 30 < pieces.LIMIT_SECONDS
+    assert cooldown + 60 - (seen["quiet"].seconds - 20) < pieces.LIMIT_SECONDS
+
+
+def test_a_scale_down_before_the_cooldown_fails_and_a_missed_one_is_repeated(monkeypatch):
+    monkeypatch.setattr(scale, "cluster_id", lambda: "c1")
+    zero = {"wanted": 0, "uid": "u", "generation": 2}
+    monkeypatch.setattr(scale, "state", lambda: zero)
+
+    def quiet(ago):
+        return {"quiet": {"cluster": "c1", "last_request_ended": scale.time.time() - ago}}
+
+    asyncio.run(scale.before_zero(300, None, quiet(100)))
+    result = asyncio.run(scale.to_zero(quiet(100), 300))
+    assert not result["checks"]["returned_to_zero_after_the_cooldown"]
+    with pytest.raises(pieces.Redo):
+        asyncio.run(scale.before_zero(300, None, quiet(400)))

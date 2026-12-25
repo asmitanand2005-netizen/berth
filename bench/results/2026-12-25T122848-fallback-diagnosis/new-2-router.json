@@ -1,0 +1,35 @@
+{
+ "model": "Qwen3-0.6B-Q4_K_M",
+ "cpu_limit": 2,
+ "llama_threads": 2,
+ "llama_cpu_library": "libggml-cpu-sapphirerapids.so",
+ "concurrency": 2,
+ "prompt_tokens": 256,
+ "summary": {
+  "requests": 100,
+  "ok": 100,
+  "refused": 0,
+  "failed": 0,
+  "ttft_p50_s": 1.6336,
+  "ttft_p95_s": 1.8131,
+  "ttft_max_s": 2.3822,
+  "total_p95_s": 5.9631,
+  "planned_requests": 100,
+  "stopped_early": false,
+  "duration_s": 279.87,
+  "output_tokens_per_s": 22.87,
+  "cpus_used": 1.97,
+  "throttled_share_of_periods": 0.1925
+ },
+ "cpu_stat": {
+  "usage_usec": 550505747,
+  "nr_periods": 2800,
+  "nr_throttled": 539,
+  "throttled_usec": 258699
+ },
+ "warmup_requests": 4,
+ "checks": {
+  "every_answer_had_the_planned_size": true
+ },
+ "router_image": "berth-router:708d4aca5ccc"
+}
