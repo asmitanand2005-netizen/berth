@@ -1,0 +1,50 @@
+{"n": 1, "tag": "wake", "at": "2026-12-25T11:29:04.400+00:00"}
+{"n": 1, "sample": {"tag": "wake", "sent": 27.48, "status": 200, "problem": null, "tokens": 4, "chunks": 4, "first_token": 27.54, "ended": 27.63, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 2, "tag": "during wake 0", "at": "2026-12-25T11:30:29.640+00:00"}
+{"n": 3, "tag": "during wake 1", "at": "2026-12-25T11:30:29.641+00:00"}
+{"n": 2, "sample": {"tag": "during wake 0", "sent": 112.72, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 112.78, "ended": 115.28, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 4, "tag": "during wake 0", "at": "2026-12-25T11:30:32.204+00:00"}
+{"n": 3, "sample": {"tag": "during wake 1", "sent": 112.72, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 112.86, "ended": 115.32, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 5, "tag": "during wake 1", "at": "2026-12-25T11:30:32.245+00:00"}
+{"n": 4, "sample": {"tag": "during wake 0", "sent": 115.28, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 115.36, "ended": 118.41, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 6, "tag": "during wake 0", "at": "2026-12-25T11:30:35.335+00:00"}
+{"n": 5, "sample": {"tag": "during wake 1", "sent": 115.32, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 115.41, "ended": 118.44, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 7, "tag": "during wake 1", "at": "2026-12-25T11:30:35.368+00:00"}
+{"n": 6, "sample": {"tag": "during wake 0", "sent": 118.41, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 118.48, "ended": 120.84, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 8, "tag": "during wake 0", "at": "2026-12-25T11:30:37.759+00:00"}
+{"n": 7, "sample": {"tag": "during wake 1", "sent": 118.45, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 118.52, "ended": 120.87, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 9, "tag": "during wake 1", "at": "2026-12-25T11:30:37.793+00:00"}
+{"n": 8, "sample": {"tag": "during wake 0", "sent": 120.84, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 120.91, "ended": 123.62, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 10, "tag": "during wake 0", "at": "2026-12-25T11:30:40.547+00:00"}
+{"n": 9, "sample": {"tag": "during wake 1", "sent": 120.87, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 120.97, "ended": 123.66, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 11, "tag": "during wake 1", "at": "2026-12-25T11:30:40.585+00:00"}
+{"n": 10, "sample": {"tag": "during wake 0", "sent": 123.62, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 123.7, "ended": 126.11, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 12, "tag": "during wake 0", "at": "2026-12-25T11:30:43.034+00:00"}
+{"n": 11, "sample": {"tag": "during wake 1", "sent": 123.66, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 123.75, "ended": 126.14, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 13, "tag": "during wake 1", "at": "2026-12-25T11:30:43.064+00:00"}
+{"n": 12, "sample": {"tag": "during wake 0", "sent": 126.11, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 126.2, "ended": 128.82, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 14, "tag": "during wake 0", "at": "2026-12-25T11:30:45.745+00:00"}
+{"n": 13, "sample": {"tag": "during wake 1", "sent": 126.14, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 126.27, "ended": 128.86, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 15, "tag": "during wake 1", "at": "2026-12-25T11:30:45.779+00:00"}
+{"n": 14, "sample": {"tag": "during wake 0", "sent": 128.82, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 128.89, "ended": 131.39, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 16, "tag": "during wake 0", "at": "2026-12-25T11:30:48.318+00:00"}
+{"n": 15, "sample": {"tag": "during wake 1", "sent": 128.86, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 128.93, "ended": 131.45, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 17, "tag": "during wake 1", "at": "2026-12-25T11:30:48.370+00:00"}
+{"n": 16, "sample": {"tag": "during wake 0", "sent": 131.4, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 131.48, "ended": 134.04, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 18, "tag": "during wake 0", "at": "2026-12-25T11:30:50.960+00:00"}
+{"n": 17, "sample": {"tag": "during wake 1", "sent": 131.45, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 131.53, "ended": 134.11, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 19, "tag": "during wake 1", "at": "2026-12-25T11:30:51.035+00:00"}
+{"n": 18, "sample": {"tag": "during wake 0", "sent": 134.04, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 134.2, "ended": 136.94, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 20, "tag": "during wake 0", "at": "2026-12-25T11:30:53.867+00:00"}
+{"n": 19, "sample": {"tag": "during wake 1", "sent": 134.11, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 134.29, "ended": 136.98, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 21, "tag": "during wake 1", "at": "2026-12-25T11:30:53.903+00:00"}
+{"n": 20, "sample": {"tag": "during wake 0", "sent": 136.94, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 137.08, "ended": 141.82, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-jxq4r"]}}
+{"n": 21, "sample": {"tag": "during wake 1", "sent": 136.98, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 137.09, "ended": 141.83, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-jxq4r"]}}
+{"n": 22, "tag": "warm", "at": "2026-12-25T11:30:58.750+00:00"}
+{"n": 23, "tag": "warm", "at": "2026-12-25T11:30:58.751+00:00"}
+{"n": 24, "tag": "warm", "at": "2026-12-25T11:30:58.751+00:00"}
+{"n": 25, "tag": "warm", "at": "2026-12-25T11:30:58.752+00:00"}
+{"n": 22, "sample": {"tag": "warm", "sent": 141.83, "status": 200, "problem": null, "tokens": 30, "chunks": 30, "first_token": 141.94, "ended": 144.87, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-jxq4r"]}}
+{"n": 24, "sample": {"tag": "warm", "sent": 141.83, "status": 200, "problem": null, "tokens": 30, "chunks": 30, "first_token": 141.94, "ended": 144.87, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-jxq4r"]}}
+{"n": 23, "sample": {"tag": "warm", "sent": 141.83, "status": 200, "problem": null, "tokens": 30, "chunks": 30, "first_token": 141.94, "ended": 144.87, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-jxq4r"]}}
+{"n": 25, "sample": {"tag": "warm", "sent": 141.83, "status": 200, "problem": null, "tokens": 30, "chunks": 30, "first_token": 141.94, "ended": 144.87, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-jxq4r"]}}
