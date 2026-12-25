@@ -1,0 +1,56 @@
+{
+ "backends": {
+  "cpu_model": "Qwen3-0.6B-Q4_K_M",
+  "gpu_model": "mock-gpu",
+  "gpu_image": "mock-gpu:9802bd195e95",
+  "gpu": "mock GPU, not a real one"
+ },
+ "summary": {
+  "requests": 837,
+  "admitted": 837,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 28,
+  "no_answer": 0,
+  "on_cpu": 775,
+  "on_gpu": 62
+ },
+ "set_up_requests": {
+  "requests": 3,
+  "admitted": 3,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 0,
+  "on_gpu": 3
+ },
+ "pieces": {
+  "crash": {},
+  "delete": {},
+  "freeze": {},
+  "start-up": {},
+  "keda": {}
+ },
+ "checks": {
+  "crash: streams_were_running_on_the_gpu": true,
+  "crash: new_requests_were_answered_from_cpu": true,
+  "crash: no_new_request_failed_after_that": true,
+  "delete: streams_were_running_on_the_gpu": true,
+  "delete: new_requests_were_answered_from_cpu": true,
+  "delete: no_new_request_failed_after_that": true,
+  "freeze: streams_were_running_on_the_gpu": true,
+  "freeze: new_requests_were_answered_from_cpu": true,
+  "freeze: no_new_request_failed_after_that": true,
+  "freeze: nobody_waited_longer_than_the_idle_limit": true,
+  "freeze: the_server_was_restarted": true,
+  "start-up: the_server_kept_crashing": true,
+  "start-up: new_requests_were_answered_from_cpu": true,
+  "keda: demand_did_not_start_the_gpu": true,
+  "keda: new_requests_were_answered_from_cpu": true
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": true
+}
