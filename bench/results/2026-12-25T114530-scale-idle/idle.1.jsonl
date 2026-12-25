@@ -1,0 +1,2 @@
+{"n": 1, "tag": "last request", "at": "2026-12-25T11:45:31.588+00:00"}
+{"n": 1, "sample": {"tag": "last request", "sent": 0.89, "status": 200, "problem": null, "tokens": 4, "chunks": 4, "first_token": 1.0, "ended": 1.31, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-f2tvs"]}}

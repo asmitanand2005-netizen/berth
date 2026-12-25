@@ -1,0 +1,19 @@
+{
+ "piece": "idle",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-25T11:45:31.467+00:00",
+ "cluster": "0d847b67532c",
+ "idle_before_zero_s": 354.97,
+ "zero": {
+  "at": 1798199487.1306899,
+  "uid": "7dd250b0-2985-4735-81c4-0e6d8c709f07",
+  "generation": 57
+ },
+ "checks": {
+  "the_gpu_answered": true,
+  "returned_to_zero_after_the_cooldown": true
+ },
+ "passed": true,
+ "ended": "2026-12-25T11:51:27.130+00:00"
+}
