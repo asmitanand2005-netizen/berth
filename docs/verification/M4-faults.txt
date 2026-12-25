@@ -1,0 +1,23 @@
+# Fault tests, 2026-12-25
+
+## Passing run
+"70c2e86"
+["crash",{"killed_at":10.52,"gpu_back_after_s":94.5,"streams_started":8,"streams_lost":8,"streams_completed":0,"all_requests_lost":10,"tokens_before_loss":[101,101,101,101,101,101,101,101],"new_requests_running_at_the_kill":{"requests":2,"admitted":2,"refused_503":0,"failed_with_error":0,"admitted_with_problem":2,"no_answer":0,"on_cpu":0,"on_gpu":2},"new_requests_first_5_s":{"requests":6,"admitted":6,"refused_503":0,"failed_with_error":0,"admitted_with_problem":0,"no_answer":0,"on_cpu":6,"on_gpu":0},"new_requests_after_that":{"requests":127,"admitted":127,"refused_503":0,"failed_with_error":0,"admitted_with_problem":0,"no_answer":0,"on_cpu":124,"on_gpu":3},"new_requests_while_down":{"requests":124,"admitted":124,"refused_503":0,"failed_with_error":0,"admitted_with_problem":0,"no_answer":0,"on_cpu":124,"on_gpu":0},"checks":{"streams_were_running_on_the_gpu":true,"new_requests_were_answered_from_cpu":true,"no_new_request_failed_after_that":true}}]
+["delete",{"killed_at":120.8,"gpu_back_after_s":92.58,"streams_started":8,"streams_lost":8,"streams_completed":0,"all_requests_lost":8,"tokens_before_loss":[129,129,129,129,129,129,129,129],"new_requests_running_at_the_kill":{"requests":2,"admitted":2,"refused_503":0,"failed_with_error":0,"admitted_with_problem":0,"no_answer":0,"on_cpu":0,"on_gpu":2},"new_requests_first_5_s":{"requests":4,"admitted":4,"refused_503":0,"failed_with_error":0,"admitted_with_problem":0,"no_answer":0,"on_cpu":2,"on_gpu":2},"new_requests_after_that":{"requests":124,"admitted":124,"refused_503":0,"failed_with_error":0,"admitted_with_problem":0,"no_answer":0,"on_cpu":121,"on_gpu":3},"new_requests_while_down":{"requests":121,"admitted":121,"refused_503":0,"failed_with_error":0,"admitted_with_problem":0,"no_answer":0,"on_cpu":121,"on_gpu":0},"checks":{"streams_were_running_on_the_gpu":true,"new_requests_were_answered_from_cpu":true,"no_new_request_failed_after_that":true}}]
+["start-up",{"restarts":[3],"last_exit_codes":[1],"gpu_back_after_repair_s":94.51,"new_requests":{"requests":105,"admitted":105,"refused_503":0,"failed_with_error":0,"admitted_with_problem":0,"no_answer":0,"on_cpu":105,"on_gpu":0},"checks":{"the_server_kept_crashing":true,"new_requests_were_answered_from_cpu":true}}]
+["keda",{"gpu_back_after_repair_s":110.99,"gpu_during_the_fault":{"wanted":0,"ready":0,"pods":0,"restarts":0},"new_requests":{"requests":88,"admitted":88,"refused_503":0,"failed_with_error":0,"admitted_with_problem":0,"no_answer":0,"on_cpu":88,"on_gpu":0},"checks":{"demand_did_not_start_the_gpu":true,"new_requests_were_answered_from_cpu":true}}]
+
+## First run, failed: a third test client overloaded the two CPU slots
+"4403f11"
+["crash",{"streams_were_running_on_the_gpu":true,"new_requests_were_answered_from_cpu":false,"no_new_request_failed_after_that":false}]
+["delete",{"streams_were_running_on_the_gpu":true,"new_requests_were_answered_from_cpu":false,"no_new_request_failed_after_that":false}]
+["start-up",{"the_server_kept_crashing":true,"new_requests_were_answered_from_cpu":true}]
+["keda",{"demand_did_not_start_the_gpu":true,"new_requests_were_answered_from_cpu":true}]
+
+## Dashboard
+GPU replicas / wanted: {'-': '1'}
+GPU replicas / ready: {'-': '0'}
+Requests per second by backend / {{backend}}: {'cpu': '1.0470588235294116', 'gpu': '0.05210084033613445'}
+Time to first token / {{backend}} p50: {'gpu': '0.15166666666666667', 'cpu': '0.07022388059701493'}
+Time to first token / {{backend}} p95: {'cpu': '0.17283783783783782', 'gpu': '0.19816666666666669'}
+DASHBOARD CHECKS PASSED
