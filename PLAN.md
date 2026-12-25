@@ -102,6 +102,9 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 - **A slow cold start can defeat itself (M5).** After a single request, KEDA removes the
   pod again after about 360 s (the demand window plus the cooldown). If vLLM needs
   longer than that to become ready, the pod dies before it serves anything.
+- **A Prometheus outage can remove a busy pod.** If it lasts longer than the cooldown,
+  KEDA may scale down in the middle of a stream. Draining lets the stream finish, so the
+  grace period matters as much as the in-flight trigger.
 - **Draining delays the next wake (M5).** The T4 fits one pod, so a new one stays
   Pending until the old one has finished its last answer.
 - **The T4 machine's CPU may be slower.** The CPU here has AMX, which speeds up
@@ -178,11 +181,17 @@ Done when:
 
 Done when:
 
-- [ ] A single request that finishes on CPU in under a second still wakes the GPU pod
-- [ ] 10 cold-warm-cold cycles run and every admitted request finishes on the
+- [x] A single request that finishes on CPU in under a second still wakes the GPU pod
+- [x] 10 cold-warm-cold cycles run and every admitted request finishes on the
       backend it started on
-- [ ] A stream longer than the cooldown is not cut
-- [ ] With no traffic the pod returns to zero and stays there
+- [x] A stream longer than the cooldown is not cut
+- [x] With no traffic the pod returns to zero and stays there
+
+Results: `bench/results/2026-12-25T0648-af3e019-scale-cycles.json` (60 s cooldown) and
+`bench/results/2026-12-25T0751-82f16c4-scale-full.json` (300 s, as shipped). All 10 cycles
+started a new pod. Five began with no pod at all; in the other five the first request came
+while the old pod was still draining, to test that too. These numbers describe KEDA and the
+router. The mock's start-up time is made up.
 
 ### M4: GitOps and faults (8 h, CPU)
 

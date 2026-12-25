@@ -1,0 +1,6443 @@
+{
+ "test": "scale-cycles",
+ "backend": "mock GPU, not a real one",
+ "started": "2026-12-25T06:48:58+00:00",
+ "git_sha": "af3e019",
+ "git_dirty": false,
+ "cooldown_s": 60,
+ "cooldown_in_git_s": 300,
+ "scaledobject": {
+  "cooldownPeriod": 300,
+  "maxReplicaCount": 1,
+  "minReplicaCount": 0,
+  "pollingInterval": 5,
+  "scaleTargetRef": {
+   "name": "vllm"
+  },
+  "triggers": [
+   {
+    "metadata": {
+     "activationThreshold": "0",
+     "ignoreNullValues": "false",
+     "query": "sum(increase(berth_demand_requests_total[1m]))",
+     "serverAddress": "http://prometheus-server.monitoring.svc",
+     "threshold": "1"
+    },
+    "name": "demand",
+    "type": "prometheus"
+   },
+   {
+    "metadata": {
+     "activationThreshold": "0",
+     "ignoreNullValues": "false",
+     "query": "sum(berth_inflight_requests{backend=\"gpu\"})",
+     "serverAddress": "http://prometheus-server.monitoring.svc",
+     "threshold": "1"
+    },
+    "name": "inflight",
+    "type": "prometheus"
+   }
+  ]
+ },
+ "cycles": [
+  {
+   "cycle": 0,
+   "lone_wake": true,
+   "samples": [
+    {
+     "tag": "wake",
+     "sent": 191.44,
+     "status": 200,
+     "problem": null,
+     "tokens": 4,
+     "ended": 191.65,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 270.58,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 273.23,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 270.58,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 273.26,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 273.23,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 275.88,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 273.26,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 275.93,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 275.88,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 278.51,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 275.93,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 278.55,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 278.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 281.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 278.55,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 281.28,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 281.22,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 284.08,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 281.28,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 284.11,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 284.08,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 286.96,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 284.11,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 287.02,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 286.96,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 289.61,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 287.02,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 289.65,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 289.61,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 294.51,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-m2jx5"
+     ]
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 289.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 294.52,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-m2jx5"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 294.52,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 297.56,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-m2jx5"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 294.52,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 297.56,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-m2jx5"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 294.52,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 297.56,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-m2jx5"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 294.52,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 297.56,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-m2jx5"
+     ]
+    }
+   ],
+   "wake_request_s": 0.21,
+   "reaction_s": 4.07,
+   "first_gpu_answer_s": 98.17,
+   "idle_before_zero_s": 113.33,
+   "summary": {
+    "requests": 21,
+    "admitted": 21,
+    "refused_503": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 15,
+    "on_gpu": 6
+   }
+  },
+  {
+   "cycle": 1,
+   "lone_wake": false,
+   "samples": [
+    {
+     "tag": "wake",
+     "sent": 410.89,
+     "status": 200,
+     "problem": null,
+     "tokens": 4,
+     "ended": 411.3,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-m2jx5"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 411.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 412.11,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-m2jx5"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 412.11,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 412.93,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-m2jx5"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 412.93,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 413.74,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-m2jx5"
+     ]
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 415.79,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 419.04,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 415.79,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 419.07,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 419.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 422.33,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 419.07,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 422.36,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 422.33,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 425.09,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 422.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 425.12,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 425.09,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 427.55,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 425.12,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 427.59,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 427.55,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 430.43,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 427.59,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 430.46,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 430.43,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 433.11,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 430.46,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 433.14,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 433.11,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 435.61,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 433.14,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 435.67,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 435.61,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 438.13,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 435.67,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 438.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 438.13,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 440.86,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 438.22,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 440.99,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 440.86,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 443.47,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 440.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 443.56,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 443.47,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 446.04,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 443.56,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 446.13,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 446.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 448.52,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 446.13,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 448.62,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 448.52,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 451.24,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 448.62,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 451.38,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 451.24,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 454.04,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 451.38,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 454.13,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 454.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 456.58,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 454.13,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 456.7,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 456.58,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 459.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 456.7,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 459.31,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 459.22,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 461.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 459.31,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 462.06,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 461.97,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 464.43,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 462.06,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 464.52,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 464.43,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 467.16,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 464.52,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 467.25,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 467.16,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 469.79,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 467.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 469.91,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 469.79,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 472.47,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 469.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 472.57,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 472.47,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 475.14,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 472.57,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 475.24,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 475.14,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 477.77,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 475.24,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 477.89,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 477.77,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 480.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 477.89,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 480.47,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 480.37,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 483.13,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 480.47,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 483.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 483.13,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 485.9,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 483.22,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 486.0,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 485.9,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 488.48,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 486.0,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 488.59,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 488.48,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 491.21,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 488.59,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 491.34,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 491.21,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 493.82,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 491.34,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 493.93,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 493.82,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 496.3,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 493.93,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 496.39,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 496.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 499.03,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 496.39,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 499.13,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 499.03,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 501.65,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 499.13,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 501.75,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 501.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 504.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 501.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 504.32,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 504.22,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 506.91,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 504.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 506.99,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 506.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 509.42,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 506.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 509.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 509.42,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 514.31,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2ddwx"
+     ]
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 509.5,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 514.35,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2ddwx"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 514.35,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 517.39,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2ddwx"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 514.35,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 517.39,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2ddwx"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 514.35,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 517.39,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2ddwx"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 514.35,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 517.39,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2ddwx"
+     ]
+    }
+   ],
+   "wake_request_s": 0.41,
+   "reaction_s": 4.9,
+   "first_gpu_answer_s": 98.53,
+   "idle_before_zero_s": 113.46,
+   "summary": {
+    "requests": 80,
+    "admitted": 80,
+    "refused_503": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 70,
+    "on_gpu": 10
+   }
+  },
+  {
+   "cycle": 2,
+   "lone_wake": true,
+   "samples": [
+    {
+     "tag": "wake",
+     "sent": 716.84,
+     "status": 200,
+     "problem": null,
+     "tokens": 4,
+     "ended": 716.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 795.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 798.54,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 795.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 798.58,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 798.54,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 801.3,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 798.58,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 801.34,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 801.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 803.96,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 801.34,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 803.99,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 803.96,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 806.51,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 803.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 806.55,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 806.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 809.15,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 806.55,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 809.18,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 809.15,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 811.87,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 809.18,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 811.91,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 811.87,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 814.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 811.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 814.41,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 814.37,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 819.25,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-qb54j"
+     ]
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 814.41,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 819.27,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-qb54j"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 819.27,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 822.31,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-qb54j"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 819.27,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 822.31,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-qb54j"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 819.27,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 822.31,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-qb54j"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 819.27,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 822.31,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-qb54j"
+     ]
+    }
+   ],
+   "wake_request_s": 0.13,
+   "reaction_s": 4.08,
+   "first_gpu_answer_s": 97.53,
+   "idle_before_zero_s": 113.17,
+   "summary": {
+    "requests": 21,
+    "admitted": 21,
+    "refused_503": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 15,
+    "on_gpu": 6
+   }
+  },
+  {
+   "cycle": 3,
+   "lone_wake": false,
+   "samples": [
+    {
+     "tag": "wake",
+     "sent": 935.48,
+     "status": 200,
+     "problem": null,
+     "tokens": 4,
+     "ended": 935.89,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-qb54j"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 935.89,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 936.71,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-qb54j"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 936.71,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 937.52,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-qb54j"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 937.52,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 938.34,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-qb54j"
+     ]
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 941.09,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 944.29,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 941.1,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 944.33,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 944.29,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 947.52,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 944.33,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 947.55,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 947.52,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 950.32,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 947.55,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 950.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 950.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 952.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 950.37,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 953.01,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 952.97,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 955.58,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 953.01,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 955.62,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 955.58,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 958.11,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 955.62,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 958.14,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 958.11,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 961.26,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 958.14,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 961.31,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 961.26,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 963.94,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 961.31,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 963.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 963.94,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 966.95,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 963.97,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 966.98,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 966.95,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 969.48,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 966.98,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 969.51,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 969.48,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 972.31,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 969.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 972.34,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 972.31,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 975.01,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 972.34,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 975.04,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 975.01,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 977.56,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 975.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 977.6,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 977.56,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 980.23,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 977.6,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 980.26,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 980.23,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 982.87,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 980.26,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 982.91,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 982.87,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 985.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 982.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 985.49,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 985.45,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 987.96,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 985.49,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 988.0,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 987.96,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 990.63,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 988.0,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 990.67,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 990.63,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 993.38,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 990.67,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 993.43,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 993.38,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 996.32,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 993.43,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 996.36,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 996.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 998.9,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 996.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 998.93,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 998.9,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1001.88,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 998.93,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1001.91,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1001.88,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1004.38,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1001.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1004.41,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1004.38,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1007.0,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1004.41,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1007.03,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1007.0,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1009.57,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1007.03,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1009.61,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1009.57,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1012.73,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1009.61,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1012.79,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1012.73,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1015.25,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1012.79,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1015.28,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1015.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1018.2,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1015.28,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1018.26,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1018.2,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1020.91,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1018.26,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1020.96,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1020.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1023.81,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1020.96,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1023.87,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1023.81,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1026.71,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1023.88,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1026.77,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1026.71,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1029.41,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1026.77,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1029.44,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1029.41,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1032.24,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1029.44,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1032.28,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1032.24,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1034.84,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1032.28,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1034.89,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1034.84,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1039.72,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-xp4m7"
+     ]
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1034.89,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1039.75,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-xp4m7"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1039.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1042.79,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-xp4m7"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1039.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1042.79,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-xp4m7"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1039.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1042.79,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-xp4m7"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1039.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1042.79,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-xp4m7"
+     ]
+    }
+   ],
+   "wake_request_s": 0.41,
+   "reaction_s": 5.61,
+   "first_gpu_answer_s": 99.36,
+   "idle_before_zero_s": 113.29,
+   "summary": {
+    "requests": 78,
+    "admitted": 78,
+    "refused_503": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 68,
+    "on_gpu": 10
+   }
+  },
+  {
+   "cycle": 4,
+   "lone_wake": true,
+   "samples": [
+    {
+     "tag": "wake",
+     "sent": 1241.38,
+     "status": 200,
+     "problem": null,
+     "tokens": 4,
+     "ended": 1241.52,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1321.19,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1323.76,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1321.19,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1323.83,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1323.76,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1326.32,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1323.83,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1326.36,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1326.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1329.05,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1326.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1329.11,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1329.05,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1332.35,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1329.11,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1332.38,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1332.35,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1334.93,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1332.38,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1334.96,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1334.93,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1337.4,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1334.96,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1337.43,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1337.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1340.4,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1337.43,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1340.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1340.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1345.31,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-4bpdl"
+     ]
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1340.45,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1345.31,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-4bpdl"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1345.31,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1348.36,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-4bpdl"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1345.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1348.36,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-4bpdl"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1345.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1348.36,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-4bpdl"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1345.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1348.37,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-4bpdl"
+     ]
+    }
+   ],
+   "wake_request_s": 0.14,
+   "reaction_s": 4.74,
+   "first_gpu_answer_s": 99.02,
+   "idle_before_zero_s": 112.19,
+   "summary": {
+    "requests": 21,
+    "admitted": 21,
+    "refused_503": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 15,
+    "on_gpu": 6
+   }
+  },
+  {
+   "cycle": 5,
+   "lone_wake": false,
+   "samples": [
+    {
+     "tag": "wake",
+     "sent": 1460.56,
+     "status": 200,
+     "problem": null,
+     "tokens": 4,
+     "ended": 1460.97,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-4bpdl"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 1460.97,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 1461.78,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-4bpdl"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 1461.79,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 1462.6,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-4bpdl"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 1462.6,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 1463.41,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-4bpdl"
+     ]
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1466.08,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1469.18,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1466.08,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1469.18,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1469.18,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1472.43,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1469.18,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1472.43,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1472.43,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1475.24,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1472.43,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1475.27,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1475.24,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1477.73,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1475.27,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1477.77,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1477.73,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1480.25,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1477.77,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1480.28,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1480.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1483.0,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1480.28,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1483.04,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1483.0,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1485.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1483.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1485.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1485.5,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1488.14,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1485.53,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1488.17,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1488.14,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1490.78,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1488.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1490.84,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1490.78,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1493.41,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1490.84,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1493.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1493.41,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1496.03,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1493.45,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1496.06,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1496.03,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1498.43,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1496.06,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1498.46,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1498.43,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1501.07,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1498.46,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1501.11,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1501.07,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1503.64,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1501.11,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1503.78,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1503.64,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1506.28,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1503.78,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1506.31,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1506.28,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1508.79,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1506.31,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1508.85,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1508.79,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1511.81,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1508.85,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1511.87,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1511.81,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1514.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1511.87,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1514.4,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1514.37,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1516.95,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1514.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1516.99,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1516.95,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1519.47,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1516.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1519.51,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1519.47,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1522.17,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1519.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1522.21,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1522.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1524.68,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1522.21,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1524.74,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1524.68,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1527.29,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1524.74,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1527.32,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1527.29,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1529.83,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1527.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1529.86,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1529.83,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1532.46,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1529.86,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1532.49,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1532.46,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1535.12,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1532.49,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1535.17,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1535.12,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1537.64,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1535.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1537.67,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1537.64,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1540.24,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1537.67,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1540.28,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1540.24,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1543.05,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1540.28,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1543.08,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1543.05,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1545.65,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1543.08,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1545.7,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1545.65,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1548.18,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1545.7,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1548.21,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1548.18,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1550.96,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1548.21,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1551.0,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1550.96,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1553.51,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1551.0,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1553.55,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1553.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1556.1,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1553.55,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1556.15,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1556.1,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1559.41,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1556.15,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1559.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1559.41,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1564.3,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-fpsp5"
+     ]
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1559.45,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1564.3,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-fpsp5"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1564.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1567.34,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-fpsp5"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1564.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1567.34,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-fpsp5"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1564.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1567.34,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-fpsp5"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1564.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1567.34,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-fpsp5"
+     ]
+    }
+   ],
+   "wake_request_s": 0.41,
+   "reaction_s": 5.52,
+   "first_gpu_answer_s": 98.85,
+   "idle_before_zero_s": 113.24,
+   "summary": {
+    "requests": 80,
+    "admitted": 80,
+    "refused_503": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 70,
+    "on_gpu": 10
+   }
+  },
+  {
+   "cycle": 6,
+   "lone_wake": true,
+   "samples": [
+    {
+     "tag": "wake",
+     "sent": 1766.76,
+     "status": 200,
+     "problem": null,
+     "tokens": 4,
+     "ended": 1766.92,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1845.94,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1848.41,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1845.94,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1848.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1848.41,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1851.23,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1848.45,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1851.27,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1851.23,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1853.94,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1851.27,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1853.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1853.94,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1856.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1853.97,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1856.57,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1856.53,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1859.29,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1856.57,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1859.32,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1859.29,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1862.01,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1859.32,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1862.05,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1862.01,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1864.52,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1862.05,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1864.56,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1864.52,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1867.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1864.56,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1867.26,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1867.22,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1872.1,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2zch4"
+     ]
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1867.26,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1872.12,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2zch4"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1872.12,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1875.16,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2zch4"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1872.12,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1875.16,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2zch4"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1872.12,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1875.16,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2zch4"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 1872.12,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 1875.16,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2zch4"
+     ]
+    }
+   ],
+   "wake_request_s": 0.16,
+   "reaction_s": 4.11,
+   "first_gpu_answer_s": 100.46,
+   "idle_before_zero_s": 110.92,
+   "summary": {
+    "requests": 23,
+    "admitted": 23,
+    "refused_503": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 17,
+    "on_gpu": 6
+   }
+  },
+  {
+   "cycle": 7,
+   "lone_wake": false,
+   "samples": [
+    {
+     "tag": "wake",
+     "sent": 1986.08,
+     "status": 200,
+     "problem": null,
+     "tokens": 4,
+     "ended": 1986.49,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2zch4"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 1986.49,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 1987.3,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2zch4"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 1987.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 1988.12,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2zch4"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 1988.12,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 1988.93,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-2zch4"
+     ]
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1990.97,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1994.18,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1990.97,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1994.21,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1994.18,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1997.07,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1994.21,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1997.12,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1997.07,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1999.88,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1997.12,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 1999.95,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 1999.88,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2002.61,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 1999.95,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2002.67,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2002.61,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2005.87,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2002.67,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2005.91,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2005.87,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2009.4,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2005.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2009.44,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2009.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2012.4,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2009.44,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2012.44,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2012.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2014.99,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2012.44,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2015.04,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2014.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2017.79,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2015.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2017.85,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2017.79,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2020.39,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2017.85,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2020.42,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2020.39,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2023.01,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2020.42,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2023.04,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2023.01,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2025.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2023.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2025.58,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2025.53,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2028.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2025.58,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2028.25,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2028.22,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2031.0,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2028.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2031.04,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2031.0,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2033.74,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2031.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2033.81,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2033.74,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2036.39,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2033.81,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2036.42,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2036.39,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2039.15,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2036.42,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2039.19,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2039.15,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2041.74,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2039.19,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2041.78,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2041.74,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2044.34,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2041.78,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2044.38,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2044.34,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2046.98,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2044.38,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2047.02,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2046.98,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2049.77,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2047.02,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2049.83,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2049.77,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2052.49,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2049.83,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2052.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2052.49,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2055.15,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2052.53,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2055.19,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2055.15,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2057.67,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2055.19,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2057.73,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2057.67,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2060.42,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2057.73,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2060.46,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2060.42,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2063.16,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2060.46,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2063.19,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2063.16,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2065.87,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2063.19,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2065.91,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2065.87,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2068.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2065.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2068.41,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2068.37,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2071.07,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2068.41,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2071.1,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2071.07,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2073.68,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2071.1,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2073.78,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2073.68,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2076.37,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2073.78,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2076.46,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2076.37,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2079.15,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2076.46,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2079.24,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2079.15,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2081.85,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2079.24,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2081.96,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2081.85,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2084.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2081.96,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2084.63,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2084.5,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2089.42,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-n6ds9"
+     ]
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2084.63,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2089.51,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-n6ds9"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 2089.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 2092.55,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-n6ds9"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 2089.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 2092.55,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-n6ds9"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 2089.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 2092.55,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-n6ds9"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 2089.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 2092.55,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-n6ds9"
+     ]
+    }
+   ],
+   "wake_request_s": 0.41,
+   "reaction_s": 4.89,
+   "first_gpu_answer_s": 98.42,
+   "idle_before_zero_s": 113.52,
+   "summary": {
+    "requests": 78,
+    "admitted": 78,
+    "refused_503": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 68,
+    "on_gpu": 10
+   }
+  },
+  {
+   "cycle": 8,
+   "lone_wake": true,
+   "samples": [
+    {
+     "tag": "wake",
+     "sent": 2292.74,
+     "status": 200,
+     "problem": null,
+     "tokens": 4,
+     "ended": 2292.93,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2370.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2373.4,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2370.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2373.4,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2373.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2375.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2373.4,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2376.01,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2375.97,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2378.47,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2376.01,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2378.51,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2378.47,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2381.17,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2378.51,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2381.21,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2381.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2383.87,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2381.21,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2383.91,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2383.87,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2386.38,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2383.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2386.42,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2386.38,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2389.1,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2386.42,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2389.14,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2389.1,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2393.98,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-s66gr"
+     ]
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2389.14,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2393.99,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-s66gr"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 2393.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 2397.03,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-s66gr"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 2393.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 2397.03,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-s66gr"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 2393.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 2397.03,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-s66gr"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 2393.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 2397.03,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-s66gr"
+     ]
+    }
+   ],
+   "wake_request_s": 0.19,
+   "reaction_s": 2.93,
+   "first_gpu_answer_s": 96.36,
+   "idle_before_zero_s": 113.92,
+   "summary": {
+    "requests": 21,
+    "admitted": 21,
+    "refused_503": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 15,
+    "on_gpu": 6
+   }
+  },
+  {
+   "cycle": 9,
+   "lone_wake": false,
+   "samples": [
+    {
+     "tag": "wake",
+     "sent": 2510.95,
+     "status": 200,
+     "problem": null,
+     "tokens": 4,
+     "ended": 2511.36,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-s66gr"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 2511.36,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 2512.17,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-s66gr"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 2512.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 2512.98,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-s66gr"
+     ]
+    },
+    {
+     "tag": "during drain",
+     "sent": 2512.98,
+     "status": 200,
+     "problem": null,
+     "tokens": 8,
+     "ended": 2515.25,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2516.02,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2519.3,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2516.02,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2519.34,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2519.3,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2522.88,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2519.34,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2522.91,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2522.88,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2525.58,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2522.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2525.63,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2525.58,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2528.22,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2525.63,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2528.25,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2528.22,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2531.34,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2528.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2531.38,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2531.34,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2534.0,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2531.38,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2534.04,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2534.0,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2536.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2534.04,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2536.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2536.5,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2539.2,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2536.53,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2539.24,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2539.2,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2541.92,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2539.24,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2541.97,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2541.92,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2544.42,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2541.97,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2544.45,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2544.42,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2547.15,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2544.45,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2547.19,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2547.15,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2549.8,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2547.19,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2549.85,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2549.8,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2552.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2549.85,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2552.54,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2552.5,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2555.13,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2552.54,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2555.16,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2555.13,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2557.86,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2555.16,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2557.91,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2557.86,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2560.47,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2557.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2560.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2560.47,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2563.26,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2560.5,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2563.29,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2563.26,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2566.03,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2563.29,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2566.06,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2566.03,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2568.81,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2566.06,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2568.93,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2568.81,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2571.47,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2568.93,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2571.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2571.47,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2574.13,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2571.5,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2574.16,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2574.13,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2576.93,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2574.16,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2576.98,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2576.93,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2579.53,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2576.98,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2579.58,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2579.53,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2582.28,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2579.58,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2582.31,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2582.28,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2585.1,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2582.31,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2585.14,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2585.1,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2587.63,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2585.14,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2587.69,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2587.63,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2590.25,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2587.69,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2590.29,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2590.25,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2593.06,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2590.29,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2593.1,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2593.06,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2595.85,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2593.1,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2595.91,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2595.85,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2598.43,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2595.91,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2598.47,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2598.43,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2601.09,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2598.47,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2601.12,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2601.09,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2603.74,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2601.12,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2603.81,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2603.75,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2606.46,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2603.81,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2606.5,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2606.46,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2609.17,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2606.5,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2609.21,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2609.17,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2611.94,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2609.21,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2611.99,
+     "backends": [
+      "Qwen3-0.6B-Q4_K_M"
+     ],
+     "pods": []
+    },
+    {
+     "tag": "during wake 0",
+     "sent": 2611.94,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2616.84,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-p54pp"
+     ]
+    },
+    {
+     "tag": "during wake 1",
+     "sent": 2611.99,
+     "status": 200,
+     "problem": null,
+     "tokens": 48,
+     "ended": 2616.84,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-p54pp"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 2616.84,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 2619.88,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-p54pp"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 2616.84,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 2619.88,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-p54pp"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 2616.84,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 2619.89,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-p54pp"
+     ]
+    },
+    {
+     "tag": "warm",
+     "sent": 2616.84,
+     "status": 200,
+     "problem": null,
+     "tokens": 30,
+     "ended": 2619.89,
+     "backends": [
+      "mock-gpu"
+     ],
+     "pods": [
+      "vllm-75db4c8769-p54pp"
+     ]
+    }
+   ],
+   "wake_request_s": 0.41,
+   "reaction_s": 5.07,
+   "first_gpu_answer_s": 100.99,
+   "idle_before_zero_s": 111.1,
+   "summary": {
+    "requests": 80,
+    "admitted": 80,
+    "refused_503": 0,
+    "admitted_with_problem": 0,
+    "no_answer": 0,
+    "on_cpu": 71,
+    "on_gpu": 9
+   }
+  }
+ ],
+ "summary": {
+  "requests": 503,
+  "admitted": 503,
+  "refused_503": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 424,
+  "on_gpu": 79
+ },
+ "checks": {
+  "every_admitted_request_finished_where_it_started": true,
+  "one_cpu_request_under_1s_woke_the_pod": true,
+  "never_scaled_down_before_the_cooldown": true
+ },
+ "completed": true
+}

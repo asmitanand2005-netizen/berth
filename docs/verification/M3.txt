@@ -1,0 +1,31 @@
+# M3 verification, 2026-12-25T08:37:01Z, commit e3f042a plus test changes
+
+## 10 cycles, cooldown 60 s
+{"git_sha":"af3e019","git_dirty":false,"cooldown_s":60,"summary":{"requests":503,"admitted":503,"refused_503":0,"admitted_with_problem":0,"no_answer":0,"on_cpu":424,"on_gpu":79},"checks":{"every_admitted_request_finished_where_it_started":true,"one_cpu_request_under_1s_woke_the_pod":true,"never_scaled_down_before_the_cooldown":true}}
+{"cycle":0,"lone_wake":true,"wake_request_s":0.21,"reaction_s":4.07,"first_gpu_answer_s":98.17,"idle_before_zero_s":113.33}
+{"cycle":1,"lone_wake":false,"wake_request_s":0.41,"reaction_s":4.9,"first_gpu_answer_s":98.53,"idle_before_zero_s":113.46}
+{"cycle":2,"lone_wake":true,"wake_request_s":0.13,"reaction_s":4.08,"first_gpu_answer_s":97.53,"idle_before_zero_s":113.17}
+{"cycle":3,"lone_wake":false,"wake_request_s":0.41,"reaction_s":5.61,"first_gpu_answer_s":99.36,"idle_before_zero_s":113.29}
+{"cycle":4,"lone_wake":true,"wake_request_s":0.14,"reaction_s":4.74,"first_gpu_answer_s":99.02,"idle_before_zero_s":112.19}
+{"cycle":5,"lone_wake":false,"wake_request_s":0.41,"reaction_s":5.52,"first_gpu_answer_s":98.85,"idle_before_zero_s":113.24}
+{"cycle":6,"lone_wake":true,"wake_request_s":0.16,"reaction_s":4.11,"first_gpu_answer_s":100.46,"idle_before_zero_s":110.92}
+{"cycle":7,"lone_wake":false,"wake_request_s":0.41,"reaction_s":4.89,"first_gpu_answer_s":98.42,"idle_before_zero_s":113.52}
+{"cycle":8,"lone_wake":true,"wake_request_s":0.19,"reaction_s":2.93,"first_gpu_answer_s":96.36,"idle_before_zero_s":113.92}
+{"cycle":9,"lone_wake":false,"wake_request_s":0.41,"reaction_s":5.07,"first_gpu_answer_s":100.99,"idle_before_zero_s":111.1}
+
+The same samples under the stricter rules added after the independent check:
+{'requests': 503, 'admitted': 503, 'refused_503': 0, 'failed_with_error': 0, 'admitted_with_problem': 0, 'no_answer': 0, 'on_cpu': 424, 'on_gpu': 79} shortest idle 110.92
+
+## Full cycle, cooldown 300 s
+{"test":"scale-full","backend":"mock GPU, not a real one","started":"2026-12-25T07:51:06+00:00","git_sha":"82f16c4","git_dirty":false,"cooldown_s":300,"cooldown_in_git_s":300,"samples":[{"tag":"wake","sent":0.21,"status":200,"problem":null,"tokens":4,"ended":0.45,"backends":["Qwen3-0.6B-Q4_K_M"],"pods":[]},{"tag":"long stream","sent":104.35,"status":200,"problem":null,"tokens":3800,"ended":487.19,"backends":["mock-gpu"],"pods":["vllm-75db4c8769-56c7t"]}],"reaction_s":8.08,"ready_after_s":101.13,"long_stream_s":382.84,"idle_before_zero_s":301.35,"quiet_observations":115,"checks":{"stream_longer_than_cooldown_was_not_cut":true,"returned_to_zero_after_the_cooldown":true,"stayed_at_zero_for_10_minutes":true},"completed":true}
+
+## Failed run, kept: the test asked for more tokens than the context holds
+{"checks":{"stream_longer_than_cooldown_was_not_cut":false,"returned_to_zero_after_the_cooldown":false,"stayed_at_zero_for_10_minutes":true},"samples":[{"tag":"wake","sent":10.29,"status":200,"problem":null,"tokens":4,"ended":10.47,"backends":["Qwen3-0.6B-Q4_K_M"],"pods":[]},{"tag":"long stream","sent":109.66,"status":400,"problem":"{\"error\":{\"message\":\"context exceeded\",\"type\":\"invalid_request_error\"}}","tokens":0,"ended":109.66,"backends":[],"pods":[]}]}
+
+## make test
+ok    chart checksum changes the release hash
+ok    fetch rejects a bad checksum
+27 passed, 0 failed
+ShellCheck clean
+All checks passed!
+76 passed in 17.84s

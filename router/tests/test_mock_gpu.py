@@ -25,6 +25,14 @@ async def test_not_healthy_until_the_start_up_delay_has_passed():
         assert (await client.get("/health")).status_code == 200
 
 
+async def test_answers_name_their_pod(monkeypatch):
+    # tests/scale.py uses this to see that a stream never changes pod.
+    monkeypatch.setenv("HOSTNAME", "vllm-abc")
+    async with serve(create_mock(0, 0)) as url, httpx.AsyncClient(base_url=url) as client:
+        reply = await client.post("/v1/chat/completions", json=payload(max_tokens=2))
+        assert reply.json()["system_fingerprint"] == "vllm-abc"
+
+
 async def test_streams_through_the_router_and_reports_ttft():
     async with serve(create_mock(0, 0.01)) as gpu:
         config = Config(

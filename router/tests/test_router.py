@@ -37,6 +37,7 @@ class FakeBackend:
         self.before_first = asyncio.Event()
         self.before_first.set()
         self.status = 200
+        self.breaks = False
         self.app = Starlette(
             routes=[
                 Route("/health", self.health),
@@ -89,6 +90,8 @@ class FakeBackend:
             await self.before_first.wait()
             yield chunk({"content": "from "})
             await self.gate.wait()
+            if self.breaks:
+                raise ConnectionError("the server died")
             yield chunk({"content": self.name})
             yield b"data: [DONE]\n\n"
         except asyncio.CancelledError:
@@ -471,15 +474,62 @@ async def test_leaving_a_gpu_request_is_still_demand():
 
 async def test_a_request_the_gpu_may_have_started_is_not_moved():
     async with stack(gpu_ready=True) as s:
+        router = s.app.state.router
+        real = router.open
 
-        async def dies(*_):
-            raise httpx.ReadError("connection lost")
+        async def gpu_dies(client, url, body):
+            if url == router.config.gpu_url:
+                raise httpx.ReadError("connection lost")
+            return await real(client, url, body)
 
-        s.app.state.router.open = dies
+        router.open = gpu_dies
         reply = await s.post()
         assert (reply.status_code, reply.json()["error"]["code"]) == (503, "backend_unavailable")
         assert not s.cpu.bodies
         assert await s.metric("berth_demand_requests_total") == 1
+
+
+async def test_a_gpu_stream_stays_in_flight_until_it_ends():
+    # KEDA keeps the pod for as long as this is above zero.
+    async with stack(gpu_ready=True) as s:
+        s.gpu.gate.clear()
+        async with s.client.stream(
+            "POST", "/v1/chat/completions", json=payload(stream=True)
+        ) as reply:
+            chunks = reply.aiter_raw()
+            await anext(chunks)
+            await anext(chunks)
+            assert await s.metric('berth_inflight_requests{backend="gpu"}') == 1
+            s.gpu.gate.set()
+            async for _ in chunks:
+                pass
+        assert await s.metric('berth_inflight_requests{backend="gpu"}') == 0
+
+
+async def test_a_stream_that_breaks_upstream_does_not_look_finished():
+    async with stack(gpu_ready=True) as s:
+        s.gpu.breaks = True
+        with pytest.raises(httpx.RemoteProtocolError):
+            await s.post(stream=True)
+        await until(lambda: s.app.state.router.inflight["gpu"] == 0)
+
+
+async def test_the_gpu_may_take_as_long_as_it_needs():
+    assert Router(Config(cpu_url="", cpu_model="")).gpu_client.timeout.read is None
+
+
+async def test_health_checks_survive_an_unexpected_error():
+    async with stack(gpu_ready=True) as s:
+        router = s.app.state.router
+        real = router.gpu_client.get
+
+        async def bug(*_, **__):
+            raise RuntimeError("bug")
+
+        router.gpu_client.get = bug
+        await until(lambda: not router.gpu_ready)
+        router.gpu_client.get = real
+        await until(lambda: router.gpu_ready)
 
 
 async def test_cpu_failure_after_the_token_count_is_503():

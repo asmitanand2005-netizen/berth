@@ -17,13 +17,23 @@ are one line each at the end.
   not seen as an increase.
 - **Undo:** edit `deploy/base/scaledobject.yaml` and `deploy/platform/prometheus.yaml`.
 
-## D2. Missing metrics are not zero demand (M3)
+## D2. Missing metrics are not zero demand (M3, corrected after a test)
 
-- **Options:** (A) `ignoreNullValues: true`. (B) `false`.
-- **Choice:** B. KEDA 2.21.2's `RequestScale` leaves the pod alone if a trigger errors
-  and no fallback is set.
-- **Trade-off:** if the metrics stay missing, a warm pod never scales down.
-- **Reviewer:** agreed. Neither option can wake a pod while Prometheus is down.
+- **Options:** (A) `ignoreNullValues: true`. (B) `false`. (C) B plus KEDA's `fallback`.
+- **Choice:** B. With A, an empty result counts as zero demand on every poll. With B it is
+  an error, and KEDA normally leaves the pod alone.
+- **What the test showed:** B is not a guarantee. With Prometheus down during a stream,
+  KEDA scaled to zero 62 s after the first failed query, at a 60 s cooldown
+  (`docs/verification/M3-prometheus-outage.txt`). The stream still delivered all 2,700
+  tokens, because the pod drains (D5).
+- **Likely cause, from reading KEDA 2.21.2:** a failed query closes the trigger cache. If
+  the scaling loop is using it at that moment, `getScalerState` drops the "cache closed"
+  error and returns "inactive, no error". Not confirmed with the KEDA project.
+- **So:** if Prometheus is down for longer than the cooldown, expect the pod to go. Running
+  answers finish and new requests go to CPU.
+- **Why not C:** a fallback of one replica would also start the GPU from zero whenever
+  Prometheus is down.
+- **Reviewer (before the test):** agreed with B, and expected the pod to stay.
 - **Undo:** one field per trigger.
 
 ## D3. How the router learns that the GPU is ready (M3)

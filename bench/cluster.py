@@ -38,6 +38,9 @@ def gpu_state() -> dict:
         "wanted": deployment["spec"]["replicas"],
         "ready": deployment["status"].get("readyReplicas", 0),
         "pods": len(pods),
+        "restarts": sum(
+            c["restartCount"] for p in pods for c in p["status"].get("containerStatuses", [])
+        ),
     }
 
 

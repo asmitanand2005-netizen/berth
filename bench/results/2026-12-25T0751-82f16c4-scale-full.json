@@ -1,0 +1,81 @@
+{
+ "test": "scale-full",
+ "backend": "mock GPU, not a real one",
+ "started": "2026-12-25T07:51:06+00:00",
+ "git_sha": "82f16c4",
+ "git_dirty": false,
+ "cooldown_s": 300,
+ "cooldown_in_git_s": 300,
+ "scaledobject": {
+  "cooldownPeriod": 300,
+  "maxReplicaCount": 1,
+  "minReplicaCount": 0,
+  "pollingInterval": 5,
+  "scaleTargetRef": {
+   "name": "vllm"
+  },
+  "triggers": [
+   {
+    "metadata": {
+     "activationThreshold": "0",
+     "ignoreNullValues": "false",
+     "query": "sum(increase(berth_demand_requests_total[1m]))",
+     "serverAddress": "http://prometheus-server.monitoring.svc",
+     "threshold": "1"
+    },
+    "name": "demand",
+    "type": "prometheus"
+   },
+   {
+    "metadata": {
+     "activationThreshold": "0",
+     "ignoreNullValues": "false",
+     "query": "sum(berth_inflight_requests{backend=\"gpu\"})",
+     "serverAddress": "http://prometheus-server.monitoring.svc",
+     "threshold": "1"
+    },
+    "name": "inflight",
+    "type": "prometheus"
+   }
+  ]
+ },
+ "samples": [
+  {
+   "tag": "wake",
+   "sent": 0.21,
+   "status": 200,
+   "problem": null,
+   "tokens": 4,
+   "ended": 0.45,
+   "backends": [
+    "Qwen3-0.6B-Q4_K_M"
+   ],
+   "pods": []
+  },
+  {
+   "tag": "long stream",
+   "sent": 104.35,
+   "status": 200,
+   "problem": null,
+   "tokens": 3800,
+   "ended": 487.19,
+   "backends": [
+    "mock-gpu"
+   ],
+   "pods": [
+    "vllm-75db4c8769-56c7t"
+   ]
+  }
+ ],
+ "reaction_s": 8.08,
+ "ready_after_s": 101.13,
+ "long_stream_s": 382.84,
+ "idle_before_zero_s": 301.35,
+ "quiet_observations": 115,
+ "checks": {
+  "stream_longer_than_cooldown_was_not_cut": true,
+  "returned_to_zero_after_the_cooldown": true,
+  "stayed_at_zero_for_10_minutes": true
+ },
+ "completed": true
+}
