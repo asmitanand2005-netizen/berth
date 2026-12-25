@@ -5,11 +5,12 @@ resources:
   - namespace.yaml
   - llama-cpp.yaml
   - router.yaml
+  - scaledobject.yaml
 configMapGenerator:
   - name: qwen3-chat-template
     files:
       - qwen3-chat-template.jinja
 images:
-  # Hash of the router source. "make router-tag" updates it, "make test" checks it.
+  # Hash of the router source. "make image-tags" updates it, "make test" checks it.
   - name: berth-router
-    newTag: 933f938beec8
+    newTag: 8512fb2c4e17

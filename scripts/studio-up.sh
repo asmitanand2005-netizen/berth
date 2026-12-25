@@ -18,10 +18,9 @@ log "Tools"
 ensure_tools
 info "k3d $K3D_VERSION, kubectl $KUBECTL_VERSION, Helm $HELM_VERSION"
 
-log "Models and router image"
+log "Models and our own images"
 ensure_models
-ensure_router_image
-info "models are in $CACHE/models, router is $(router_tag)"
+ensure_own_images
 
 log "Node image"
 ensure_node_image "$machine"

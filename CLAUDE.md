@@ -50,7 +50,7 @@ Keep this list in step with the Makefile.
 - Images, charts, tools, weights and the kubeconfig live in `~/berth-cache`
 - `make test`: shell, router and benchmark tests, plus lint
 - `make test-live`: checks against the running cluster
-- `make router-tag`: run after changing `router/`, so deploy/base names the new image
+- `make image-tags`: run after changing `router/` or `mock_gpu/`, so Git names the new images
 - `tests/idempotent.sh`: run `studio-up` again and fail if anything changed
 - `make bench-fallback`: choose the CPU model
 - Planned for M6: `make bench-cold`, `make bench-ttft`, `make bench-load`, `make bench-quality`

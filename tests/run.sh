@@ -77,8 +77,11 @@ check "first T4 run builds and archives" "build save" "$(node_image_steps no gpu
 check "after a switch the k3s-gpu archive is loaded" "load" "$(node_image_steps no gpu)"
 check "known-good builds separately" "build save" "$(K3S_GPU_VARIANT=known-good node_image_steps no gpu)"
 
-# router image tag
-check "deploy/base names the current router source" "$(router_tag)" "$(deployed_router_tag)"
+# our own images
+for entry in "${OWN_IMAGES[@]}"; do
+  IFS=: read -r name dir kustomization <<<"$entry"
+  check "Git names the current source of $name" "$(source_tag "$dir")" "$(deployed_tag "$name" "$kustomization")"
+done
 
 # downloads
 echo good >"$tmp/src"

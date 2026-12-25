@@ -73,14 +73,27 @@ class Router:
             limits=httpx.Limits(max_connections=None),
             headers={"accept-encoding": "identity"},
         )
+        # A kept-alive connection stays with its pod even after Kubernetes has taken
+        # that pod out of the Service. New connections always go where the Service
+        # points now, so the GPU, which comes and goes, gets one per request.
+        self.gpu_client = httpx.AsyncClient(
+            timeout=httpx.Timeout(None, connect=2.0),
+            limits=httpx.Limits(max_connections=None, max_keepalive_connections=0),
+            headers={"accept-encoding": "identity"},
+        )
 
     # --- backends -------------------------------------------------------------
 
     async def watch_gpu(self) -> None:
+        slow = 0
         while True:
             try:
-                reply = await self.client.get(f"{self.config.gpu_url}/health", timeout=1.0)
-                ready = reply.status_code == 200
+                reply = await self.gpu_client.get(f"{self.config.gpu_url}/health", timeout=1.0)
+                ready, slow = reply.status_code == 200, 0
+            except httpx.ReadTimeout:
+                # A busy GPU can be slow to answer once. Three times in a row is down.
+                slow += 1
+                ready = self.gpu_ready and slow < 3
             except httpx.HTTPError:
                 ready = False
             if ready != self.gpu_ready:
@@ -88,9 +101,11 @@ class Router:
             self.gpu_ready = ready
             await asyncio.sleep(self.config.gpu_poll_seconds)
 
-    async def open(self, url: str, body: dict[str, Any]) -> httpx.Response:
-        request = self.client.build_request("POST", f"{url}/v1/chat/completions", json=body)
-        return await self.client.send(request, stream=True)
+    async def open(
+        self, client: httpx.AsyncClient, url: str, body: dict[str, Any]
+    ) -> httpx.Response:
+        request = client.build_request("POST", f"{url}/v1/chat/completions", json=body)
+        return await client.send(request, stream=True)
 
     async def count_tokens(self, body: dict[str, Any]) -> int:
         """Exact prompt length, counted by llama.cpp with the real chat template."""
@@ -140,7 +155,7 @@ class Router:
         with self.slot("gpu") as release:
             try:
                 upstream = await self.open(
-                    self.config.gpu_url, body | {"model": self.config.gpu_model}
+                    self.gpu_client, self.config.gpu_url, body | {"model": self.config.gpu_model}
                 )
             except httpx.ConnectError, httpx.ConnectTimeout:
                 log.warning("cannot connect to the GPU backend, using CPU")
@@ -192,7 +207,7 @@ class Router:
         }
         with self.slot("cpu") as release:
             try:
-                upstream = await self.open(config.cpu_url, upstream_body)
+                upstream = await self.open(self.client, config.cpu_url, upstream_body)
             except httpx.HTTPError as error:
                 raise Refused(503, "backend_unavailable", "no backend is available") from error
             metrics.chosen.labels("cpu").inc()
@@ -313,6 +328,7 @@ def create_app(config: Config | None = None) -> Starlette:
         if watcher:
             watcher.cancel()
         await router.client.aclose()
+        await router.gpu_client.aclose()
 
     app = Starlette(
         lifespan=lifespan,

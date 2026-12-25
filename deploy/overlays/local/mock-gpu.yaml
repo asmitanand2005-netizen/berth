@@ -1,0 +1,60 @@
+# Stand-in for vLLM on the CPU machine. No replicas field: KEDA owns it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm
+spec:
+  # A single GPU cannot hold an old and a new pod.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: vllm}
+  template:
+    metadata:
+      labels: {app: vllm}
+    spec:
+      enableServiceLinks: false
+      # Must outlast preStop plus the longest answer: 4,096 tokens at 0.1 s.
+      terminationGracePeriodSeconds: 600
+      containers:
+        - name: vllm
+          image: mock-gpu
+          env:
+            - {name: START_SECONDS, value: "90"}
+            - {name: TOKEN_SECONDS, value: "0.1"}
+          ports:
+            - {name: http, containerPort: 8000}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
+          # Fails as soon as preStop marks the pod as draining. That matters because a
+          # Service whose only pod is terminating keeps sending it new requests for
+          # as long as the pod is ready.
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - >-
+                  test ! -e /tmp/draining && python -c
+                  "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+            periodSeconds: 2
+            timeoutSeconds: 3
+            failureThreshold: 2
+          lifecycle:
+            preStop:
+              exec:
+                # 4 s for the probe to fail, then time for the Service and the
+                # router's 1 s poll to notice. Only then does the server get SIGTERM.
+                command: ["sh", "-c", "touch /tmp/draining && sleep 10"]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {}

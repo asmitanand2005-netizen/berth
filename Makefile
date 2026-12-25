@@ -1,4 +1,4 @@
-.PHONY: studio-up studio-down test test-shell test-router test-live router-tag venv bench-fallback
+.PHONY: studio-up studio-down test test-shell test-router test-live image-tags venv bench-fallback
 
 studio-up: ## Create or repair the cluster for the current machine
 	@scripts/studio-up.sh
@@ -13,11 +13,11 @@ test-shell: ## Shell unit tests and ShellCheck
 	@tests/run.sh
 
 test-router: venv ## Router and benchmark tests, and lint
-	@cd router && ~/berth-cache/venv/bin/ruff check --config pyproject.toml . ../bench ../tests && ~/berth-cache/venv/bin/ruff format --check --config pyproject.toml . ../bench ../tests
+	@cd router && ~/berth-cache/venv/bin/ruff check --config pyproject.toml . ../bench ../tests ../mock_gpu && ~/berth-cache/venv/bin/ruff format --check --config pyproject.toml . ../bench ../tests ../mock_gpu
 	@cd router && ~/berth-cache/venv/bin/pytest
 
-router-tag: ## Point deploy/base at the current router source
-	@scripts/router-tag.sh
+image-tags: ## Point Git at the current source of our own images
+	@scripts/image-tags.sh
 
 venv:
 	@scripts/venv.sh

@@ -16,3 +16,21 @@ server:
   resources:
     requests: {cpu: 100m, memory: 256Mi}
     limits: {memory: 1Gi}
+# The wake signal needs fresh numbers, so the router gets its own fast job. It has no
+# scrape annotation: a second scrape would double every sum.
+extraScrapeConfigs: |
+  - job_name: berth-router
+    scrape_interval: 5s
+    scrape_timeout: 4s
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces: {names: [berth]}
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_label_app]
+        regex: router
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_phase]
+        regex: Running
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod

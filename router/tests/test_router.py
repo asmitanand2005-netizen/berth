@@ -26,6 +26,8 @@ class FakeBackend:
     def __init__(self, name: str) -> None:
         self.name = name
         self.healthy = True
+        self.health_delay = 0.0
+        self.clients: list = []
         self.bodies: list[dict] = []
         self.cancelled = 0
         self.gate = asyncio.Event()
@@ -41,7 +43,9 @@ class FakeBackend:
             ]
         )
 
-    async def health(self, _: Request) -> Response:
+    async def health(self, request: Request) -> Response:
+        self.clients.append(request.client)
+        await asyncio.sleep(self.health_delay)
         return Response(status_code=200 if self.healthy else 503)
 
     async def count(self, request: Request) -> Response:
@@ -143,8 +147,8 @@ async def stack(gpu_ready=False, **settings):
                 cpu.gate.set(), gpu.gate.set(), cpu.before_first.set()
 
 
-async def until(condition):
-    async with asyncio.timeout(2):
+async def until(condition, seconds=2.0):
+    async with asyncio.timeout(seconds):
         while not condition():
             await asyncio.sleep(0.005)
 
@@ -392,6 +396,23 @@ async def test_cpu_takes_over_when_the_gpu_connection_is_refused():
         s.app.state.router.gpu_ready = True
         assert (await s.post()).json()["model"] == "cpu"
         assert await s.metric("berth_demand_requests_total") == 1
+
+
+async def test_every_gpu_health_check_uses_a_new_connection():
+    async with stack(gpu_ready=True) as s:
+        s.gpu.clients.clear()
+        await until(lambda: len(s.gpu.clients) >= 5)
+        assert len(set(s.gpu.clients)) == len(s.gpu.clients)
+
+
+async def test_one_slow_health_reply_does_not_drop_the_gpu():
+    async with stack(gpu_ready=True) as s:
+        s.gpu.health_delay = 1.2
+        await asyncio.sleep(1.3)
+        s.gpu.health_delay = 0
+        assert s.app.state.router.gpu_ready
+        s.gpu.health_delay = 5
+        await until(lambda: not s.app.state.router.gpu_ready, 5)
 
 
 async def test_no_backend_is_503_and_still_demand():

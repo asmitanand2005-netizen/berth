@@ -12,9 +12,6 @@ spec:
   template:
     metadata:
       labels: {app: router}
-      annotations:
-        prometheus.io/scrape: "true"
-        prometheus.io/port: "8080"
     spec:
       enableServiceLinks: false
       # Long enough for the capped CPU answers to finish.
@@ -25,6 +22,8 @@ spec:
           env:
             - {name: CPU_URL, value: "http://llama-cpp:8080"}
             - {name: CPU_MODEL, value: Qwen3-0.6B-Q4_K_M}
+            - {name: GPU_URL, value: "http://vllm:8000"}
+            - {name: GPU_MODEL, value: mock-gpu}
             - {name: CPU_MAX_PROMPT_TOKENS, value: "512"}
             - {name: CPU_MAX_CONCURRENT, value: "2"}
             - {name: CPU_MAX_OUTPUT_TOKENS, value: "256"}

@@ -1,0 +1,45 @@
+# The GPU backend's Service and scaling. The Deployment "vllm" comes from the overlay:
+# a mock in local, real vLLM in gpu (M5).
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm
+spec:
+  selector: {app: vllm}
+  ports:
+    - {name: http, port: 8000, targetPort: http}
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: vllm
+spec:
+  scaleTargetRef:
+    name: vllm
+  minReplicaCount: 0
+  maxReplicaCount: 1
+  pollingInterval: 5
+  # Starts when both triggers are quiet. The demand window adds up to a minute.
+  cooldownPeriod: 300
+  triggers:
+    # Demand, including requests served by CPU. An increase over a window, because a
+    # raw counter would stay positive forever. One minute is far more than one 5 s
+    # scrape plus one 5 s poll, so a fast CPU reply cannot fall between them.
+    - type: prometheus
+      name: demand
+      metadata:
+        serverAddress: http://prometheus-server.monitoring.svc
+        query: sum(increase(berth_demand_requests_total[1m]))
+        threshold: "1"
+        activationThreshold: "0"
+        # No data is an error, not zero demand: KEDA then leaves the pod as it is.
+        ignoreNullValues: "false"
+    # Keeps the pod while an answer is still being written, however long it is.
+    - type: prometheus
+      name: inflight
+      metadata:
+        serverAddress: http://prometheus-server.monitoring.svc
+        query: sum(berth_inflight_requests{backend="gpu"})
+        threshold: "1"
+        activationThreshold: "0"
+        ignoreNullValues: "false"

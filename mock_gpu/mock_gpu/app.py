@@ -1,0 +1,79 @@
+"""Stand-in for vLLM on machines without a GPU.
+
+It copies what the router and Kubernetes can see of vLLM: a long start-up during
+which /health fails, streamed OpenAI-style answers, and draining on SIGTERM. The
+text is filler. Never publish a latency or throughput number measured against it.
+"""
+
+import asyncio
+import json
+import os
+import time
+from collections.abc import AsyncIterator
+
+from starlette.applications import Starlette
+from starlette.requests import Request
+from starlette.responses import JSONResponse, Response, StreamingResponse
+from starlette.routing import Route
+
+
+def create_app(start_seconds: float | None = None, token_seconds: float | None = None) -> Starlette:
+    env = os.environ
+    start = float(env.get("START_SECONDS", 90)) if start_seconds is None else start_seconds
+    delay = float(env.get("TOKEN_SECONDS", 0.1)) if token_seconds is None else token_seconds
+    model = env.get("MODEL_NAME", "mock-gpu")
+    context = int(env.get("CONTEXT_TOKENS", 4096))
+    pod = env.get("HOSTNAME", "local")  # lets a client see which pod answered
+    ready_at = time.monotonic() + start
+
+    async def health(_: Request) -> Response:
+        return Response(status_code=200 if time.monotonic() >= ready_at else 503)
+
+    async def chat(request: Request) -> Response:
+        if time.monotonic() < ready_at:
+            return JSONResponse({"error": {"message": "still loading"}}, 503)
+        body = await request.json()
+        prompt = sum(len(str(m.get("content")).split()) for m in body["messages"])
+        count = body.get("max_completion_tokens") or body.get("max_tokens") or 16
+        if prompt + count > context:
+            error = {"message": "context exceeded", "type": "invalid_request_error"}
+            return JSONResponse({"error": error}, 400)
+        head = {"id": "mock", "created": int(time.time()), "model": model}
+        head["system_fingerprint"] = pod
+        usage = {"prompt_tokens": prompt, "completion_tokens": count}
+        usage["total_tokens"] = prompt + count
+
+        async def tokens() -> AsyncIterator[str]:
+            for i in range(count):
+                await asyncio.sleep(delay)
+                yield f"t{i} "
+
+        if not body.get("stream"):
+            text = "".join([token async for token in tokens()])
+            message = {"role": "assistant", "content": text}
+            choice = {"index": 0, "message": message, "finish_reason": "length"}
+            answer = {"object": "chat.completion", "choices": [choice], "usage": usage}
+            return JSONResponse(head | answer)
+
+        def event(choices: list, **extra: object) -> str:
+            data = head | {"object": "chat.completion.chunk", "choices": choices} | extra
+            return f"data: {json.dumps(data)}\n\n"
+
+        async def stream() -> AsyncIterator[str]:
+            role = {"role": "assistant", "content": ""}
+            yield event([{"index": 0, "delta": role, "finish_reason": None}])
+            async for token in tokens():
+                yield event([{"index": 0, "delta": {"content": token}, "finish_reason": None}])
+            yield event([{"index": 0, "delta": {}, "finish_reason": "length"}])
+            if (body.get("stream_options") or {}).get("include_usage"):
+                yield event([], usage=usage)
+            yield "data: [DONE]\n\n"
+
+        return StreamingResponse(stream(), media_type="text/event-stream")
+
+    return Starlette(
+        routes=[
+            Route("/health", health),
+            Route("/v1/chat/completions", chat, methods=["POST"]),
+        ]
+    )

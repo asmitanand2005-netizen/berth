@@ -83,38 +83,54 @@ ensure_models() {
   for pid in "${pids[@]}"; do wait "$pid" || die "could not download a model"; done
 }
 
-# --- router image ------------------------------------------------------------
+# --- our own images ----------------------------------------------------------
 
-# Hash of everything that goes into the router image.
-router_tag() {
-  (cd "$ROOT/router" && sha256sum Dockerfile requirements.txt berth_router/*.py) |
-    sha256sum | cut -c1-12
+# IMAGE:SOURCE FOLDER:KUSTOMIZATION THAT NAMES THE TAG
+OWN_IMAGES=(
+  berth-router:router:deploy/base
+  mock-gpu:mock_gpu:deploy/overlays/local
+)
+
+# Hash of everything that goes into an image. Tests are not part of it.
+source_tag() {
+  (
+    shopt -s nullglob
+    cd "$ROOT/$1" || exit 1
+    files=(Dockerfile requirements.txt)
+    for file in */*.py; do [[ "$file" == tests/* ]] || files+=("$file"); done
+    sha256sum "${files[@]}"
+  ) | sha256sum | cut -c1-12
 }
 
-deployed_router_tag() {
-  sed -n '/name: berth-router/{n;s/.*newTag: *//p}' "$ROOT/deploy/base/kustomization.yaml"
+# deployed_tag IMAGE KUSTOMIZATION_DIR
+deployed_tag() {
+  sed -n "/name: $1\$/{n;s/.*newTag: *//p}" "$ROOT/$2/kustomization.yaml"
 }
 
-# Loads or builds the router image that deploy/base names, and archives it.
-ensure_router_image() {
-  local tag image tar
-  tag="$(router_tag)"
-  image="berth-router:$tag"
-  tar="$(archive_path "$image")"
-  [[ "$(deployed_router_tag)" == "$tag" ]] ||
-    die "deploy/base names router $(deployed_router_tag) but the source is $tag. Run: make router-tag"
-  if ! docker image inspect "$image" >/dev/null 2>&1; then
-    if [[ -f "$tar" ]]; then
-      docker load --quiet --input "$tar" >/dev/null
-    else
-      info "building $image"
-      docker build --quiet --tag "$image" "$ROOT/router" >/dev/null
+# Loads or builds the images that Git names, and archives them.
+ensure_own_images() {
+  local entry name dir kustomization tag image tar
+  for entry in "${OWN_IMAGES[@]}"; do
+    IFS=: read -r name dir kustomization <<<"$entry"
+    tag="$(source_tag "$dir")"
+    image="$name:$tag"
+    tar="$(archive_path "$image")"
+    [[ "$(deployed_tag "$name" "$kustomization")" == "$tag" ]] ||
+      die "$kustomization names $name:$(deployed_tag "$name" "$kustomization") but the source is $tag. Run: make image-tags"
+    if ! docker image inspect "$image" >/dev/null 2>&1; then
+      if [[ -f "$tar" ]]; then
+        docker load --quiet --input "$tar" >/dev/null
+      else
+        info "building $image"
+        docker build --quiet --tag "$image" "$ROOT/$dir" >/dev/null
+      fi
     fi
-  fi
-  if [[ ! -f "$tar" ]]; then
-    rm -f "$CACHE"/images/berth-router_*.tar
-    save_archive "$image"
-  fi
+    if [[ ! -f "$tar" ]]; then
+      rm -f "$CACHE/images/$name"_*.tar
+      save_archive "$image"
+    fi
+    info "$image"
+  done
 }
 
 # --- image archives ----------------------------------------------------------
