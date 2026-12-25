@@ -19,6 +19,12 @@ class Config:
     gpu_context_tokens: int = 4096
     retry_after_seconds: int = 5
     gpu_poll_seconds: float = 1.0
+    # A frozen GPU is one that sends nothing to anybody for this long while a request
+    # waits. A single slow request proves nothing: on a T4, 64 long prompts queue for
+    # minutes.
+    gpu_idle_seconds: float = 30.0
+    # The longest any single request waits for its first token, or between two tokens.
+    gpu_token_seconds: float = 300.0
 
     @classmethod
     def from_env(cls) -> Config:
@@ -34,4 +40,6 @@ class Config:
             gpu_context_tokens=int(env.get("GPU_CONTEXT_TOKENS", 4096)),
             retry_after_seconds=int(env.get("RETRY_AFTER_SECONDS", 5)),
             gpu_poll_seconds=float(env.get("GPU_POLL_SECONDS", 1.0)),
+            gpu_idle_seconds=float(env.get("GPU_IDLE_SECONDS", 30)),
+            gpu_token_seconds=float(env.get("GPU_TOKEN_SECONDS", 300)),
         )

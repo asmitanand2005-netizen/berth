@@ -55,3 +55,23 @@ async def test_streams_through_the_router_and_reports_ttft():
             )
             too_long = await client.post("/v1/chat/completions", json=payload(max_tokens=5000))
             assert too_long.status_code == 400
+
+
+async def test_an_assembled_answer_equals_a_direct_one():
+    async with serve(create_mock(0, 0)) as gpu:
+        config = Config(
+            cpu_url="http://127.0.0.1:1", cpu_model="", gpu_url=gpu, gpu_poll_seconds=0.02
+        )
+        app = create_app(config)
+        async with serve(app) as url, httpx.AsyncClient() as client:
+            await until(lambda: app.state.router.gpu_ready)
+            replies = [
+                (
+                    await client.post(f"{base}/v1/chat/completions", json=payload(max_tokens=5))
+                ).json()
+                for base in (gpu, url)
+            ]
+        for reply in replies:
+            reply.pop("created")
+            reply["choices"][0].pop("logprobs", None)
+        assert replies[0] == replies[1]

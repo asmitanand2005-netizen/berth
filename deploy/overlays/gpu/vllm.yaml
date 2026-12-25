@@ -1,0 +1,102 @@
+# Real vLLM on the T4. No replicas field: KEDA owns it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm
+spec:
+  # A single GPU cannot hold an old and a new pod.
+  strategy:
+    type: Recreate
+  # Longer than the start-up budget below.
+  progressDeadlineSeconds: 1200
+  selector:
+    matchLabels: {app: vllm}
+  template:
+    metadata:
+      labels: {app: vllm}
+    spec:
+      runtimeClassName: nvidia
+      # Otherwise the Service "vllm" would set VLLM_PORT, which vLLM reads as its own.
+      enableServiceLinks: false
+      # preStop waits up to 510 s for running answers, then vLLM gets SIGTERM.
+      terminationGracePeriodSeconds: 600
+      containers:
+        - name: vllm
+          # The last release built for CUDA 12.9. Later ones need a driver with CUDA 13,
+          # and the T4 machine's driver is not known yet. See DECISIONS.md, D12.
+          image: vllm/vllm-openai:v0.32.0-x86_64-cu129
+          # The image's entrypoint is "vllm serve".
+          args:
+            - /models/Qwen3-1.7B
+            - --served-model-name=Qwen3-1.7B
+            - --port=8000
+            # The T4 has no native bfloat16.
+            - --dtype=float16
+            - --max-model-len=4096
+            - --gpu-memory-utilization=0.85
+            # Qwen's own template, shared with llama.cpp. The router turns thinking off.
+            - --chat-template=/template/qwen3-chat-template.jinja
+            # The drain waits for /load to reach 0.
+            - --enable-server-load-tracking
+            # The default, 0, cuts every running answer on SIGTERM. preStop has already
+            # waited for them, so this is a second safety net.
+            - --shutdown-timeout=30
+            # Lets the tests see which pod answered.
+            - --fingerprint-mode=custom
+            - --fingerprint-value=$(POD_NAME)
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef: {fieldPath: metadata.name}
+            - {name: HF_HUB_OFFLINE, value: "1"}
+            - {name: VLLM_NO_USAGE_STATS, value: "1"}
+            # The node has few CPUs, and llama.cpp needs two of them during a cold start.
+            - {name: OMP_NUM_THREADS, value: "1"}
+          ports:
+            - {name: http, containerPort: 8000}
+          resources:
+            # Provisional until the T4 machine has been measured. No CPU limit: loading may
+            # use whatever llama.cpp's reservation leaves over.
+            requests: {cpu: "1", memory: 4Gi}
+            limits: {memory: 7Gi, nvidia.com/gpu: 1}
+          # deploy/base/gpu_probe.py explains the probes. A container counts as started, and
+          # as ready, only after it has written a token.
+          startupProbe:
+            exec: {command: [python3, /probe/gpu_probe.py, ready]}
+            periodSeconds: 5
+            timeoutSeconds: 30
+            failureThreshold: 180
+          # Also fails as soon as preStop starts. That matters because a Service whose only
+          # pod is terminating keeps sending it new requests for as long as it is ready.
+          readinessProbe:
+            exec: {command: [python3, /probe/gpu_probe.py, ready]}
+            periodSeconds: 2
+            timeoutSeconds: 30
+            failureThreshold: 2
+          livenessProbe:
+            exec: {command: [python3, /probe/gpu_probe.py, live]}
+            periodSeconds: 30
+            timeoutSeconds: 28
+            failureThreshold: 2
+            # A frozen server has no answers to finish, so do not wait 600 s for it.
+            terminationGracePeriodSeconds: 5
+          lifecycle:
+            preStop:
+              exec: {command: [python3, /probe/gpu_probe.py, drain]}
+          securityContext:
+            allowPrivilegeEscalation: false
+          volumeMounts:
+            - {name: models, mountPath: /models, readOnly: true}
+            - {name: template, mountPath: /template, readOnly: true}
+            - {name: probe, mountPath: /probe, readOnly: true}
+            - {name: shm, mountPath: /dev/shm}
+      volumes:
+        - name: models
+          hostPath: {path: /models, type: Directory}
+        - name: template
+          configMap: {name: qwen3-chat-template}
+        - name: probe
+          configMap: {name: gpu-probe}
+        # Counts towards the memory limit.
+        - name: shm
+          emptyDir: {medium: Memory, sizeLimit: 1Gi}

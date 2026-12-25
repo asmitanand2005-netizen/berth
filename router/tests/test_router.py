@@ -4,6 +4,7 @@ buffering and disconnects behave as they do in the cluster."""
 import asyncio
 import contextlib
 import json
+import time
 
 import httpx
 import openai
@@ -38,6 +39,9 @@ class FakeBackend:
         self.before_first.set()
         self.status = 200
         self.breaks = False
+        self.stream_error = False
+        self.accepts = asyncio.Event()
+        self.accepts.set()
         self.app = Starlette(
             routes=[
                 Route("/health", self.health),
@@ -61,10 +65,11 @@ class FakeBackend:
     async def chat(self, request: Request) -> Response:
         body = await request.json()
         self.bodies.append(body)
+        await self.accepts.wait()
         if self.status != 200:
             return JSONResponse({"error": {"message": "bad"}}, self.status)
         if body.get("stream"):
-            return StreamingResponse(self.stream(), media_type="text/event-stream")
+            return StreamingResponse(self.stream(body), media_type="text/event-stream")
         waiter = asyncio.create_task(self.gate.wait())
         while not waiter.done():
             if await request.is_disconnected():
@@ -79,20 +84,27 @@ class FakeBackend:
             | {"choices": [choice]}
         )
 
-    async def stream(self):
-        def chunk(delta: dict) -> bytes:
+    async def stream(self, body: dict):
+        def chunk(delta: dict, finish: str | None = None) -> bytes:
             data = {"id": "1", "object": "chat.completion.chunk", "created": 1, "model": self.name}
-            data["choices"] = [{"index": 0, "delta": delta, "finish_reason": None}]
+            data["choices"] = [{"index": 0, "delta": delta, "finish_reason": finish}]
             return b"data: " + json.dumps(data).encode() + b"\n\n"
 
         try:
             yield chunk({"role": "assistant", "content": None})
+            while body["messages"][0]["content"] == "drip" and not self.gate.is_set():
+                yield chunk({"content": "."})
+                await asyncio.sleep(0.05)
             await self.before_first.wait()
+            if self.stream_error:
+                yield b'data: {"error":{"message":"engine died","code":500}}\n\n'
+                return
             yield chunk({"content": "from "})
             await self.gate.wait()
             if self.breaks:
                 raise ConnectionError("the server died")
             yield chunk({"content": self.name})
+            yield chunk({}, "stop")
             yield b"data: [DONE]\n\n"
         except asyncio.CancelledError:
             self.cancelled += 1
@@ -152,7 +164,8 @@ async def stack(gpu_ready=False, **settings):
             try:
                 yield Stack(cpu, gpu, app, url, client)
             finally:
-                cpu.gate.set(), gpu.gate.set(), cpu.before_first.set()
+                for backend in (cpu, gpu):
+                    backend.gate.set(), backend.before_first.set(), backend.accepts.set()
 
 
 async def until(condition, seconds=2.0):
@@ -218,16 +231,12 @@ async def test_chunks_arrive_before_the_answer_is_finished():
 async def test_ttft_ignores_the_empty_role_chunk():
     async with stack() as s:
         s.cpu.before_first.clear()
-        async with s.client.stream(
-            "POST", "/v1/chat/completions", json=payload(stream=True)
-        ) as reply:
-            chunks = reply.aiter_raw()
-            await anext(chunks)
-            assert await s.metric('berth_ttft_seconds_count{backend="cpu"}') == 0
-            await asyncio.sleep(0.2)
-            s.cpu.before_first.set()
-            async for _ in chunks:
-                pass
+        task = asyncio.create_task(s.post(stream=True))
+        await until(lambda: s.cpu.bodies)
+        await asyncio.sleep(0.2)
+        assert await s.metric('berth_ttft_seconds_count{backend="cpu"}') == 0
+        s.cpu.before_first.set()
+        assert '"role": "assistant"' in (await task).text  # held back, not lost
         assert await s.metric('berth_ttft_seconds_count{backend="cpu"}') == 1
         assert await s.metric('berth_ttft_seconds_sum{backend="cpu"}') >= 0.2
 
@@ -498,7 +507,6 @@ async def test_a_gpu_stream_stays_in_flight_until_it_ends():
         ) as reply:
             chunks = reply.aiter_raw()
             await anext(chunks)
-            await anext(chunks)
             assert await s.metric('berth_inflight_requests{backend="gpu"}') == 1
             s.gpu.gate.set()
             async for _ in chunks:
@@ -581,11 +589,102 @@ async def test_the_slot_is_freed_before_the_end_is_sent(content_type):
 
     reply = httpx.Response(200, headers={"content-type": content_type}, content=chunks())
     with router.slot("cpu") as release:
-        await router.relay(reply, "cpu", 0.0, send, release)
+        await router.relay(reply, reply.aiter_raw(), "cpu", 0.0, send, release)
     assert seen[1][2] == 1  # still held while the answer is running
-    assert seen[-1] == (b"", None, 0)
+    assert seen[-1] == (b"", None, 0)  # freed by the time the end is sent
     if content_type == "text/event-stream":
         assert seen[2] == (b"data: [DONE]\n\n", True, 0)
+
+
+# --- a GPU that stops working -------------------------------------------------
+
+FROZEN = {"gpu_idle_seconds": 0.4, "gpu_token_seconds": 30}
+
+
+async def assert_stalled(s, reply):
+    assert (reply.status_code, reply.json()["error"]["code"]) == (503, "gpu_stalled")
+    assert "retry-after" in reply.headers
+    assert not s.cpu.bodies  # never moved
+    assert s.app.state.router.inflight["gpu"] == 0
+    assert not s.app.state.router.gpu_ready
+    assert (await s.post()).json()["model"] == "cpu"  # a retry works
+    assert await s.metric("berth_demand_requests_total") == 2
+
+
+@pytest.mark.parametrize("stream", [True, False])
+@pytest.mark.parametrize("where", ["accepts", "before_first"])
+async def test_a_gpu_frozen_before_the_first_token_is_a_503(where, stream):
+    async with stack(gpu_ready=True, **FROZEN) as s:
+        getattr(s.gpu, where).clear()
+        started = time.perf_counter()
+        reply = await s.post(stream=stream)
+        assert 0.4 <= time.perf_counter() - started < 1.5
+        await assert_stalled(s, reply)
+
+
+async def test_a_gpu_frozen_during_an_answer_breaks_the_stream():
+    async with stack(gpu_ready=True, **FROZEN) as s:
+        s.gpu.gate.clear()
+        with pytest.raises(httpx.RemoteProtocolError):
+            await s.post(stream=True)
+        await until(lambda: s.app.state.router.inflight["gpu"] == 0)
+        assert (await s.post()).json()["model"] == "cpu"
+
+
+async def test_a_non_streaming_answer_that_freezes_halfway_is_a_503():
+    async with stack(gpu_ready=True, **FROZEN) as s:
+        s.gpu.gate.clear()
+        await assert_stalled(s, await s.post())
+
+
+async def test_a_slow_first_token_is_fine_while_the_gpu_works_for_others():
+    async with stack(gpu_ready=True, **FROZEN) as s:
+        s.gpu.gate.clear()
+        s.gpu.before_first.clear()
+        other = asyncio.create_task(s.post("drip", stream=True))
+        await until(lambda: s.gpu.bodies)
+        waiting = asyncio.create_task(s.post(stream=True))
+        await asyncio.sleep(1.2)  # three times the idle limit
+        assert not waiting.done() and s.app.state.router.gpu_ready
+        s.gpu.before_first.set()
+        s.gpu.gate.set()
+        assert (await waiting).text.endswith("data: [DONE]\n\n")
+        await other
+
+
+async def test_one_request_can_time_out_without_marking_the_gpu_as_down():
+    limits = {"gpu_idle_seconds": 30, "gpu_token_seconds": 0.4}
+    async with stack(gpu_ready=True, **limits) as s:
+        s.gpu.before_first.clear()
+        reply = await s.post(stream=True)
+        assert (reply.status_code, reply.json()["error"]["code"]) == (503, "gpu_stalled")
+        assert s.app.state.router.gpu_ready
+
+
+async def test_an_idle_gpu_is_not_a_frozen_one():
+    async with stack(gpu_ready=True, **FROZEN) as s:
+        await asyncio.sleep(1)
+        assert (await s.post()).json()["model"] == "gpu"
+
+
+async def test_a_stalled_gpu_must_write_a_token_before_it_is_trusted_again():
+    async with stack(gpu_ready=True, **FROZEN) as s:
+        s.gpu.accepts.clear()
+        assert (await s.post()).status_code == 503
+        await asyncio.sleep(0.5)  # /health says 200 the whole time
+        assert not s.app.state.router.gpu_ready
+        s.gpu.accepts.set()
+        await until(lambda: s.app.state.router.gpu_ready)
+        assert s.gpu.bodies[-1]["max_tokens"] == 1
+        assert (await s.post()).json()["model"] == "gpu"
+
+
+@pytest.mark.parametrize("stream", [True, False])
+async def test_an_error_inside_the_stream_before_the_first_token_is_a_503(stream):
+    async with stack(gpu_ready=True) as s:
+        s.gpu.stream_error = True
+        reply = await s.post(stream=stream)
+        assert (reply.status_code, reply.json()["error"]["code"]) == (503, "backend_unavailable")
 
 
 async def test_no_backend_is_503_and_still_demand():

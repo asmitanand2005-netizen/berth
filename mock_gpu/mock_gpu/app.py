@@ -13,7 +13,7 @@ from collections.abc import AsyncIterator
 
 from starlette.applications import Starlette
 from starlette.requests import Request
-from starlette.responses import JSONResponse, Response, StreamingResponse
+from starlette.responses import JSONResponse, PlainTextResponse, Response, StreamingResponse
 from starlette.routing import Route
 
 
@@ -25,9 +25,19 @@ def create_app(start_seconds: float | None = None, token_seconds: float | None =
     context = int(env.get("CONTEXT_TOKENS", 4096))
     pod = env.get("HOSTNAME", "local")  # lets a client see which pod answered
     ready_at = time.monotonic() + start
+    written = load = 0  # what vLLM reports in /metrics and /load
 
     async def health(_: Request) -> Response:
         return Response(status_code=200 if time.monotonic() >= ready_at else 503)
+
+    async def models(_: Request) -> Response:
+        return JSONResponse({"object": "list", "data": [{"id": model, "object": "model"}]})
+
+    async def metrics(_: Request) -> Response:
+        return PlainTextResponse(f'vllm:generation_tokens_total{{engine="0"}} {written}.0\n')
+
+    async def server_load(_: Request) -> Response:
+        return JSONResponse({"server_load": load})
 
     async def chat(request: Request) -> Response:
         if time.monotonic() < ready_at:
@@ -44,9 +54,15 @@ def create_app(start_seconds: float | None = None, token_seconds: float | None =
         usage["total_tokens"] = prompt + count
 
         async def tokens() -> AsyncIterator[str]:
-            for i in range(count):
-                await asyncio.sleep(delay)
-                yield f"t{i} "
+            nonlocal written, load
+            load += 1
+            try:
+                for i in range(count):
+                    await asyncio.sleep(delay)
+                    written += 1
+                    yield f"t{i} "
+            finally:
+                load -= 1
 
         if not body.get("stream"):
             text = "".join([token async for token in tokens()])
@@ -74,6 +90,9 @@ def create_app(start_seconds: float | None = None, token_seconds: float | None =
     return Starlette(
         routes=[
             Route("/health", health),
+            Route("/v1/models", models),
+            Route("/metrics", metrics),
+            Route("/load", server_load),
             Route("/v1/chat/completions", chat, methods=["POST"]),
         ]
     )

@@ -27,26 +27,30 @@ spec:
           resources:
             requests: {cpu: 50m, memory: 64Mi}
             limits: {memory: 256Mi}
-          # Fails as soon as preStop marks the pod as draining. That matters because a
-          # Service whose only pod is terminating keeps sending it new requests for
-          # as long as the pod is ready.
+          # deploy/base/gpu_probe.py explains the probes. A container counts as started, and
+          # as ready, only after it has written a token.
+          startupProbe:
+            exec: {command: [python3, /probe/gpu_probe.py, ready]}
+            periodSeconds: 5
+            timeoutSeconds: 30
+            failureThreshold: 36
+          # Also fails as soon as preStop starts. That matters because a Service whose only
+          # pod is terminating keeps sending it new requests for as long as it is ready.
           readinessProbe:
-            exec:
-              command:
-                - sh
-                - -c
-                - >-
-                  test ! -e /tmp/draining && python -c
-                  "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+            exec: {command: [python3, /probe/gpu_probe.py, ready]}
             periodSeconds: 2
-            timeoutSeconds: 3
+            timeoutSeconds: 30
             failureThreshold: 2
+          livenessProbe:
+            exec: {command: [python3, /probe/gpu_probe.py, live]}
+            periodSeconds: 30
+            timeoutSeconds: 28
+            failureThreshold: 2
+            # A frozen server has no answers to finish, so do not wait 600 s for it.
+            terminationGracePeriodSeconds: 5
           lifecycle:
             preStop:
-              exec:
-                # 4 s for the probe to fail, then time for the Service and the
-                # router's 1 s poll to notice. Only then does the server get SIGTERM.
-                command: ["sh", "-c", "touch /tmp/draining && sleep 10"]
+              exec: {command: [python3, /probe/gpu_probe.py, drain]}
           securityContext:
             runAsNonRoot: true
             runAsUser: 65532
@@ -55,6 +59,9 @@ spec:
             capabilities: {drop: ["ALL"]}
           volumeMounts:
             - {name: tmp, mountPath: /tmp}
+            - {name: probe, mountPath: /probe, readOnly: true}
       volumes:
         - name: tmp
           emptyDir: {}
+        - name: probe
+          configMap: {name: gpu-probe}

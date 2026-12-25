@@ -3,3 +3,13 @@ kind: Kustomization
 resources:
   - ../../base
   - device-plugin.yaml
+  - vllm.yaml
+patches:
+  - target: {kind: Deployment, name: router}
+    patch: |
+      - op: test
+        path: /spec/template/spec/containers/0/env/3/name
+        value: GPU_MODEL
+      - op: replace
+        path: /spec/template/spec/containers/0/env/3/value
+        value: Qwen3-1.7B

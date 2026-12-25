@@ -10,7 +10,10 @@ configMapGenerator:
   - name: qwen3-chat-template
     files:
       - qwen3-chat-template.jinja
+  - name: gpu-probe
+    files:
+      - gpu_probe.py
 images:
   # Hash of the router source. "make image-tags" updates it, "make test" checks it.
   - name: berth-router
-    newTag: 0817722ce1f3
+    newTag: 708d4aca5ccc

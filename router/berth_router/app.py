@@ -1,7 +1,7 @@
 """Berth router: an OpenAI-compatible front for one CPU and one GPU backend.
 
-New requests go to the GPU when it is healthy, otherwise to a smaller model on the CPU. A request
-never moves once a backend has started on it.
+New requests go to the GPU when it is healthy, otherwise to a smaller model on the CPU.
+A request never moves once a backend has started on it.
 """
 
 import asyncio
@@ -9,7 +9,7 @@ import contextlib
 import json
 import logging
 import time
-from collections.abc import AsyncIterator, Callable, Iterator
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
 from typing import Any
 
 import httpx
@@ -18,7 +18,7 @@ from starlette.applications import Starlette
 from starlette.requests import Request
 from starlette.responses import JSONResponse, PlainTextResponse, Response
 from starlette.routing import Route
-from starlette.types import Receive, Scope, Send
+from starlette.types import Message, Receive, Scope, Send
 
 from .config import Config
 from .metrics import Metrics
@@ -35,6 +35,39 @@ class Refused(Exception):
     def __init__(self, status: int, reason: str, message: str) -> None:
         super().__init__(message)
         self.status, self.reason = status, reason
+
+
+class GpuStalled(Exception):
+    """The GPU took a request but stopped answering."""
+
+
+def sse_events(text: bytes) -> list[dict[str, Any]]:
+    """The JSON events of a complete piece of an SSE stream."""
+    lines = (line[5:].strip() for line in text.split(b"\n") if line.startswith(b"data:"))
+    return [json.loads(line) for line in lines if line != b"[DONE]"]
+
+
+def one_answer(stream: bytes) -> dict[str, Any]:
+    """Turn a finished chat stream into the reply a non-streaming client expects."""
+    events = sse_events(stream)
+    if error := next((e["error"] for e in events if "error" in e), None):
+        raise ValueError(f"the GPU backend reported {error}")
+    choices = [c for e in events for c in e["choices"]]
+    finish = next((c["finish_reason"] for c in choices if c.get("finish_reason")), None)
+    if finish is None:
+        raise ValueError("the stream ended early")
+    text = "".join(c["delta"].get("content") or "" for c in choices)
+    fingerprints = [e["system_fingerprint"] for e in events if e.get("system_fingerprint")]
+    message = {"role": "assistant", "content": text}
+    return {
+        "id": events[0]["id"],
+        "object": "chat.completion",
+        "created": events[0]["created"],
+        "model": events[0]["model"],
+        "choices": [{"index": 0, "message": message, "logprobs": None, "finish_reason": finish}],
+        "usage": next((e["usage"] for e in events if e.get("usage")), None),
+        "system_fingerprint": fingerprints[-1] if fingerprints else None,
+    }
 
 
 class FirstToken:
@@ -66,9 +99,14 @@ class Router:
         self.config = config
         self.metrics = Metrics()
         self.gpu_ready = False
+        # Set when the GPU stalled. vLLM's /health can stay 200 when its engine hangs, so
+        # only a real token clears it.
+        self.gpu_suspect = False
+        self.gpu_last_output = 0.0
         self.inflight = {"cpu": 0, "gpu": 0}
         # No read timeout: a queued or slow answer is not a failed one. The client
-        # decides how long to wait, and leaving cancels the upstream request.
+        # decides how long to wait, and leaving cancels the upstream request. For the
+        # GPU, gpu_step() notices a server that has stopped working.
         self.client = httpx.AsyncClient(
             timeout=httpx.Timeout(None, connect=2.0),
             limits=httpx.Limits(max_connections=None),
@@ -89,12 +127,18 @@ class Router:
         slow = 0
         while True:
             try:
-                reply = await self.gpu_client.get(f"{self.config.gpu_url}/health", timeout=1.0)
-                ready, slow = reply.status_code == 200, 0
+                if self.gpu_suspect:
+                    ready = await self.gpu_writes_a_token()
+                    self.gpu_suspect = not ready
+                else:
+                    url = f"{self.config.gpu_url}/health"
+                    reply = await self.gpu_client.get(url, timeout=1.0)
+                    # A request may have stalled while this check was running.
+                    ready, slow = reply.status_code == 200 and not self.gpu_suspect, 0
             except httpx.ReadTimeout:
                 # A busy GPU can be slow to answer once. Three times in a row is down.
                 slow += 1
-                ready = self.gpu_ready and slow < 3
+                ready = self.gpu_ready and slow < 3 and not self.gpu_suspect
             except httpx.HTTPError:
                 ready = False
             except Exception:
@@ -105,6 +149,50 @@ class Router:
                 log.info("GPU backend is %s", "ready" if ready else "not ready")
             self.gpu_ready = ready
             await asyncio.sleep(self.config.gpu_poll_seconds)
+
+    async def gpu_writes_a_token(self) -> bool:
+        body = {
+            "model": self.config.gpu_model,
+            "messages": [{"role": "user", "content": "Hi"}],
+            "max_tokens": 1,
+        }
+        url = f"{self.config.gpu_url}/v1/chat/completions"
+        return (await self.gpu_client.post(url, json=body, timeout=10.0)).status_code == 200
+
+    async def gpu_step[T](self, step: Awaitable[T], waiting_since: float) -> T:
+        """Await the GPU's next output, but give up on a GPU that has stopped working."""
+        config = self.config
+        task = asyncio.ensure_future(step)
+        try:
+            while not task.done():
+                now = time.monotonic()
+                silent = now - max(waiting_since, self.gpu_last_output)
+                if silent >= config.gpu_idle_seconds or self.gpu_suspect:
+                    if not self.gpu_suspect:
+                        log.warning("the GPU sent nothing for %.0f s, using CPU", silent)
+                    self.gpu_suspect, self.gpu_ready = True, False
+                    raise GpuStalled("the GPU backend stopped answering")
+                if now - waiting_since >= config.gpu_token_seconds:
+                    raise GpuStalled("the GPU backend took too long for one token")
+                left = min(
+                    config.gpu_idle_seconds - silent,
+                    config.gpu_token_seconds - (now - waiting_since),
+                    0.5,
+                )
+                await asyncio.wait({task}, timeout=left)
+            return task.result()
+        finally:
+            if not task.done():
+                task.cancel()
+                await asyncio.wait({task})
+
+    async def gpu_chunks(self, upstream: httpx.Response, began: float) -> AsyncIterator[bytes]:
+        source, first = upstream.aiter_raw(), FirstToken()
+        while (chunk := await self.gpu_step(anext(source, None), began)) is not None:
+            self.gpu_last_output = time.monotonic()
+            if first.found or first.feed(chunk):
+                began = self.gpu_last_output
+            yield chunk
 
     async def open(
         self, client: httpx.AsyncClient, url: str, body: dict[str, Any]
@@ -157,28 +245,59 @@ class Router:
 
     async def try_gpu(self, body: dict[str, Any], started: float, send: Send) -> bool:
         """False if the GPU could not be reached, so the CPU can still take over."""
+        demand, began, answering = self.metrics.demand, time.monotonic(), False
+        wants_stream = body.get("stream", False)
+        # Always streamed from the GPU: without tokens, slow and frozen look the same.
+        body = body | {"model": self.config.gpu_model, "stream": True}
+        if not wants_stream:
+            body["stream_options"] = {"include_usage": True}
+
+        async def send_on(message: Message) -> None:
+            nonlocal answering
+            answering = True
+            await send(message)
+
         with self.slot("gpu") as release:
             try:
-                upstream = await self.open(
-                    self.gpu_client, self.config.gpu_url, body | {"model": self.config.gpu_model}
+                upstream = await self.gpu_step(
+                    self.open(self.gpu_client, self.config.gpu_url, body), began
                 )
             except httpx.ConnectError, httpx.ConnectTimeout:
                 log.warning("cannot connect to the GPU backend, using CPU")
                 self.gpu_ready = False
                 return False
             except asyncio.CancelledError:
-                self.metrics.demand.inc()  # the client left, but it did want an answer
+                demand.inc()  # the client left, but it did want an answer
                 raise
-            except httpx.HTTPError as error:
+            except GpuStalled as error:
                 # It may have started on this request, so do not move it.
-                self.metrics.demand.inc()
+                demand.inc()
+                raise Refused(503, "gpu_stalled", str(error)) from error
+            except httpx.HTTPError as error:
+                demand.inc()
                 raise Refused(503, "backend_unavailable", "the GPU backend failed") from error
             # vLLM checks the length itself, and a 400 is not demand. Until its answer
             # starts, the in-flight trigger keeps the pod, so counting here is not late.
             if upstream.status_code != 400:
-                self.metrics.demand.inc()
+                demand.inc()
             self.metrics.chosen.labels("gpu").inc()
-            await self.relay(upstream, "gpu", started, send, release)
+            try:
+                async with contextlib.aclosing(self.gpu_chunks(upstream, began)) as chunks:
+                    if upstream.status_code == 200 and not wants_stream:
+                        answer = one_answer(b"".join([chunk async for chunk in chunks]))
+                        release()
+                        await JSONResponse(answer)({"type": "http"}, None, send_on)
+                    else:
+                        await self.relay(upstream, chunks, "gpu", started, send_on, release)
+            except (GpuStalled, httpx.HTTPError, LookupError, ValueError) as error:
+                if answering:
+                    # Breaking the connection is the only way left to say "incomplete".
+                    raise
+                if isinstance(error, GpuStalled):
+                    raise Refused(503, "gpu_stalled", str(error)) from error
+                raise Refused(503, "backend_unavailable", "the GPU backend failed") from error
+            finally:
+                await upstream.aclose()
         return True
 
     async def use_cpu(self, body: dict[str, Any], started: float, send: Send) -> None:
@@ -219,45 +338,60 @@ class Router:
             except httpx.HTTPError as error:
                 raise Refused(503, "backend_unavailable", "no backend is available") from error
             metrics.chosen.labels("cpu").inc()
-            await self.relay(upstream, "cpu", started, send, release)
+            async with contextlib.aclosing(upstream.aiter_raw()) as chunks:
+                try:
+                    await self.relay(upstream, chunks, "cpu", started, send, release)
+                finally:
+                    await upstream.aclose()  # cancels what is left of its work
 
     async def relay(
         self,
         upstream: httpx.Response,
+        chunks: AsyncIterator[bytes],
         backend: str,
         started: float,
         send: Send,
         release: Callable[[], None],
     ) -> None:
-        """Pass the answer on, chunk by chunk. Closing upstream cancels its work.
+        """Pass the answer on, chunk by chunk.
+
+        The reply starts with the first token, not before: vLLM says 200 before it has
+        done any work, and once that is passed on, a failure cannot be reported.
 
         The slot is freed just before the client can see the end of the answer.
         Otherwise a client that asks again at once could be refused as overloaded.
         """
-        try:
-            content_type = upstream.headers.get("content-type", "application/json")
-            streaming = content_type.startswith("text/event-stream")
-            first = FirstToken()
-            await send(
-                {
-                    "type": "http.response.start",
-                    "status": upstream.status_code,
-                    "headers": [
-                        (b"content-type", content_type.encode()),
-                        (b"cache-control", b"no-cache"),
-                    ],
-                }
-            )
-            async for chunk in upstream.aiter_raw():
-                if streaming and chunk.endswith(b"data: [DONE]\n\n"):
-                    release()
-                await send({"type": "http.response.body", "body": chunk, "more_body": True})
-                if streaming and first.feed(chunk):
-                    self.metrics.ttft.labels(backend).observe(time.perf_counter() - started)
-            release()
-            await send({"type": "http.response.body", "body": b""})
-        finally:
-            await upstream.aclose()
+        content_type = upstream.headers.get("content-type", "application/json")
+        streaming = content_type.startswith("text/event-stream")
+        head = {
+            "type": "http.response.start",
+            "status": upstream.status_code,
+            "headers": [
+                (b"content-type", content_type.encode()),
+                (b"cache-control", b"no-cache"),
+            ],
+        }
+        first, held = FirstToken(), b""
+        async for chunk in chunks:
+            if streaming and chunk.endswith(b"data: [DONE]\n\n"):
+                release()
+            if streaming and not first.found:
+                held += chunk
+                if not first.feed(chunk):
+                    continue
+                # Taken before sending: a slow client is not a slow backend.
+                self.metrics.ttft.labels(backend).observe(time.perf_counter() - started)
+                chunk, held = held, b""
+            if head:
+                await send(head)
+                head = None
+            await send({"type": "http.response.body", "body": chunk, "more_body": True})
+        if any("error" in event for event in sse_events(held)):
+            raise ValueError("the backend reported an error before the first token")
+        release()
+        if head:
+            await send(head)
+        await send({"type": "http.response.body", "body": held})
 
     # --- endpoints ------------------------------------------------------------
 

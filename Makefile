@@ -13,7 +13,7 @@ test-shell: ## Shell unit tests and ShellCheck
 	@tests/run.sh
 
 test-router: venv ## Router and benchmark tests, and lint
-	@cd router && ~/berth-cache/venv/bin/ruff check --config pyproject.toml . ../bench ../tests ../mock_gpu && ~/berth-cache/venv/bin/ruff format --check --config pyproject.toml . ../bench ../tests ../mock_gpu
+	@cd router && ~/berth-cache/venv/bin/ruff check --config pyproject.toml . ../bench ../tests ../mock_gpu ../deploy && ~/berth-cache/venv/bin/ruff format --check --config pyproject.toml . ../bench ../tests ../mock_gpu ../deploy
 	@cd router && ~/berth-cache/venv/bin/pytest
 
 image-tags: ## Point Git at the current source of our own images
