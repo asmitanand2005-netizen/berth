@@ -1,0 +1,30 @@
+{
+ "piece": "start-up",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-25T11:19:35.797+00:00",
+ "cluster": "0d847b67532c",
+ "restarts": [
+  3
+ ],
+ "last_exit_codes": [
+  1
+ ],
+ "gpu_back_after_repair_s": 97.73,
+ "new_requests": {
+  "requests": 103,
+  "admitted": 103,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 103,
+  "on_gpu": 0
+ },
+ "checks": {
+  "the_server_kept_crashing": true,
+  "new_requests_were_answered_from_cpu": true
+ },
+ "passed": true,
+ "ended": "2026-12-25T11:22:44.689+00:00"
+}
