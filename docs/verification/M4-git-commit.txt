@@ -1,0 +1,44 @@
+# A Git commit alone changes a running setting, 2026-12-25
+
+08:47:16 before: context per slot 768, output cap 256
+refresh requests on the Applications: 0
+ deploy/base/llama-cpp.yaml | 2 +-
+ deploy/base/router.yaml    | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+08:47:18 pushed 19d9be5
+08:48:21 running: context per slot 1024, output cap 384, 63 s after the push
+08:48:23 pushed 7c5ddd3
+08:51:36 running: context per slot 768, output cap 256, 193 s after the push
+Argo CD deployed d617cf7 at 2026-12-25T08:45:48Z, automated: true
+Argo CD deployed 19d9be5 at 2026-12-25T08:48:13Z, automated: true
+Argo CD deployed 7c5ddd3 at 2026-12-25T08:51:31Z, automated: true
+
+## The script
+#!/usr/bin/env bash
+# Commit a setting, push it, then only read the cluster until the running servers report it.
+set -euo pipefail
+cd ~/berth-cache/m4; export KUBECONFIG=~/berth-cache/kubeconfig PATH=~/berth-cache/bin:$PATH
+running() { # what the llama.cpp process and the router pod really use
+  local ctx cap
+  ctx=$(kubectl get --raw /api/v1/namespaces/berth/services/llama-cpp:8080/proxy/props 2>/dev/null | jq -r .default_generation_settings.n_ctx) || ctx=restarting
+  cap=$(kubectl get pods -n berth -l app=router --field-selector=status.phase=Running -o json | jq -r '[.items[]|select(.metadata.deletionTimestamp==null)|.spec.containers[0].env[]|select(.name=="CPU_MAX_OUTPUT_TOKENS").value]|join(",")')
+  echo "context per slot $ctx, output cap $cap"
+}
+wait_for() { local t0=$SECONDS; until [[ "$(running)" == "$1" ]]; do ((SECONDS-t0<420)) || { echo "TIMEOUT: $(running)"; exit 1; }; sleep 3; done; echo "$(date -u +%T) running: $1, $((SECONDS-t0)) s after the push"; }
+before="$(running)"; echo "$(date -u +%T) before: $before"
+echo "refresh requests on the Applications: $(kubectl get applications -n argocd -o json | grep -c 'argocd.argoproj.io/refresh' || true)"
+sed -i '/- --ctx-size/{n;s/"1536"/"2048"/}' deploy/base/llama-cpp.yaml
+sed -i '/CPU_MAX_OUTPUT_TOKENS/s/"256"/"384"/' deploy/base/router.yaml
+git diff --stat -- deploy; git commit -qm "Check: a Git commit alone changes the CPU model's settings
+
+Reverted by the next commit.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" -- deploy
+git push -q 2>/dev/null; echo "$(date -u +%T) pushed $(git rev-parse --short HEAD)"
+wait_for "context per slot 1024, output cap 384"
+git revert --no-edit HEAD >/dev/null; git commit -q --amend -m "Revert the settings of the Git-commit check
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+git push -q 2>/dev/null; echo "$(date -u +%T) pushed $(git rev-parse --short HEAD)"
+wait_for "$before"
+kubectl get application berth -n argocd -o json | jq -r '.status.history[-3:][]|"Argo CD deployed \(.revision[0:7]) at \(.deployedAt), automated: \(.initiatedBy.automated)"'
