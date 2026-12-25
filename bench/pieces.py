@@ -231,7 +231,8 @@ def next_piece(
         refuse_to_mix(json.loads((folder / "run.json").read_text()), now)
         close_interrupted(folder, names)
     else:
-        folder = out / f"{datetime.now(UTC):%Y-%m-%dT%H%M%S}-{test}"
+        while (folder := out / f"{datetime.now(UTC):%Y-%m-%dT%H%M%S}-{test}").exists():
+            time.sleep(0.2)
         folder.mkdir(parents=True)
         run = {"id": folder.name, "test": test, "started": utc(), "config": config}
         write(

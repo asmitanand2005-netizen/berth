@@ -63,5 +63,5 @@ def test_the_deployment_matches_the_saved_result_that_plan_names():
 def test_a_reused_prompt_cache_stops_the_run():
     good = {"prompt_tokens": 256, "output_tokens": 64, "cached_tokens": 0, "model": "m"}
     fallback.check_samples([sample(1.0) | good], "m")
-    with pytest.raises(SystemExit):
+    with pytest.raises(ValueError):
         fallback.check_samples([sample(1.0) | good | {"cached_tokens": 3}], "m")
