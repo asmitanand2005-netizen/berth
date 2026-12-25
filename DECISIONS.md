@@ -258,6 +258,12 @@ are one line each at the end.
   together, both wait for both.
 - **My view before the decision:** I had recommended A.
 - **Undo:** `CPU_MAX_CONCURRENT` in `deploy/base/router.yaml`.
+- **Applied on the T4 machine, 2026-12-25:** p95 at 2 at once was **5.85 s** (p50 3.88 s, max
+  7.37 s, 200 of 200 answered, `2026-12-25T174558-fallback-256`). That is over 2.5 s, so the
+  router limit is now 1. The owner also asked for one llama.cpp slot, so `--parallel` is 1 and
+  `--ctx-size` 768, the same 768 tokens per slot as before.
+- **What is missing:** the owner stopped that run before its 200 requests at 1 at once, to save
+  T4 time. So there is no full number to publish at 1 yet.
 
 ## Small choices
 

@@ -25,12 +25,12 @@ spec:
             - "0.0.0.0"
             - --port
             - "8080"
-            # Each slot has 512 prompt tokens plus 256 output tokens, the router's caps.
+            # One slot, by the rule in D18. A slot has 512 prompt tokens plus 256 output tokens, the router's caps.
             - --parallel
-            - "2"
+            - "1"
             - --no-kv-unified
             - --ctx-size
-            - "1536"
+            - "768"
             # The default host-memory prompt cache is 8 GB, above the memory limit.
             - --cache-ram
             - "0"

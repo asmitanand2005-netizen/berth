@@ -1,0 +1,101 @@
+{
+ "runs": {
+  "0.6B-2cpu-2at-once": {
+   "requests": 200,
+   "ok": 200,
+   "refused": 0,
+   "failed": 0,
+   "ttft_p50_s": 3.8827,
+   "ttft_p95_s": 5.8531,
+   "ttft_max_s": 7.3682,
+   "total_p95_s": 14.4828,
+   "planned_requests": 200,
+   "requests_cut_off_by_interruptions": 0,
+   "piece_errors": [],
+   "pieces": {
+    "0.6B-2cpu-2at-once-1": {
+     "requests": 50,
+     "ok": 50,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 3.6841,
+     "ttft_p95_s": 7.0314,
+     "ttft_max_s": 7.3682,
+     "total_p95_s": 15.3232,
+     "planned_requests": 50,
+     "duration_s": 313.7,
+     "output_tokens_per_s": 10.2,
+     "cpus_used": 1.71,
+     "throttled_share_of_periods": 0.0287
+    },
+    "0.6B-2cpu-2at-once-2": {
+     "requests": 50,
+     "ok": 50,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 3.8827,
+     "ttft_p95_s": 5.2701,
+     "ttft_max_s": 5.4598,
+     "total_p95_s": 11.9888,
+     "planned_requests": 50,
+     "duration_s": 276.73,
+     "output_tokens_per_s": 11.56,
+     "cpus_used": 1.81,
+     "throttled_share_of_periods": 0.0567
+    },
+    "0.6B-2cpu-2at-once-3": {
+     "requests": 50,
+     "ok": 50,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 2.939,
+     "ttft_p95_s": 5.3843,
+     "ttft_max_s": 5.8531,
+     "total_p95_s": 12.7937,
+     "planned_requests": 50,
+     "duration_s": 280.08,
+     "output_tokens_per_s": 11.43,
+     "cpus_used": 1.79,
+     "throttled_share_of_periods": 0.0582
+    },
+    "0.6B-2cpu-2at-once-4": {
+     "requests": 50,
+     "ok": 50,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 2.9228,
+     "ttft_p95_s": 5.3703,
+     "ttft_max_s": 5.4661,
+     "total_p95_s": 12.265,
+     "planned_requests": 50,
+     "duration_s": 284.23,
+     "output_tokens_per_s": 11.26,
+     "cpus_used": 1.8,
+     "throttled_share_of_periods": 0.0485
+    }
+   }
+  }
+ },
+ "versions": {
+  "llama_cpp_image": "ghcr.io/ggml-org/llama.cpp:server-b13681",
+  "router_image": "berth-router:708d4aca5ccc",
+  "kubernetes": "v1.36.8+k3s1"
+ },
+ "concurrency_rule": {
+  "rule": "2 at once if their p95 is 2.5 s or less, otherwise 1",
+  "cpu_max_concurrent": 1,
+  "decides": true
+ },
+ "checks": {
+  "0.6B-2cpu-2at-once: every planned request was sent": true
+ },
+ "failed_pieces": [],
+ "stopped_early": "The owner stopped this run after the 200 requests at 2 at once, to save T4 time. The 200 requests at 1 at once were never sent. This file was made by hand with combine() from bench/fallback.py.",
+ "pieces_not_run": [
+  "0.6B-2cpu-1at-once-1",
+  "0.6B-2cpu-1at-once-2",
+  "0.6B-2cpu-1at-once-3",
+  "0.6B-2cpu-1at-once-4"
+ ],
+ "passed": false
+}

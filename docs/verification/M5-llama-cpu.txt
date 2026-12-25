@@ -1,0 +1,92 @@
+llama.cpp on the T4 machine, Fri Dec 25 18:08:34 UTC 2026. Server build b13681, 2 CPUs.
+
+== Startup log of the pod that served the last benchmark piece (first 40 lines) ==
+warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host
+warn: LLAMA_ARG_PORT environment variable is set, but will be overwritten by command line argument --port
+0.00.021.125 I srv  llama_server: initializing ...
+0.00.046.394 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.161.504 I srv  init_listene: The UI is disabled
+0.00.161.518 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.161.695 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.165.505 I srv    load_model: loading model '/models/Qwen3-0.6B-Q4_K_M.gguf'
+0.01.311.185 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.03.643.386 I cmn          init: llama threadpool init, n_threads = 2
+0.03.927.428 I srv    load_model: initializing, n_slots = 2, n_ctx_slot = 768, kv_unified = 'false'
+0.03.927.478 I srv    load_model: prompt sharing between slots is disabled: it needs --kv-unified
+0.03.927.537 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.03.937.163 I srv  server_run_i: model loaded
+0.03.937.456 I srv  server_on_li: listening on http://0.0.0.0:8080
+1.15.349.685 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+1.15.349.763 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+1.18.457.782 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+1.18.457.882 I slot launch_slot_: id  1 | task 2 | processing task, is_child = 0
+1.30.693.397 I slot print_timing: id  0 | task 0 | prompt eval time =    3107.82 ms /   256 tokens (   12.14 ms per token,    82.37 tokens per second)
+1.30.693.428 I slot print_timing: id  0 | task 0 |        eval time =   12235.72 ms /    64 tokens (  194.22 ms per token,     5.15 tokens per second)
+1.30.693.430 I slot print_timing: id  0 | task 0 |       total time =   15343.55 ms /   320 tokens
+1.30.693.437 I slot print_timing: id  0 | task 0 |    graphs reused =         62
+1.30.693.438 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.30.693.562 I slot      release: id  0 | task 0 | stop processing: n_tokens = 319, truncated = 0
+1.30.766.729 I slot print_timing: id  1 | task 2 | prompt eval time =    3514.22 ms /   256 tokens (   13.73 ms per token,    72.85 tokens per second)
+1.30.766.742 I slot print_timing: id  1 | task 2 |        eval time =    8794.56 ms /    64 tokens (  139.60 ms per token,     7.16 tokens per second)
+1.30.766.743 I slot print_timing: id  1 | task 2 |       total time =   12308.78 ms /   320 tokens
+1.30.766.745 I slot print_timing: id  1 | task 2 |    graphs reused =         62
+1.30.766.745 I slot print_timing: id  1 | task 2 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.30.766.820 I slot      release: id  1 | task 2 | stop processing: n_tokens = 319, truncated = 0
+1.30.766.853 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 319, t_last = 737703160
+1.30.767.294 I slot launch_slot_: id  0 | task 67 | processing task, is_child = 0
+1.33.961.340 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 319, t_last = 737776417
+1.33.961.440 I slot launch_slot_: id  1 | task 69 | processing task, is_child = 0
+1.45.878.079 I slot print_timing: id  0 | task 67 | prompt eval time =    3193.97 ms /   256 tokens (   12.48 ms per token,    80.15 tokens per second)
+1.45.878.098 I slot print_timing: id  0 | task 67 |        eval time =   11916.75 ms /    64 tokens (  189.15 ms per token,     5.29 tokens per second)
+1.45.878.100 I slot print_timing: id  0 | task 67 |       total time =   15110.72 ms /   320 tokens
+1.45.878.102 I slot print_timing: id  0 | task 67 |    graphs reused =        123
+1.45.878.105 I slot print_timing: id  0 | task 67 |   graph reallocs =          0    /     0        (same size) / (changed size)
+
+== CPU library loaded by that server (/proc/1/maps) ==
+/app/libggml-cpu-cascadelake.so
+
+== CPU libraries in the image ==
+libggml-cpu-alderlake.so
+libggml-cpu-cannonlake.so
+libggml-cpu-cascadelake.so
+libggml-cpu-cooperlake.so
+libggml-cpu-haswell.so
+libggml-cpu-icelake.so
+libggml-cpu-ivybridge.so
+libggml-cpu-piledriver.so
+libggml-cpu-sandybridge.so
+libggml-cpu-sapphirerapids.so
+libggml-cpu-skylakex.so
+libggml-cpu-sse42.so
+libggml-cpu-x64.so
+libggml-cpu-zen4.so
+
+== The same binary: --list-devices ==
+Available devices:
+  (none)
+
+== lscpu flags ==
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault pti fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves ida arat pku ospke avx512_vnni
+
+== The same binary started once more in that pod with -lv 5, for 12 s, to show the instruction sets ==
+0.00.017.674 I load_backend: loaded CPU backend from /app/libggml-cpu-cascadelake.so
+0.00.018.423 I cmn  common_param: system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.302.879 D done_getting_tensors: tensor 'token_embd.weight' (q6_K) (and 142 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead
+0.00.303.072 I load_tensors:          CPU model buffer size =     0.00 MiB
+0.00.303.073 I load_tensors:   CPU_REPACK model buffer size =     0.00 MiB
+0.00.306.467 I llama_context:        CPU  output buffer size =     0.58 MiB
+0.00.306.606 I llama_kv_cache:        CPU KV buffer size =     0.00 MiB
+0.00.324.000 I sched_reserve:        CPU compute buffer size =    22.77 MiB
+0.00.324.625 I common_memory_breakdown_print: |   - CPU_REPACK         |                  204 =   204 +       0 +       0                |
+0.00.668.233 D done_getting_tensors: tensor 'token_embd.weight' (q6_K) (and 142 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead
+0.01.261.164 I load_tensors:   CPU_Mapped model buffer size =   121.72 MiB
+0.01.261.173 I load_tensors:   CPU_Mapped model buffer size =     0.00 MiB
+0.01.261.174 I load_tensors:   CPU_Mapped model buffer size =     3.28 MiB
+0.01.261.175 I load_tensors:   CPU_Mapped model buffer size =     0.00 MiB
+0.01.261.176 I load_tensors:   CPU_Mapped model buffer size =     0.00 MiB
+0.01.261.177 I load_tensors:   CPU_Mapped model buffer size =     3.28 MiB
+0.01.261.178 I load_tensors:   CPU_Mapped model buffer size =     0.00 MiB
+0.01.261.179 I load_tensors:   CPU_Mapped model buffer size =     0.00 MiB
+0.01.261.180 I load_tensors:   CPU_Mapped model buffer size =     0.00 MiB
+0.01.261.180 I load_tensors:   CPU_Mapped model buffer size =     3.28 MiB

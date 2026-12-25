@@ -86,9 +86,11 @@ def test_the_deployment_matches_the_measured_setup_and_the_rule():
     assert f"value: /models/{run['model']}.gguf" in llama
     assert f'limits: {{cpu: "{run["cpu_limit"]}"' in llama
     assert f"CPU_MODEL, value: {run['model']}" in router
-    # llama.cpp keeps two slots either way, as in the benchmark. The router sets the limit.
-    assert '- --parallel\n            - "2"' in llama
-    assert f'CPU_MAX_CONCURRENT, value: "{decided(root / "bench/results")}"' in router
+    # llama.cpp has as many slots as the router sends requests, each with 768 tokens.
+    allowed = decided(root / "bench/results")
+    assert f'- --parallel\n            - "{allowed}"' in llama
+    assert f'- --ctx-size\n            - "{768 * allowed}"' in llama
+    assert f'CPU_MAX_CONCURRENT, value: "{allowed}"' in router
 
 
 def test_a_reused_prompt_cache_stops_the_run():
