@@ -1,0 +1,65 @@
+2026-12-25T18:26:16.827374845Z (APIServer pid=1) INFO 12-25 18:26:16 [api_utils.py:347] 
+2026-12-25T18:26:16.827475357Z (APIServer pid=1) INFO 12-25 18:26:16 [api_utils.py:347]        █     █     █▄   ▄█
+2026-12-25T18:26:16.827529662Z (APIServer pid=1) INFO 12-25 18:26:16 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.32.0
+2026-12-25T18:26:16.827564089Z (APIServer pid=1) INFO 12-25 18:26:16 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /models/Qwen3-1.7B
+2026-12-25T18:26:16.827611225Z (APIServer pid=1) INFO 12-25 18:26:16 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+2026-12-25T18:26:16.827643361Z (APIServer pid=1) INFO 12-25 18:26:16 [api_utils.py:347] 
+2026-12-25T18:26:16.849140089Z (APIServer pid=1) INFO 12-25 18:26:16 [api_utils.py:286] non-default args: {'model_tag': '/models/Qwen3-1.7B', 'chat_template': '/template/qwen3-chat-template.jinja', 'enable_server_load_tracking': True, 'fingerprint_mode': 'custom', 'fingerprint_value': 'vllm-7c9fb976fc-zxp9g', 'model': '/models/Qwen3-1.7B', 'dtype': 'float16', 'max_model_len': 4096, 'served_model_name': ['Qwen3-1.7B'], 'gpu_memory_utilization': 0.85, 'shutdown_timeout': 30}
+2026-12-25T18:26:42.207183249Z (APIServer pid=1) INFO 12-25 18:26:42 [model.py:733] Resolved architecture: Qwen3ForCausalLM
+2026-12-25T18:26:42.207281981Z (APIServer pid=1) WARNING 12-25 18:26:42 [model.py:2498] Casting torch.bfloat16 to torch.float16.
+2026-12-25T18:26:42.208848191Z (APIServer pid=1) INFO 12-25 18:26:42 [model.py:2152] Using max model len 4096
+2026-12-25T18:26:42.222572318Z (APIServer pid=1) INFO 12-25 18:26:42 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+2026-12-25T18:32:05.347697801Z Process EngineCore:
+2026-12-25T18:32:05.347701186Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510] EngineCore failed to start.
+2026-12-25T18:32:05.347758982Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510] Traceback (most recent call last):
+2026-12-25T18:32:05.347766146Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1482, in run_engine_core
+2026-12-25T18:32:05.347772486Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+2026-12-25T18:32:05.347778207Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-25T18:32:05.347783717Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+2026-12-25T18:32:05.347789102Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]     return func(*args, **kwargs)
+2026-12-25T18:32:05.347794210Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]            ^^^^^^^^^^^^^^^^^^^^^
+2026-12-25T18:32:05.347800189Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1164, in __init__
+2026-12-25T18:32:05.347805537Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]     with self._perform_handshakes(
+2026-12-25T18:32:05.347810748Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]   File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+2026-12-25T18:32:05.347816335Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]     return next(self.gen)
+2026-12-25T18:32:05.347821755Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]            ^^^^^^^^^^^^^^
+2026-12-25T18:32:05.347827800Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1293, in _perform_handshakes
+2026-12-25T18:32:05.347845689Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]     with handshake as addresses:
+2026-12-25T18:32:05.347850593Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]   File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+2026-12-25T18:32:05.347854912Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]     return next(self.gen)
+2026-12-25T18:32:05.347859244Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]            ^^^^^^^^^^^^^^
+2026-12-25T18:32:05.347863501Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1333, in _perform_handshake
+2026-12-25T18:32:05.347867666Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]     addresses = self.startup_handshake(
+2026-12-25T18:32:05.347871913Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]                 ^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-25T18:32:05.347876145Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1373, in startup_handshake
+2026-12-25T18:32:05.347881128Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510]     raise RuntimeError(
+2026-12-25T18:32:05.347885806Z (EngineCore pid=146) ERROR 12-25 18:32:05 [core.py:1510] RuntimeError: Did not receive response from front-end process within 5 minutes
+2026-12-25T18:32:05.348560494Z Traceback (most recent call last):
+2026-12-25T18:32:05.348826381Z   File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+2026-12-25T18:32:05.348875535Z     self.run()
+2026-12-25T18:32:05.348882807Z   File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+2026-12-25T18:32:05.348903471Z     self._target(*self._args, **self._kwargs)
+2026-12-25T18:32:05.348916801Z   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1514, in run_engine_core
+2026-12-25T18:32:05.348921356Z     raise e
+2026-12-25T18:32:05.348925094Z   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1482, in run_engine_core
+2026-12-25T18:32:05.348928700Z     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+2026-12-25T18:32:05.348932597Z                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-25T18:32:05.348936699Z   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+2026-12-25T18:32:05.348940543Z     return func(*args, **kwargs)
+2026-12-25T18:32:05.348944582Z            ^^^^^^^^^^^^^^^^^^^^^
+2026-12-25T18:32:05.348948536Z   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1164, in __init__
+2026-12-25T18:32:05.348952469Z     with self._perform_handshakes(
+2026-12-25T18:32:05.348956365Z   File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+2026-12-25T18:32:05.348959993Z     return next(self.gen)
+2026-12-25T18:32:05.348963645Z            ^^^^^^^^^^^^^^
+2026-12-25T18:32:05.348976357Z   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1293, in _perform_handshakes
+2026-12-25T18:32:05.348980628Z     with handshake as addresses:
+2026-12-25T18:32:05.348984378Z   File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+2026-12-25T18:32:05.348988265Z     return next(self.gen)
+2026-12-25T18:32:05.348991770Z            ^^^^^^^^^^^^^^
+2026-12-25T18:32:05.348995730Z   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1333, in _perform_handshake
+2026-12-25T18:32:05.348999948Z     addresses = self.startup_handshake(
+2026-12-25T18:32:05.349004157Z                 ^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-25T18:32:05.349020746Z   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1373, in startup_handshake
+2026-12-25T18:32:05.349025623Z     raise RuntimeError(
+2026-12-25T18:32:05.349029504Z RuntimeError: Did not receive response from front-end process within 5 minutes

@@ -554,7 +554,7 @@ gpu_smoke() {
   kubectl delete --filename "$pod" --ignore-not-found --wait >/dev/null
   kubectl apply --filename "$pod" >/dev/null
   kubectl wait --filename "$pod" --for=jsonpath='{.status.phase}'=Succeeded --timeout=180s >/dev/null || rc=1
-  kubectl logs --filename "$pod" || true
+  kubectl logs --namespace berth pod/nvidia-smi-smoke || true
   kubectl delete --filename "$pod" --wait >/dev/null
   return "$rc"
 }

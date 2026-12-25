@@ -1,0 +1,164 @@
+=== UNTIL=cluster make studio-up ===
+
+==> Machine: gpu, overlay: gpu
+
+==> Git
+    Argo CD will follow main, now at 1cf3281
+
+==> Tools
+    k3d v5.9.0, kubectl v1.36.8, Helm v4.3.3
+
+==> Models and our own images
+    berth-router:708d4aca5ccc
+    mock-gpu:9802bd195e95
+
+==> Node image
+    loading k3s-gpu:b252179942ff from the Studio disk
+
+==> Cluster
+    config changed (8dd2d67be4eb45ae -> 198a4ab210a42913), recreating the cluster
+INFO[0000] Using config file /dev/stdin (k3d.io/v1alpha5#simple) 
+INFO[0000] Prep: Network                                
+INFO[0000] Created network 'k3d-berth'                  
+INFO[0000] Created image volume k3d-berth-images        
+INFO[0000] Starting new tools node...                   
+INFO[0000] Starting node 'k3d-berth-tools'              
+INFO[0001] Creating node 'k3d-berth-server-0'           
+INFO[0001] Using the k3d-tools node to gather environment information 
+INFO[0001] HostIP: using network gateway 172.18.0.1 address 
+INFO[0001] Starting cluster 'berth'                     
+INFO[0001] Starting servers...                          
+INFO[0001] Starting node 'k3d-berth-server-0'           
+INFO[0008] All agents already running.                  
+INFO[0008] All helpers already running.                 
+INFO[0008] Injecting records for hostAliases (incl. host.k3d.internal) and for 1 network members into CoreDNS configmap... 
+INFO[0010] Cluster 'berth' created successfully!        
+INFO[0010] You can now use it like this:                
+export KUBECONFIG=$(k3d kubeconfig write berth)
+kubectl cluster-info
+=== UNTIL=images make studio-up ===
+
+==> Machine: gpu, overlay: gpu
+
+==> Git
+    Argo CD will follow main, now at 1cf3281
+
+==> Tools
+    k3d v5.9.0, kubectl v1.36.8, Helm v4.3.3
+
+==> Models and our own images
+    berth-router:708d4aca5ccc
+    mock-gpu:9802bd195e95
+
+==> Node image
+    k3s-gpu:b252179942ff is already in Docker
+
+==> Cluster
+    cluster is running with config 198a4ab210a42913
+
+==> Images
+time="2026-12-25T18:10:03Z" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-25T18:10:03Z" level=warning msg="Image connect using default endpoints: [unix:///run/k3s/containerd/containerd.sock unix:///var/run/dockershim.sock unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix:///var/run/cri-dockerd.sock]. As the default settings are now deprecated, you should set the endpoint instead."
+    pulling and archiving nvcr.io/nvidia/k8s-device-plugin:v0.20.2
+    pulling and archiving nvcr.io/nvidia/cuda:12.4.1-base-ubuntu22.04
+    importing docker.io/grafana/grafana:13.4.1-distroless
+    importing ecr-public.aws.com/docker/library/redis:8.6.4-alpine
+    importing ghcr.io/kedacore/keda-admission-webhooks:2.21.2
+    importing ghcr.io/kedacore/keda-metrics-apiserver:2.21.2
+    importing ghcr.io/kedacore/keda:2.21.2
+    importing quay.io/argoproj/argocd:v3.6.7
+    importing quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0
+    importing quay.io/prometheus/prometheus:v3.17.0
+    importing registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0
+    importing berth-router:708d4aca5ccc
+    importing ghcr.io/ggml-org/llama.cpp:server-b13681
+    importing nvcr.io/nvidia/k8s-device-plugin:v0.20.2
+    importing vllm/vllm-openai:v0.32.0-x86_64-cu129
+    importing nvcr.io/nvidia/cuda:12.4.1-base-ubuntu22.04
+    14 images present
+UNTIL=images make studio-up  3.98s user 23.67s system 3% cpu 14:50.60 total
+=== make studio-up ===
+
+==> Machine: gpu, overlay: gpu
+
+==> Git
+    Argo CD will follow main, now at 1cf3281
+
+==> Tools
+    k3d v5.9.0, kubectl v1.36.8, Helm v4.3.3
+
+==> Models and our own images
+    berth-router:708d4aca5ccc
+    mock-gpu:9802bd195e95
+
+==> Node image
+    k3s-gpu:b252179942ff is already in Docker
+
+==> Cluster
+    cluster is running with config 198a4ab210a42913
+
+==> Images
+time="2026-12-25T18:24:57Z" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-25T18:24:57Z" level=warning msg="Image connect using default endpoints: [unix:///run/k3s/containerd/containerd.sock unix:///var/run/dockershim.sock unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix:///var/run/cri-dockerd.sock]. As the default settings are now deprecated, you should set the endpoint instead."
+    14 images present
+
+==> Argo CD
+    argocd: installing
+namespace/monitoring created
+secret/grafana-admin created
+
+==> GPU
+error: unknown flag: --filename
+See 'kubectl logs --help' for usage.
+
+==> Everything else, from Git
+application.argoproj.io/root created
+    waiting for: root old-commit,prometheus old-commit,grafana old-commit,keda old-commit,berth old-commit
+    waiting for: root OutOfSync,prometheus old-commit,grafana old-commit,keda old-commit,berth old-commit
+    waiting for: prometheus old-commit,grafana old-commit,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus old-commit,grafana OutOfSync,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus OutOfSync,grafana OutOfSync,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus OutOfSync,grafana Progressing,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus OutOfSync,grafana Progressing,keda OutOfSync,berth Progressing
+    waiting for: prometheus Progressing,grafana Progressing,keda OutOfSync,berth Progressing
+    waiting for: prometheus Progressing,grafana Progressing,keda OutOfSync,berth Degraded
+    waiting for: prometheus Progressing,grafana Progressing,keda OutOfSync
+    waiting for: grafana Progressing,berth Degraded
+    waiting for: grafana Progressing
+    root prometheus grafana keda berth: synced and healthy at 1cf3281
+
+==> Readiness
+time="2026-12-25T18:27:06Z" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-25T18:27:06Z" level=warning msg="Image connect using default endpoints: [unix:///run/k3s/containerd/containerd.sock unix:///var/run/dockershim.sock unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix:///var/run/cri-dockerd.sock]. As the default settings are now deprecated, you should set the endpoint instead."
+    all workloads are ready
+
+Cluster is healthy. The router is at http://127.0.0.1:8080/v1
+To use kubectl from your shell:
+  export KUBECONFIG=/teamspace/studios/this_studio/berth-cache/kubeconfig PATH=/teamspace/studios/this_studio/berth-cache/bin:$PATH
+
+REMINDER: 1 uncommitted file(s) and 0 unpushed commit(s).
+A machine switch may lose the local .git folder. Push before you switch.
+make studio-up  14.68s user 4.03s system 14% cpu 2:11.65 total
+=== GPU smoke test, run again after fixing its log output ===
+Fri Dec 25 18:36:39 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.91.07              Driver Version: 595.91.07      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:1E.0 Off |                    0 |
+| N/A   26C    P8             13W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+The first vLLM pod (from the Deployment's initial replica) was scaled down by KEDA while it was starting. It then hung, and still held the GPU 7 minutes later. It was ended by hand with kubectl delete --grace-period=1. Its log: M5-vllm-stuck-while-terminating.txt
