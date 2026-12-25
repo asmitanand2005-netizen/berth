@@ -14,6 +14,8 @@ import hashlib, json, sys
 for o in json.load(sys.stdin)["items"]:
     m = o["metadata"]
     body = json.dumps([o.get("spec"), o.get("data")], sort_keys=True).encode()
+    # Argo CD raises the generation of an Application when it writes its status.
+    if o["kind"] == "Application": m["generation"] = "-"
     print(o["kind"], m.get("namespace", "-") + "/" + m["name"], m["uid"],
           "gen=%s" % m.get("generation", "-"), hashlib.sha256(body).hexdigest()[:12])' | sort
 }

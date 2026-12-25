@@ -51,6 +51,7 @@ ensure_grafana_secret
 
 log "Everything else, from Git"
 render_root "$branch" "$overlay" | kubectl apply --filename -
+clear_gpu_pause
 wait_synced "$revision" || { diagnose; die "Argo CD did not reach $revision"; }
 
 log "Readiness"

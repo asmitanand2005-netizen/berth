@@ -300,7 +300,7 @@ manifest_images() {
 # --- charts --------------------------------------------------------------------
 
 # All charts, for the image cache. Only argocd is installed from here; Argo CD installs
-# the others from deploy/apps.
+# the others from deploy/argocd/apps.
 PLATFORM=(prometheus:monitoring grafana:monitoring keda:keda argocd:argocd)
 
 # chart_var RELEASE FIELD, for example: chart_var keda VERSION
@@ -388,7 +388,7 @@ pushed_revision() {
 }
 
 # render_root BRANCH OVERLAY
-render_root() { sed -e "s|@REVISION@|$1|" -e "s|@OVERLAY@|$2|" "$ROOT/deploy/root.yaml.tmpl"; }
+render_root() { sed -e "s|@REVISION@|$1|" -e "s|@OVERLAY@|$2|" "$ROOT/deploy/argocd/root.yaml.tmpl"; }
 
 ensure_grafana_secret() {
   kubectl get namespace monitoring >/dev/null 2>&1 || kubectl create namespace monitoring
@@ -411,6 +411,17 @@ apps_behind() {
       elif $a.status.sync.status != "Synced" then "\($name) \($a.status.sync.status)"
       elif $a.status.health.status != "Healthy" then "\($name) \($a.status.health.status)"
       else empty end'
+}
+
+# A killed test can leave KEDA paused at zero. Git does not have this annotation, so
+# Argo CD would not remove it, and requests would never wake the GPU.
+clear_gpu_pause() {
+  local mark="autoscaling.keda.sh/paused-replicas" found
+  found="$(kubectl get scaledobject vllm -n berth --ignore-not-found -o json 2>/dev/null |
+    jq -r --arg mark "$mark" '.metadata.annotations[$mark] // ""')" || true
+  [[ -n "$found" ]] || return 0
+  info "removing a leftover pause of the GPU"
+  kubectl annotate scaledobject vllm -n berth "$mark-" >/dev/null
 }
 
 # Asks for a refresh instead of waiting up to three minutes for the next poll.

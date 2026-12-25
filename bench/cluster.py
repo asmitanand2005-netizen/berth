@@ -46,7 +46,10 @@ def gpu_state() -> dict:
 
 @contextlib.contextmanager
 def gpu_held_at_zero() -> Iterator[None]:
-    """Measure the CPU path alone: KEDA pauses at 0, so requests do not wake the GPU."""
+    """Measure the CPU path alone: KEDA pauses at 0, so requests do not wake the GPU.
+
+    If the test is killed, "make studio-up" removes the pause.
+    """
     kubectl("annotate", "scaledobject/vllm", f"{PAUSE}=0", "--overwrite")
     try:
         deadline = time.monotonic() + 700  # the pod may finish a long answer first

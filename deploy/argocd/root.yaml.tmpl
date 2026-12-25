@@ -1,4 +1,4 @@
-# The one Application studio-up applies. It renders deploy/apps, which holds the rest.
+# The one Application studio-up applies. It renders deploy/argocd/apps, which holds the rest.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -9,7 +9,7 @@ spec:
   destination: {server: "https://kubernetes.default.svc", namespace: argocd}
   source:
     repoURL: https://github.com/asmitanand2005-netizen/berth.git
-    path: deploy/apps
+    path: deploy/argocd/apps
     targetRevision: "@REVISION@"
     helm:
       parameters:

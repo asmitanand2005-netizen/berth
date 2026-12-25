@@ -86,7 +86,7 @@ done
 # Argo CD
 for name in prometheus grafana keda; do
   check "Argo CD and the image cache agree on the $name chart" "$(chart_var "$name" REPO) $(chart_var "$name" VERSION)" \
-    "$(sed -nE "s/^  $name: \{repo: \"([^\"]+)\", version: ([^,]+),.*/\1 \2/p" "$ROOT/deploy/apps/values.yaml")"
+    "$(sed -nE "s/^  $name: \{repo: \"([^\"]+)\", version: ([^,]+),.*/\1 \2/p" "$ROOT/deploy/argocd/apps/values.yaml")"
 done
 check "the root Application has no placeholder left" "" "$(render_root some-branch local | grep -E '@[A-Z_]+@')"
 check "Git never sets the GPU replica count" "" \

@@ -105,6 +105,12 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 - **A Prometheus outage can remove a busy pod.** If it lasts longer than the cooldown,
   KEDA may scale down in the middle of a stream. Draining lets the stream finish, so the
   grace period matters as much as the in-flight trigger.
+- **A hung GPU server (M5).** The router waits for a slow GPU as long as it takes. In a
+  test, two requests sent to a frozen server in the moment before the router noticed
+  never got an answer. Nothing restarted the pod either, so vLLM needs a liveness probe.
+- **The first T4 `studio-up` (M5).** The gpu overlay has a ScaledObject but no vLLM yet, so
+  Argo CD would report it as broken. Write the Deployment and set `GPU_MODEL` before the
+  T4 session. The `nvidia-smi` check also needs the GPU to be free at that moment.
 - **Draining delays the next wake (M5).** The T4 fits one pod, so a new one stays
   Pending until the old one has finished its last answer.
 - **The T4 machine's CPU may be slower.** The CPU here has AMX, which speeds up
@@ -201,9 +207,14 @@ router. The mock's start-up time is made up.
 
 Done when:
 
-- [ ] A Git commit alone changes a running setting
-- [ ] New requests are answered from CPU in all three faults
-- [ ] Streams lost when the GPU pod is killed are counted and reported
+- [x] A Git commit alone changes a running setting
+- [x] New requests are answered from CPU in all three faults
+- [x] Streams lost when the GPU pod is killed are counted and reported
+
+Results: `bench/results/2026-12-25T0901-70c2e86-faults.json`, `docs/verification/`. Measured
+with the mock GPU and two clients sending new requests, which is all the CPU can take. A
+crash cut off 10 of 10 running requests and a pod deletion 8 of 10. A third client gets
+503s during a fault. KEDA was stopped with the GPU at zero, not while warm.
 
 ### M5: real vLLM on the T4 (8 h, at most 8 T4-hours)
 

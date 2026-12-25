@@ -45,12 +45,14 @@ source of truth for scope, defaults and "Done when" checks.
 
 Keep this list in step with the Makefile.
 
-- `make studio-up`: create or repair the cluster for the current machine
+- `make studio-up`: create or repair the cluster for the current machine. Argo CD deploys
+  the pushed branch, so push changes to `deploy/` first
 - `make studio-down`: delete the cluster and keep the Studio disk
 - Images, charts, tools, weights and the kubeconfig live in `~/berth-cache`
 - `make test`: shell, router and benchmark tests, plus lint
-- `make test-live`: checks against the running cluster
+- `make test-live`: checks against the running cluster, including the dashboard
 - `make test-scale`, `make test-scale-full`: scale-to-zero checks against the mock GPU
+- `make test-faults`: kill the GPU pod, break its start-up, stop KEDA
 - `make image-tags`: run after changing `router/` or `mock_gpu/`, so Git names the new images
 - `tests/idempotent.sh`: run `studio-up` again and fail if anything changed
 - `make bench-fallback`: choose the CPU model

@@ -80,7 +80,7 @@ are one line each at the end.
 - **Options:** (A) only the Berth overlay; `studio-up` keeps installing the charts with
   Helm. (B) Prometheus, Grafana and KEDA too, so Helm installs only Argo CD itself.
 - **Choice:** B, as an "app of apps": `studio-up` applies one root Application, which
-  renders `deploy/apps`.
+  renders `deploy/argocd/apps`.
 - **Reviewer:** picked A. Grafana's chart generates a random password on every render, so
   Argo CD would see a permanent difference. A needs a reworded PLAN.md, which says
   "every cluster change".
@@ -100,7 +100,7 @@ are one line each at the end.
   GitHub, and waits until every Application is healthy at exactly that commit.
 - **Reviewer:** the same. Against it: what runs depends on who ran the script, and
   deleting a merged branch breaks the Applications until `studio-up` runs on `main`.
-- **Undo:** the `revision` parameter in `deploy/root.yaml.tmpl`.
+- **Undo:** the `revision` parameter in `deploy/argocd/root.yaml.tmpl`.
 
 ## D8. How a commit reaches the cluster (M4)
 
@@ -118,7 +118,8 @@ are one line each at the end.
 - **Reviewer:** A, by switching off `selfHeal`. The Argo CD docs say that is not enough
   for an Application with several sources, so the test sets `automated.enabled: false`.
   That field is written out in Git, or Argo CD would not restore it.
-- **Trade-off:** a killed test leaves syncing paused until the next `studio-up`.
+- **Trade-off:** a killed test leaves syncing paused until the next `studio-up`, which
+  also removes a leftover KEDA pause (added after the independent check).
 
 ## D10. Protecting the replica count (M4)
 
