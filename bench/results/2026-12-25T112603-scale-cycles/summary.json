@@ -1,0 +1,60 @@
+{
+ "backends": {
+  "cpu_model": "Qwen3-0.6B-Q4_K_M",
+  "gpu_model": "mock-gpu",
+  "gpu_image": "mock-gpu:9802bd195e95",
+  "gpu": "mock GPU, not a real one"
+ },
+ "summary": {
+  "requests": 135,
+  "admitted": 135,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 117,
+  "on_gpu": 18
+ },
+ "set_up_requests": {
+  "requests": 88,
+  "admitted": 88,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 87,
+  "on_gpu": 1
+ },
+ "pieces": {
+  "cycle-1": {
+   "wake_request_s": 0.15,
+   "reaction_s": 10.16,
+   "first_gpu_answer_s": 109.46,
+   "idle_before_zero_s": 112.72
+  },
+  "cycle-2": {
+   "wake_request_s": 0.31,
+   "reaction_s": 10.46,
+   "first_gpu_answer_s": 106.8,
+   "idle_before_zero_s": 115.33
+  },
+  "drain": {}
+ },
+ "checks": {
+  "cycle-1: every_admitted_request_finished_where_it_started": true,
+  "cycle-1: no_container_restarted": true,
+  "cycle-1: one_cpu_request_under_1s_woke_the_pod": true,
+  "cycle-1: not_scaled_down_before_the_cooldown": true,
+  "cycle-2: every_admitted_request_finished_where_it_started": true,
+  "cycle-2: no_container_restarted": true,
+  "cycle-2: one_cpu_request_under_1s_woke_the_pod": true,
+  "cycle-2: not_scaled_down_before_the_cooldown": true,
+  "drain: a_pod_was_draining": true,
+  "drain: every_admitted_request_finished_where_it_started": true,
+  "drain: a_new_pod_took_over": true
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": true
+}
