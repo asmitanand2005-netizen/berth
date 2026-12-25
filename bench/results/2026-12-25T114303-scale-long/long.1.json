@@ -1,0 +1,27 @@
+{
+ "piece": "long",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-25T11:43:03.823+00:00",
+ "cluster": "0d847b67532c",
+ "summary": {
+  "requests": 1,
+  "admitted": 1,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 0,
+  "on_gpu": 1
+ },
+ "longest_s": 140.91,
+ "shortest_s": 140.91,
+ "checks": {
+  "no_stream_was_cut": true,
+  "all_on_the_gpu": true,
+  "longer_than_window_plus_cooldown": true,
+  "the_pod_was_still_wanted": true
+ },
+ "passed": true,
+ "ended": "2026-12-25T11:45:29.117+00:00"
+}
