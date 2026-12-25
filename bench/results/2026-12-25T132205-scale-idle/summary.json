@@ -1,0 +1,53 @@
+{
+ "backends": {
+  "cpu_model": "Qwen3-0.6B-Q4_K_M",
+  "gpu_model": "mock-gpu",
+  "gpu_image": "mock-gpu:9802bd195e95",
+  "gpu": "mock GPU, not a real one"
+ },
+ "summary": {
+  "requests": 1,
+  "admitted": 1,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 0,
+  "on_gpu": 1
+ },
+ "set_up_requests": {
+  "requests": 1,
+  "admitted": 1,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 0,
+  "on_gpu": 1
+ },
+ "pieces": {
+  "quiet": {},
+  "idle": {
+   "idle_before_zero_s": 358.82
+  },
+  "zero-1": {
+   "seconds_since_zero": 304.5
+  },
+  "zero-2": {
+   "seconds_since_zero": 603.4
+  }
+ },
+ "checks": {
+  "quiet: the_gpu_answered": true,
+  "quiet: the_pod_stayed": true,
+  "idle: returned_to_zero_after_the_cooldown": true,
+  "zero-1: never_scaled": true,
+  "zero-1: watched_for_long_enough": true,
+  "zero-2: never_scaled": true,
+  "zero-2: watched_for_long_enough": true
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": true
+}
