@@ -1,0 +1,64 @@
+{
+ "runs": {
+  "0.6B-2cpu-2at-once": {
+   "requests": 178,
+   "ok": 178,
+   "refused": 0,
+   "failed": 0,
+   "ttft_p50_s": 1.6811,
+   "ttft_p95_s": 2.1204,
+   "ttft_max_s": 2.2502,
+   "total_p95_s": 6.2692,
+   "passes": false,
+   "planned_requests": 200,
+   "stopped_early": true,
+   "requests_cut_off_by_interruptions": 0,
+   "pieces": {
+    "0.6B-2cpu-2at-once-1": {
+     "requests": 79,
+     "ok": 79,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 1.6947,
+     "ttft_p95_s": 2.1272,
+     "ttft_max_s": 2.2502,
+     "total_p95_s": 6.2529,
+     "planned_requests": 100,
+     "stopped_early": true,
+     "duration_s": 240.73,
+     "output_tokens_per_s": 21.0,
+     "cpus_used": 1.93,
+     "throttled_share_of_periods": 0.1184
+    },
+    "0.6B-2cpu-2at-once-2": {
+     "requests": 99,
+     "ok": 99,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 1.6811,
+     "ttft_p95_s": 2.1059,
+     "ttft_max_s": 2.2377,
+     "total_p95_s": 6.2807,
+     "planned_requests": 100,
+     "stopped_early": true,
+     "duration_s": 300.28,
+     "output_tokens_per_s": 21.1,
+     "cpus_used": 1.93,
+     "throttled_share_of_periods": 0.1112
+    }
+   }
+  }
+ },
+ "versions": {
+  "llama_cpp_image": "ghcr.io/ggml-org/llama.cpp:server-b13681",
+  "router_image": "berth-router:708d4aca5ccc",
+  "kubernetes": "v1.36.8+k3s1"
+ },
+ "checks": {
+  "0.6B-2cpu-2at-once: p95 under 2.0 s": false
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": false
+}
