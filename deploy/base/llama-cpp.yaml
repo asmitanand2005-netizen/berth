@@ -30,7 +30,7 @@ spec:
             - "2"
             - --no-kv-unified
             - --ctx-size
-            - "2048"
+            - "1536"
             # The default host-memory prompt cache is 8 GB, above the memory limit.
             - --cache-ram
             - "0"
