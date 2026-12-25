@@ -1,4 +1,5 @@
 {
+ "partial": "50 of the 200 requests that the plan asks for at 1 at once. The owner asked for one piece only. Do not publish it as the full result. Label added by hand after the run.",
  "runs": {
   "0.6B-2cpu-1at-once": {
    "requests": 50,

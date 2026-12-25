@@ -263,7 +263,8 @@ are one line each at the end.
   router limit is now 1. The owner also asked for one llama.cpp slot, so `--parallel` is 1 and
   `--ctx-size` 768, the same 768 tokens per slot as before.
 - **What is missing:** the owner stopped that run before its 200 requests at 1 at once, to save
-  T4 time. So there is no full number to publish at 1 yet.
+  T4 time. So there is no full number to publish at 1 yet. One later piece of 50 requests, with
+  the new setting, had p95 2.80 s (`2026-12-25T185625-fallback-256`, partial).
 
 ## Small choices
 
