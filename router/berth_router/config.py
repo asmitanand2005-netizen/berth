@@ -11,7 +11,7 @@ class Config:
     gpu_url: str = ""  # empty: there is no GPU backend
     gpu_model: str = ""
     cpu_max_prompt_tokens: int = 512
-    cpu_max_concurrent: int = 4
+    cpu_max_concurrent: int = 2
     # One long answer must not hold one of the few CPU slots. Longer requests are
     # cut here and end with finish_reason "length".
     cpu_max_output_tokens: int = 256
@@ -29,7 +29,7 @@ class Config:
             gpu_url=env.get("GPU_URL", ""),
             gpu_model=env.get("GPU_MODEL", ""),
             cpu_max_prompt_tokens=int(env.get("CPU_MAX_PROMPT_TOKENS", 512)),
-            cpu_max_concurrent=int(env.get("CPU_MAX_CONCURRENT", 4)),
+            cpu_max_concurrent=int(env.get("CPU_MAX_CONCURRENT", 2)),
             cpu_max_output_tokens=int(env.get("CPU_MAX_OUTPUT_TOKENS", 256)),
             gpu_context_tokens=int(env.get("GPU_CONTEXT_TOKENS", 4096)),
             retry_after_seconds=int(env.get("RETRY_AFTER_SECONDS", 5)),

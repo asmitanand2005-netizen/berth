@@ -2,11 +2,13 @@ import importlib.util
 import json
 import math
 import re
+import sys
 from pathlib import Path
 
 import pytest
 
 PATH = Path(__file__).resolve().parents[2] / "bench/fallback.py"
+sys.path.insert(0, str(PATH.parent))
 spec = importlib.util.spec_from_file_location("fallback", PATH)
 fallback = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fallback)

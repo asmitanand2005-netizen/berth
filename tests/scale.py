@@ -12,8 +12,6 @@ Kubernetes. They say nothing about a real GPU.
 import argparse
 import asyncio
 import json
-import os
-import subprocess
 import sys
 import time
 from datetime import UTC, datetime
@@ -21,8 +19,10 @@ from pathlib import Path
 
 import httpx
 
-ROOT = Path(__file__).resolve().parent.parent
-CACHE = Path(os.environ.get("BERTH_CACHE", Path.home() / "berth-cache"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bench"))
+from cluster import ROOT, git, kubectl  # noqa: E402
+from cluster import gpu_state as state  # noqa: E402
+
 CPU_MODEL, GPU_MODEL = "Qwen3-0.6B-Q4_K_M", "mock-gpu"
 STARTED = time.perf_counter()
 
@@ -33,23 +33,6 @@ def now() -> float:
 
 def log(text: str) -> None:
     print(f"{now():8.1f}s  {text}", flush=True)
-
-
-def kubectl(*args: str) -> str:
-    env = os.environ | {"KUBECONFIG": str(CACHE / "kubeconfig")}
-    command = [str(CACHE / "bin/kubectl"), "-n", "berth", *args]
-    return subprocess.run(command, check=True, capture_output=True, text=True, env=env).stdout
-
-
-def state() -> dict:
-    """Wanted replicas, ready pods and all pods (including terminating ones)."""
-    deployment = json.loads(kubectl("get", "deployment/vllm", "-o", "json"))
-    pods = json.loads(kubectl("get", "pods", "-l", "app=vllm", "-o", "json"))["items"]
-    return {
-        "wanted": deployment["spec"]["replicas"],
-        "ready": deployment["status"].get("readyReplicas", 0),
-        "pods": len(pods),
-    }
 
 
 async def until(condition, seconds: float, what: str) -> float:
@@ -229,9 +212,6 @@ def main() -> None:
     parser.add_argument("--cooldown", type=int, default=60, help="cycles only")
     parser.add_argument("--out", type=Path, default=ROOT / "bench/results")
     args = parser.parse_args()
-    git = lambda *a: subprocess.run(  # noqa: E731
-        ["git", "-C", str(ROOT), *a], check=True, capture_output=True, text=True
-    ).stdout.strip()
     dirty = bool(git("status", "--porcelain", "--untracked-files=no"))
     if dirty and args.out == ROOT / "bench/results":
         sys.exit("commit your changes first: a published result must name the code that made it")

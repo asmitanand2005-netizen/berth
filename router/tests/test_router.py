@@ -14,7 +14,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response, StreamingResponse
 from starlette.routing import Route
 
-from berth_router.app import FirstToken, create_app
+from berth_router.app import FirstToken, Router, create_app
 from berth_router.config import Config
 
 pytestmark = pytest.mark.asyncio
@@ -27,6 +27,8 @@ class FakeBackend:
         self.name = name
         self.healthy = True
         self.health_delay = 0.0
+        self.count_status = 200
+        self.count_delay = 0.0
         self.clients: list = []
         self.bodies: list[dict] = []
         self.cancelled = 0
@@ -49,6 +51,9 @@ class FakeBackend:
         return Response(status_code=200 if self.healthy else 503)
 
     async def count(self, request: Request) -> Response:
+        await asyncio.sleep(self.count_delay)
+        if self.count_status != 200:
+            return JSONResponse({"error": {"message": "bad"}}, self.count_status)
         messages = (await request.json())["messages"]
         return JSONResponse({"input_tokens": sum(len(m["content"].split()) for m in messages)})
 
@@ -179,8 +184,8 @@ async def test_every_series_starts_at_zero():
 
 async def test_thinking_is_forced_off_and_model_is_set():
     async with stack() as s:
-        await s.post(chat_template_kwargs={"enable_thinking": True, "other": 1})
-        assert s.cpu.bodies[0]["chat_template_kwargs"] == {"enable_thinking": False, "other": 1}
+        await s.post(chat_template_kwargs={"enable_thinking": True})
+        assert s.cpu.bodies[0]["chat_template_kwargs"] == {"enable_thinking": False}
         assert s.cpu.bodies[0]["model"] == "cpu-model"
 
 
@@ -323,14 +328,13 @@ async def test_the_slot_is_free_once_the_client_sees_the_end(stream):
         ({"max_tokens": 64}, 64),
         ({"max_tokens": 1000}, 256),
         ({"max_completion_tokens": 1000}, 256),
-        ({"n_predict": 1000}, 256),
     ],
 )
 async def test_cpu_output_is_capped(extra, sent):
     async with stack() as s:
         assert (await s.post(**extra)).status_code == 200
         assert s.cpu.bodies[0]["max_tokens"] == sent
-        assert not {"n_predict", "max_completion_tokens"} & s.cpu.bodies[0].keys()
+        assert "max_completion_tokens" not in s.cpu.bodies[0]
 
 
 # --- malformed ----------------------------------------------------------------
@@ -352,6 +356,19 @@ async def test_cpu_output_is_capped(extra, sent):
         b'{"model":"m","messages":[{"role":"user","content":"x"}],"max_tokens":0}',
         b'{"model":"m","messages":[{"role":"user","content":"x"}],"max_tokens":true}',
         b'{"model":"m","messages":[{"role":"user","content":"x"}],"n":2}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"temperature":NaN}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"temperature":1e999}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"n_cmpl":2}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"id_slot":0}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"n_predict":9}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"tools":"x"}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"stop":[1]}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"grammar":"("}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"seed":-1}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"chat_template_kwargs":{"x":1}}',
+        b'{"model":"m","messages":[{"role":"user","content":"x"}],"stream_options":{"include_usage":"yes"}}',
+        b'{"model":"m","messages":[{"role":"user","content":"\\ud800"}]}',
+        b'{"model":"m","messages":[{"role":"assistant","content":"x","tool_calls":"x"}]}',
     ],
 )
 async def test_malformed_is_400_and_not_demand(raw):
@@ -413,6 +430,112 @@ async def test_one_slow_health_reply_does_not_drop_the_gpu():
         assert s.app.state.router.gpu_ready
         s.gpu.health_delay = 5
         await until(lambda: not s.app.state.router.gpu_ready, 5)
+
+
+async def test_gpu_requests_show_up_as_gpu_inflight_and_chosen():
+    async with stack(gpu_ready=True) as s:
+        s.gpu.gate.clear()
+        task = asyncio.create_task(s.post())
+        await until(lambda: s.gpu.bodies)
+        assert await s.metric('berth_inflight_requests{backend="gpu"}') == 1
+        assert await s.metric('berth_inflight_requests{backend="cpu"}') == 0
+        s.gpu.gate.set()
+        await task
+        assert await s.metric('berth_inflight_requests{backend="gpu"}') == 0
+        assert await s.metric('berth_backend_requests_total{backend="gpu"}') == 1
+        assert await s.metric('berth_backend_requests_total{backend="cpu"}') == 0
+
+
+async def test_cpu_requests_are_counted_as_chosen():
+    async with stack() as s:
+        await s.post()
+        assert await s.metric('berth_backend_requests_total{backend="cpu"}') == 1
+
+
+async def test_gpu_server_error_is_passed_on_and_is_demand():
+    async with stack(gpu_ready=True) as s:
+        s.gpu.status = 500
+        assert (await s.post()).status_code == 500
+        assert await s.metric("berth_demand_requests_total") == 1
+
+
+async def test_leaving_a_gpu_request_is_still_demand():
+    async with stack(gpu_ready=True) as s:
+        s.gpu.gate.clear()
+        task = asyncio.create_task(s.post())
+        await until(lambda: s.gpu.bodies)
+        task.cancel()
+        await until(lambda: s.app.state.router.inflight["gpu"] == 0)
+        assert await s.metric("berth_demand_requests_total") == 1
+
+
+async def test_a_request_the_gpu_may_have_started_is_not_moved():
+    async with stack(gpu_ready=True) as s:
+
+        async def dies(*_):
+            raise httpx.ReadError("connection lost")
+
+        s.app.state.router.open = dies
+        reply = await s.post()
+        assert (reply.status_code, reply.json()["error"]["code"]) == (503, "backend_unavailable")
+        assert not s.cpu.bodies
+        assert await s.metric("berth_demand_requests_total") == 1
+
+
+async def test_cpu_failure_after_the_token_count_is_503():
+    async with stack() as s:
+
+        async def dies(*_):
+            raise httpx.ReadError("connection lost")
+
+        s.app.state.router.open = dies
+        reply = await s.post()
+        assert (reply.status_code, reply.json()["error"]["code"]) == (503, "backend_unavailable")
+        assert s.app.state.router.inflight["cpu"] == 0
+
+
+async def test_a_request_llama_cpp_rejects_is_400_and_not_demand():
+    async with stack() as s:
+        s.cpu.count_status = 400
+        assert (await s.post()).status_code == 400
+        assert await s.metric("berth_demand_requests_total") == 0
+
+
+async def test_a_stuck_llama_cpp_does_not_hide_demand(monkeypatch):
+    monkeypatch.setattr("berth_router.app.COUNT_TIMEOUT", 0.2)
+    async with stack() as s:
+        s.cpu.count_delay = 1
+        assert (await s.post()).status_code == 503
+        assert await s.metric("berth_demand_requests_total") == 1
+
+
+async def test_a_refused_connection_marks_the_gpu_as_down():
+    router = Router(Config(cpu_url="", cpu_model="", gpu_url="http://127.0.0.1:1"))
+    router.gpu_ready = True
+    assert not await router.try_gpu({}, 0.0, None)
+    assert not router.gpu_ready
+    assert router.inflight["gpu"] == 0
+
+
+@pytest.mark.parametrize("content_type", ["text/event-stream", "application/json"])
+async def test_the_slot_is_freed_before_the_end_is_sent(content_type):
+    router = Router(Config(cpu_url="", cpu_model=""))
+    seen = []
+
+    async def chunks():
+        yield b'data: {"choices":[{"delta":{"content":"x"}}]}\n\n'
+        yield b"data: [DONE]\n\n"
+
+    async def send(message):
+        seen.append((message.get("body"), message.get("more_body"), router.inflight["cpu"]))
+
+    reply = httpx.Response(200, headers={"content-type": content_type}, content=chunks())
+    with router.slot("cpu") as release:
+        await router.relay(reply, "cpu", 0.0, send, release)
+    assert seen[1][2] == 1  # still held while the answer is running
+    assert seen[-1] == (b"", None, 0)
+    if content_type == "text/event-stream":
+        assert seen[2] == (b"data: [DONE]\n\n", True, 0)
 
 
 async def test_no_backend_is_503_and_still_demand():

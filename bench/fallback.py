@@ -14,17 +14,15 @@ import math
 import os
 import platform
 import random
-import subprocess
 import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
+from cluster import CACHE, ROOT, git, gpu_held_at_zero, kubectl
 from tokenizers import CompiledTokenizer, Tokenizer
 
-ROOT = Path(__file__).resolve().parent.parent
-CACHE = Path(os.environ.get("BERTH_CACHE", Path.home() / "berth-cache"))
 MODELS = {"1.7B": "Qwen3-1.7B-Q4_K_M", "0.6B": "Qwen3-0.6B-Q4_K_M"}
 PROMPT_TOKENS = 256
 OUTPUT_TOKENS = 64
@@ -32,21 +30,6 @@ LIMIT_SECONDS = 2.0
 DECIDING_CONCURRENCY = 2
 MIN_SAMPLES = 40
 CPU_FLAGS = ("avx2", "avx512f", "avx512_vnni", "avx512_bf16", "amx_int8", "amx_bf16")
-
-
-def sh(*args: str) -> str:
-    return subprocess.run(args, check=True, capture_output=True, text=True).stdout.strip()
-
-
-def kubectl(*args: str) -> str:
-    env = {"KUBECONFIG": str(CACHE / "kubeconfig")}
-    return subprocess.run(
-        [str(CACHE / "bin/kubectl"), "-n", "berth", *args],
-        check=True,
-        capture_output=True,
-        text=True,
-        env=os.environ | env,
-    ).stdout.strip()
 
 
 class Prompts:
@@ -289,8 +272,8 @@ def main() -> None:
         sys.exit("another benchmark is running")
 
     now = datetime.now(UTC)
-    sha = sh("git", "-C", str(ROOT), "rev-parse", "--short", "HEAD")
-    dirty = bool(sh("git", "-C", str(ROOT), "status", "--porcelain", "--untracked-files=no"))
+    sha = git("rev-parse", "--short", "HEAD")
+    dirty = bool(git("status", "--porcelain", "--untracked-files=no"))
     if dirty and args.out == ROOT / "bench/results":
         sys.exit("commit your changes first: a published result must name the code that made it")
     result = {
@@ -335,22 +318,23 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / f"{now:%Y-%m-%dT%H%M}-{sha}-fallback.json"
     try:
-        for i, (model, cpus, concurrency) in enumerate(runs):
-            print(f"{model}, {cpus} CPUs, {concurrency} concurrent ...", flush=True)
-            done = asyncio.run(
-                run(
-                    model,
-                    cpus,
-                    concurrency,
-                    args.prompt_tokens,
-                    args.requests,
-                    args.url,
-                    args.seed + i,
+        with gpu_held_at_zero():
+            for i, (model, cpus, concurrency) in enumerate(runs):
+                print(f"{model}, {cpus} CPUs, {concurrency} concurrent ...", flush=True)
+                done = asyncio.run(
+                    run(
+                        model,
+                        cpus,
+                        concurrency,
+                        args.prompt_tokens,
+                        args.requests,
+                        args.url,
+                        args.seed + i,
+                    )
                 )
-            )
-            print(f"  {json.dumps(done['summary'])}", flush=True)
-            result["runs"].append(done)
-            path.write_text(json.dumps(result, indent=1) + "\n")
+                print(f"  {json.dumps(done['summary'])}", flush=True)
+                result["runs"].append(done)
+                path.write_text(json.dumps(result, indent=1) + "\n")
     finally:
         kubectl("apply", "--kustomize", str(ROOT / "deploy/overlays/local"))
         kubectl("rollout", "status", "deployment/llama-cpp", "--timeout=180s")

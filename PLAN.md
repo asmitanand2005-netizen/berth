@@ -88,8 +88,8 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 | --- | --- |
 | GPU model | Qwen3-1.7B on vLLM, `--dtype float16` (T4 has no native bfloat16), thinking off |
 | CPU fallback | Qwen3-0.6B, a smaller model than the GPU's, on llama.cpp with 2 CPUs and 2 slots. 4-bit `Q4_K_M` from `unsloth/Qwen3-0.6B-GGUF`: Qwen's own GGUF repos only have Q8_0 |
-| Fallback test | Passes if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit. Passed at 2 concurrent: `bench/results/2026-12-25T0543-c72546b-fallback.json` |
-| Why not 1.7B | It failed at 1 and 4 concurrent, with 2 and 3 CPUs (`bench/results/2026-12-24T1130-69512b1-fallback.json`). Every result names the 0.6B model, and M6 measures its quality gap |
+| Fallback test | Passes if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit. Passed narrowly at 2 concurrent, p95 1.93 s: `bench/results/2026-12-25T0543-c72546b-fallback.json`. At 512 tokens p95 is 4.12 s: `bench/results/2026-12-25T0554-c72546b-fallback.json` |
+| Why not 1.7B | It failed at 1 concurrent with 2 CPUs and at 4 with 2 and 3 CPUs (`bench/results/2026-12-24T1130-69512b1-fallback.json`). Every result names the 0.6B model, and M6 measures its quality gap |
 | Autoscaling | min 0, max 1, 300 s cooldown |
 
 ## Open risks
@@ -99,6 +99,11 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
   vLLM needs CPU while it loads, and that is when the fallback is busiest. The T4
   machine's CPU count, memory and CPU model have not been checked. Before M5,
   record them, then set vLLM's requests and measure TTFT during a real wake-up.
+- **A slow cold start can defeat itself (M5).** After a single request, KEDA removes the
+  pod again after about 360 s (the demand window plus the cooldown). If vLLM needs
+  longer than that to become ready, the pod dies before it serves anything.
+- **Draining delays the next wake (M5).** The T4 fits one pod, so a new one stays
+  Pending until the old one has finished its last answer.
 - **The T4 machine's CPU may be slower.** The CPU here has AMX, which speeds up
   prompt processing. The
   fallback passed by a small margin (p95 1.93 s against 2 s), so M5 tests it again before anything else.

@@ -1,4 +1,4 @@
-.PHONY: studio-up studio-down test test-shell test-router test-live image-tags venv bench-fallback
+.PHONY: studio-up studio-down test test-shell test-router test-live test-scale test-scale-full image-tags venv bench-fallback
 
 studio-up: ## Create or repair the cluster for the current machine
 	@scripts/studio-up.sh
@@ -24,6 +24,12 @@ venv:
 
 test-live: venv ## Checks against the running cluster
 	@~/berth-cache/venv/bin/python tests/live.py
+
+test-scale: venv ## 10 cold-warm-cold cycles with a short cooldown, about 45 minutes
+	@~/berth-cache/venv/bin/python tests/scale.py cycles $(ARGS)
+
+test-scale-full: venv ## One cycle at the 300 s cooldown, about 25 minutes
+	@~/berth-cache/venv/bin/python tests/scale.py full
 
 bench-fallback: venv ## Choose the CPU model. ARGS="--help" for options
 	@~/berth-cache/venv/bin/python bench/fallback.py $(ARGS)

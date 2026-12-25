@@ -1,6 +1,6 @@
 """Berth router: an OpenAI-compatible front for one CPU and one GPU backend.
 
-New requests go to the GPU when it is healthy, otherwise to the CPU copy. A request
+New requests go to the GPU when it is healthy, otherwise to a smaller model on the CPU. A request
 never moves once a backend has started on it.
 """
 
@@ -26,8 +26,9 @@ from .validation import InvalidRequest, parse
 
 log = logging.getLogger("berth.router")
 
-# Fields that would get around the CPU limits in llama.cpp.
-LLAMA_ONLY = ("n_predict", "id_slot")
+# Counting takes milliseconds. Without a limit, a stuck llama.cpp would also stop the
+# request from counting as demand, and so from waking the GPU.
+COUNT_TIMEOUT = httpx.Timeout(5.0, connect=2.0)
 
 
 class Refused(Exception):
@@ -96,6 +97,10 @@ class Router:
                 ready = self.gpu_ready and slow < 3
             except httpx.HTTPError:
                 ready = False
+            except Exception:
+                # If this loop died, the router would keep its last answer forever.
+                log.exception("GPU health check failed")
+                ready = False
             if ready != self.gpu_ready:
                 log.info("GPU backend is %s", "ready" if ready else "not ready")
             self.gpu_ready = ready
@@ -110,7 +115,9 @@ class Router:
     async def count_tokens(self, body: dict[str, Any]) -> int:
         """Exact prompt length, counted by llama.cpp with the real chat template."""
         reply = await self.client.post(
-            f"{self.config.cpu_url}/v1/chat/completions/input_tokens", json=body
+            f"{self.config.cpu_url}/v1/chat/completions/input_tokens",
+            json=body,
+            timeout=COUNT_TIMEOUT,
         )
         if reply.status_code == 400:
             raise InvalidRequest(reply.json()["error"]["message"])
@@ -142,9 +149,7 @@ class Router:
         started = time.perf_counter()
         body = parse(await request.body())
         # Both backends must think, or not think, alike. Thinking is off.
-        body["chat_template_kwargs"] = (body.get("chat_template_kwargs") or {}) | {
-            "enable_thinking": False
-        }
+        body["chat_template_kwargs"] = {"enable_thinking": False}
         async with cancel_on_disconnect(request.receive):
             if self.gpu_ready and await self.try_gpu(body, started, send):
                 return
@@ -161,11 +166,15 @@ class Router:
                 log.warning("cannot connect to the GPU backend, using CPU")
                 self.gpu_ready = False
                 return False
+            except asyncio.CancelledError:
+                self.metrics.demand.inc()  # the client left, but it did want an answer
+                raise
             except httpx.HTTPError as error:
                 # It may have started on this request, so do not move it.
                 self.metrics.demand.inc()
                 raise Refused(503, "backend_unavailable", "the GPU backend failed") from error
-            # vLLM checks length and parameters itself. A 400 is not demand.
+            # vLLM checks the length itself, and a 400 is not demand. Until its answer
+            # starts, the in-flight trigger keeps the pod, so counting here is not late.
             if upstream.status_code != 400:
                 self.metrics.demand.inc()
             self.metrics.chosen.labels("gpu").inc()
@@ -200,8 +209,7 @@ class Router:
             raise Refused(503, "overloaded", "all CPU slots are busy")
 
         limit = min(asked or config.cpu_max_output_tokens, config.cpu_max_output_tokens)
-        dropped = (*LLAMA_ONLY, "max_completion_tokens")
-        upstream_body = {k: v for k, v in body.items() if k not in dropped} | {
+        upstream_body = {k: v for k, v in body.items() if k != "max_completion_tokens"} | {
             "model": config.cpu_model,
             "max_tokens": limit,
         }
