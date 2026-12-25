@@ -1,0 +1,170 @@
+{
+ "runs": {
+  "0.6B-2cpu-2at-once": {
+   "requests": 200,
+   "ok": 200,
+   "refused": 0,
+   "failed": 0,
+   "ttft_p50_s": 1.4901,
+   "ttft_p95_s": 1.8308,
+   "ttft_max_s": 2.8139,
+   "total_p95_s": 6.5023,
+   "planned_requests": 200,
+   "requests_cut_off_by_interruptions": 0,
+   "pieces": {
+    "0.6B-2cpu-2at-once-1": {
+     "requests": 50,
+     "ok": 50,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 1.5049,
+     "ttft_p95_s": 2.0525,
+     "ttft_max_s": 2.8139,
+     "total_p95_s": 6.6987,
+     "planned_requests": 50,
+     "duration_s": 144.75,
+     "output_tokens_per_s": 22.11,
+     "cpus_used": 1.92,
+     "throttled_share_of_periods": 0.1298
+    },
+    "0.6B-2cpu-2at-once-2": {
+     "requests": 50,
+     "ok": 50,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 0.9505,
+     "ttft_p95_s": 1.8032,
+     "ttft_max_s": 1.8379,
+     "total_p95_s": 5.8688,
+     "planned_requests": 50,
+     "duration_s": 141.17,
+     "output_tokens_per_s": 22.67,
+     "cpus_used": 1.95,
+     "throttled_share_of_periods": 0.1438
+    },
+    "0.6B-2cpu-2at-once-3": {
+     "requests": 50,
+     "ok": 50,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 1.1306,
+     "ttft_p95_s": 1.8404,
+     "ttft_max_s": 2.0407,
+     "total_p95_s": 6.7562,
+     "planned_requests": 50,
+     "duration_s": 144.28,
+     "output_tokens_per_s": 22.18,
+     "cpus_used": 1.94,
+     "throttled_share_of_periods": 0.1212
+    },
+    "0.6B-2cpu-2at-once-4": {
+     "requests": 50,
+     "ok": 50,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 1.1146,
+     "ttft_p95_s": 1.7968,
+     "ttft_max_s": 1.8981,
+     "total_p95_s": 6.4418,
+     "planned_requests": 50,
+     "duration_s": 143.97,
+     "output_tokens_per_s": 22.23,
+     "cpus_used": 1.93,
+     "throttled_share_of_periods": 0.1277
+    }
+   }
+  },
+  "0.6B-2cpu-1at-once": {
+   "requests": 200,
+   "ok": 200,
+   "refused": 0,
+   "failed": 0,
+   "ttft_p50_s": 0.771,
+   "ttft_p95_s": 1.0037,
+   "ttft_max_s": 1.2128,
+   "total_p95_s": 4.3604,
+   "planned_requests": 200,
+   "requests_cut_off_by_interruptions": 0,
+   "pieces": {
+    "0.6B-2cpu-1at-once-1": {
+     "requests": 50,
+     "ok": 50,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 0.7367,
+     "ttft_p95_s": 0.9449,
+     "ttft_max_s": 1.0552,
+     "total_p95_s": 3.9558,
+     "planned_requests": 50,
+     "duration_s": 181.69,
+     "output_tokens_per_s": 17.61,
+     "cpus_used": 1.95,
+     "throttled_share_of_periods": 0.1436
+    },
+    "0.6B-2cpu-1at-once-2": {
+     "requests": 50,
+     "ok": 50,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 0.7984,
+     "ttft_p95_s": 1.0037,
+     "ttft_max_s": 1.2128,
+     "total_p95_s": 4.9794,
+     "planned_requests": 50,
+     "duration_s": 196.84,
+     "output_tokens_per_s": 16.26,
+     "cpus_used": 1.9,
+     "throttled_share_of_periods": 0.1147
+    },
+    "0.6B-2cpu-1at-once-3": {
+     "requests": 50,
+     "ok": 50,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 0.7751,
+     "ttft_p95_s": 1.0386,
+     "ttft_max_s": 1.0785,
+     "total_p95_s": 3.989,
+     "planned_requests": 50,
+     "duration_s": 182.86,
+     "output_tokens_per_s": 17.5,
+     "cpus_used": 1.94,
+     "throttled_share_of_periods": 0.1568
+    },
+    "0.6B-2cpu-1at-once-4": {
+     "requests": 50,
+     "ok": 50,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 0.7694,
+     "ttft_p95_s": 1.0083,
+     "ttft_max_s": 1.04,
+     "total_p95_s": 4.0105,
+     "planned_requests": 50,
+     "duration_s": 184.98,
+     "output_tokens_per_s": 17.3,
+     "cpus_used": 1.94,
+     "throttled_share_of_periods": 0.14
+    }
+   }
+  }
+ },
+ "versions": {
+  "llama_cpp_image": "ghcr.io/ggml-org/llama.cpp:server-b13681",
+  "router_image": "berth-router:708d4aca5ccc",
+  "kubernetes": "v1.36.8+k3s1"
+ },
+ "concurrency_rule": {
+  "rule": "2 at once if their p95 is 2.5 s or less, otherwise 1",
+  "cpu_max_concurrent": 2,
+  "decides": false
+ },
+ "checks": {
+  "0.6B-2cpu-2at-once: every planned request was sent": true,
+  "0.6B-2cpu-1at-once: every planned request was sent": true
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": true
+}
