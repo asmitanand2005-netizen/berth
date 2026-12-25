@@ -8,7 +8,7 @@ source "$here/../scripts/lib.sh"
 snapshot() {
   docker inspect "$NODE" --format 'node {{.Id}} started {{.State.StartedAt}}'
   helm list -A -o json | jq -r '.[] | "helm \(.name) revision \(.revision)"' | sort
-  kubectl get deployments,statefulsets,daemonsets,pods,services,configmaps,secrets,customresourcedefinitions,apiservices,namespaces \
+  kubectl get deployments,statefulsets,daemonsets,pods,services,configmaps,secrets,customresourcedefinitions,apiservices,namespaces,applications.argoproj.io,scaledobjects.keda.sh \
     -A -o json | python3 -I -c '
 import hashlib, json, sys
 for o in json.load(sys.stdin)["items"]:

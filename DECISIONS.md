@@ -65,6 +65,65 @@ are one line each at the end.
 - **Reviewer:** agreed with A in this form. C is cleaner, but KEDA has no such hook.
 - **Undo:** `deploy/overlays/local/mock-gpu.yaml`.
 
+## D6. What Argo CD manages (M4, 2026-12-25)
+
+- **Options:** (A) only the Berth overlay; `studio-up` keeps installing the charts with
+  Helm. (B) Prometheus, Grafana and KEDA too, so Helm installs only Argo CD itself.
+- **Choice:** B, as an "app of apps": `studio-up` applies one root Application, which
+  renders `deploy/apps`.
+- **Reviewer:** picked A. Grafana's chart generates a random password on every render, so
+  Argo CD would see a permanent difference. A needs a reworded PLAN.md, which says
+  "every cluster change".
+- **Test that settled it:** each chart was rendered twice. Grafana differed (`65220b60`,
+  `e7b63168`), but with `admin.existingSecret` both renders were `667eec02`. Prometheus and
+  KEDA were already stable.
+- **Trade-off:** Argo CD downloads the three charts itself, so our checksums cover only
+  the copies used to fill the image cache. Chart versions are written in two files, and
+  `make test` compares them.
+- **Undo:** go back to `ensure_release` for each chart.
+
+## D7. Which commit runs (M4)
+
+- **Options:** (A) always `main`. (B) the branch that is checked out. (C) refuse unpushed
+  work.
+- **Choice:** B plus C: `studio-up` stops if `deploy/` differs from the branch on
+  GitHub, and waits until every Application is healthy at exactly that commit.
+- **Reviewer:** the same. Against it: what runs depends on who ran the script, and
+  deleting a merged branch breaks the Applications until `studio-up` runs on `main`.
+- **Undo:** the `revision` parameter in `deploy/root.yaml.tmpl`.
+
+## D8. How a commit reaches the cluster (M4)
+
+- **Options:** (A) Argo CD's default polling, 2 to 3 minutes. (B) faster polling. (C) a
+  forced refresh.
+- **Choice:** A. `studio-up` asks for a refresh to save time, but the "Git commit alone"
+  check uses plain polling.
+- **Reviewer:** the same.
+
+## D9. Injecting faults while Argo CD repairs drift (M4)
+
+- **Options:** (A) pause syncing for the test. (B) commit the fault and revert it.
+  (C) no self-heal at all.
+- **Choice:** A. The pause covers the root too, because the root would undo it.
+- **Reviewer:** A, by switching off `selfHeal`. The Argo CD docs say that is not enough
+  for an Application with several sources, so the test sets `automated.enabled: false`.
+  That field is written out in Git, or Argo CD would not restore it.
+- **Trade-off:** a killed test leaves syncing paused until the next `studio-up`.
+
+## D10. Protecting the replica count (M4)
+
+- **Options:** (A) leave `replicas` out of Git. (B) also `ignoreDifferences` with
+  `RespectIgnoreDifferences`. (C) `ignoreDifferences` alone.
+- **Choice:** C, plus a test that Git never sets it.
+- **Reviewer:** proposed C. From Argo CD's source, `RespectIgnoreDifferences` writes the
+  last seen replica count back on each sync, which could undo a scale-up.
+
+## D11. Counting lost streams (M4)
+
+- **Options:** (A) the test client counts. (B) also a router metric and a panel.
+- **Choice:** A. The client sees what a user loses, and PLAN.md lists neither.
+- **Reviewer:** the same. Against it: losses outside a test stay invisible.
+
 ## Small choices
 
 - 2026-12-25: M2's final benchmark was not run again. `autopilot.md` says it was

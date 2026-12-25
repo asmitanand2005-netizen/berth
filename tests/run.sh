@@ -83,6 +83,15 @@ for entry in "${OWN_IMAGES[@]}"; do
   check "Git names the current source of $name" "$(source_tag "$dir")" "$(deployed_tag "$name" "$kustomization")"
 done
 
+# Argo CD
+for name in prometheus grafana keda; do
+  check "Argo CD and the image cache agree on the $name chart" "$(chart_var "$name" REPO) $(chart_var "$name" VERSION)" \
+    "$(sed -nE "s/^  $name: \{repo: \"([^\"]+)\", version: ([^,]+),.*/\1 \2/p" "$ROOT/deploy/apps/values.yaml")"
+done
+check "the root Application has no placeholder left" "" "$(render_root some-branch local | grep -E '@[A-Z_]+@')"
+check "Git never sets the GPU replica count" "" \
+  "$(grep -rlE '^ *name: vllm$' "$ROOT/deploy" | xargs grep -nE '^ *replicas:')"
+
 # downloads
 echo good >"$tmp/src"
 sum="$(sha256sum "$tmp/src" | cut -d' ' -f1)"

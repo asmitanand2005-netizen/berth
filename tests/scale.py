@@ -20,7 +20,7 @@ from pathlib import Path
 import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bench"))
-from cluster import ROOT, git, kubectl  # noqa: E402
+from cluster import ROOT, argo_paused, git, kubectl  # noqa: E402
 from cluster import gpu_state as state  # noqa: E402
 
 CPU_MODEL, GPU_MODEL = "Qwen3-0.6B-Q4_K_M", "mock-gpu"
@@ -246,12 +246,14 @@ def main() -> None:
     path = args.out / f"{started:%Y-%m-%dT%H%M}-{sha}-scale-{args.mode}.json"
     passed = False
     try:
-        if cooldown != in_git:
-            patch(cooldown)
-        passed = asyncio.run(go())
+        if cooldown == in_git:
+            passed = asyncio.run(go())
+        else:
+            # Argo CD would undo the change, and undoes it when the test is over.
+            with argo_paused("berth"):
+                patch(cooldown)
+                passed = asyncio.run(go())
     finally:
-        if cooldown != in_git:
-            patch(in_git)
         result["completed"] = "checks" in result
         path.write_text(json.dumps(result, indent=1) + "\n")
     log(json.dumps(result["checks"]))

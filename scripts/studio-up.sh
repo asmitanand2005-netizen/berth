@@ -14,6 +14,11 @@ if [[ "$machine" == gpu ]]; then
 fi
 log "Machine: $machine, overlay: $overlay"
 
+log "Git"
+revision="$(pushed_revision)" || exit 1
+branch="$(git -C "$ROOT" branch --show-current)"
+info "Argo CD will follow $branch, now at ${revision:0:7}"
+
 log "Tools"
 ensure_tools
 info "k3d $K3D_VERSION, kubectl $KUBECTL_VERSION, Helm $HELM_VERSION"
@@ -40,11 +45,13 @@ mapfile -t -O "${#refs[@]}" refs < <(
 import_images "${refs[@]}"
 info "${#refs[@]} images present"
 
-log "Platform"
-for entry in "${PLATFORM[@]}"; do ensure_release "${entry%%:*}" "${entry##*:}"; done
+log "Argo CD"
+ensure_release argocd argocd
+ensure_grafana_secret
 
-log "Overlay"
-ensure_overlay "$ROOT/deploy/overlays/$overlay"
+log "Everything else, from Git"
+render_root "$branch" "$overlay" | kubectl apply --filename -
+wait_synced "$revision" || { diagnose; die "Argo CD did not reach $revision"; }
 
 log "Readiness"
 wait_ready || { diagnose; die "the cluster did not become ready"; }

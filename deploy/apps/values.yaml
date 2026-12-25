@@ -1,0 +1,9 @@
+# Set by the root Application: the branch to follow and the machine's overlay.
+revision: main
+overlay: local
+repo: https://github.com/asmitanand2005-netizen/berth.git
+# versions.env has the same versions, for the image cache. "make test" compares them.
+charts:
+  prometheus: {repo: "https://prometheus-community.github.io/helm-charts", version: 31.3.1, namespace: monitoring}
+  grafana: {repo: "https://grafana-community.github.io/helm-charts", version: 15.5.4, namespace: monitoring}
+  keda: {repo: "https://kedacore.github.io/charts", version: 2.21.2, namespace: keda}

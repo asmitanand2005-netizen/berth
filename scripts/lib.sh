@@ -297,8 +297,10 @@ manifest_images() {
   sed -nE 's/^[[:space:]]*(- )?image:[[:space:]]*"?([^"[:space:]]+)"?[[:space:]]*$/\2/p' | sort -u
 }
 
-# --- helm --------------------------------------------------------------------
+# --- charts --------------------------------------------------------------------
 
+# All charts, for the image cache. Only argocd is installed from here; Argo CD installs
+# the others from deploy/apps.
 PLATFORM=(prometheus:monitoring grafana:monitoring keda:keda argocd:argocd)
 
 # chart_var RELEASE FIELD, for example: chart_var keda VERSION
@@ -368,19 +370,65 @@ ensure_release() {
     --values "$ROOT/deploy/platform/$name.yaml" --labels "berth-hash=$want" --timeout 5m >/dev/null
 }
 
-# --- overlay, readiness, reminders -------------------------------------------
+# --- Git and Argo CD ---------------------------------------------------------
 
-ensure_overlay() {
-  local rc=0
-  # kubectl diff fails if the namespace it needs does not exist yet.
-  kubectl apply --filename "$ROOT/deploy/base/namespace.yaml" >/dev/null
-  kubectl diff --kustomize "$1" >/dev/null 2>&1 || rc=$?
-  case "$rc" in
-    0) info "$(basename "$1") overlay: up to date" ;;
-    1) kubectl apply --kustomize "$1" ;;
-    *) kubectl diff --kustomize "$1" || die "cannot compare the $1 overlay" ;;
-  esac
+# Argo CD reads GitHub, not this disk. Print the pushed commit of this branch, or stop
+# if deploy/ differs from it: the cluster would then run something else than expected.
+pushed_revision() {
+  local branch remote
+  branch="$(git -C "$ROOT" branch --show-current)"
+  [[ -n "$branch" ]] || die "check out a branch first, Argo CD needs one to follow"
+  git -C "$ROOT" fetch --quiet origin "$branch" || die "branch $branch is not on GitHub. Push it first"
+  remote="$(git -C "$ROOT" rev-parse FETCH_HEAD)"
+  if ! git -C "$ROOT" diff --quiet "$remote" -- deploy ||
+    [[ -n "$(git -C "$ROOT" ls-files --others --exclude-standard -- deploy)" ]]; then
+    die "deploy/ differs from $branch on GitHub. Commit and push (or pull) first"
+  fi
+  echo "$remote"
 }
+
+# render_root BRANCH OVERLAY
+render_root() { sed -e "s|@REVISION@|$1|" -e "s|@OVERLAY@|$2|" "$ROOT/deploy/root.yaml.tmpl"; }
+
+ensure_grafana_secret() {
+  kubectl get namespace monitoring >/dev/null 2>&1 || kubectl create namespace monitoring
+  kubectl get secret grafana-admin -n monitoring >/dev/null 2>&1 ||
+    head -c 24 /dev/urandom | base64 | tr -d '\n' |
+    kubectl create secret generic grafana-admin -n monitoring \
+      --from-literal=admin-user=admin --from-file=admin-password=/dev/stdin
+}
+
+APPS=(root prometheus grafana keda berth)
+
+# apps_behind COMMIT: Applications that are not yet synced and healthy at that commit.
+# "Synced" alone may still describe the commit before.
+apps_behind() {
+  kubectl get applications -n argocd -o json | jq -r --arg want "$1" --arg names "${APPS[*]}" '
+    (.items | map({(.metadata.name): .}) | add // {}) as $apps
+    | $names | split(" ")[] | . as $name | $apps[$name] as $a
+    | (($a.status.sync.revisions // []) + [$a.status.sync.revision // ""]) as $seen
+    | if ($seen | index($want)) == null then "\($name) old-commit"
+      elif $a.status.sync.status != "Synced" then "\($name) \($a.status.sync.status)"
+      elif $a.status.health.status != "Healthy" then "\($name) \($a.status.health.status)"
+      else empty end'
+}
+
+# Asks for a refresh instead of waiting up to three minutes for the next poll.
+wait_synced() {
+  local behind name state last="" deadline=$((SECONDS + 900))
+  while behind="$(apps_behind "$1")" && [[ -n "$behind" ]]; do
+    if ((SECONDS > deadline)); then echo "$behind" >&2; return 1; fi
+    if [[ "$behind" != "$last" ]]; then info "waiting for: $(paste -sd, <<<"$behind")"; last="$behind"; fi
+    while read -r name state; do
+      [[ "$state" == old-commit ]] || continue
+      kubectl annotate application "$name" -n argocd argocd.argoproj.io/refresh=normal --overwrite >/dev/null 2>&1 || true
+    done <<<"$behind"
+    sleep 3
+  done
+  info "${APPS[*]}: synced and healthy at ${1:0:7}"
+}
+
+# --- readiness and reminders -------------------------------------------------
 
 diagnose() {
   echo "--- pods that are not ready" >&2

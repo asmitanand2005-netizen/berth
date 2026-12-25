@@ -1,4 +1,4 @@
-.PHONY: studio-up studio-down test test-shell test-router test-live test-scale test-scale-full image-tags venv bench-fallback
+.PHONY: studio-up studio-down test test-shell test-router test-live test-scale test-scale-full test-faults image-tags venv bench-fallback
 
 studio-up: ## Create or repair the cluster for the current machine
 	@scripts/studio-up.sh
@@ -24,12 +24,16 @@ venv:
 
 test-live: venv ## Checks against the running cluster
 	@~/berth-cache/venv/bin/python tests/live.py
+	@~/berth-cache/venv/bin/python tests/dashboard.py
 
 test-scale: venv ## 10 cold-warm-cold cycles with a short cooldown, about 45 minutes
 	@~/berth-cache/venv/bin/python tests/scale.py cycles $(ARGS)
 
 test-scale-full: venv ## One cycle at the 300 s cooldown, about 25 minutes
 	@~/berth-cache/venv/bin/python tests/scale.py full
+
+test-faults: venv ## Kill the GPU pod, break its start-up, stop KEDA. About 15 minutes
+	@~/berth-cache/venv/bin/python tests/faults.py
 
 bench-fallback: venv ## Choose the CPU model. ARGS="--help" for options
 	@~/berth-cache/venv/bin/python bench/fallback.py $(ARGS)

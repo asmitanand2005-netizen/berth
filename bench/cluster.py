@@ -55,3 +55,41 @@ def gpu_held_at_zero() -> Iterator[None]:
         yield
     finally:
         kubectl("annotate", "scaledobject/vllm", f"{PAUSE}-")
+
+
+def _automated(app: str, enabled: bool) -> None:
+    change = json.dumps({"spec": {"syncPolicy": {"automated": {"enabled": enabled}}}})
+    kubectl("patch", f"application/{app}", "--type=merge", "-p", change, namespace="argocd")
+
+
+def refresh(app: str) -> dict:
+    """Make Argo CD compare Git and the cluster now, and return the fresh status."""
+    mark = "argocd.argoproj.io/refresh"
+    kubectl("annotate", f"application/{app}", f"{mark}=normal", "--overwrite", namespace="argocd")
+    for _ in range(120):
+        found = json.loads(kubectl("get", f"application/{app}", "-o", "json", namespace="argocd"))
+        if mark not in found["metadata"].get("annotations", {}):
+            return found["status"]
+        time.sleep(0.5)
+    raise RuntimeError(f"Argo CD did not refresh {app}")
+
+
+@contextlib.contextmanager
+def argo_paused(app: str) -> Iterator[None]:
+    """Let a test change what Argo CD manages. Afterwards Argo CD puts Git's version back.
+
+    The root goes first, because it would switch the app's syncing on again. If the test
+    is killed, "make studio-up" switches the root on, and the root repairs the rest.
+    """
+    try:
+        for name in ("root", app):
+            _automated(name, False)
+        yield
+    finally:
+        for name in (app, "root"):
+            _automated(name, True)
+        deadline = time.monotonic() + 180
+        while (status := refresh(app))["sync"]["status"] != "Synced":
+            if time.monotonic() > deadline:
+                raise RuntimeError(f"Argo CD did not restore {app}: {status['sync']['status']}")
+            time.sleep(2)

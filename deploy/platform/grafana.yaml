@@ -1,4 +1,7 @@
-# The chart generates the admin password into a Secret inside the cluster.
+# studio-up creates this Secret with a random password. The chart's own password would
+# be a new one every time Argo CD renders it.
+admin:
+  existingSecret: grafana-admin
 persistence:
   enabled: false
 testFramework:
@@ -16,3 +19,16 @@ datasources:
         url: http://prometheus-server.monitoring.svc
         access: proxy
         isDefault: true
+dashboardProviders:
+  dashboardproviders.yaml:
+    apiVersion: 1
+    providers:
+      - name: berth
+        type: file
+        disableDeletion: true
+        updateIntervalSeconds: 30
+        options:
+          path: /var/lib/grafana/dashboards/berth
+# From deploy/dashboard.
+dashboardsConfigMaps:
+  berth: berth-dashboard

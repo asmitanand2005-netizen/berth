@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoring
+configMapGenerator:
+  - name: berth-dashboard
+    files:
+      - berth.json
+generatorOptions:
+  # Grafana mounts it by name and rereads the file, so no restart is needed.
+  disableNameSuffixHash: true

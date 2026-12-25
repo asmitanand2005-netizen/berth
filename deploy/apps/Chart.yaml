@@ -1,0 +1,4 @@
+apiVersion: v2
+name: berth-apps
+description: Every Argo CD Application of Berth
+version: 0.1.0

@@ -20,7 +20,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
-from cluster import CACHE, ROOT, git, gpu_held_at_zero, kubectl
+from cluster import CACHE, ROOT, argo_paused, git, gpu_held_at_zero, kubectl
 from tokenizers import CompiledTokenizer, Tokenizer
 
 MODELS = {"1.7B": "Qwen3-1.7B-Q4_K_M", "0.6B": "Qwen3-0.6B-Q4_K_M"}
@@ -318,7 +318,7 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / f"{now:%Y-%m-%dT%H%M}-{sha}-fallback.json"
     try:
-        with gpu_held_at_zero():
+        with argo_paused("berth"), gpu_held_at_zero():
             for i, (model, cpus, concurrency) in enumerate(runs):
                 print(f"{model}, {cpus} CPUs, {concurrency} concurrent ...", flush=True)
                 done = asyncio.run(
@@ -336,7 +336,7 @@ def main() -> None:
                 result["runs"].append(done)
                 path.write_text(json.dumps(result, indent=1) + "\n")
     finally:
-        kubectl("apply", "--kustomize", str(ROOT / "deploy/overlays/local"))
+        # Argo CD has put the version in Git back by now.
         kubectl("rollout", "status", "deployment/llama-cpp", "--timeout=180s")
     print(f"wrote {path}")
 

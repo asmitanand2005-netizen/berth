@@ -1,0 +1,57 @@
+{{- define "syncPolicy" }}
+  syncPolicy:
+    automated: {enabled: true, prune: true, selfHeal: true}
+    # KEDA's CRDs and webhook come up in parallel with what needs them, so keep trying.
+    retry: {limit: -1, refresh: true, backoff: {duration: 5s, factor: 2, maxDuration: 1m}}
+{{- end }}
+{{- range $name, $chart := .Values.charts }}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ $name }}
+  namespace: argocd
+spec:
+  project: default
+  destination: {server: "https://kubernetes.default.svc", namespace: {{ $chart.namespace }}}
+  sources:
+    - repoURL: {{ $chart.repo }}
+      chart: {{ $name }}
+      targetRevision: {{ $chart.version }}
+      helm:
+        releaseName: {{ $name }}
+        valueFiles: ["$values/deploy/platform/{{ $name }}.yaml"]
+    - repoURL: {{ $.Values.repo }}
+      targetRevision: {{ $.Values.revision | quote }}
+      ref: values
+      {{- if eq $name "grafana" }}
+      path: deploy/dashboard
+      {{- end }}
+{{- template "syncPolicy" }}
+    syncOptions:
+      - CreateNamespace=true
+      {{- if eq $name "keda" }}
+      # Its CRDs are too big for the annotation that client-side apply writes.
+      - ServerSideApply=true
+      {{- end }}
+{{- end }}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: berth
+  namespace: argocd
+spec:
+  project: default
+  destination: {server: "https://kubernetes.default.svc", namespace: berth}
+  source:
+    repoURL: {{ .Values.repo }}
+    path: deploy/overlays/{{ .Values.overlay }}
+    targetRevision: {{ .Values.revision | quote }}
+  # KEDA owns the replica count. RespectIgnoreDifferences is left out on purpose: it
+  # would write the last seen count back on every sync and could undo a scale-up.
+  ignoreDifferences:
+    - {group: apps, kind: Deployment, name: vllm, jsonPointers: [/spec/replicas]}
+{{- template "syncPolicy" }}
+    syncOptions:
+      - SkipDryRunOnMissingResource=true
