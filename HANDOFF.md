@@ -1,6 +1,7 @@
 # Handoff, 2026-12-25
 
-M1 to M4 are done and on `main`, all on the CPU machine. The GPU in every M3 and M4 result
+M1 to M4 are done and M5 is prepared, all on the CPU machine. **The CPU fallback missed its 2 s
+limit in the latest run: see BLOCKED.md.** The GPU in every M3 and M4 result
 is a mock that waits 90 s and then sends about 10 tokens a second. Those results show
 that the scaling, routing and recovery work. They say nothing about a real GPU.
 
@@ -10,8 +11,10 @@ that the scaling, routing and recovery work. They say nothing about a real GPU.
 
 | Prompt | Answered | p50 | p95 | Max | File |
 | --- | --- | ---: | ---: | ---: | --- |
+| 256 tokens | 178 of 178, stopped early | 1.68 s | **2.12 s, failed** | 2.25 s | [M5 router](bench/results/2026-12-25T120923-fallback-256/summary.json) |
 | 256 tokens | 200 of 200 | 1.06 s | 1.93 s | 2.02 s | [M4 stack](bench/results/2026-12-25T0955-9701768-fallback.json) |
 | 256 tokens | 200 of 200 | 1.25 s | 1.93 s | 2.19 s | [M2 stack](bench/results/2026-12-25T0543-c72546b-fallback.json) |
+| 512 tokens | 50 of 50 | 2.99 s | 4.29 s | 5.68 s | [M5 router](bench/results/2026-12-25T121925-fallback-512/summary.json) |
 | 512 tokens | 50 of 50 | 3.86 s | 4.11 s | 4.35 s | [M4 stack](bench/results/2026-12-25T1005-9701768-fallback.json) |
 | 512 tokens | 50 of 50 | 2.14 s | 4.12 s | 4.14 s | [M2 stack](bench/results/2026-12-25T0554-c72546b-fallback.json) |
 
@@ -35,6 +38,19 @@ that the scaling, routing and recovery work. They say nothing about a real GPU.
 | GPU start-up keeps failing | none running | 105 of 105 answered on CPU |
 | KEDA stopped, GPU at zero | none running | 88 of 88 answered on CPU |
 
+**The same checks again with the M5 code, in resumable pieces** (mock GPU, real probes)
+
+- Faults: running requests lost were 10 of 10 in a crash, 8 of 10 in a deletion, and 10 of 10
+  in a freeze, which is new. All 583 new requests while the GPU was out were answered on
+  CPU. [File](bench/results/2026-12-25T111309-faults/summary.json)
+- [2 cycles and a drain](bench/results/2026-12-25T112603-scale-cycles/summary.json): 135 of
+  135 requests finished where they started.
+  [Long stream](bench/results/2026-12-25T114303-scale-long/summary.json) (141 s, 60 s cooldown)
+  not cut. [Idle](bench/results/2026-12-25T114530-scale-idle/summary.json) at 300 s cooldown:
+  stayed at zero for 10 minutes.
+- [Cold start of the mock](bench/results/2026-12-25T120132-cold/summary.json): 2 of 2, worst
+  107.37 s. This only tests the timer.
+
 **GitOps:** a commit changed the running model's context size 63 s after the push. The
 revert took 193 s. [Evidence](docs/verification/M4-git-commit.txt)
 
@@ -57,12 +73,13 @@ clients for two CPU slots.
 
 ## Known weaknesses
 
-- **The fallback passes by 0.07 s.** Another CPU can fail it. At 512 tokens p95 is over
+- **The fallback is at its limit:** p95 1.93 s twice, then 2.12 s. At 512 tokens p95 is over
   4 s, and the router accepts prompts that long.
 - **CPU takes two requests at a time.** A third gets a 503, also during a fault.
-- **A frozen GPU server is not handled.** Two requests sent just before the router noticed
-  never got an answer.
-- **A Prometheus outage longer than the cooldown can scale down a busy pod** (D2).
+- **A frozen GPU server costs up to 30 s** for the requests it holds. They fail, and new ones
+  go to CPU (D13). Both limits are guesses until M5.
+- **The GPU probes start a Python process every 2 s** while the pod runs, which costs some CPU.
+- **A Prometheus outage longer than the cooldown can scale down a busy pod** (D2). D17 proposes a fix, not built.
 - **A request can be missed** if it is the first one after a router restart, before
   Prometheus has scraped it (D1).
 - **Not tested:** anything on a T4, a real machine switch, KEDA stopped while the GPU is warm.
@@ -92,57 +109,6 @@ clients for two CPU slots.
 
 ## M5
 
-### Before the T4 session, on CPU
-
-The gpu overlay has no vLLM yet, so `make studio-up` would fail on a T4 today. First:
-
-1. Add the vLLM Deployment to `deploy/overlays/gpu`: pinned image, one GPU, `--dtype float16`,
-   context limit, GPU memory share, model name, a liveness probe and the same drain as the
-   mock. Its readiness must depend on a real answer. Set `GPU_MODEL` in the overlay.
-2. Archive the image and the Qwen3-1.7B weights on the Studio disk. vLLM's current image
-   is about 12 GB to download, and 344 GB are free.
-3. Adapt `tests/scale.py`. It expects the mock's name and its pod label. A real GPU will
-   probably write 4,096 tokens in under 300 s, so the long-stream check needs a short
-   cooldown.
-4. Run `make test` and `kubectl kustomize deploy/overlays/gpu`, then push.
-
-### On the T4
-
-**You switch the machine by hand.** These commands exist today; step 6 needs the changes above.
-
-```sh
-cd ~/berth && git switch main && git pull --ff-only
-# 1. Record the machine
-{ lscpu; nproc; free -h; nvidia-smi; } | tee docs/verification/M5-machine.txt
-# 2. Build the cluster, including the nvidia-smi check
-time make studio-up
-# 3. The fallback on this CPU. Stop here if p95 is 2 s or more
-make bench-fallback ARGS="--runs 0.6B:2:2 --prompt-tokens 256 --requests 200"
-make bench-fallback ARGS="--runs 0.6B:2:2 --prompt-tokens 512 --requests 50"
-# 4. A second run must change nothing
-tests/idempotent.sh
-# 5. The CPU path and the dashboard
-make test-live
-# 6. M3's checks against real vLLM
-make test-scale
-make test-scale-full
-# 7. Save everything, then switch back to CPU by hand
-git add -A bench/results docs && git commit -m "Save the first T4 results" && git push
-```
-
-Back on CPU, run `make studio-up` again: that is the other half of the recovery check.
-
-### Expected T4-hours
-
-| Step | Hours | Based on |
-| --- | ---: | --- |
-| First `studio-up` | 0.5 | a guess: 3 minutes here, but the T4 images are untested |
-| Fallback benchmark | 0.25 | 811 s measured here |
-| Idempotency, live checks | 0.1 | a few minutes here |
-| 10 scaling cycles | 0.75 to 1.5 | 2,731 s here with a 90 s start; real vLLM is probably slower |
-| Full cycle | 0.4 | 1,389 s measured here |
-| Fixing what breaks | 1 to 2 | a guess |
-| **Total** | **3 to 4.75** | the limit in PLAN.md is 8 |
-
-If the first `studio-up` is not healthy after an hour, save the logs, switch back and
-work on it on CPU.
+Everything that needs no GPU is prepared. [docs/M5_RUNBOOK.md](docs/M5_RUNBOOK.md) has the
+commands, time limits and stop rules. [docs/verification/M5-prep.txt](docs/verification/M5-prep.txt)
+has the evidence and the list of what could not be tested. **Decide BLOCKED.md first.**

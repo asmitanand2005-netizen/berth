@@ -1,0 +1,392 @@
+M5 preparation on the CPU machine, 2026-12-25. Nothing here has run on a T4.
+
+=== 1. What could NOT be tested without a GPU ===
+
+ - vLLM loading the model and answering; float16 on a T4; the 0.85 memory share
+ - the T4 machine's driver against the image's CUDA 12.9
+ - the k3s-gpu node, the device plugin and the nvidia-smi check on a T4
+ - how long a real cold start takes, and whether KEDA removes the pod first (about 360 s)
+ - whether the 30 s and 300 s limits suit a real, busy vLLM
+ - the readiness, liveness and drain probes against real vLLM (its /load and /metrics)
+ - vLLM's real memory and CPU use next to llama.cpp
+ - the T4 machine's CPU, so also the fallback's speed there
+ - a real machine switch, and how long the 11 GB image takes to import there
+ Also not tested, though no GPU is needed: a freeze before the first token, in the cluster.
+ Only unit tests cover it.
+
+=== 2. The vLLM image and the overlay (10:46 to 11:01 UTC) ===
+
+Archive, checksum, and a full import from disk:
+docker.io/vllm/vllm-openai:v0.32.0-x86_64-cu129
+export
+
+real	2m26.644s
+user	0m4.144s
+sys	0m24.826s
+-rw-r--r-- 1 asmitanand2005 asmitanand2005 11182359552 Dec 25 10:48 /teamspace/studios/this_studio/berth-cache/images/vllm_vllm-openai_v0.32.0-x86_64-cu129.tar
+bd38c55fb7759a2a564c226e34b2f039161505e87918bb1d47345649e8fe4727  /teamspace/studios/this_studio/berth-cache/images/vllm_vllm-openai_v0.32.0-x86_64-cu129.tar
+42
+docker.io/vllm/vllm-openai:v0.32.0-x86_64-cu129
+docker.io/vllm/vllm-openai@sha256:be7326dd2f0731b3c49bd7c09975b46323733dcac74757aa5d5ada60acdee217
+import from disk, as studio-up does
+docker.io/vllm/vllm openai:v0.32.0 x86_6	saved	
+application/vnd.docker.distribution.manifest.v2+json sha256:be7326dd2f0731b3c49bd7c09975b46323733dcac74757aa5d5ada60acdee217
+Importing	elapsed: 366.3s	total:   0.0 B	(0.0 B/s)	
+
+real	6m6.485s
+user	0m0.756s
+sys	0m9.332s
+docker.io/vllm/vllm-openai:v0.32.0-x86_64-cu129                                                                   application/vnd.docker.distribution.manifest.v2+json      sha256:be7326dd2f0731b3c49bd
+lightning       387G   94G  293G  25% /teamspace/studios/this_studio
+
+Importing vLLM in the unchanged image (last lines of the traceback):
+  File "/usr/local/lib/python3.12/dist-packages/vllm/multimodal/media/audio.py", line 41, in <module>
+    from torchcodec.decoders import AudioDecoder
+OSError: Could not load this library: /usr/local/lib/python3.12/dist-packages/torchcodec/libtorchcodec_image.so
+ldd: libnvrtc.so.13 => not found, libcudart.so.13 => not found
+
+With torchcodec hidden, vLLM's own parser and request model, given the arguments from
+deploy/overlays/gpu. No GPU, so one compiled module and the platform check were stubbed:
+{'model_tag': '/models/Qwen3-1.7B', 'served_model_name': ['Qwen3-1.7B'], 'dtype': 'float16', 'max_model_len': 4096, 'gpu_memory_utilization': 0.85, 'chat_template': '/template/qwen3-chat-template.jinja', 'shutdown_timeout': 30, 'enable_server_load_tracking': True, 'fingerprint_mode': 'custom', 'fingerprint_value': '$(POD_NAME)'}
+request ok; extra: {'cache_prompt': False} ignore_eos True
+prompt: '<|im_start|>user\nTell me about harbours.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+torch 2.13.0+cu129 cuda 12.9 ['sm_75', 'sm_80', 'sm_86', 'sm_90', 'sm_100', 'sm_120']
+(sm_75 is the T4.)
+
+The same message through llama.cpp's /apply-template, for comparison:
+{"prompt":"<|im_start|>user\nTell me about harbours.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"}
+
+kubectl apply --dry-run=server of the gpu overlay:
+service/vllm configured (server dry run)
+deployment.apps/vllm configured (server dry run)
+scaledobject.keda.sh/vllm configured (server dry run)
+daemonset.apps/nvidia-device-plugin-daemonset created (server dry run)
+
+=== 3. Rehearsal on the mock GPU: every call, its time and result ===
+(exit 2 with "more to do" is normal: one piece per call)
+### test-faults  call took 112 s, make exit 2
+### test-faults  call took 115 s, make exit 2
+### test-faults  call took 160 s, make exit 2
+### test-faults  call took 191 s, make exit 2
+PASSED, wrote bench/results/2026-12-25T111309-faults/summary.json
+### test-faults  call took 197 s, make exit 0
+### test-scale --count 2 call took 153 s, make exit 2
+### test-scale --count 2 call took 271 s, make exit 2
+### test-scale --count 2 call took 271 s, make exit 2
+PASSED, wrote bench/results/2026-12-25T112603-scale-cycles/summary.json
+### test-scale --count 2 call took 324 s, make exit 0
+PASSED, wrote bench/results/2026-12-25T114303-scale-long/summary.json
+### test-scale-long  call took 148 s, make exit 0
+### test-scale-idle  call took 358 s, make exit 2
+### test-scale-idle  call took 304 s, make exit 2
+PASSED, wrote bench/results/2026-12-25T114530-scale-idle/summary.json
+### test-scale-idle  call took 300 s, make exit 0
+### bench-cold --count 2 call took 197 s, make exit 2
+PASSED, wrote bench/results/2026-12-25T120132-cold/summary.json
+### bench-cold --count 2 call took 214 s, make exit 0
+### bench-fallback  call took 272 s, make exit 2
+FAILED, wrote bench/results/2026-12-25T120923-fallback-256/summary.json
+### bench-fallback  call took 330 s, make exit 2
+PASSED, wrote bench/results/2026-12-25T121925-fallback-512/summary.json
+### bench-fallback --prompt-tokens 512 --requests 50 call took 267 s, make exit 0
+
+=== 4. Checksums, tests, idempotency, a rebuild from nothing, disk space ===
+
+Fri Dec 25 12:42:11 UTC 2026
+939ce74a4462018e2da501d62a486c5671944873
+
+$ make check-cache
+Qwen3-1.7B-Q4_K_M.gguf: OK
+Qwen3-0.6B-Q4_K_M.gguf: OK
+qwen3-tokenizer.json: OK
+Qwen3-1.7B/config.json: OK
+Qwen3-1.7B/generation_config.json: OK
+Qwen3-1.7B/merges.txt: OK
+Qwen3-1.7B/model-00001-of-00002.safetensors: OK
+Qwen3-1.7B/model-00002-of-00002.safetensors: OK
+Qwen3-1.7B/model.safetensors.index.json: OK
+Qwen3-1.7B/tokenizer.json: OK
+Qwen3-1.7B/tokenizer_config.json: OK
+Qwen3-1.7B/vocab.json: OK
+vLLM image: 40 blobs OK
+[exit 0, 80 s]
+
+$ make test
+ok    no nvidia-smi is local
+ok    T4 is gpu
+ok    another GPU is an error
+ok    failing nvidia-smi is an error
+ok    short name
+ok    Docker Hub name
+ok    other registry
+ok    registry with port
+ok    images from a manifest
+ok    config hash is 16 hex digits
+ok    config hash is stable
+ok    node image changes the hash
+ok    GPU request changes the hash
+ok    no placeholder is left
+ok    build arg changes the image tag
+ok    Dockerfile changes the image tag
+ok    chart checksum changes the release hash
+ok    first CPU run pulls, tags and archives
+ok    after a switch the archive is loaded
+ok    a loaded image is left alone
+ok    first T4 run builds and archives
+ok    after a switch the k3s-gpu archive is loaded
+ok    known-good builds separately
+ok    Git names the current source of berth-router
+ok    Git names the current source of mock-gpu
+ok    Argo CD and the image cache agree on the prometheus chart
+ok    Argo CD and the image cache agree on the grafana chart
+ok    Argo CD and the image cache agree on the keda chart
+ok    the root Application has no placeholder left
+ok    Git never sets the GPU replica count
+ok    vLLM is deployed to the namespace of the ScaledObject
+ok    Git and versions.env agree on the vLLM image
+ok    vLLM loads the cached model
+ok    BERTH_MACHINE=local wins over a GPU
+ok    BERTH_MACHINE cannot fake a GPU
+ok    fetch keeps a matching file
+ok    fetch rejects a bad checksum
+37 passed, 0 failed
+ShellCheck clean
+All checks passed!
+23 files already formatted
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 66%]
+....................................                                     [100%]
+108 passed in 21.65s
+[exit 0, 23 s]
+
+$ make test-live
+not streaming: 'The three primary colors are **red, blue, and yellow**.' from Qwen3-0.6B-Q4_K_M
+streaming: 'Three primary colors are red, blue and yellow. These are the base colors in the traditional pigments used in painting and printing. They cannot be combined in any mixture to produce a secondary color. However', 40 chunks over 1.35 s
+asked for 2000 tokens: 256 length
+600 words: 503, demand +1, {'message': 'the prompt has 613 tokens and only the GPU backend, which is not ready, takes more than 512', 'type': 'server_error', 'param': None, 'code': 'prompt_too_long'}
+5000 words: 400, demand +0, {'message': '5013 prompt tokens plus 1 output tokens exceed the 4096-token context', 'type': 'invalid_request_error', 'param': None, 'code': 'context_exceeded'}
+third request: 503 overloaded 5
+after both left: slots free, next answer in 0.04 s
+LIVE CHECKS PASSED
+GPU replicas / wanted: {'-': '0'}
+GPU replicas / ready: {'-': '0'}
+Requests per second by backend / {{backend}}: {'cpu': '0.25210084033613445', 'gpu': '0'}
+Time to first token / {{backend}} p50: {'cpu': '1.51', 'gpu': 'NaN'}
+Time to first token / {{backend}} p95: {'cpu': '1.951', 'gpu': 'NaN'}
+DASHBOARD CHECKS PASSED
+[exit 0, 29 s]
+
+$ tests/idempotent.sh
+
+==> Machine: local, overlay: local
+
+==> Git
+    Argo CD will follow m5-prep, now at 939ce74
+
+==> Tools
+    k3d v5.9.0, kubectl v1.36.8, Helm v4.3.3
+
+==> Models and our own images
+    berth-router:708d4aca5ccc
+    mock-gpu:9802bd195e95
+
+==> Node image
+    berth/k3s:v1.36.8-k3s1 is already in Docker
+
+==> Cluster
+    cluster is running with config 8dd2d67be4eb45ae
+
+==> Images
+    16 images present
+
+==> Argo CD
+    argocd: up to date
+
+==> Everything else, from Git
+application.argoproj.io/root unchanged
+    waiting for: berth Progressing
+    root prometheus grafana keda berth: synced and healthy at 939ce74
+
+==> Readiness
+    all workloads are ready
+
+Cluster is healthy. The router is at http://127.0.0.1:8080/v1
+To use kubectl from your shell:
+  export KUBECONFIG=/teamspace/studios/this_studio/berth-cache/kubeconfig PATH=/teamspace/studios/this_studio/berth-cache/bin:$PATH
+
+REMINDER: 7 uncommitted file(s) and 0 unpushed commit(s).
+A machine switch may lose the local .git folder. Push before you switch.
+
+IDEMPOTENT: 141 items compared, none changed
+[exit 0, 99 s]
+
+$ make studio-down
+INFO[0000] Deleting cluster 'berth'                     
+INFO[0015] Deleting cluster network 'k3d-berth'         
+INFO[0015] Deleting 1 attached volumes...               
+INFO[0015] Removing cluster details from default kubeconfig... 
+INFO[0015] Removing standalone kubeconfig file (if there is one)... 
+INFO[0015] Successfully deleted cluster berth!          
+    kept /teamspace/studios/this_studio/berth-cache
+
+REMINDER: 7 uncommitted file(s) and 0 unpushed commit(s).
+A machine switch may lose the local .git folder. Push before you switch.
+[exit 0, 16 s]
+
+$ env UNTIL=cluster make studio-up
+
+==> Machine: local, overlay: local
+
+==> Git
+    Argo CD will follow m5-prep, now at 939ce74
+
+==> Tools
+    k3d v5.9.0, kubectl v1.36.8, Helm v4.3.3
+
+==> Models and our own images
+    berth-router:708d4aca5ccc
+    mock-gpu:9802bd195e95
+
+==> Node image
+    berth/k3s:v1.36.8-k3s1 is already in Docker
+
+==> Cluster
+INFO[0000] Using config file /dev/stdin (k3d.io/v1alpha5#simple) 
+INFO[0000] Prep: Network                                
+INFO[0000] Created network 'k3d-berth'                  
+INFO[0000] Created image volume k3d-berth-images        
+INFO[0000] Starting new tools node...                   
+INFO[0000] Starting node 'k3d-berth-tools'              
+INFO[0001] Creating node 'k3d-berth-server-0'           
+INFO[0001] Using the k3d-tools node to gather environment information 
+INFO[0001] HostIP: using network gateway 172.18.0.1 address 
+INFO[0001] Starting cluster 'berth'                     
+INFO[0001] Starting servers...                          
+INFO[0001] Starting node 'k3d-berth-server-0'           
+INFO[0007] All agents already running.                  
+INFO[0007] All helpers already running.                 
+INFO[0007] Injecting records for hostAliases (incl. host.k3d.internal) and for 1 network members into CoreDNS configmap... 
+INFO[0009] Cluster 'berth' created successfully!        
+INFO[0009] You can now use it like this:                
+export KUBECONFIG=$(k3d kubeconfig write berth)
+kubectl cluster-info
+[exit 0, 10 s]
+
+$ env UNTIL=images make studio-up
+
+==> Machine: local, overlay: local
+
+==> Git
+    Argo CD will follow m5-prep, now at 939ce74
+
+==> Tools
+    k3d v5.9.0, kubectl v1.36.8, Helm v4.3.3
+
+==> Models and our own images
+    berth-router:708d4aca5ccc
+    mock-gpu:9802bd195e95
+
+==> Node image
+    berth/k3s:v1.36.8-k3s1 is already in Docker
+
+==> Cluster
+    cluster is running with config 8dd2d67be4eb45ae
+
+==> Images
+    importing rancher/local-path-provisioner:v0.0.38
+    importing rancher/mirrored-coredns-coredns:1.15.0
+    importing rancher/mirrored-metrics-server:v0.9.1
+    importing docker.io/rancher/mirrored-pause:3.10.2
+    importing docker.io/grafana/grafana:13.4.1-distroless
+    importing ecr-public.aws.com/docker/library/redis:8.6.4-alpine
+    importing ghcr.io/kedacore/keda-admission-webhooks:2.21.2
+    importing ghcr.io/kedacore/keda-metrics-apiserver:2.21.2
+    importing ghcr.io/kedacore/keda:2.21.2
+    importing quay.io/argoproj/argocd:v3.6.7
+    importing quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0
+    importing quay.io/prometheus/prometheus:v3.17.0
+    importing registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0
+    importing berth-router:708d4aca5ccc
+    importing ghcr.io/ggml-org/llama.cpp:server-b13681
+    importing mock-gpu:9802bd195e95
+    16 images present
+[exit 0, 83 s]
+
+$ make studio-up
+
+==> Machine: local, overlay: local
+
+==> Git
+    Argo CD will follow m5-prep, now at 939ce74
+
+==> Tools
+    k3d v5.9.0, kubectl v1.36.8, Helm v4.3.3
+
+==> Models and our own images
+    berth-router:708d4aca5ccc
+    mock-gpu:9802bd195e95
+
+==> Node image
+    berth/k3s:v1.36.8-k3s1 is already in Docker
+
+==> Cluster
+    cluster is running with config 8dd2d67be4eb45ae
+
+==> Images
+    16 images present
+
+==> Argo CD
+    argocd: installing
+namespace/monitoring created
+secret/grafana-admin created
+
+==> Everything else, from Git
+application.argoproj.io/root created
+    waiting for: root old-commit,prometheus old-commit,grafana old-commit,keda old-commit,berth old-commit
+    waiting for: root OutOfSync,prometheus old-commit,grafana old-commit,keda old-commit,berth old-commit
+    waiting for: prometheus old-commit,grafana old-commit,keda old-commit,berth OutOfSync
+    waiting for: prometheus old-commit,grafana OutOfSync,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus OutOfSync,grafana OutOfSync,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus OutOfSync,grafana Progressing,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus Progressing,grafana Progressing,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus Progressing,grafana Progressing,keda Progressing,berth Progressing
+    waiting for: prometheus Progressing,keda Progressing,berth Progressing
+    waiting for: prometheus Progressing,berth Degraded
+    waiting for: berth Degraded
+    root prometheus grafana keda berth: synced and healthy at 939ce74
+
+==> Readiness
+    all workloads are ready
+
+Cluster is healthy. The router is at http://127.0.0.1:8080/v1
+To use kubectl from your shell:
+  export KUBECONFIG=/teamspace/studios/this_studio/berth-cache/kubeconfig PATH=/teamspace/studios/this_studio/berth-cache/bin:$PATH
+
+REMINDER: 7 uncommitted file(s) and 0 unpushed commit(s).
+A machine switch may lose the local .git folder. Push before you switch.
+[exit 0, 101 s]
+
+$ make test-live
+not streaming: 'The three primary colors are **red, blue and yellow**.' from Qwen3-0.6B-Q4_K_M
+streaming: 'Three primary colors are red, blue, and yellow. These are the basic colors used in pigments and painting to create other colors when combined. They cannot be separated into individual colors, which is why', 40 chunks over 1.48 s
+asked for 2000 tokens: 256 length
+600 words: 503, demand +1, {'message': 'the prompt has 613 tokens and only the GPU backend, which is not ready, takes more than 512', 'type': 'server_error', 'param': None, 'code': 'prompt_too_long'}
+5000 words: 400, demand +0, {'message': '5013 prompt tokens plus 1 output tokens exceed the 4096-token context', 'type': 'invalid_request_error', 'param': None, 'code': 'context_exceeded'}
+third request: 503 overloaded 5
+after both left: slots free, next answer in 0.06 s
+LIVE CHECKS PASSED
+GPU replicas / wanted: {'-': '0'}
+GPU replicas / ready: {'-': '0'}
+Requests per second by backend / {{backend}}: {'cpu': '0.008745694444444445', 'gpu': '0'}
+Time to first token / {{backend}} p50: {'cpu': '0.075', 'gpu': 'NaN'}
+Time to first token / {{backend}} p95: {'cpu': '0.285', 'gpu': 'NaN'}
+DASHBOARD CHECKS PASSED
+[exit 0, 31 s]
+
+$ df -h /teamspace/studios/this_studio
+Filesystem      Size  Used Avail Use% Mounted on
+lightning       387G   58G  329G  15% /teamspace/studios/this_studio
+[exit 0, 0 s]
+Fri Dec 25 12:50:03 UTC 2026

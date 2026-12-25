@@ -51,9 +51,13 @@ Keep this list in step with the Makefile.
 - Images, charts, tools, weights and the kubeconfig live in `~/berth-cache`
 - `make test`: shell, router and benchmark tests, plus lint
 - `make test-live`: checks against the running cluster, including the dashboard
-- `make test-scale`, `make test-scale-full`: scale-to-zero checks against the mock GPU
-- `make test-faults`: kill the GPU pod, break its start-up, stop KEDA
+- `make check-cache`: checksums of everything on the Studio disk, and the free space
+- `make test-scale`, `make test-scale-long`, `make test-scale-idle`: scale-to-zero checks
+- `make test-faults`: crash, delete or freeze the mock GPU, break its start-up, stop KEDA
 - `make image-tags`: run after changing `router/` or `mock_gpu/`, so Git names the new images
 - `tests/idempotent.sh`: run `studio-up` again and fail if anything changed
-- `make bench-fallback`: choose the CPU model
-- Planned for M6: `make bench-cold`, `make bench-ttft`, `make bench-load`, `make bench-quality`
+- `make bench-fallback`: time to first token on CPU
+- `make bench-cold`: cold starts, split by phase
+- The tests and benchmarks above run one piece of at most 8 minutes per call, then commit
+  and push it. Repeat the same command until it prints PASSED or FAILED
+- Planned for M6: `make bench-ttft`, `make bench-load`, `make bench-quality`

@@ -24,6 +24,9 @@ wait: the T4 costs the same when it does nothing.
 
 ## Before the switch, on CPU
 
+**First decide [BLOCKED.md](../BLOCKED.md).** The fallback missed 2 s here in its latest run, so step 3 may
+well stop the session on the T4 too.
+
 ```sh
 cd ~/berth && git switch main && git pull --ff-only && git status --short   # prints nothing
 make test
@@ -170,7 +173,25 @@ time make studio-up 2>&1 | tee docs/verification/M5-back-on-cpu.txt
 
 That is the second half of "recovers after CPU to T4 and T4 to CPU".
 
-@TIMES@
+## Expected time
+
+From the rehearsal on the CPU machine with the mock GPU, which starts in 90 s. Real vLLM is
+probably slower to start. Times are rounded up to whole minutes.
+
+| Step | Minutes | Based on |
+| --- | ---: | --- |
+| 1. Record the machine | 2 | its limit |
+| 2. Cluster without the GPU | 4 | 194 s for a rebuild |
+| 3. Fallback | 16 | 330 s for a piece of 99 requests, 267 s for the 512-token piece |
+| 4. Real cluster | 10 | the same 194 s, and 366 s to import the vLLM image |
+| 5. Three cold starts | 11 | 197 and 214 s |
+| 6. Idempotency, live checks | 3 | 99 and 29 s |
+| 7. M3's checks | 79 | 271 s a cycle, 324 s for the drain, 148 s long, 962 s idle |
+| 8. Save and leave | 5 | its limit |
+| **Sum** | **130** | about 2.2 hours if nothing breaks |
+| Fixing what breaks | 60 to 120 | a guess |
+
+So expect **3 to 4.5 T4-hours**. The stop at 4 hours above still counts.
 
 ## M6 in pieces of 8 minutes
 

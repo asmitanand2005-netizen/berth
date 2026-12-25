@@ -3,7 +3,8 @@
 Scale-to-zero LLM serving on Kubernetes. A smaller model on the CPU answers
 immediately while the GPU pod wakes from zero.
 
-**Status: M1 and M2 are done on CPU. The T4 path is written but untested until M5.** Work through the milestones in order. Do not start
+**Status: M1 to M4 are done on CPU. M5 is prepared there, but nothing has run on a T4. The
+fallback missed its 2 s limit in its latest run, see BLOCKED.md.** Work through the milestones in order. Do not start
 one until the previous "Done when" list passes. About 60 hands-on hours, solo.
 
 ## Environment
@@ -88,7 +89,7 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 | --- | --- |
 | GPU model | Qwen3-1.7B on vLLM, `--dtype float16` (T4 has no native bfloat16), thinking off |
 | CPU fallback | Qwen3-0.6B, a smaller model than the GPU's, on llama.cpp with 2 CPUs and 2 slots. 4-bit `Q4_K_M` from `unsloth/Qwen3-0.6B-GGUF`: Qwen's own GGUF repos only have Q8_0 |
-| Fallback test | Passes if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit. Passed narrowly at 2 concurrent, p95 1.93 s: `bench/results/2026-12-25T0543-c72546b-fallback.json`. At 512 tokens p95 is 4.12 s: `bench/results/2026-12-25T0554-c72546b-fallback.json`. Repeated with the M4 stack: 1.93 s (`2026-12-25T0955-9701768`) and 4.11 s (`2026-12-25T1005-9701768`) |
+| Fallback test | Passes if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit. Passed narrowly at 2 concurrent, p95 1.93 s: `bench/results/2026-12-25T0543-c72546b-fallback.json`. At 512 tokens p95 is 4.12 s: `bench/results/2026-12-25T0554-c72546b-fallback.json`. Repeated with the M4 stack: 1.93 s (`2026-12-25T0955-9701768`) and 4.11 s (`2026-12-25T1005-9701768`). **The latest run failed: p95 2.12 s** (`2026-12-25T120923-fallback-256`), see BLOCKED.md |
 | Why not 1.7B | It failed at 1 concurrent with 2 CPUs and at 4 with 2 and 3 CPUs (`bench/results/2026-12-24T1130-69512b1-fallback.json`). Every result names the 0.6B model, and M6 measures its quality gap |
 | Autoscaling | min 0, max 1, 300 s cooldown |
 
@@ -103,19 +104,19 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
   pod again after about 360 s (the demand window plus the cooldown). If vLLM needs
   longer than that to become ready, the pod dies before it serves anything.
 - **A Prometheus outage can remove a busy pod.** If it lasts longer than the cooldown,
-  KEDA may scale down in the middle of a stream. Draining lets the stream finish, so the
+  KEDA may scale down in the middle of a stream. D17 proposes a fix, not built. Draining lets the stream finish, so the
   grace period matters as much as the in-flight trigger.
-- **A hung GPU server (M5).** The router waits for a slow GPU as long as it takes. In a
-  test, two requests sent to a frozen server in the moment before the router noticed
-  never got an answer. Nothing restarted the pod either, so vLLM needs a liveness probe.
-- **The first T4 `studio-up` (M5).** The gpu overlay has a ScaledObject but no vLLM yet, so
-  Argo CD would report it as broken. Write the Deployment and set `GPU_MODEL` before the
-  T4 session. The `nvidia-smi` check also needs the GPU to be free at that moment.
+- **A hung GPU server.** Handled and tested with the mock: after 30 s without any output the
+  router gives up on the GPU, and a liveness probe restarts it (D13, D14). Whether 30 s is
+  right for vLLM on a T4 is unknown until M5.
+- **The first T4 `studio-up` (M5).** The vLLM overlay is written and checked without a GPU.
+  vLLM has never loaded the model with it.
 - **Draining delays the next wake (M5).** The T4 fits one pod, so a new one stays
   Pending until the old one has finished its last answer.
 - **The T4 machine's CPU may be slower.** The CPU here has AMX, which speeds up
   prompt processing. The
-  fallback passed by a small margin (p95 1.93 s against 2 s), so M5 tests it again before anything else.
+  fallback is at its limit even here (p95 1.93 s twice, then 2.12 s, against 2 s), so M5
+  tests it again before anything else.
 
 ## Layout
 
