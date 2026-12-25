@@ -1,0 +1,83 @@
+
+==> Machine: local, overlay: local
+
+==> Git
+    Argo CD will follow main, now at 2eabdd9
+
+==> Tools
+    k3d v5.9.0, kubectl v1.36.8, Helm v4.3.3
+
+==> Models and our own images
+    berth-router:708d4aca5ccc
+    mock-gpu:9802bd195e95
+
+==> Node image
+    loading berth/k3s:v1.36.8-k3s1 from the Studio disk
+
+==> Cluster
+INFO[0000] Using config file /dev/stdin (k3d.io/v1alpha5#simple) 
+INFO[0000] Prep: Network                                
+INFO[0000] Created network 'k3d-berth'                  
+INFO[0000] Created image volume k3d-berth-images        
+INFO[0000] Starting new tools node...                   
+INFO[0000] Pulling image 'ghcr.io/k3d-io/k3d-tools:5.9.0' 
+INFO[0001] Creating node 'k3d-berth-server-0'           
+INFO[0001] Starting node 'k3d-berth-tools'              
+INFO[0001] Using the k3d-tools node to gather environment information 
+INFO[0002] HostIP: using network gateway 172.18.0.1 address 
+INFO[0002] Starting cluster 'berth'                     
+INFO[0002] Starting servers...                          
+INFO[0002] Starting node 'k3d-berth-server-0'           
+INFO[0009] All agents already running.                  
+INFO[0009] All helpers already running.                 
+INFO[0010] Injecting records for hostAliases (incl. host.k3d.internal) and for 1 network members into CoreDNS configmap... 
+INFO[0012] Cluster 'berth' created successfully!        
+INFO[0012] You can now use it like this:                
+export KUBECONFIG=$(k3d kubeconfig write berth)
+kubectl cluster-info
+
+==> Images
+    importing rancher/local-path-provisioner:v0.0.38
+    importing rancher/mirrored-coredns-coredns:1.15.0
+    importing rancher/mirrored-metrics-server:v0.9.1
+    importing docker.io/rancher/mirrored-pause:3.10.2
+    importing docker.io/grafana/grafana:13.4.1-distroless
+    importing ecr-public.aws.com/docker/library/redis:8.6.4-alpine
+    importing ghcr.io/kedacore/keda-admission-webhooks:2.21.2
+    importing ghcr.io/kedacore/keda-metrics-apiserver:2.21.2
+    importing ghcr.io/kedacore/keda:2.21.2
+    importing quay.io/argoproj/argocd:v3.6.7
+    importing quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0
+    importing quay.io/prometheus/prometheus:v3.17.0
+    importing registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0
+    importing berth-router:708d4aca5ccc
+    importing ghcr.io/ggml-org/llama.cpp:server-b13681
+    importing mock-gpu:9802bd195e95
+    16 images present
+
+==> Argo CD
+    argocd: installing
+namespace/monitoring created
+secret/grafana-admin created
+
+==> Everything else, from Git
+application.argoproj.io/root created
+    waiting for: root old-commit,prometheus old-commit,grafana old-commit,keda old-commit,berth old-commit
+    waiting for: prometheus old-commit,grafana old-commit,keda old-commit,berth OutOfSync
+    waiting for: prometheus old-commit,grafana old-commit,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus old-commit,grafana OutOfSync,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus OutOfSync,grafana OutOfSync,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus OutOfSync,grafana Progressing,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus Progressing,grafana Progressing,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus Progressing,grafana Progressing,keda OutOfSync,berth Progressing
+    waiting for: prometheus Progressing,berth Progressing
+    waiting for: prometheus Progressing,berth Degraded
+    root prometheus grafana keda berth: synced and healthy at 2eabdd9
+
+==> Readiness
+    all workloads are ready
+
+Cluster is healthy. The router is at http://127.0.0.1:8080/v1
+To use kubectl from your shell:
+  export KUBECONFIG=/teamspace/studios/this_studio/berth-cache/kubeconfig PATH=/teamspace/studios/this_studio/berth-cache/bin:$PATH
+BERTH_MACHINE=local make studio-up on the T4 machine: 5:14.65 total, finished 2026-12-25 17:45:49 UTC
