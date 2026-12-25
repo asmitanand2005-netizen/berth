@@ -88,7 +88,7 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 | --- | --- |
 | GPU model | Qwen3-1.7B on vLLM, `--dtype float16` (T4 has no native bfloat16), thinking off |
 | CPU fallback | Qwen3-0.6B, a smaller model than the GPU's, on llama.cpp with 2 CPUs and 2 slots. 4-bit `Q4_K_M` from `unsloth/Qwen3-0.6B-GGUF`: Qwen's own GGUF repos only have Q8_0 |
-| Fallback test | Passes if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit |
+| Fallback test | Passes if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit. Passed at 2 concurrent: `bench/results/2026-12-25T0543-c72546b-fallback.json` |
 | Why not 1.7B | It failed at 1 and 4 concurrent, with 2 and 3 CPUs (`bench/results/2026-12-24T1130-69512b1-fallback.json`). Every result names the 0.6B model, and M6 measures its quality gap |
 | Autoscaling | min 0, max 1, 300 s cooldown |
 
@@ -101,7 +101,7 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
   record them, then set vLLM's requests and measure TTFT during a real wake-up.
 - **The T4 machine's CPU may be slower.** The CPU here has AMX, which speeds up
   prompt processing. The
-  fallback passed by a small margin, so M5 tests it again before anything else.
+  fallback passed by a small margin (p95 1.93 s against 2 s), so M5 tests it again before anything else.
 
 ## Layout
 
@@ -163,7 +163,7 @@ Done when:
 
 - [x] The official OpenAI Python client works by changing only `base_url`
 - [x] Tests cover streaming, cancellation, over-long prompts and overload
-- [ ] The fallback model is chosen from a saved result file
+- [x] The fallback model is chosen from a saved result file
 
 ### M3: scale to zero with a mock GPU (12 h, CPU)
 

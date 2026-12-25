@@ -1,5 +1,7 @@
 import importlib.util
+import json
 import math
+import re
 from pathlib import Path
 
 import pytest
@@ -35,6 +37,25 @@ def test_a_run_stops_early_only_when_a_pass_is_impossible():
     assert fallback.cannot_pass([slow] * 11 + [fast] * 100, 200)
     assert not fallback.summarise([slow] * 11 + [fast] * 189)["passes"]
     assert fallback.summarise([slow] * 10 + [fast] * 190)["passes"]
+
+
+def test_the_deployment_matches_the_saved_result_that_plan_names():
+    root = PATH.parents[1]
+    name = re.search(r"bench/results/(\S+-fallback\.json)", (root / "PLAN.md").read_text())[1]
+    result = json.loads((root / "bench/results" / name).read_text())
+    [run] = [r for r in result["runs"] if r["summary"]["passes"]]
+    assert run["summary"]["requests"] == 200
+    assert run["concurrency"] == result["config"]["deciding_concurrency"]
+    args = result["config"]["llama_args"]
+    assert args[args.index("--parallel") + 1] == str(run["concurrency"])
+
+    llama = (root / "deploy/base/llama-cpp.yaml").read_text()
+    router = (root / "deploy/base/router.yaml").read_text()
+    assert f"value: /models/{run['model']}.gguf" in llama
+    assert f'limits: {{cpu: "{run["cpu_limit"]}"' in llama
+    assert f'- --parallel\n            - "{run["concurrency"]}"' in llama
+    assert f"CPU_MODEL, value: {run['model']}" in router
+    assert f'CPU_MAX_CONCURRENT, value: "{run["concurrency"]}"' in router
 
 
 def test_a_reused_prompt_cache_stops_the_run():
