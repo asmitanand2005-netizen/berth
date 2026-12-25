@@ -85,7 +85,7 @@ async def kill_under_load(traffic: Traffic, kill) -> dict:
         await asyncio.sleep(10)
         killed = now()
         await asyncio.to_thread(kill)
-        log("killed the GPU")
+        log("the fault is in place")
         cut = await asyncio.gather(*streams)
         # Watch the two clients instead of adding a third: CPU has only two slots.
         deadline = time.perf_counter() + 300
@@ -107,7 +107,7 @@ async def kill_under_load(traffic: Traffic, kill) -> dict:
         "all_requests_lost": sum(
             s["status"] != 503 and s["problem"] is not None for s in everything
         ),
-        "tokens_before_loss": [s["tokens"] for s in cut],
+        "chunks_before_loss": [s["chunks"] for s in cut],
         "new_requests_running_at_the_kill": summarise(
             [s for s in samples if s["sent"] < killed <= s["ended"]]
         ),

@@ -80,7 +80,14 @@ class Traffic:
 
     async def _ask(self, max_tokens: int, tag: str) -> dict:
         """One streamed request. `problem` is set unless it ended where it began."""
-        sample = {"tag": tag, "sent": now(), "status": None, "problem": None, "tokens": 0}
+        sample = {
+            "tag": tag,
+            "sent": now(),
+            "status": None,
+            "problem": None,
+            "tokens": 0,
+            "chunks": 0,
+        }
         body = {
             "model": "berth",
             "messages": [{"role": "user", "content": "Tell me about harbours."}],
@@ -108,6 +115,7 @@ class Traffic:
                                 pods.add(pod)
                             for choice in event["choices"]:
                                 if choice["delta"].get("content"):
+                                    sample["chunks"] += 1  # all we know of a cut stream
                                     sample.setdefault("first_token", now())
                                 finish = choice["finish_reason"] or finish
                             if event.get("usage"):
