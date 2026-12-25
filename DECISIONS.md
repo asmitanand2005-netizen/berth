@@ -135,6 +135,105 @@ are one line each at the end.
 - **Choice:** A. The client sees what a user loses, and PLAN.md lists neither.
 - **Reviewer:** the same. Against it: losses outside a test stay invisible.
 
+## D12. The vLLM image (M5)
+
+- **Context:** the T4 machine's driver is unknown. v0.32.0 is the last release with CUDA
+  12.9 images. Later ones need a driver with CUDA 13.
+- **Options:** (A) v0.32.0 for CUDA 12.9. (B) v0.36.0. (C) v0.36.0 in compatibility mode.
+- **Choice:** A, by digest. It runs on the widest range of drivers.
+- **A bug found on CPU:** the official image cannot start on any machine. It contains a
+  CUDA 13 build of `torchcodec`, and vLLM crashes on importing it
+  ([issue 63121](https://github.com/vllm-project/vllm/issues/63121), open). That package only
+  decodes audio and video. The Deployment hides it with an empty folder, and vLLM carries on
+  without it. An own image with a repaired package would also work, but adds an 11 GB image
+  to build and keep.
+- **Trade-off:** an older release. vLLM is also slower on a T4 than it could be: its fast
+  attention kernels are switched off for this GPU
+  ([issue 60821](https://github.com/vllm-project/vllm/issues/60821)), in new releases too.
+- **Reviewer:** the same choice. Against it: on a recent driver B would work and be newer.
+  The reviewer did not know about the bug.
+- **Evidence:** `docs/verification/M5-prep.txt`. Never run on a GPU.
+- **Undo:** the image line, the pins in `versions.env` and the `no-torchcodec` volume.
+
+## D13. A GPU that stops answering (M5)
+
+- **Context:** two requests to a frozen server waited until the client gave up.
+- **Options for the request:** (A) 503 with `Retry-After`. (B) move it to CPU, because the
+  client has seen nothing yet.
+- **Choice:** A. PLAN.md says that a running answer never moves, and B could push 64 waiting
+  requests onto two CPU slots. To make a 503 possible, the router now sends its headers with
+  the first token: vLLM says 200 before it has done any work.
+- **Options for the limit:** (A) 30 s per request. (B) 30 s without output for *anybody*, plus
+  300 s for any single token.
+- **Choice:** B. On a T4, 64 long prompts can queue for minutes behind each other, and A
+  would call that frozen. After a stall only a real token makes the GPU trusted again,
+  because vLLM's `/health` stays 200 when its engine hangs.
+- **Requests without streaming** are now streamed from the GPU and put together in the
+  router. Otherwise slow and frozen look the same.
+- **Trade-off:** a client that does not retry sees an error that the CPU could have avoided.
+  One stuck request among healthy ones waits 300 s. Both limits are guesses until M5.
+- **Reviewer:** the same choices, and it proposed the limit across all requests. It would
+  clear a stall at a pod restart; I ask for a token, which also covers a server that recovers.
+- **Undo:** `GPU_IDLE_SECONDS` and `GPU_TOKEN_SECONDS` in `deploy/base/router.yaml`.
+
+## D14. Probes that ask for a token (M5)
+
+- **Options:** (A) `/health` for everything. (B) a small script that needs a real answer.
+- **Choice:** B, `deploy/base/gpu_probe.py`, for the mock and for vLLM, so CPU tests it.
+  - *Ready:* one real token since the container started, and not draining.
+  - *Live:* the token counter moved since the last check, or one token within 20 s. A busy
+    server gets no extra work.
+  - *Drain:* leave the Service, then wait up to 500 s until `/load` is 0. vLLM's own drain
+    (30 s) is only a second net.
+- **Also fixed:** the drain mark was a file that survived a container restart, so a restarted
+  server would never have become ready.
+- **Trade-off:** own code decides about restarts, so a mistake can kill a healthy pod.
+- **Reviewer:** the same design. It would skip the check on an idle server. I kept it: after
+  the router gives up on a frozen server, that server looks idle.
+- **Undo:** put `httpGet: /health` back.
+
+## D15. CPU and memory for vLLM (M5)
+
+- **Choice:** request 1 CPU and 4 GiB, limit 7 GiB, no CPU limit. With the other pods that is
+  3.75 of 4 CPUs, if the T4 machine has 4.
+- **Why no CPU limit:** loading may use what is free. llama.cpp keeps its two CPUs, because
+  requests decide who wins.
+- **Trade-off:** guesses. Step 1 of the runbook checks the machine first.
+- **Reviewer:** the same numbers. Against it: k3s and Docker run outside these requests, so
+  the fallback may still be slower while vLLM loads.
+
+## D16. Long tests in pieces (M5)
+
+- **Context:** the Studio sleeps after 10 idle minutes, and that destroys the cluster.
+- **Choice:** a fixed plan written down first, one piece of at most 8 minutes per call, saved
+  and pushed (`bench/pieces.py`). Every request is written down before it is sent.
+- **What keeps it honest:** a failed piece is never repeated. An interrupted one is, and its
+  lost requests are reported. Pieces of different code or machines are refused. p95 comes from
+  all requests together, not from the pieces' p95s.
+- **Ten minutes at zero:** the Deployment's `generation` goes up with every scaling. If it is
+  the same after 10 minutes, nothing scaled in between, also while nobody was looking.
+- **Changed tests:** every cycle now starts with no pod, and requests during a drain are a
+  separate piece. The long stream uses a 60 s cooldown, because a T4 cannot write for 360 s
+  within its context limit.
+- **Trade-off:** each piece warms up again, which can hide a slow decline.
+- **Reviewer:** the same design.
+
+## D17. Prometheus outage: a proposal, not built
+
+- **Problem:** if Prometheus is down for longer than the cooldown, KEDA can remove a busy pod
+  (D2).
+- **Options:** (A) KEDA's `fallback`. (B) a longer cooldown. (C) let KEDA read the requests in
+  flight from the router itself, with its `metrics-api` scaler and `format: prometheus`.
+  (D) the push scaler that PLAN.md lists as optional after M6.
+- **Proposal:** C, for the in-flight trigger only. "Busy" then no longer depends on Prometheus,
+  and it is a change of one trigger. KEDA 2.21.2 accepts a label selector there:
+  `berth_inflight_requests{backend="gpu"}` (read in its source, not tried).
+- **Why not the others:** A would start the GPU whenever Prometheus is down, and D2's error
+  may never reach it. B only makes the gap rarer. D is the clean end state, but a new service.
+- **What stays:** a new request cannot wake the GPU during an outage, and gets a CPU answer.
+- **Against it:** KEDA then depends on the router, and a router restart reads as "not busy".
+- **Reviewer:** the same proposal.
+
 ## Small choices
 
 - 2026-12-25: M2's final benchmark was not run again. `autopilot.md` says it was

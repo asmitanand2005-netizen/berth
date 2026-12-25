@@ -1,0 +1,188 @@
+# M5 runbook
+
+Commands in order, for the T4 machine. **The owner switches the machine by hand.** Nothing
+here starts or stops one.
+
+## Rules for the whole session
+
+- **One command, at most 8 minutes.** The Studio sleeps after 10 idle minutes, and that
+  destroys the cluster. Steps marked *repeat* run one piece per call, then commit and push
+  it. Run the same command again until it prints `PASSED` or `FAILED`.
+- **After a sleep or a lost connection:** `cd ~/berth && git status`, run `make studio-up`
+  (steps 2 or 4), then repeat the command you were at. It continues at the next piece. An
+  interrupted piece is run again, and its lost requests are counted.
+- **A failed piece is a result.** Do not repeat it for a better number. Fix the cause, push
+  the fix, then start again with `ARGS="... --new"`. The failed run stays in Git.
+- **No code changes during a run.** Pieces of different code are refused.
+- **Benchmarks run alone.** No second terminal with other work.
+- **Budget:** 8 T4-hours for M5. **Stop at 4 hours** if step 7 has not passed, save
+  everything and switch back to CPU.
+- Write the start and end time in `bench/GPU_LOG.md`.
+
+If a time limit passes, press Ctrl+C, save the output, and apply the stop rule. Do not just
+wait: the T4 costs the same when it does nothing.
+
+## Before the switch, on CPU
+
+```sh
+cd ~/berth && git switch main && git pull --ff-only && git status --short   # prints nothing
+make test
+make check-cache          # reads 18 GB, checks every checksum
+```
+
+**Stop** if one of them fails. Now switch the machine to the T4 by hand.
+
+## 1. Record the machine (limit 2 minutes)
+
+```sh
+cd ~/berth && git switch main && git pull --ff-only
+{ date -u; lscpu; nproc; free -h; df -h ~; nvidia-smi; } 2>&1 | tee docs/verification/M5-machine.txt
+git add docs && git commit -m "Record the T4 machine" && git push
+```
+
+| What you see | What to do |
+| --- | --- |
+| No `Tesla T4` | **Stop.** Wrong machine. |
+| `CUDA Version` in `nvidia-smi` is 12.9 or higher | Go on. |
+| CUDA version lower, driver 535, 550, 560, 565 or 570 | Go on. Before step 4, add `{name: VLLM_ENABLE_CUDA_COMPATIBILITY, value: "1"}` to `env` in `deploy/overlays/gpu/vllm.yaml`, commit and push. |
+| Any other driver | **Stop.** The pinned image does not support it. |
+| Fewer than 4 CPUs, or less than 15 GB of memory | **Stop.** vLLM does not fit beside the CPU model. |
+
+`amx_int8` missing from the `lscpu` flags means that step 3 will probably be slower than on
+the CPU machine.
+
+## 2. Start the cluster without the GPU (limit 8 minutes)
+
+```sh
+time BERTH_MACHINE=local make studio-up
+```
+
+This uses the mock GPU, so vLLM cannot disturb step 3.
+**Stop** if it is not healthy after a second try.
+
+## 3. Fallback benchmark (*repeat*, limit 8 minutes a piece, 3 pieces)
+
+```sh
+make bench-fallback                                              # 200 requests, 2 pieces
+make bench-fallback ARGS="--prompt-tokens 512 --requests 50"     # 1 piece
+```
+
+The first one decides. It passes only if p95 is **under 2 s** over all 200 requests.
+
+### If p95 is 2 s or more
+
+**Stop. Do not start vLLM.** Save the result, switch back to CPU and decide there, where
+time is free. Do not raise the limit and do not try again for a luckier run.
+
+1. Look at `llama_cpu_library` in the piece files. If it names a generic build, llama.cpp
+   did not recognise the CPU. That is a bug to fix, and then the test is run again.
+2. Look at `throttled_share_of_periods` and `cpus_used`. The CPU machine had 0.11 and 1.96.
+3. Otherwise the CPU is too slow. The options, each measured with a new full run:
+
+| Option | Command to test it | What it costs |
+| --- | --- | --- |
+| One request at a time | `ARGS="--runs 0.6B:2:1"` | Half the fallback capacity, more 503s |
+| 3 CPUs for llama.cpp | `ARGS="--runs 0.6B:3:2"` | Leaves about 0.25 CPU for vLLM while it loads |
+| Shorter prompts on CPU | `ARGS="--prompt-tokens 128"` | Weakens the claim: PLAN.md defines the limit at 256 tokens |
+
+My suggestion is the first. PLAN.md, the README claim and the router's limit change with it,
+so **the owner decides**.
+
+## 4. Real cluster (limit 8 minutes each)
+
+```sh
+time UNTIL=cluster make studio-up     # T4 node
+time UNTIL=images  make studio-up     # imports the images, vLLM's is 11 GB
+time make studio-up                   # GPU smoke test, then everything from Git
+```
+
+Keep the output in `docs/verification/M5-studio-up.txt`.
+
+| Problem | What to do |
+| --- | --- |
+| No allocatable GPU, or `nvidia-smi` fails in the pod | Try once: `K3S_GPU_VARIANT=known-good`, for all three commands. If that fails too, **stop**. |
+| The import takes over 8 minutes | Let it finish once and write the time down. Every new cluster needs it. |
+| vLLM pod `Pending` | `kubectl describe pod -n berth -l app=vllm`. Not enough CPU: lower its request in Git to what is free. |
+| `OOMKilled` | Check `free -h`. Raise the limit in Git only if the memory exists. |
+| CUDA out of memory | Lower `--gpu-memory-utilization` to 0.80 in Git. |
+| vLLM crashes for another reason | Save `kubectl logs -n berth -l app=vllm --previous`. After **two** different fixes, **stop**. |
+
+## 5. First cold starts, split by phase (*repeat*, limit 8 minutes a piece, 3 pieces)
+
+```sh
+make bench-cold ARGS="--count 3"
+```
+
+| Worst total | What to do |
+| --- | --- |
+| Under 240 s | Go on. |
+| 240 s or more, or "KEDA removed the pod before it was ready" | KEDA drops a pod that is not ready about 360 s after a single request. In `deploy/base/scaledobject.yaml` set `cooldownPeriod` to the worst start plus 120 s, push, `make studio-up`, and repeat this step with `--new`. Say so in PLAN.md: it changes the "5 quiet minutes". |
+| Over 400 s | **Stop.** A piece no longer fits into 8 minutes. Read the phases on CPU first. |
+
+If the pod is removed before you can see how long it needs, hold it for one measurement:
+
+```sh
+export KUBECONFIG=~/berth-cache/kubeconfig PATH=~/berth-cache/bin:$PATH
+kubectl annotate scaledobject vllm -n berth autoscaling.keda.sh/paused-replicas=1 --overwrite
+kubectl get pods -n berth -w          # note when vllm becomes 1/1
+make studio-up                        # removes the pause again
+```
+
+## 6. Nothing changes on a second run (limit 8 minutes each)
+
+```sh
+tests/idempotent.sh 2>&1 | tee docs/verification/M5-idempotent.txt
+make test-live 2>&1 | tee docs/verification/M5-live.txt
+```
+
+Do not go on until both pass.
+
+## 7. M3's checks against real vLLM (*repeat*, limit 8 minutes a piece)
+
+```sh
+make test-scale ARGS="--count 1"   # 2 pieces: a quick look
+make test-scale-long               # 1 piece: 16 long answers at once
+make test-scale-idle               # 3 pieces: 300 s cooldown, then 10 minutes at zero
+make test-scale                    # 11 pieces: 10 cycles and a drain
+```
+
+| Problem | What to do |
+| --- | --- |
+| `gpu_stalled` although vLLM was working | The 30 s limit is too short for this GPU. Save the vLLM log, raise `GPU_IDLE_SECONDS` in Git to twice the longest silence you saw. |
+| `longer_than_window_plus_cooldown` fails | The GPU was too fast for the test. Repeat with `ARGS="--streams 32"`. |
+| Any request cut off or moved | **Stop** after the run. That is the main claim of the project. |
+| CPU answers get slow while vLLM loads | Not a stop. Write the TTFT down, M6 reports it. |
+
+## 8. Save and leave (limit 5 minutes)
+
+```sh
+git status --short        # save what is left
+git add bench docs && git commit -m "Save the M5 session" && git push
+git log origin/main -1    # is it really there?
+```
+
+Add the hours to `bench/GPU_LOG.md`. **Switch back to CPU by hand.** Then, on CPU:
+
+```sh
+cd ~/berth && git switch main && git pull --ff-only
+time make studio-up 2>&1 | tee docs/verification/M5-back-on-cpu.txt
+```
+
+That is the second half of "recovers after CPU to T4 and T4 to CPU".
+
+@TIMES@
+
+## M6 in pieces of 8 minutes
+
+M6 does not start with this runbook. This is how its tests are split, so that the sleep
+cannot destroy one. All of them use `bench/pieces.py`.
+
+| Test | Pieces | Exists |
+| --- | --- | --- |
+| 20 cold starts | `make bench-cold`: one per piece, 20 pieces | yes |
+| TTFT while cold, 1,000 requests at 1 and at 2 concurrent | `make bench-fallback ARGS="--runs 0.6B:2:1,0.6B:2:2 --requests 1000"`: 100 per piece, 20 pieces | yes |
+| Throughput at 1, 4, 8, 16, 32, 64 | One level in blocks of requests, sized in a rehearsal to stay under 6 minutes. Hold the pod at 1 replica: requests sent straight to vLLM are invisible to KEDA | no, M6 |
+| Quality, 200 prompts, 2 backends | 50 prompts per piece and backend, 8 pieces | no, M6 |
+
+For M6, remember: vLLM ignores `cache_prompt: false`, which only llama.cpp knows. Its prompt
+cache is on, so every benchmark prompt must be new.
