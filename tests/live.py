@@ -46,8 +46,8 @@ for words, want in ((600, 503), (5000, 400)):
     assert (reply.status_code, counted) == (want, 1 if want == 503 else 0)
 
 
-# Four long answers fill the slots. All four clients leave. If llama.cpp kept
-# generating, the next answer would wait for about 1000 tokens.
+# Two long answers fill the slots, then both clients leave. If llama.cpp kept
+# generating, the next answer would wait for about 500 tokens.
 def leave_early() -> None:
     body = {"model": "berth", "messages": hello, "stream": True, "ignore_eos": True}
     with httpx.stream("POST", f"{URL}/v1/chat/completions", json=body, timeout=60) as reply:
@@ -56,13 +56,13 @@ def leave_early() -> None:
             return
 
 
-threads = [threading.Thread(target=leave_early) for _ in range(4)]
+threads = [threading.Thread(target=leave_early) for _ in range(2)]
 for thread in threads:
     thread.start()
 time.sleep(1.5)
 full = httpx.post(f"{URL}/v1/chat/completions", json={"model": "berth", "messages": hello})
 print(
-    "fifth request:",
+    "third request:",
     full.status_code,
     full.json()["error"]["code"],
     dict(full.headers).get("retry-after"),
@@ -74,5 +74,5 @@ time.sleep(0.5)
 assert metric('berth_inflight_requests{backend="cpu"}') == 0
 started = time.perf_counter()
 client.chat.completions.create(model="berth", messages=hello, max_tokens=1)
-print(f"after all four left: slots free, next answer in {time.perf_counter() - started:.2f} s")
+print(f"after both left: slots free, next answer in {time.perf_counter() - started:.2f} s")
 print("LIVE CHECKS PASSED")

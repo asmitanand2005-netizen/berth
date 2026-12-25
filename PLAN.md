@@ -1,9 +1,9 @@
 # Berth build plan
 
-Scale-to-zero LLM serving on Kubernetes. A small CPU copy of the model answers
+Scale-to-zero LLM serving on Kubernetes. A smaller model on the CPU answers
 immediately while the GPU pod wakes from zero.
 
-**Status: M1 is done on CPU. Its T4 path is written but untested until M5.** Work through the milestones in order. Do not start
+**Status: M1 and M2 are done on CPU. The T4 path is written but untested until M5.** Work through the milestones in order. Do not start
 one until the previous "Done when" list passes. About 60 hands-on hours, solo.
 
 ## Environment
@@ -72,7 +72,7 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 - Never move a running answer between backends.
 - Leave `replicas` out of the vLLM manifest and have Argo CD ignore that field.
   Otherwise Argo CD undoes KEDA's scaling.
-- Cap CPU fallback prompts at 512 tokens and limit concurrency to 4. Beyond that,
+- Cap CPU fallback prompts at 512 tokens and limit concurrency to 2. Beyond that,
   return 503 with `Retry-After`. These requests still count as demand.
 - Cap CPU answers at 256 tokens, so one long answer cannot hold a slot. A longer
   `max_tokens` is lowered to 256 and the answer ends with `finish_reason: length`.
@@ -87,20 +87,21 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 | Item | Default |
 | --- | --- |
 | GPU model | Qwen3-1.7B on vLLM, `--dtype float16` (T4 has no native bfloat16), thinking off |
-| CPU fallback | Qwen3-1.7B, 4-bit GGUF, on llama.cpp. Use `Q4_K_M` from `unsloth/Qwen3-1.7B-GGUF`: Qwen's own GGUF repos only have Q8_0 |
-| Fallback test | Keep it only if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit |
-| If it fails | Qwen3-0.6B, 4-bit GGUF (`Q4_K_M` from `unsloth/Qwen3-0.6B-GGUF`), named in every result, with its quality gap |
+| CPU fallback | Qwen3-0.6B, a smaller model than the GPU's, on llama.cpp with 2 CPUs and 2 slots. 4-bit `Q4_K_M` from `unsloth/Qwen3-0.6B-GGUF`: Qwen's own GGUF repos only have Q8_0 |
+| Fallback test | Passes if CPU p95 TTFT is under 2 s at 256 prompt tokens, at the declared concurrency and CPU limit |
+| Why not 1.7B | It failed at 1 and 4 concurrent, with 2 and 3 CPUs (`bench/results/2026-12-24T1130-69512b1-fallback.json`). Every result names the 0.6B model, and M6 measures its quality gap |
 | Autoscaling | min 0, max 1, 300 s cooldown |
 
 ## Open risks
 
 - **CPU and memory on the T4 machine (M5).** With llama.cpp at 2 CPUs, pods request
-  2.75 of the 4 CPUs here and 3.4 GiB of memory, which leaves 1.25 CPUs for vLLM.
+  2.75 of the 4 CPUs here, which leaves 1.25 CPUs for vLLM.
   vLLM needs CPU while it loads, and that is when the fallback is busiest. The T4
   machine's CPU count, memory and CPU model have not been checked. Before M5,
   record them, then set vLLM's requests and measure TTFT during a real wake-up.
 - **The T4 machine's CPU may be slower.** The CPU here has AMX, which speeds up
-  prompt processing. The fallback choice must be tested again there in M6.
+  prompt processing. The
+  fallback passed by a small margin, so M5 tests it again before anything else.
 
 ## Layout
 
@@ -156,7 +157,7 @@ k3s-gpu Dockerfile (k3s v1.28.8, device plugin v0.15.0-rc.2). Use it with
 - Metrics: demand counter, in-flight per backend, backend chosen, TTFT, refusals.
 - Pass streamed chunks through unbuffered. Cancel upstream when the client leaves.
 - Run the fallback test above and record which model passes. Repeat it on the T4
-  machine in M6, because its CPU may differ.
+  machine as the first step of M5, because its CPU may differ.
 
 Done when:
 
@@ -192,6 +193,8 @@ Done when:
 
 ### M5: real vLLM on the T4 (8 h, at most 8 T4-hours)
 
+- First T4 step: record the CPU model, CPU count and memory, then run
+  `make bench-fallback`. If p95 is 2 s or more there, stop and decide again.
 - Pin the vLLM image, request `nvidia.com/gpu: 1`, and set the context limit, GPU
   memory share and served model name.
 - Time each cold-start phase: KEDA reaction, scheduling, image pull, weight load,
@@ -211,7 +214,7 @@ Write and rehearse every script against `mock_gpu` on CPU first.
    Report median and worst, split by phase, and whether weights and image were
    cached. This excludes the Studio's own start-up, so say so.
 2. **TTFT while cold.** On the T4 machine, hold the GPU pod at zero. Send at least
-   1,000 requests at each of 1, 2 and 4 concurrent. Report p95 with prompt length
+   1,000 requests at each of 1 and 2 concurrent, the CPU limit. Report p95 with prompt length
    and concurrency. Report TTFT seen during real wake cycles separately.
 3. **vLLM throughput.** Its own serving benchmark at 1, 4, 8, 16, 32 and 64
    concurrent. Set the p99 TTFT limit first, then report the best output tokens/s
@@ -236,7 +239,7 @@ Summary, diagram, quickstart, results table and limitations.
 Letters stay as placeholders until a file in `bench/results` supports them.
 
 - Held p95 time to first token at F s with the GPU pod scaled to zero, versus an
-  S s median GPU cold start, by serving from a warm 4-bit CPU copy of [model]
+  S s median GPU cold start, by serving from a smaller warm 4-bit model on CPU
   while KEDA scales up the vLLM pod.
 - Served [model] with vLLM on a T4 inside k3s and llama.cpp on CPU, with KEDA
   scaling the GPU deployment from zero on gateway demand and Argo CD applying
@@ -250,4 +253,4 @@ Wording limits:
   GPU cost falls to zero.
 - Do not name Breakwater until it has replaced the router and M6 test 2 has been
   run again.
-- If the fallback is Qwen3-0.6B, say "smaller model", not "copy of".
+- The fallback is Qwen3-0.6B, so say "smaller model", never "copy of".

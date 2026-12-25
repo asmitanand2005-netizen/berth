@@ -1,5 +1,5 @@
-# CPU fallback: always one replica. The model and CPU limit are provisional until
-# the fallback test in PLAN.md has been decided.
+# CPU fallback: always one replica. The fallback test in PLAN.md chose the model,
+# CPU limit and slots. A test checks that they match the saved result.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -27,10 +27,10 @@ spec:
             - "8080"
             # Each slot has 512 prompt tokens plus 256 output tokens, the router's caps.
             - --parallel
-            - "4"
+            - "2"
             - --no-kv-unified
             - --ctx-size
-            - "3072"
+            - "1536"
             # The default host-memory prompt cache is 8 GB, above the memory limit.
             - --cache-ram
             - "0"
@@ -44,9 +44,9 @@ spec:
             - --no-ui
           env:
             - name: LLAMA_ARG_MODEL
-              value: /models/Qwen3-1.7B-Q4_K_M.gguf
+              value: /models/Qwen3-0.6B-Q4_K_M.gguf
             - name: LLAMA_ARG_ALIAS
-              value: Qwen3-1.7B-Q4_K_M
+              value: Qwen3-0.6B-Q4_K_M
             # As many threads as CPUs. More would be throttled. --threads-batch
             # defaults to the same number.
             - name: LLAMA_ARG_THREADS

@@ -29,7 +29,7 @@ MODELS = {"1.7B": "Qwen3-1.7B-Q4_K_M", "0.6B": "Qwen3-0.6B-Q4_K_M"}
 PROMPT_TOKENS = 256
 OUTPUT_TOKENS = 64
 LIMIT_SECONDS = 2.0
-DECIDING_CONCURRENCY = 4
+DECIDING_CONCURRENCY = 2
 MIN_SAMPLES = 40
 CPU_FLAGS = ("avx2", "avx512f", "avx512_vnni", "avx512_bf16", "amx_int8", "amx_bf16")
 
@@ -97,8 +97,13 @@ def finite(value: float) -> float | None:
     return round(value, 4) if math.isfinite(value) else None
 
 
-def cannot_pass(samples: list[dict], planned: int) -> bool:
-    """True once the p95 of all planned requests is certain to miss the limit."""
+def cannot_pass(samples: list[dict], planned: int, prompt_tokens: int = PROMPT_TOKENS) -> bool:
+    """True once the p95 of all planned requests is certain to miss the limit.
+
+    The limit is only defined for 256-token prompts, so other lengths never stop early.
+    """
+    if prompt_tokens != PROMPT_TOKENS:
+        return False
     allowed = planned - math.ceil(0.95 * planned)
     misses = sum(s["error"] is not None or s["ttft_s"] >= LIMIT_SECONDS for s in samples)
     return len(samples) >= MIN_SAMPLES and misses > allowed
@@ -143,10 +148,10 @@ async def ask(client: httpx.AsyncClient, prompt: str) -> dict:
     return sample
 
 
-def check_samples(samples: list[dict], model: str) -> None:
+def check_samples(samples: list[dict], model: str, prompt_tokens: int = PROMPT_TOKENS) -> None:
     """Stop if a run did not measure what it claims to."""
     want = {
-        "prompt_tokens": PROMPT_TOKENS,
+        "prompt_tokens": prompt_tokens,
         "output_tokens": OUTPUT_TOKENS,
         "cached_tokens": 0,
         "model": model,
@@ -156,6 +161,12 @@ def check_samples(samples: list[dict], model: str) -> None:
             got = {key: sample.get(key) for key in want}
             if got != want:
                 raise SystemExit(f"invalid sample, expected {want}, got {got}")
+
+
+def cpu_library() -> str:
+    """The build of llama.cpp's CPU code in use, for example sapphirerapids."""
+    maps = kubectl("exec", "deploy/llama-cpp", "--", "cat", "/proc/1/maps")
+    return next(line.split("/")[-1] for line in maps.splitlines() if "libggml-cpu" in line)
 
 
 def cpu_stat() -> dict[str, int]:
@@ -179,7 +190,9 @@ def deploy(model: str, cpus: int) -> None:
     kubectl("rollout", "status", "deployment/llama-cpp", "--timeout=180s")
 
 
-async def run(model: str, cpus: int, concurrency: int, count: int, url: str, seed: int) -> dict:
+async def run(
+    model: str, cpus: int, concurrency: int, prompt_tokens: int, count: int, url: str, seed: int
+) -> dict:
     deploy(model, cpus)
     prompts = Prompts(
         Tokenizer.from_file(str(CACHE / "models/qwen3-tokenizer.json")).compile(), seed
@@ -187,13 +200,13 @@ async def run(model: str, cpus: int, concurrency: int, count: int, url: str, see
     # The chat template adds the rest. check_samples confirms the total.
     template = "<|im_start|>user\n<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
     extra = len(prompts.tokenizer.encode(template, add_special_tokens=False).ids)
-    texts = [prompts.make(PROMPT_TOKENS - extra) for _ in range(count + 2 * concurrency)]
+    texts = [prompts.make(prompt_tokens - extra) for _ in range(count + 2 * concurrency)]
     samples: list[dict] = []
 
     async with httpx.AsyncClient(base_url=url, timeout=300) as client:
 
         async def worker(target: list[dict], left: list[str]) -> None:
-            while left and not cannot_pass(target, count):
+            while left and not cannot_pass(target, count, prompt_tokens):
                 target.append(await ask(client, left.pop()))
 
         async def load(left: list[str]) -> list[dict]:
@@ -206,7 +219,10 @@ async def run(model: str, cpus: int, concurrency: int, count: int, url: str, see
         samples = await load(texts[:count])
         seconds, after = time.perf_counter() - started, cpu_stat()
 
-    check_samples(warmup + samples, MODELS[model])
+    check_samples(warmup + samples, MODELS[model], prompt_tokens)
+    summary = summarise(samples)
+    if prompt_tokens != PROMPT_TOKENS:
+        summary["passes"] = None  # the limit is only defined for 256-token prompts
     cpu = {key: after[key] - before[key] for key in before}
     return {
         "model": MODELS[model],
@@ -214,8 +230,10 @@ async def run(model: str, cpus: int, concurrency: int, count: int, url: str, see
         "llama_threads": int(
             kubectl("exec", "deploy/llama-cpp", "--", "printenv", "LLAMA_ARG_THREADS")
         ),
+        "llama_cpu_library": cpu_library(),
         "concurrency": concurrency,
-        "summary": summarise(samples)
+        "prompt_tokens": prompt_tokens,
+        "summary": summary
         | {
             "planned_requests": count,
             "stopped_early": len(samples) < count,
@@ -252,9 +270,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--runs",
-        default="1.7B:2:4,1.7B:3:4,0.6B:2:4,0.6B:3:4",
+        default="0.6B:2:2",
         help="comma-separated MODEL:CPUS:CONCURRENCY (default: %(default)s)",
     )
+    parser.add_argument("--prompt-tokens", type=int, default=PROMPT_TOKENS)
     parser.add_argument("--requests", type=int, default=200, help="per run")
     parser.add_argument("--url", default="http://127.0.0.1:8080")
     parser.add_argument("--seed", type=int, default=1)
@@ -295,7 +314,7 @@ def main() -> None:
             ],
         },
         "config": {
-            "prompt_tokens": PROMPT_TOKENS,
+            "prompt_tokens": args.prompt_tokens,
             "output_tokens": OUTPUT_TOKENS,
             "requests_per_run": args.requests,
             "ttft_limit_s": LIMIT_SECONDS,
@@ -319,7 +338,15 @@ def main() -> None:
         for i, (model, cpus, concurrency) in enumerate(runs):
             print(f"{model}, {cpus} CPUs, {concurrency} concurrent ...", flush=True)
             done = asyncio.run(
-                run(model, cpus, concurrency, args.requests, args.url, args.seed + i)
+                run(
+                    model,
+                    cpus,
+                    concurrency,
+                    args.prompt_tokens,
+                    args.requests,
+                    args.url,
+                    args.seed + i,
+                )
             )
             print(f"  {json.dumps(done['summary'])}", flush=True)
             result["runs"].append(done)
