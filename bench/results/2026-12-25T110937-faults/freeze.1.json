@@ -1,0 +1,8 @@
+{
+ "piece": "freeze",
+ "attempt": 1,
+ "state": "interrupted",
+ "started": "2026-12-25T11:09:38.204+00:00",
+ "cluster": "0d847b67532c",
+ "requests_cut_off": 10
+}

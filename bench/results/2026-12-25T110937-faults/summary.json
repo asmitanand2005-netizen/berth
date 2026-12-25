@@ -1,0 +1,42 @@
+{
+ "backends": {
+  "cpu_model": "Qwen3-0.6B-Q4_K_M",
+  "gpu_model": "mock-gpu",
+  "gpu_image": "mock-gpu:9802bd195e95",
+  "gpu": "mock GPU, not a real one"
+ },
+ "summary": {
+  "requests": 171,
+  "admitted": 171,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 10,
+  "no_answer": 0,
+  "on_cpu": 152,
+  "on_gpu": 19
+ },
+ "set_up_requests": {
+  "requests": 2,
+  "admitted": 2,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 0,
+  "on_gpu": 2
+ },
+ "pieces": {
+  "freeze": {}
+ },
+ "checks": {
+  "freeze: streams_were_running_on_the_gpu": true,
+  "freeze: new_requests_were_answered_from_cpu": true,
+  "freeze: no_new_request_failed_after_that": true,
+  "freeze: nobody_waited_longer_than_the_idle_limit": true,
+  "freeze: the_server_was_restarted": true
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 1,
+ "requests_cut_off_by_interruptions": 10,
+ "passed": true
+}

@@ -1,0 +1,342 @@
+{"n": 1, "tag": "stream", "at": "2026-12-25T11:09:47.257+00:00"}
+{"n": 2, "tag": "stream", "at": "2026-12-25T11:09:47.258+00:00"}
+{"n": 3, "tag": "stream", "at": "2026-12-25T11:09:47.259+00:00"}
+{"n": 4, "tag": "stream", "at": "2026-12-25T11:09:47.259+00:00"}
+{"n": 5, "tag": "stream", "at": "2026-12-25T11:09:47.259+00:00"}
+{"n": 6, "tag": "stream", "at": "2026-12-25T11:09:47.260+00:00"}
+{"n": 7, "tag": "stream", "at": "2026-12-25T11:09:47.260+00:00"}
+{"n": 8, "tag": "stream", "at": "2026-12-25T11:09:47.260+00:00"}
+{"n": 9, "tag": "new", "at": "2026-12-25T11:09:47.261+00:00"}
+{"n": 10, "tag": "new", "at": "2026-12-25T11:09:47.261+00:00"}
+{"n": 9, "sample": {"tag": "new", "sent": 0.85, "status": 200, "problem": null, "tokens": 24, "first_token": 0.98, "ended": 3.31, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 10, "sample": {"tag": "new", "sent": 0.85, "status": 200, "problem": null, "tokens": 24, "first_token": 0.98, "ended": 3.31, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 11, "tag": "new", "at": "2026-12-25T11:09:49.913+00:00"}
+{"n": 12, "tag": "new", "at": "2026-12-25T11:09:49.914+00:00"}
+{"n": 11, "sample": {"tag": "new", "sent": 3.51, "status": 200, "problem": null, "tokens": 24, "first_token": 3.61, "ended": 5.93, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 12, "sample": {"tag": "new", "sent": 3.51, "status": 200, "problem": null, "tokens": 24, "first_token": 3.61, "ended": 5.93, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 13, "tag": "new", "at": "2026-12-25T11:09:52.540+00:00"}
+{"n": 14, "tag": "new", "at": "2026-12-25T11:09:52.540+00:00"}
+{"n": 14, "sample": {"tag": "new", "sent": 6.13, "status": 200, "problem": null, "tokens": 24, "first_token": 6.24, "ended": 8.57, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 13, "sample": {"tag": "new", "sent": 6.13, "status": 200, "problem": null, "tokens": 24, "first_token": 6.24, "ended": 8.57, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 15, "tag": "new", "at": "2026-12-25T11:09:55.175+00:00"}
+{"n": 16, "tag": "new", "at": "2026-12-25T11:09:55.176+00:00"}
+{"n": 8, "sample": {"tag": "stream", "sent": 0.85, "status": 200, "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')", "tokens": 0, "first_token": 0.98, "ended": 41.11, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 6, "sample": {"tag": "stream", "sent": 0.85, "status": 200, "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')", "tokens": 0, "first_token": 0.98, "ended": 41.11, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 2, "sample": {"tag": "stream", "sent": 0.85, "status": 200, "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')", "tokens": 0, "first_token": 0.98, "ended": 41.11, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 7, "sample": {"tag": "stream", "sent": 0.85, "status": 200, "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')", "tokens": 0, "first_token": 0.98, "ended": 41.11, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 16, "sample": {"tag": "new", "sent": 8.77, "status": 200, "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')", "tokens": 0, "first_token": 8.88, "ended": 41.11, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 1, "sample": {"tag": "stream", "sent": 0.85, "status": 200, "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')", "tokens": 0, "first_token": 0.98, "ended": 41.11, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 5, "sample": {"tag": "stream", "sent": 0.85, "status": 200, "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')", "tokens": 0, "first_token": 0.98, "ended": 41.11, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 3, "sample": {"tag": "stream", "sent": 0.85, "status": 200, "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')", "tokens": 0, "first_token": 0.98, "ended": 41.11, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 15, "sample": {"tag": "new", "sent": 8.77, "status": 200, "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')", "tokens": 0, "first_token": 8.88, "ended": 41.11, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 4, "sample": {"tag": "stream", "sent": 0.85, "status": 200, "problem": "RemoteProtocolError('peer closed connection without sending complete message body (incomplete chunked read)')", "tokens": 0, "first_token": 0.98, "ended": 41.11, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 17, "tag": "new", "at": "2026-12-25T11:10:27.716+00:00"}
+{"n": 18, "tag": "new", "at": "2026-12-25T11:10:27.717+00:00"}
+{"n": 17, "sample": {"tag": "new", "sent": 41.31, "status": 200, "problem": null, "tokens": 24, "first_token": 41.35, "ended": 43.11, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 18, "sample": {"tag": "new", "sent": 41.31, "status": 200, "problem": null, "tokens": 24, "first_token": 41.48, "ended": 43.15, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 19, "tag": "new", "at": "2026-12-25T11:10:29.723+00:00"}
+{"n": 20, "tag": "new", "at": "2026-12-25T11:10:29.753+00:00"}
+{"n": 19, "sample": {"tag": "new", "sent": 43.32, "status": 200, "problem": null, "tokens": 24, "first_token": 43.36, "ended": 44.53, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 20, "sample": {"tag": "new", "sent": 43.35, "status": 200, "problem": null, "tokens": 24, "first_token": 43.41, "ended": 44.56, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 21, "tag": "new", "at": "2026-12-25T11:10:31.134+00:00"}
+{"n": 22, "tag": "new", "at": "2026-12-25T11:10:31.166+00:00"}
+{"n": 21, "sample": {"tag": "new", "sent": 44.73, "status": 200, "problem": null, "tokens": 24, "first_token": 44.77, "ended": 45.89, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 22, "sample": {"tag": "new", "sent": 44.76, "status": 200, "problem": null, "tokens": 24, "first_token": 44.82, "ended": 45.92, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 23, "tag": "new", "at": "2026-12-25T11:10:32.498+00:00"}
+{"n": 24, "tag": "new", "at": "2026-12-25T11:10:32.528+00:00"}
+{"n": 23, "sample": {"tag": "new", "sent": 46.09, "status": 200, "problem": null, "tokens": 24, "first_token": 46.13, "ended": 47.42, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 24, "sample": {"tag": "new", "sent": 46.12, "status": 200, "problem": null, "tokens": 24, "first_token": 46.21, "ended": 47.48, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 25, "tag": "new", "at": "2026-12-25T11:10:34.030+00:00"}
+{"n": 26, "tag": "new", "at": "2026-12-25T11:10:34.092+00:00"}
+{"n": 25, "sample": {"tag": "new", "sent": 47.62, "status": 200, "problem": null, "tokens": 24, "first_token": 47.71, "ended": 48.95, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 26, "sample": {"tag": "new", "sent": 47.69, "status": 200, "problem": null, "tokens": 24, "first_token": 47.83, "ended": 49.01, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 27, "tag": "new", "at": "2026-12-25T11:10:35.557+00:00"}
+{"n": 28, "tag": "new", "at": "2026-12-25T11:10:35.615+00:00"}
+{"n": 27, "sample": {"tag": "new", "sent": 49.15, "status": 200, "problem": null, "tokens": 24, "first_token": 49.19, "ended": 50.36, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 28, "sample": {"tag": "new", "sent": 49.21, "status": 200, "problem": null, "tokens": 24, "first_token": 49.26, "ended": 50.43, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 29, "tag": "new", "at": "2026-12-25T11:10:36.964+00:00"}
+{"n": 30, "tag": "new", "at": "2026-12-25T11:10:37.037+00:00"}
+{"n": 29, "sample": {"tag": "new", "sent": 50.56, "status": 200, "problem": null, "tokens": 24, "first_token": 50.61, "ended": 51.99, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 30, "sample": {"tag": "new", "sent": 50.63, "status": 200, "problem": null, "tokens": 24, "first_token": 50.74, "ended": 52.08, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 31, "tag": "new", "at": "2026-12-25T11:10:38.600+00:00"}
+{"n": 32, "tag": "new", "at": "2026-12-25T11:10:38.685+00:00"}
+{"n": 31, "sample": {"tag": "new", "sent": 52.19, "status": 200, "problem": null, "tokens": 24, "first_token": 52.25, "ended": 53.43, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 32, "sample": {"tag": "new", "sent": 52.28, "status": 200, "problem": null, "tokens": 24, "first_token": 52.34, "ended": 53.49, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 33, "tag": "new", "at": "2026-12-25T11:10:40.043+00:00"}
+{"n": 34, "tag": "new", "at": "2026-12-25T11:10:40.100+00:00"}
+{"n": 33, "sample": {"tag": "new", "sent": 53.64, "status": 200, "problem": null, "tokens": 24, "first_token": 53.69, "ended": 54.94, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 34, "sample": {"tag": "new", "sent": 53.69, "status": 200, "problem": null, "tokens": 24, "first_token": 53.8, "ended": 55.03, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 35, "tag": "new", "at": "2026-12-25T11:10:41.546+00:00"}
+{"n": 36, "tag": "new", "at": "2026-12-25T11:10:41.636+00:00"}
+{"n": 35, "sample": {"tag": "new", "sent": 55.14, "status": 200, "problem": null, "tokens": 24, "first_token": 55.19, "ended": 56.37, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 36, "sample": {"tag": "new", "sent": 55.23, "status": 200, "problem": null, "tokens": 24, "first_token": 55.29, "ended": 56.47, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 37, "tag": "new", "at": "2026-12-25T11:10:42.978+00:00"}
+{"n": 38, "tag": "new", "at": "2026-12-25T11:10:43.083+00:00"}
+{"n": 37, "sample": {"tag": "new", "sent": 56.57, "status": 200, "problem": null, "tokens": 24, "first_token": 56.71, "ended": 58.23, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 38, "sample": {"tag": "new", "sent": 56.68, "status": 200, "problem": null, "tokens": 24, "first_token": 56.85, "ended": 58.29, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 39, "tag": "new", "at": "2026-12-25T11:10:44.836+00:00"}
+{"n": 40, "tag": "new", "at": "2026-12-25T11:10:44.896+00:00"}
+{"n": 39, "sample": {"tag": "new", "sent": 58.43, "status": 200, "problem": null, "tokens": 24, "first_token": 58.47, "ended": 59.62, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 40, "sample": {"tag": "new", "sent": 58.49, "status": 200, "problem": null, "tokens": 24, "first_token": 58.54, "ended": 59.76, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 41, "tag": "new", "at": "2026-12-25T11:10:46.231+00:00"}
+{"n": 42, "tag": "new", "at": "2026-12-25T11:10:46.373+00:00"}
+{"n": 41, "sample": {"tag": "new", "sent": 59.82, "status": 200, "problem": null, "tokens": 24, "first_token": 59.87, "ended": 61.0, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 42, "sample": {"tag": "new", "sent": 59.97, "status": 200, "problem": null, "tokens": 24, "first_token": 60.05, "ended": 61.15, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 43, "tag": "new", "at": "2026-12-25T11:10:47.604+00:00"}
+{"n": 44, "tag": "new", "at": "2026-12-25T11:10:47.759+00:00"}
+{"n": 43, "sample": {"tag": "new", "sent": 61.2, "status": 200, "problem": null, "tokens": 24, "first_token": 61.24, "ended": 62.57, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 44, "sample": {"tag": "new", "sent": 61.35, "status": 200, "problem": null, "tokens": 24, "first_token": 61.45, "ended": 62.77, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 45, "tag": "new", "at": "2026-12-25T11:10:49.183+00:00"}
+{"n": 46, "tag": "new", "at": "2026-12-25T11:10:49.383+00:00"}
+{"n": 45, "sample": {"tag": "new", "sent": 62.78, "status": 200, "problem": null, "tokens": 24, "first_token": 62.82, "ended": 63.98, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 46, "sample": {"tag": "new", "sent": 62.98, "status": 200, "problem": null, "tokens": 24, "first_token": 63.05, "ended": 64.16, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 47, "tag": "new", "at": "2026-12-25T11:10:50.589+00:00"}
+{"n": 48, "tag": "new", "at": "2026-12-25T11:10:50.768+00:00"}
+{"n": 47, "sample": {"tag": "new", "sent": 64.18, "status": 200, "problem": null, "tokens": 24, "first_token": 64.22, "ended": 65.37, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 48, "sample": {"tag": "new", "sent": 64.36, "status": 200, "problem": null, "tokens": 24, "first_token": 64.43, "ended": 65.57, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 49, "tag": "new", "at": "2026-12-25T11:10:51.982+00:00"}
+{"n": 50, "tag": "new", "at": "2026-12-25T11:10:52.176+00:00"}
+{"n": 49, "sample": {"tag": "new", "sent": 65.58, "status": 200, "problem": null, "tokens": 24, "first_token": 65.63, "ended": 66.85, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 50, "sample": {"tag": "new", "sent": 65.77, "status": 200, "problem": null, "tokens": 24, "first_token": 65.85, "ended": 67.04, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 51, "tag": "new", "at": "2026-12-25T11:10:53.457+00:00"}
+{"n": 52, "tag": "new", "at": "2026-12-25T11:10:53.646+00:00"}
+{"n": 51, "sample": {"tag": "new", "sent": 67.05, "status": 200, "problem": null, "tokens": 24, "first_token": 67.1, "ended": 68.18, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 52, "sample": {"tag": "new", "sent": 67.24, "status": 200, "problem": null, "tokens": 24, "first_token": 67.31, "ended": 68.37, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 53, "tag": "new", "at": "2026-12-25T11:10:54.789+00:00"}
+{"n": 54, "tag": "new", "at": "2026-12-25T11:10:54.978+00:00"}
+{"n": 53, "sample": {"tag": "new", "sent": 68.38, "status": 200, "problem": null, "tokens": 24, "first_token": 68.42, "ended": 69.49, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 55, "tag": "new", "at": "2026-12-25T11:10:56.098+00:00"}
+{"n": 54, "sample": {"tag": "new", "sent": 68.57, "status": 200, "problem": null, "tokens": 24, "first_token": 68.68, "ended": 69.8, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 56, "tag": "new", "at": "2026-12-25T11:10:56.412+00:00"}
+{"n": 55, "sample": {"tag": "new", "sent": 69.69, "status": 200, "problem": null, "tokens": 24, "first_token": 69.8, "ended": 70.87, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 57, "tag": "new", "at": "2026-12-25T11:10:57.475+00:00"}
+{"n": 56, "sample": {"tag": "new", "sent": 70.01, "status": 200, "problem": null, "tokens": 24, "first_token": 70.09, "ended": 71.17, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 58, "tag": "new", "at": "2026-12-25T11:10:57.776+00:00"}
+{"n": 57, "sample": {"tag": "new", "sent": 71.07, "status": 200, "problem": null, "tokens": 24, "first_token": 71.17, "ended": 72.65, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 59, "tag": "new", "at": "2026-12-25T11:10:59.259+00:00"}
+{"n": 58, "sample": {"tag": "new", "sent": 71.37, "status": 200, "problem": null, "tokens": 24, "first_token": 71.46, "ended": 72.88, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 60, "tag": "new", "at": "2026-12-25T11:10:59.487+00:00"}
+{"n": 59, "sample": {"tag": "new", "sent": 72.85, "status": 200, "problem": null, "tokens": 24, "first_token": 72.91, "ended": 74.05, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 61, "tag": "new", "at": "2026-12-25T11:11:00.663+00:00"}
+{"n": 60, "sample": {"tag": "new", "sent": 73.08, "status": 200, "problem": null, "tokens": 24, "first_token": 73.15, "ended": 74.28, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 62, "tag": "new", "at": "2026-12-25T11:11:00.884+00:00"}
+{"n": 61, "sample": {"tag": "new", "sent": 74.26, "status": 200, "problem": null, "tokens": 24, "first_token": 74.31, "ended": 75.46, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 63, "tag": "new", "at": "2026-12-25T11:11:02.069+00:00"}
+{"n": 62, "sample": {"tag": "new", "sent": 74.48, "status": 200, "problem": null, "tokens": 24, "first_token": 74.56, "ended": 75.67, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 64, "tag": "new", "at": "2026-12-25T11:11:02.283+00:00"}
+{"n": 63, "sample": {"tag": "new", "sent": 75.66, "status": 200, "problem": null, "tokens": 24, "first_token": 75.77, "ended": 77.12, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 64, "sample": {"tag": "new", "sent": 75.88, "status": 200, "problem": null, "tokens": 24, "first_token": 75.96, "ended": 77.27, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 65, "tag": "new", "at": "2026-12-25T11:11:03.729+00:00"}
+{"n": 66, "tag": "new", "at": "2026-12-25T11:11:03.874+00:00"}
+{"n": 65, "sample": {"tag": "new", "sent": 77.32, "status": 200, "problem": null, "tokens": 24, "first_token": 77.36, "ended": 78.45, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 66, "sample": {"tag": "new", "sent": 77.47, "status": 200, "problem": null, "tokens": 24, "first_token": 77.55, "ended": 78.62, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 67, "tag": "new", "at": "2026-12-25T11:11:05.063+00:00"}
+{"n": 68, "tag": "new", "at": "2026-12-25T11:11:05.228+00:00"}
+{"n": 67, "sample": {"tag": "new", "sent": 78.66, "status": 200, "problem": null, "tokens": 24, "first_token": 78.71, "ended": 79.82, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 68, "sample": {"tag": "new", "sent": 78.82, "status": 200, "problem": null, "tokens": 24, "first_token": 78.91, "ended": 80.0, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 69, "tag": "new", "at": "2026-12-25T11:11:06.433+00:00"}
+{"n": 70, "tag": "new", "at": "2026-12-25T11:11:06.609+00:00"}
+{"n": 69, "sample": {"tag": "new", "sent": 80.03, "status": 200, "problem": null, "tokens": 24, "first_token": 80.07, "ended": 81.1, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 70, "sample": {"tag": "new", "sent": 80.2, "status": 200, "problem": null, "tokens": 24, "first_token": 80.27, "ended": 81.29, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 71, "tag": "new", "at": "2026-12-25T11:11:07.711+00:00"}
+{"n": 72, "tag": "new", "at": "2026-12-25T11:11:07.897+00:00"}
+{"n": 71, "sample": {"tag": "new", "sent": 81.3, "status": 200, "problem": null, "tokens": 24, "first_token": 81.35, "ended": 82.73, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 73, "tag": "new", "at": "2026-12-25T11:11:09.342+00:00"}
+{"n": 72, "sample": {"tag": "new", "sent": 81.49, "status": 200, "problem": null, "tokens": 24, "first_token": 81.67, "ended": 82.96, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 74, "tag": "new", "at": "2026-12-25T11:11:09.566+00:00"}
+{"n": 73, "sample": {"tag": "new", "sent": 82.94, "status": 200, "problem": null, "tokens": 24, "first_token": 82.99, "ended": 84.13, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 75, "tag": "new", "at": "2026-12-25T11:11:10.739+00:00"}
+{"n": 74, "sample": {"tag": "new", "sent": 83.16, "status": 200, "problem": null, "tokens": 24, "first_token": 83.22, "ended": 84.36, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 76, "tag": "new", "at": "2026-12-25T11:11:10.966+00:00"}
+{"n": 75, "sample": {"tag": "new", "sent": 84.33, "status": 200, "problem": null, "tokens": 24, "first_token": 84.39, "ended": 85.44, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 77, "tag": "new", "at": "2026-12-25T11:11:12.053+00:00"}
+{"n": 76, "sample": {"tag": "new", "sent": 84.56, "status": 200, "problem": null, "tokens": 24, "first_token": 84.64, "ended": 85.68, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 78, "tag": "new", "at": "2026-12-25T11:11:12.294+00:00"}
+{"n": 77, "sample": {"tag": "new", "sent": 85.65, "status": 200, "problem": null, "tokens": 24, "first_token": 85.73, "ended": 86.89, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 79, "tag": "new", "at": "2026-12-25T11:11:13.502+00:00"}
+{"n": 78, "sample": {"tag": "new", "sent": 85.89, "status": 200, "problem": null, "tokens": 24, "first_token": 85.97, "ended": 87.19, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 80, "tag": "new", "at": "2026-12-25T11:11:13.802+00:00"}
+{"n": 79, "sample": {"tag": "new", "sent": 87.1, "status": 200, "problem": null, "tokens": 24, "first_token": 87.19, "ended": 88.28, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 81, "tag": "new", "at": "2026-12-25T11:11:14.889+00:00"}
+{"n": 80, "sample": {"tag": "new", "sent": 87.4, "status": 200, "problem": null, "tokens": 24, "first_token": 87.46, "ended": 88.56, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 82, "tag": "new", "at": "2026-12-25T11:11:15.169+00:00"}
+{"n": 81, "sample": {"tag": "new", "sent": 88.48, "status": 200, "problem": null, "tokens": 24, "first_token": 88.56, "ended": 89.59, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 83, "tag": "new", "at": "2026-12-25T11:11:16.200+00:00"}
+{"n": 82, "sample": {"tag": "new", "sent": 88.76, "status": 200, "problem": null, "tokens": 24, "first_token": 88.87, "ended": 89.89, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 84, "tag": "new", "at": "2026-12-25T11:11:16.498+00:00"}
+{"n": 83, "sample": {"tag": "new", "sent": 89.79, "status": 200, "problem": null, "tokens": 24, "first_token": 89.89, "ended": 90.97, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 85, "tag": "new", "at": "2026-12-25T11:11:17.575+00:00"}
+{"n": 84, "sample": {"tag": "new", "sent": 90.09, "status": 200, "problem": null, "tokens": 24, "first_token": 90.17, "ended": 91.18, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 86, "tag": "new", "at": "2026-12-25T11:11:17.790+00:00"}
+{"n": 85, "sample": {"tag": "new", "sent": 91.17, "status": 200, "problem": null, "tokens": 24, "first_token": 91.21, "ended": 92.62, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 87, "tag": "new", "at": "2026-12-25T11:11:19.234+00:00"}
+{"n": 86, "sample": {"tag": "new", "sent": 91.38, "status": 200, "problem": null, "tokens": 24, "first_token": 91.46, "ended": 92.98, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 88, "tag": "new", "at": "2026-12-25T11:11:19.588+00:00"}
+{"n": 87, "sample": {"tag": "new", "sent": 92.83, "status": 200, "problem": null, "tokens": 24, "first_token": 92.93, "ended": 94.02, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 89, "tag": "new", "at": "2026-12-25T11:11:20.632+00:00"}
+{"n": 88, "sample": {"tag": "new", "sent": 93.18, "status": 200, "problem": null, "tokens": 24, "first_token": 93.28, "ended": 94.42, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 90, "tag": "new", "at": "2026-12-25T11:11:21.031+00:00"}
+{"n": 89, "sample": {"tag": "new", "sent": 94.23, "status": 200, "problem": null, "tokens": 24, "first_token": 94.32, "ended": 95.38, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 91, "tag": "new", "at": "2026-12-25T11:11:21.991+00:00"}
+{"n": 90, "sample": {"tag": "new", "sent": 94.62, "status": 200, "problem": null, "tokens": 24, "first_token": 94.72, "ended": 95.81, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 92, "tag": "new", "at": "2026-12-25T11:11:22.423+00:00"}
+{"n": 91, "sample": {"tag": "new", "sent": 95.58, "status": 200, "problem": null, "tokens": 24, "first_token": 95.69, "ended": 96.99, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 93, "tag": "new", "at": "2026-12-25T11:11:23.602+00:00"}
+{"n": 92, "sample": {"tag": "new", "sent": 96.02, "status": 200, "problem": null, "tokens": 24, "first_token": 96.08, "ended": 97.33, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 94, "tag": "new", "at": "2026-12-25T11:11:23.939+00:00"}
+{"n": 93, "sample": {"tag": "new", "sent": 97.2, "status": 200, "problem": null, "tokens": 24, "first_token": 97.28, "ended": 98.35, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 95, "tag": "new", "at": "2026-12-25T11:11:24.962+00:00"}
+{"n": 94, "sample": {"tag": "new", "sent": 97.53, "status": 200, "problem": null, "tokens": 24, "first_token": 97.61, "ended": 98.79, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 96, "tag": "new", "at": "2026-12-25T11:11:25.405+00:00"}
+{"n": 95, "sample": {"tag": "new", "sent": 98.56, "status": 200, "problem": null, "tokens": 24, "first_token": 98.72, "ended": 99.8, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 97, "tag": "new", "at": "2026-12-25T11:11:26.405+00:00"}
+{"n": 96, "sample": {"tag": "new", "sent": 99.0, "status": 200, "problem": null, "tokens": 24, "first_token": 99.06, "ended": 100.11, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 98, "tag": "new", "at": "2026-12-25T11:11:26.720+00:00"}
+{"n": 97, "sample": {"tag": "new", "sent": 100.0, "status": 200, "problem": null, "tokens": 24, "first_token": 100.11, "ended": 101.22, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 99, "tag": "new", "at": "2026-12-25T11:11:27.831+00:00"}
+{"n": 98, "sample": {"tag": "new", "sent": 100.31, "status": 200, "problem": null, "tokens": 24, "first_token": 100.38, "ended": 101.56, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 100, "tag": "new", "at": "2026-12-25T11:11:28.173+00:00"}
+{"n": 99, "sample": {"tag": "new", "sent": 101.42, "status": 200, "problem": null, "tokens": 24, "first_token": 101.56, "ended": 102.92, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 101, "tag": "new", "at": "2026-12-25T11:11:29.531+00:00"}
+{"n": 100, "sample": {"tag": "new", "sent": 101.77, "status": 200, "problem": null, "tokens": 24, "first_token": 101.89, "ended": 103.14, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 102, "tag": "new", "at": "2026-12-25T11:11:29.750+00:00"}
+{"n": 101, "sample": {"tag": "new", "sent": 103.12, "status": 200, "problem": null, "tokens": 24, "first_token": 103.17, "ended": 104.26, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 103, "tag": "new", "at": "2026-12-25T11:11:30.867+00:00"}
+{"n": 102, "sample": {"tag": "new", "sent": 103.34, "status": 200, "problem": null, "tokens": 24, "first_token": 103.42, "ended": 104.48, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 104, "tag": "new", "at": "2026-12-25T11:11:31.096+00:00"}
+{"n": 103, "sample": {"tag": "new", "sent": 104.46, "status": 200, "problem": null, "tokens": 24, "first_token": 104.53, "ended": 105.72, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 105, "tag": "new", "at": "2026-12-25T11:11:32.327+00:00"}
+{"n": 104, "sample": {"tag": "new", "sent": 104.69, "status": 200, "problem": null, "tokens": 24, "first_token": 104.8, "ended": 105.92, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 106, "tag": "new", "at": "2026-12-25T11:11:32.530+00:00"}
+{"n": 105, "sample": {"tag": "new", "sent": 105.92, "status": 200, "problem": null, "tokens": 24, "first_token": 105.96, "ended": 107.16, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 107, "tag": "new", "at": "2026-12-25T11:11:33.771+00:00"}
+{"n": 106, "sample": {"tag": "new", "sent": 106.12, "status": 200, "problem": null, "tokens": 24, "first_token": 106.18, "ended": 107.45, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 108, "tag": "new", "at": "2026-12-25T11:11:34.059+00:00"}
+{"n": 107, "sample": {"tag": "new", "sent": 107.36, "status": 200, "problem": null, "tokens": 24, "first_token": 107.45, "ended": 108.78, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 109, "tag": "new", "at": "2026-12-25T11:11:35.392+00:00"}
+{"n": 108, "sample": {"tag": "new", "sent": 107.66, "status": 200, "problem": null, "tokens": 24, "first_token": 107.81, "ended": 109.06, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 110, "tag": "new", "at": "2026-12-25T11:11:35.668+00:00"}
+{"n": 109, "sample": {"tag": "new", "sent": 108.99, "status": 200, "problem": null, "tokens": 24, "first_token": 109.06, "ended": 110.12, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 111, "tag": "new", "at": "2026-12-25T11:11:36.729+00:00"}
+{"n": 110, "sample": {"tag": "new", "sent": 109.26, "status": 200, "problem": null, "tokens": 24, "first_token": 109.34, "ended": 110.4, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 112, "tag": "new", "at": "2026-12-25T11:11:37.007+00:00"}
+{"n": 111, "sample": {"tag": "new", "sent": 110.32, "status": 200, "problem": null, "tokens": 24, "first_token": 110.4, "ended": 111.54, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 113, "tag": "new", "at": "2026-12-25T11:11:38.147+00:00"}
+{"n": 112, "sample": {"tag": "new", "sent": 110.6, "status": 200, "problem": null, "tokens": 24, "first_token": 110.72, "ended": 111.93, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 114, "tag": "new", "at": "2026-12-25T11:11:38.540+00:00"}
+{"n": 113, "sample": {"tag": "new", "sent": 111.74, "status": 200, "problem": null, "tokens": 24, "first_token": 111.93, "ended": 113.11, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 115, "tag": "new", "at": "2026-12-25T11:11:39.714+00:00"}
+{"n": 114, "sample": {"tag": "new", "sent": 112.13, "status": 200, "problem": null, "tokens": 24, "first_token": 112.29, "ended": 113.42, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 116, "tag": "new", "at": "2026-12-25T11:11:40.032+00:00"}
+{"n": 115, "sample": {"tag": "new", "sent": 113.31, "status": 200, "problem": null, "tokens": 24, "first_token": 113.42, "ended": 114.45, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 117, "tag": "new", "at": "2026-12-25T11:11:41.063+00:00"}
+{"n": 116, "sample": {"tag": "new", "sent": 113.63, "status": 200, "problem": null, "tokens": 24, "first_token": 113.74, "ended": 114.82, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 118, "tag": "new", "at": "2026-12-25T11:11:41.426+00:00"}
+{"n": 117, "sample": {"tag": "new", "sent": 114.66, "status": 200, "problem": null, "tokens": 24, "first_token": 114.82, "ended": 115.93, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 119, "tag": "new", "at": "2026-12-25T11:11:42.536+00:00"}
+{"n": 118, "sample": {"tag": "new", "sent": 115.02, "status": 200, "problem": null, "tokens": 24, "first_token": 115.11, "ended": 116.14, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 120, "tag": "new", "at": "2026-12-25T11:11:42.748+00:00"}
+{"n": 119, "sample": {"tag": "new", "sent": 116.13, "status": 200, "problem": null, "tokens": 24, "first_token": 116.17, "ended": 117.48, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 121, "tag": "new", "at": "2026-12-25T11:11:44.090+00:00"}
+{"n": 120, "sample": {"tag": "new", "sent": 116.34, "status": 200, "problem": null, "tokens": 24, "first_token": 116.43, "ended": 117.74, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 122, "tag": "new", "at": "2026-12-25T11:11:44.348+00:00"}
+{"n": 121, "sample": {"tag": "new", "sent": 117.68, "status": 200, "problem": null, "tokens": 24, "first_token": 117.78, "ended": 118.8, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 123, "tag": "new", "at": "2026-12-25T11:11:45.408+00:00"}
+{"n": 122, "sample": {"tag": "new", "sent": 117.94, "status": 200, "problem": null, "tokens": 24, "first_token": 118.02, "ended": 119.18, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 124, "tag": "new", "at": "2026-12-25T11:11:45.787+00:00"}
+{"n": 123, "sample": {"tag": "new", "sent": 119.0, "status": 200, "problem": null, "tokens": 24, "first_token": 119.12, "ended": 120.29, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 125, "tag": "new", "at": "2026-12-25T11:11:46.897+00:00"}
+{"n": 124, "sample": {"tag": "new", "sent": 119.38, "status": 200, "problem": null, "tokens": 24, "first_token": 119.47, "ended": 120.82, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 126, "tag": "new", "at": "2026-12-25T11:11:47.426+00:00"}
+{"n": 125, "sample": {"tag": "new", "sent": 120.49, "status": 200, "problem": null, "tokens": 24, "first_token": 120.6, "ended": 122.23, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 127, "tag": "new", "at": "2026-12-25T11:11:48.836+00:00"}
+{"n": 126, "sample": {"tag": "new", "sent": 121.02, "status": 200, "problem": null, "tokens": 24, "first_token": 121.12, "ended": 122.62, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 128, "tag": "new", "at": "2026-12-25T11:11:49.234+00:00"}
+{"n": 127, "sample": {"tag": "new", "sent": 122.43, "status": 200, "problem": null, "tokens": 24, "first_token": 122.51, "ended": 123.65, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 129, "tag": "new", "at": "2026-12-25T11:11:50.264+00:00"}
+{"n": 128, "sample": {"tag": "new", "sent": 122.83, "status": 200, "problem": null, "tokens": 24, "first_token": 122.91, "ended": 124.12, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 130, "tag": "new", "at": "2026-12-25T11:11:50.727+00:00"}
+{"n": 129, "sample": {"tag": "new", "sent": 123.86, "status": 200, "problem": null, "tokens": 24, "first_token": 123.95, "ended": 124.94, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 131, "tag": "new", "at": "2026-12-25T11:11:51.549+00:00"}
+{"n": 130, "sample": {"tag": "new", "sent": 124.32, "status": 200, "problem": null, "tokens": 24, "first_token": 124.38, "ended": 125.48, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 132, "tag": "new", "at": "2026-12-25T11:11:52.084+00:00"}
+{"n": 131, "sample": {"tag": "new", "sent": 125.14, "status": 200, "problem": null, "tokens": 24, "first_token": 125.26, "ended": 126.32, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 133, "tag": "new", "at": "2026-12-25T11:11:52.925+00:00"}
+{"n": 132, "sample": {"tag": "new", "sent": 125.68, "status": 200, "problem": null, "tokens": 24, "first_token": 125.8, "ended": 126.98, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 134, "tag": "new", "at": "2026-12-25T11:11:53.585+00:00"}
+{"n": 133, "sample": {"tag": "new", "sent": 126.52, "status": 200, "problem": null, "tokens": 24, "first_token": 126.7, "ended": 127.95, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 135, "tag": "new", "at": "2026-12-25T11:11:54.558+00:00"}
+{"n": 134, "sample": {"tag": "new", "sent": 127.18, "status": 200, "problem": null, "tokens": 24, "first_token": 127.24, "ended": 128.34, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 136, "tag": "new", "at": "2026-12-25T11:11:54.946+00:00"}
+{"n": 135, "sample": {"tag": "new", "sent": 128.15, "status": 200, "problem": null, "tokens": 24, "first_token": 128.25, "ended": 129.25, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 137, "tag": "new", "at": "2026-12-25T11:11:55.857+00:00"}
+{"n": 136, "sample": {"tag": "new", "sent": 128.54, "status": 200, "problem": null, "tokens": 24, "first_token": 128.61, "ended": 129.67, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 138, "tag": "new", "at": "2026-12-25T11:11:56.276+00:00"}
+{"n": 137, "sample": {"tag": "new", "sent": 129.45, "status": 200, "problem": null, "tokens": 24, "first_token": 129.54, "ended": 130.64, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 139, "tag": "new", "at": "2026-12-25T11:11:57.248+00:00"}
+{"n": 138, "sample": {"tag": "new", "sent": 129.87, "status": 200, "problem": null, "tokens": 24, "first_token": 129.95, "ended": 131.02, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 140, "tag": "new", "at": "2026-12-25T11:11:57.631+00:00"}
+{"n": 139, "sample": {"tag": "new", "sent": 130.84, "status": 200, "problem": null, "tokens": 24, "first_token": 130.93, "ended": 132.37, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 141, "tag": "new", "at": "2026-12-25T11:11:58.980+00:00"}
+{"n": 140, "sample": {"tag": "new", "sent": 131.22, "status": 200, "problem": null, "tokens": 24, "first_token": 131.28, "ended": 132.79, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 142, "tag": "new", "at": "2026-12-25T11:11:59.399+00:00"}
+{"n": 141, "sample": {"tag": "new", "sent": 132.57, "status": 200, "problem": null, "tokens": 24, "first_token": 132.68, "ended": 133.82, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 143, "tag": "new", "at": "2026-12-25T11:12:00.431+00:00"}
+{"n": 142, "sample": {"tag": "new", "sent": 132.99, "status": 200, "problem": null, "tokens": 24, "first_token": 133.07, "ended": 134.26, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 144, "tag": "new", "at": "2026-12-25T11:12:00.865+00:00"}
+{"n": 143, "sample": {"tag": "new", "sent": 134.02, "status": 200, "problem": null, "tokens": 24, "first_token": 134.11, "ended": 135.2, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 145, "tag": "new", "at": "2026-12-25T11:12:01.813+00:00"}
+{"n": 144, "sample": {"tag": "new", "sent": 134.46, "status": 200, "problem": null, "tokens": 24, "first_token": 134.52, "ended": 135.66, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 146, "tag": "new", "at": "2026-12-25T11:12:02.264+00:00"}
+{"n": 145, "sample": {"tag": "new", "sent": 135.41, "status": 200, "problem": null, "tokens": 24, "first_token": 135.48, "ended": 136.83, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 147, "tag": "new", "at": "2026-12-25T11:12:03.443+00:00"}
+{"n": 146, "sample": {"tag": "new", "sent": 135.86, "status": 200, "problem": null, "tokens": 24, "first_token": 135.97, "ended": 137.23, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 148, "tag": "new", "at": "2026-12-25T11:12:03.840+00:00"}
+{"n": 147, "sample": {"tag": "new", "sent": 137.04, "status": 200, "problem": null, "tokens": 24, "first_token": 137.13, "ended": 138.17, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 149, "tag": "new", "at": "2026-12-25T11:12:04.776+00:00"}
+{"n": 148, "sample": {"tag": "new", "sent": 137.43, "status": 200, "problem": null, "tokens": 24, "first_token": 137.49, "ended": 138.56, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 150, "tag": "new", "at": "2026-12-25T11:12:05.165+00:00"}
+{"n": 149, "sample": {"tag": "new", "sent": 138.37, "status": 200, "problem": null, "tokens": 24, "first_token": 138.46, "ended": 139.46, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 151, "tag": "new", "at": "2026-12-25T11:12:06.068+00:00"}
+{"n": 150, "sample": {"tag": "new", "sent": 138.76, "status": 200, "problem": null, "tokens": 24, "first_token": 138.87, "ended": 139.95, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 152, "tag": "new", "at": "2026-12-25T11:12:06.562+00:00"}
+{"n": 151, "sample": {"tag": "new", "sent": 139.66, "status": 200, "problem": null, "tokens": 24, "first_token": 139.79, "ended": 140.89, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 153, "tag": "new", "at": "2026-12-25T11:12:07.499+00:00"}
+{"n": 152, "sample": {"tag": "new", "sent": 140.16, "status": 200, "problem": null, "tokens": 24, "first_token": 140.21, "ended": 141.25, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 154, "tag": "new", "at": "2026-12-25T11:12:07.856+00:00"}
+{"n": 153, "sample": {"tag": "new", "sent": 141.09, "status": 200, "problem": null, "tokens": 24, "first_token": 141.16, "ended": 142.55, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 155, "tag": "new", "at": "2026-12-25T11:12:09.160+00:00"}
+{"n": 154, "sample": {"tag": "new", "sent": 141.45, "status": 200, "problem": null, "tokens": 24, "first_token": 141.54, "ended": 143.0, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 156, "tag": "new", "at": "2026-12-25T11:12:09.606+00:00"}
+{"n": 155, "sample": {"tag": "new", "sent": 142.76, "status": 200, "problem": null, "tokens": 24, "first_token": 142.91, "ended": 143.98, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 157, "tag": "new", "at": "2026-12-25T11:12:10.583+00:00"}
+{"n": 156, "sample": {"tag": "new", "sent": 143.2, "status": 200, "problem": null, "tokens": 24, "first_token": 143.28, "ended": 144.36, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 158, "tag": "new", "at": "2026-12-25T11:12:10.965+00:00"}
+{"n": 157, "sample": {"tag": "new", "sent": 144.18, "status": 200, "problem": null, "tokens": 24, "first_token": 144.26, "ended": 145.36, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 159, "tag": "new", "at": "2026-12-25T11:12:11.968+00:00"}
+{"n": 158, "sample": {"tag": "new", "sent": 144.56, "status": 200, "problem": null, "tokens": 24, "first_token": 144.72, "ended": 145.79, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 160, "tag": "new", "at": "2026-12-25T11:12:12.398+00:00"}
+{"n": 159, "sample": {"tag": "new", "sent": 145.56, "status": 200, "problem": null, "tokens": 24, "first_token": 145.66, "ended": 146.91, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 161, "tag": "new", "at": "2026-12-25T11:12:13.518+00:00"}
+{"n": 160, "sample": {"tag": "new", "sent": 145.99, "status": 200, "problem": null, "tokens": 24, "first_token": 146.05, "ended": 147.34, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 162, "tag": "new", "at": "2026-12-25T11:12:13.952+00:00"}
+{"n": 161, "sample": {"tag": "new", "sent": 147.11, "status": 200, "problem": null, "tokens": 24, "first_token": 147.21, "ended": 148.23, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 163, "tag": "new", "at": "2026-12-25T11:12:14.839+00:00"}
+{"n": 162, "sample": {"tag": "new", "sent": 147.55, "status": 200, "problem": null, "tokens": 24, "first_token": 147.62, "ended": 148.83, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 164, "tag": "new", "at": "2026-12-25T11:12:15.434+00:00"}
+{"n": 163, "sample": {"tag": "new", "sent": 148.43, "status": 200, "problem": null, "tokens": 24, "first_token": 148.51, "ended": 149.59, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 165, "tag": "new", "at": "2026-12-25T11:12:16.204+00:00"}
+{"n": 164, "sample": {"tag": "new", "sent": 149.03, "status": 200, "problem": null, "tokens": 24, "first_token": 149.08, "ended": 150.19, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 166, "tag": "new", "at": "2026-12-25T11:12:16.798+00:00"}
+{"n": 165, "sample": {"tag": "new", "sent": 149.8, "status": 200, "problem": null, "tokens": 24, "first_token": 149.9, "ended": 151.08, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 167, "tag": "new", "at": "2026-12-25T11:12:17.684+00:00"}
+{"n": 166, "sample": {"tag": "new", "sent": 150.39, "status": 200, "problem": null, "tokens": 24, "first_token": 150.48, "ended": 151.58, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 168, "tag": "new", "at": "2026-12-25T11:12:18.193+00:00"}
+{"n": 167, "sample": {"tag": "new", "sent": 151.28, "status": 200, "problem": null, "tokens": 24, "first_token": 151.36, "ended": 152.82, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 169, "tag": "new", "at": "2026-12-25T11:12:19.425+00:00"}
+{"n": 168, "sample": {"tag": "new", "sent": 151.79, "status": 200, "problem": null, "tokens": 24, "first_token": 151.94, "ended": 153.18, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 170, "tag": "new", "at": "2026-12-25T11:12:19.791+00:00"}
+{"n": 169, "sample": {"tag": "new", "sent": 153.02, "status": 200, "problem": null, "tokens": 24, "first_token": 153.15, "ended": 155.47, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 171, "tag": "new", "at": "2026-12-25T11:12:22.076+00:00"}
+{"n": 170, "sample": {"tag": "new", "sent": 153.38, "status": 200, "problem": null, "tokens": 24, "first_token": 153.49, "ended": 155.82, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 171, "sample": {"tag": "new", "sent": 155.67, "status": 200, "problem": null, "tokens": 24, "first_token": 155.78, "ended": 158.1, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}

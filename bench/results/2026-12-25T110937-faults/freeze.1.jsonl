@@ -1,0 +1,18 @@
+{"n": 1, "tag": "stream", "at": "2026-12-25T11:09:38.413+00:00"}
+{"n": 2, "tag": "stream", "at": "2026-12-25T11:09:38.414+00:00"}
+{"n": 3, "tag": "stream", "at": "2026-12-25T11:09:38.414+00:00"}
+{"n": 4, "tag": "stream", "at": "2026-12-25T11:09:38.415+00:00"}
+{"n": 5, "tag": "stream", "at": "2026-12-25T11:09:38.415+00:00"}
+{"n": 6, "tag": "stream", "at": "2026-12-25T11:09:38.416+00:00"}
+{"n": 7, "tag": "stream", "at": "2026-12-25T11:09:38.416+00:00"}
+{"n": 8, "tag": "stream", "at": "2026-12-25T11:09:38.416+00:00"}
+{"n": 9, "tag": "new", "at": "2026-12-25T11:09:38.417+00:00"}
+{"n": 10, "tag": "new", "at": "2026-12-25T11:09:38.417+00:00"}
+{"n": 10, "sample": {"tag": "new", "sent": 0.99, "status": 200, "problem": null, "tokens": 24, "first_token": 1.12, "ended": 3.43, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 9, "sample": {"tag": "new", "sent": 0.99, "status": 200, "problem": null, "tokens": 24, "first_token": 1.12, "ended": 3.44, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 11, "tag": "new", "at": "2026-12-25T11:09:41.066+00:00"}
+{"n": 12, "tag": "new", "at": "2026-12-25T11:09:41.067+00:00"}
+{"n": 12, "sample": {"tag": "new", "sent": 3.64, "status": 200, "problem": null, "tokens": 24, "first_token": 3.75, "ended": 6.08, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 11, "sample": {"tag": "new", "sent": 3.64, "status": 200, "problem": null, "tokens": 24, "first_token": 3.75, "ended": 6.08, "backends": ["mock-gpu"], "pods": ["vllm-5c88b5896-s299m"]}}
+{"n": 13, "tag": "new", "at": "2026-12-25T11:09:43.712+00:00"}
+{"n": 14, "tag": "new", "at": "2026-12-25T11:09:43.713+00:00"}
