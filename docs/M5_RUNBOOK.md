@@ -21,7 +21,8 @@ here starts or stops one.
   push and stop (step 8). Finish in a [second session](#a-second-session).
 - Write the start and end time in `bench/GPU_LOG.md`.
 
-If a time limit passes, press Ctrl+C, save the output, and apply the stop rule. Do not just
+If a time limit passes, press Ctrl+C, save the output, and apply the stop rule. Then run
+`make studio-up` before the next test: an interrupted test can leave KEDA or Argo CD paused. Do not just
 wait: the T4 costs the same when it does nothing.
 
 ## Before the switch, on CPU
@@ -155,16 +156,18 @@ Do not go on until both pass.
 ## 7. M3's checks against real vLLM (*repeat*, limit 8 minutes a piece)
 
 ```sh
-make test-scale ARGS="--count 1"   # 2 pieces: a quick look
-make test-scale-long               # 1 piece: 16 long answers at once
-make test-scale-idle               # 4 pieces, one right after the other: 300 s cooldown, then 10 minutes at zero
-make test-scale                    # 11 pieces: 10 cycles and a drain
+make test-stop         # 6 pieces: stop vLLM while it starts, then while it answers
+make test-scale        # 11 pieces: 10 cycles and a drain. Look at the first one before going on
+make test-scale-long   # 1 piece: 16 long answers at once
+make test-scale-idle   # 4 pieces, one right after the other: 300 s cooldown, then 10 minutes at zero
 ```
 
 | Problem | What to do |
 | --- | --- |
+| A `starting-...` piece of `test-stop` fails | **Stop.** Save `nvidia-smi`, `kubectl describe pod` and `kubectl logs -n berth -l app=vllm`. |
+| `first_gpu_answer_s` in the first cycle is over 270 s | **Stop.** A piece has about 290 s for this, and then counts as failed. |
 | `gpu_stalled` although vLLM was working | The 30 s limit is too short for this GPU. Save the vLLM log, raise `GPU_IDLE_SECONDS` in Git to twice the longest silence you saw. |
-| `longer_than_window_plus_cooldown` fails | The GPU was too fast for the test. Repeat with `ARGS="--streams 32"`. |
+| `longer_than_window_plus_cooldown` fails | The GPU was too fast for the test. Repeat with `ARGS="--streams 32"`. That is more than vLLM's memory holds at once, so some answers wait for others. |
 | Any request cut off or moved | **Stop** after the run. That is the main claim of the project. |
 | CPU answers get slow while vLLM loads | Not a stop. Write the TTFT down, M6 reports it. |
 
@@ -187,11 +190,47 @@ That is the second half of "recovers after CPU to T4 and T4 to CPU".
 
 ## A second session
 
-Only if step 7 did not start or finish in the first one. Do the CPU checks and step 1 again,
-skip steps 2, 3 and 5, and go on with steps 4, 6, 7 and 8. The tests of step 7 continue at the next
-piece, unless the code or the machine changed: then they say so and need `ARGS="... --new"`.
+The first one, on 2026-12-25, passed steps 1 to 6. Step 7 is still to do. Do the CPU checks
+above, switch by hand, and then:
 
-## Expected time
+1. Step 1: record the machine.
+2. Step 4: the real cluster. No vLLM pod starts by itself any more, so a healthy cluster does not
+   show yet that vLLM works.
+3. Step 6: a second run and the live checks.
+4. Step 7, in its order. `make test-stop` comes first.
+5. If time is left and step 7 passed, the CPU fallback at 1 at a time, 200 requests in 5 pieces:
+
+   ```sh
+   make bench-fallback ARGS="--runs 0.6B:2:1 --requests 200 --piece 40"
+   ```
+
+   D18's rule has already decided, and this run cannot change it. It gives the number to publish.
+6. Step 8.
+
+The tests continue at the next piece, unless the code or the machine changed: then they say so
+and need `ARGS="... --new"`. 
+
+### Its expected time
+
+Mostly from a rehearsal on the CPU machine with a mock that starts in 228 s, the worst real start
+(`2026-12-26T131334-scale-cycles`), plus the times of the first T4 session. Estimates, not results.
+
+| Step | Minutes | Based on |
+| --- | ---: | --- |
+| 1. Record the machine | 2 | its limit |
+| 4. Real cluster | 20 | 14 min 51 s for the images, 196 s for a rebuild |
+| 6. Idempotency, live checks | 3 | the first rehearsal |
+| 7. `test-stop` | 20 | five short pieces, and one with a full start |
+| 7. `test-scale` | 77 | 10 cycles of 400 s, 597 s for the drain |
+| 7. `test-scale-long` | 7 | a full start and the answers |
+| 7. `test-scale-idle` | 20 | 959 s, plus a start |
+| 8. Save and leave | 5 | its limit |
+| **Sum** | **154** | about 2.6 hours if nothing breaks |
+| Fallback at 1 at a time | 25 | 376 s for 50 requests on the T4 machine |
+
+With the fallback that is 179 minutes, so **a hard stop at 3 hours leaves no time for a problem**.
+
+## Expected time of a full first session
 
 From the rehearsal on the CPU machine with the mock GPU, which starts in 90 s. Real vLLM is
 probably slower to start. Times are rounded up to whole minutes.
