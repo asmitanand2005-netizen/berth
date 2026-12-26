@@ -1,0 +1,36 @@
+{
+ "piece": "keda",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-26T14:43:25.546+00:00",
+ "cluster": "c4642cc18be9",
+ "gpu_back_after_repair_s": 112.54,
+ "gpu_during_the_fault": {
+  "uid": "09dfd87b-4632-4eed-86fd-0e621384dd6c",
+  "generation": 24,
+  "wanted": 0,
+  "ready": 0,
+  "pods": 0,
+  "restarts": 0
+ },
+ "new_requests": {
+  "requests": 171,
+  "admitted": 55,
+  "refused_503": 116,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 55,
+  "on_gpu": 0
+ },
+ "checks": {
+  "demand_did_not_start_the_gpu": true,
+  "new_requests_were_answered_from_cpu": true,
+  "the_others_got_a_clean_503": true,
+  "refused_only_while_the_cpu_slot_was_taken": true,
+  "refused_at_once": true,
+  "none_waited_longer_than_the_idle_limit": true
+ },
+ "passed": true,
+ "ended": "2026-12-26T14:46:40.286+00:00"
+}
