@@ -244,7 +244,7 @@ def main() -> None:
         async def go(attempt: Attempt, _: dict) -> dict:
             async with Traffic(attempt) as traffic:
                 result = await FAULTS[name](traffic)
-                for bad in (s for s in traffic.samples if s["problem"]):
+                for bad in (s for s in traffic.samples if s["problem"] and not traffic.refused(s)):
                     log(f"  not completed: {bad}")
             await until(lambda s: s["ready"] == 1, 60, "a healthy GPU pod at the end")
             return result

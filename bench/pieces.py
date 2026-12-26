@@ -31,7 +31,8 @@ RESULTS = ROOT / "bench/results"
 LIMIT_SECONDS = 450  # leaves half a minute of the eight to clean up, save and push
 CODE = ("router", "mock_gpu", "deploy", "bench", "tests", "scripts", "images", "versions.env")
 # Results are not code: an interrupted run leaves files that are not committed yet.
-CODE_PATHS = (*CODE, ":!bench/results")
+# Nor is the log of T4 hours, which is written during a session.
+CODE_PATHS = (*CODE, ":!bench/results", ":!bench/GPU_LOG.md")
 
 
 class Redo(Exception):
