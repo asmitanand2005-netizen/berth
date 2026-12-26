@@ -1,0 +1,44 @@
+{
+ "id": "2026-12-26T143348-faults",
+ "test": "faults",
+ "started": "2026-12-26T14:33:48.629+00:00",
+ "config": {
+  "backends": {
+   "cpu_model": "Qwen3-0.6B-Q4_K_M",
+   "gpu_model": "mock-gpu",
+   "gpu_image": "mock-gpu:79e6e89768b1",
+   "gpu": "mock GPU, not a real one"
+  },
+  "faults": [
+   "crash",
+   "delete",
+   "freeze",
+   "start-up",
+   "keda"
+  ]
+ },
+ "commit": "6daba87df892e35dac10ba731a9b4b1bc29dcba5",
+ "pieces": [
+  "crash",
+  "delete",
+  "freeze",
+  "start-up",
+  "keda"
+ ],
+ "code": "d485834d1604",
+ "hardware": {
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8488C",
+  "vcpus": 4,
+  "cpu_flags": [
+   "avx2",
+   "avx512f",
+   "avx512_vnni",
+   "avx512_bf16",
+   "amx_int8",
+   "amx_bf16"
+  ],
+  "memory_bytes": 16468959232,
+  "kernel": "6.8.0-1076-aws",
+  "gpu": null
+ }
+}
