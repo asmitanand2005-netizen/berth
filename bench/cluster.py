@@ -40,6 +40,13 @@ def gpu_hardware() -> str | None:
     return sh("nvidia-smi", query, "--format=csv,noheader")
 
 
+def gpu_memory() -> int | None:
+    """MiB in use on the GPU, by anyone. None without a GPU."""
+    if not gpu_hardware():
+        return None
+    return int(sh("nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"))
+
+
 def hardware() -> dict:
     info = Path("/proc/cpuinfo").read_text()
     field = lambda name: next(  # noqa: E731
@@ -95,14 +102,14 @@ def gpu_state() -> dict:
 
 
 @contextlib.contextmanager
-def gpu_held_at_zero() -> Iterator[None]:
+def gpu_held_at_zero(seconds: float = 700) -> Iterator[None]:
     """Measure the CPU path alone: KEDA pauses at 0, so requests do not wake the GPU.
 
     If the test is killed, "make studio-up" removes the pause.
     """
     kubectl("annotate", "scaledobject/vllm", f"{PAUSE}=0", "--overwrite")
     try:
-        deadline = time.monotonic() + 700  # the pod may finish a long answer first
+        deadline = time.monotonic() + seconds  # the pod may finish a long answer first
         while (state := gpu_state())["wanted"] or state["pods"]:
             if time.monotonic() > deadline:
                 raise RuntimeError(f"the GPU pod did not go away: {state}")

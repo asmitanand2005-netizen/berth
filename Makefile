@@ -1,4 +1,4 @@
-.PHONY: studio-up studio-down test test-shell test-router test-live test-scale test-scale-long test-scale-idle test-faults image-tags venv bench-fallback bench-cold check-cache
+.PHONY: studio-up studio-down test test-shell test-router test-live test-scale test-scale-long test-scale-idle test-stop test-faults image-tags venv bench-fallback bench-cold check-cache
 
 studio-up: ## Create or repair the cluster for the current machine
 	@scripts/studio-up.sh
@@ -40,6 +40,9 @@ test-scale-long: venv ## Answers longer than the cooldown, 1 piece
 
 test-scale-idle: venv ## Back to zero at the cooldown in Git, then 10 quiet minutes, 4 pieces
 	@~/berth-cache/venv/bin/python tests/scale.py idle $(ARGS)
+
+test-stop: venv ## Stop the GPU pod while it starts and while it answers. Mock 3 pieces, vLLM 6
+	@~/berth-cache/venv/bin/python tests/scale.py stop $(ARGS)
 
 test-faults: venv ## Crash, delete, freeze, failed start-up, KEDA stopped, 5 pieces
 	@~/berth-cache/venv/bin/python tests/faults.py $(ARGS)

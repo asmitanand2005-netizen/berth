@@ -8,6 +8,7 @@ text is filler. Never publish a latency or throughput number measured against it
 import asyncio
 import json
 import os
+import signal
 import time
 from collections.abc import AsyncIterator
 
@@ -25,6 +26,8 @@ def create_app(start_seconds: float | None = None, token_seconds: float | None =
     context = int(env.get("CONTEXT_TOKENS", 4096))
     pod = env.get("HOSTNAME", "local")  # lets a client see which pod answered
     ready_at = time.monotonic() + start
+    if env.get("IGNORE_SIGTERM"):  # like vLLM on the T4, which did not stop while it was starting
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
     written = load = 0  # what vLLM reports in /metrics and /load
 
     async def health(_: Request) -> Response:

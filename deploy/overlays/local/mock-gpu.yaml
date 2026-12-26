@@ -33,7 +33,7 @@ spec:
             exec: {command: [python3, /probe/gpu_probe.py, ready]}
             periodSeconds: 5
             timeoutSeconds: 30
-            failureThreshold: 36
+            failureThreshold: 180
           # Also fails as soon as preStop starts. That matters because a Service whose only
           # pod is terminating keeps sending it new requests for as long as it is ready.
           readinessProbe:

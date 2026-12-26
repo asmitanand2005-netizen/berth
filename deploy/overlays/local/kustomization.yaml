@@ -7,4 +7,4 @@ resources:
 images:
   # Hash of the mock's source. "make image-tags" updates it, "make test" checks it.
   - name: mock-gpu
-    newTag: 9802bd195e95
+    newTag: 79e6e89768b1

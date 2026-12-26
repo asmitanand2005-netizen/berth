@@ -3,6 +3,8 @@
   cycles: cold -> warm -> cold, many times, with a short cooldown and traffic during
           every switch of backend, then requests that arrive while the pod is draining
   long:   answers that take longer than the demand window plus the cooldown
+  stop:   a pod that is stopped while it starts must be gone within 30 s, and one that is
+          stopped while it answers must finish its answer
   idle:   back to zero at the cooldown in Git, then ten quiet minutes at zero. Waiting for
           the cooldown is two pieces, so that a longer cooldown fits too
 
@@ -11,15 +13,17 @@ One call runs one piece of at most eight minutes. See bench/pieces.py.
 
 import argparse
 import asyncio
+import contextlib
 import json
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bench"))
-from cluster import argo_paused, backends, kubectl  # noqa: E402
+from cluster import argo_paused, backends, gpu_held_at_zero, gpu_memory, kubectl  # noqa: E402
 from cluster import gpu_state as state  # noqa: E402
 from pieces import RESULTS, Attempt, Piece, Redo, cluster_id, requests, setup_requests  # noqa: E402
 from pieces import main as run_pieces  # noqa: E402
@@ -31,6 +35,7 @@ WINDOW = 60  # the demand window in deploy/base/scaledobject.yaml
 # The demand window runs before the cooldown. Prometheus can see the last request up to
 # 10 s before the test does, and an increase needs two scrapes.
 WINDOW_MARGIN = 45
+STOP_LIMIT = 30  # seconds in which a pod that has never answered must be gone
 URL = "http://127.0.0.1:8080"
 STARTED = time.perf_counter()
 
@@ -267,6 +272,96 @@ async def long_streams(attempt: Attempt, cooldown: int, streams: int, tokens: in
     }
 
 
+async def go_to_zero(seconds: float) -> tuple[float, int | None]:
+    """Scale down now. Returns when the pod was gone, and the GPU memory still in use then."""
+
+    def hold() -> tuple[float, int | None]:
+        with gpu_held_at_zero(seconds):
+            gone, memory = time.time() - 2, gpu_memory()  # it waits 2 s more for the router
+            time.sleep(WINDOW + 15)  # or the demand still in the window starts a new pod
+        return gone, memory
+
+    return await asyncio.to_thread(hold)
+
+
+async def stop_while_starting(attempt: Attempt, after: float) -> dict:
+    """Scale down a pod whose server has run for `after` seconds and never answered."""
+    async with Traffic(attempt) as traffic:
+        await traffic.ask(4, "wake")
+
+    def running_for() -> float:
+        pods = json.loads(kubectl("get", "pods", "-l", "app=vllm", "-o", "json"))["items"]
+        for status in (c for p in pods for c in p["status"].get("containerStatuses", [])):
+            if at := status["state"].get("running"):
+                return time.time() - datetime.fromisoformat(at["startedAt"]).timestamp()
+        return -1
+
+    deadline = time.time() + 120 + after
+    while (seconds := await asyncio.to_thread(running_for)) < after:
+        if time.time() > deadline:
+            raise RuntimeError("the pod did not start")
+        await asyncio.sleep(0.2)
+    before = await asyncio.to_thread(state)
+    memory = {"before": gpu_memory()}
+    began = time.time()
+    try:
+        gone, memory["after"] = await go_to_zero(150)
+    except RuntimeError as error:
+        # Do not leave the pod to the next piece. This is the clean-up, not the result.
+        kubectl("delete", "pod", "-l", "app=vllm", "--grace-period=0", "--force")
+        return {
+            "error": str(error),
+            "server_ran_for_s": round(seconds, 1),
+            "checks": {"gone_within_30_s": False},
+        }
+    return {
+        "server_ran_for_s": round(seconds, 1),
+        "gone_after_s": round(gone - began, 1),
+        "gpu_memory_mib": memory,
+        "checks": {
+            "it_had_never_answered": before["pods"] == 1 and before["ready"] == 0,
+            "gone_within_30_s": gone - began <= STOP_LIMIT,
+            "the_gpu_memory_is_free": memory["after"] is None or memory["after"] < 100,
+        },
+    }
+
+
+async def stop_while_answering(attempt: Attempt, tokens: int) -> dict:
+    """Scale down a pod in the middle of an answer. The answer must arrive in full."""
+    async with Traffic(attempt) as traffic:
+        answer = asyncio.create_task(traffic.ask(tokens, "running"))
+        await asyncio.sleep(5)
+        running = not answer.done()
+        began = time.time()
+        gone, _ = await go_to_zero(400)
+        sample = await answer
+        ended = time.time() - (now() - sample["ended"])
+    return {
+        "answer_ended_after_s": round(ended - began, 1),
+        "gone_after_s": round(gone - began, 1),
+        "summary": traffic.summarise([sample]),
+        "checks": {
+            "the_answer_was_running": running,
+            "the_gpu_answered_in_full": sample["problem"] is None
+            and sample["backends"] == [traffic.gpu],
+            "the_pod_waited_for_it": gone >= ended,
+        },
+    }
+
+
+@contextlib.contextmanager
+def deaf_mock():
+    """The mock ignores SIGTERM meanwhile. The pod is at zero, so nothing restarts."""
+    env = {"name": "vllm", "env": [{"name": "IGNORE_SIGTERM", "value": "1"}]}
+    patch = {"spec": {"template": {"spec": {"containers": [env]}}}}
+    kubectl("patch", "deployment/vllm", "-p", json.dumps(patch))
+    try:
+        yield
+    finally:  # Argo CD does not know the variable, so take it out here
+        env["env"][0] = {"name": "IGNORE_SIGTERM", "$patch": "delete"}
+        kubectl("patch", "deployment/vllm", "-p", json.dumps(patch))
+
+
 async def last_request(attempt: Attempt, seconds: float) -> dict:
     """One request, and then the pod must stay for the first part of the cooldown."""
     async with Traffic(attempt) as traffic:
@@ -334,15 +429,13 @@ async def still_zero(done: dict[str, dict], seconds: float, wait: float) -> dict
 def combine(folder: Path, done: dict[str, dict], names: dict) -> dict:
     samples = [s for n, r in done.items() for s in requests(folder, n, r["attempt"])[0]]
     keys = ("wake_request_s", "reaction_s", "first_gpu_answer_s", "idle_before_zero_s")
+    keys += ("longest_s", "seconds_since_zero", "gone_after_s")
     cpu_gpu = (names["cpu_model"], names["gpu_model"])
     return {
         "backends": names,
         "summary": summarise(samples, *cpu_gpu),
         "set_up_requests": summarise(setup_requests(folder), *cpu_gpu),
-        "pieces": {
-            n: {k: r[k] for k in (*keys, "longest_s", "seconds_since_zero") if k in r}
-            for n, r in done.items()
-        },
+        "pieces": {n: {k: r[k] for k in keys if k in r} for n, r in done.items()},
         "checks": {
             f"{n}: {c}": ok for n, r in done.items() for c, ok in r.get("checks", {}).items()
         },
@@ -351,7 +444,7 @@ def combine(folder: Path, done: dict[str, dict], names: dict) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("mode", choices=["cycles", "long", "idle"])
+    parser.add_argument("mode", choices=["cycles", "long", "stop", "idle"])
     parser.add_argument("--count", type=int, default=10, help="cycles")
     parser.add_argument("--cooldown", type=int, default=60, help="not for idle")
     parser.add_argument("--streams", type=int, help="long: how many at once")
@@ -386,6 +479,25 @@ def main() -> None:
         config |= {"cooldown_s": args.cooldown, "streams": streams, "tokens": tokens}
         go = short(lambda attempt, _: long_streams(attempt, args.cooldown, streams, tokens))
         pieces = [Piece("long", go, warm, 200)]
+    elif args.mode == "stop":
+        # Real vLLM: before it handles signals, while it starts the engine (where it hung on
+        # the T4), and while it compiles.
+        moments = (3, 45) if mock else (3, 20, 35, 50, 120)
+        config |= {"moments_s": moments, "tokens": 600 if mock else 2000}
+
+        def starting(after: float):
+            async def go(attempt: Attempt, _: dict) -> dict:
+                if not mock:
+                    return await stop_while_starting(attempt, after)
+                with argo_paused("berth"), deaf_mock():
+                    return await stop_while_starting(attempt, after)
+
+            return go
+
+        pieces = [Piece(f"starting-{s}s", starting(s), cold) for s in moments]
+        pieces.append(
+            Piece("answering", lambda a, _: stop_while_answering(a, config["tokens"]), warm, 400)
+        )
     else:
         config |= {"cooldown_s": in_git, "cooldown": "as in Git"}
         hold = max(0, in_git - 120)  # leaves two minutes and the window to start the next call
