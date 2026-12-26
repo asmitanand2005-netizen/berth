@@ -266,6 +266,60 @@ are one line each at the end.
   T4 time. So there is no full number to publish at 1 yet. One later piece of 50 requests, with
   the new setting, had p95 2.80 s (`2026-12-25T185625-fallback-256`, partial).
 
+## D19. Slow starts and KEDA: a known weakness and a proposal, not built (M5)
+
+- **Decided by the owner on 2026-12-26:** the runbook goes on if the worst cold start is under
+  300 s. The cooldown stays at 300 s. The old line was 240 s, and the worst start was 227.88 s.
+- **What the line is not:** a limit in the cluster. KEDA removes a pod after one request when
+  the demand window and the cooldown are over, about 360 s, ready or not. 300 s leaves one minute.
+- **Weakness:** if a start needs more than about 360 s and nobody asks again, the pod is
+  removed before it was ever ready. The next request starts the same thing again.
+- **Options for a fix:** (A) a longer cooldown. It costs idle GPU time after every use. (B) a
+  third trigger that is active while a pod is wanted but not ready, from kube-state-metrics:
+  `kube_deployment_spec_replicas - kube_deployment_status_replicas_ready` for `vllm`.
+- **Proposal:** B. It holds the pod only while it starts. It needs its own limit, because a
+  server that never becomes ready would otherwise hold the GPU for ever. Not built, not tried.
+
+## D20. The first CPU answer has no 1 s limit in the tests (M5)
+
+- **Decided by the owner on 2026-12-26, before step 7 ran on a T4.**
+- **Context:** each scaling cycle checked that the CPU request which wakes the GPU took under
+  1 s. On the T4 machine three such requests took 1.00, 0.32 and 0.27 s
+  (`2026-12-25T183653-cold`), so the check could fail for a reason that has nothing to do with
+  scaling.
+- **Choice:** the limit is one Prometheus scrape interval, 5 s, and the time is recorded
+  (`wake_request_s`). That is the real point: a request that starts and ends between two
+  scrapes is never seen in flight, and must still wake the GPU through the demand counter.
+- **What is lost:** the test no longer says anything about how fast the CPU is. The fallback
+  benchmark does.
+
+## D21. Stopping a GPU pod that has never answered (M5)
+
+- **Context:** on the T4, KEDA removed a pod while vLLM was starting. It held the GPU for about
+  600 s (`docs/verification/M5-vllm-stuck-while-terminating.txt`).
+- **Cause: not proven.** What the source of vLLM 0.32.0 and the log show:
+  - vLLM installs its SIGTERM handler after its imports. Before that, Linux drops the signal,
+    because vLLM was process 1. This is a real gap, but the pod on the T4 was past it.
+  - There, the engine process waited 5 minutes for a front end that did not reply. A likely
+    reason is that the signal arrived while the engine process was being started, so that the
+    clean-up did not know about it. That does not explain why the pod stayed after the engine
+    gave up at 18:32:05.
+- **So the fix does not depend on the cause.** `deploy/base/gpu_server.py` is process 1 and runs
+  the server as its child. If the pod is stopped before the server has ever answered, process 1
+  ends, and the kernel kills everything else in the container.
+- **Why "has never answered" and not "is not ready":** a draining pod is not ready either, and
+  may still be writing answers. The readiness probe leaves the mark before the pod can
+  become ready, so a pod without it has never had a client.
+- **Options:** (A) a shorter grace period. It would cut running answers. (B) let `preStop` kill
+  the server. It cannot: process 1 ignores signals from inside its container. (C) this one.
+- **After the first answer** nothing changes: wait for running answers, then SIGTERM. New: a
+  server that is still there 60 s after SIGTERM is killed. vLLM itself allows 30 s.
+- **New clusters:** the first pod came from the Deployment itself, because Kubernetes starts one
+  when no count is given. `studio-up` now creates it at zero. `replicas: 0` in Git would let
+  Argo CD fight KEDA (D10).
+- **Trade-off:** one more small process of our own in the GPU pod.
+- **Undo:** remove `command` in both overlays, and `ensure_gpu_at_zero`.
+
 ## Small choices
 
 - 2026-12-25: M2's final benchmark was not run again. `autopilot.md` says it was

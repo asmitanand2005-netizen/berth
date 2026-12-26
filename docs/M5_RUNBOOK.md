@@ -5,7 +5,7 @@ here starts or stops one.
 
 ## Rules for the whole session
 
-- **One command, at most 8 minutes.** The Studio sleeps after 10 idle minutes, and that
+- **One command, at most 8 minutes,** except the image import in step 4. The Studio sleeps after 10 idle minutes, and that
   destroys the cluster. Steps marked *repeat* run one piece per call, then commit and push
   it. Run the same command again until it prints `PASSED` or `FAILED`.
 - **After a sleep or a lost connection:** `cd ~/berth && git status`, run `make studio-up`
@@ -82,6 +82,8 @@ the numbers, and do not run the benchmark again for better ones.** `concurrency_
 | 2.5 s or less | Keep 2. Publish this number. |
 | Over 2.5 s, or too many failed requests to have one | Switch to 1, see below. Publish the number at 1. |
 
+**Done on 2026-12-25: the rule said 1, and Git has it.** What follows is only history.
+
 To switch to 1, after both halves are done:
 
 ```sh
@@ -98,11 +100,11 @@ Step 4 deploys it. Change the limit in PLAN.md and HANDOFF.md later, on CPU.
 | A piece ends with any other error, for example from `kubectl` | The test broke, not the CPU, so it decides nothing (`"decides": false`). Fix the cause, then run it again with `ARGS="--new"`. |
 | `llama_cpu_library` in a piece file names a generic build | llama.cpp did not recognise the CPU. Note it and go on. Look into it on CPU. |
 
-## 4. Real cluster (limit 8 minutes each)
+## 4. Real cluster (limit 8 minutes each, 20 for the images)
 
 ```sh
 time UNTIL=cluster make studio-up     # T4 node
-time UNTIL=images  make studio-up     # imports the images, vLLM's is 11 GB
+time UNTIL=images  make studio-up     # imports the images, vLLM's is 11 GB. Took 14 min 51 s
 time make studio-up                   # GPU smoke test, then everything from Git
 ```
 
@@ -111,7 +113,7 @@ Keep the output in `docs/verification/M5-studio-up.txt`.
 | Problem | What to do |
 | --- | --- |
 | No allocatable GPU, or `nvidia-smi` fails in the pod | Run `K3S_GPU_VARIANT=known-good make studio-up` once, only to learn where the fault is, and save the output. It deploys the mock, not vLLM, so **stop** in any case. If the GPU works there, the fault is in our node image: fix that on CPU. |
-| The import takes over 8 minutes | Let it finish once and write the time down. Every new cluster needs it. |
+| The import takes over 20 minutes | **Stop** and look at the disk. Every new cluster needs the import. The first one on a T4 took 14 min 51 s, on the CPU machine 6 min 6 s. |
 | vLLM pod `Pending` | `kubectl describe pod -n berth -l app=vllm`. Not enough CPU: lower its request in Git to what is free. |
 | `OOMKilled` | Check `free -h`. Raise the limit in Git only if the memory exists. |
 | CUDA out of memory | Lower `--gpu-memory-utilization` to 0.80 in Git. |
@@ -127,8 +129,8 @@ Each start needs two calls: the first one waits until everything is quiet and th
 
 | Worst total | What to do |
 | --- | --- |
-| Under 240 s | Go on. |
-| 240 s or more, or "KEDA removed the pod before it was ready" | KEDA drops a pod that is not ready about 360 s after a single request. In `deploy/base/scaledobject.yaml` set `cooldownPeriod` to the worst start plus 120 s, push, `make studio-up`, and repeat this step with `--new`. Say so in PLAN.md: it changes the "5 quiet minutes". |
+| Under 300 s | Go on (D19). |
+| 300 s or more, or "KEDA removed the pod before it was ready" | KEDA drops a pod that is not ready about 360 s after a single request. In `deploy/base/scaledobject.yaml` set `cooldownPeriod` to the worst start plus 120 s, push, `make studio-up`, and repeat this step with `--new`. Say so in PLAN.md: it changes the "5 quiet minutes". |
 | `not ready after 410 s` | **Stop.** A start no longer fits into 8 minutes. The piece file has the phases it reached. Read them on CPU first. |
 | Any other error | Save `kubectl logs -n berth -l app=vllm`. After **two** different fixes, **stop**. |
 
