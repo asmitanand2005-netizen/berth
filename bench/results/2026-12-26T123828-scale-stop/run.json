@@ -1,0 +1,41 @@
+{
+ "id": "2026-12-26T123828-scale-stop",
+ "test": "scale-stop",
+ "started": "2026-12-26T12:38:28.989+00:00",
+ "config": {
+  "mode": "stop",
+  "backends": {
+   "cpu_model": "Qwen3-0.6B-Q4_K_M",
+   "gpu_model": "mock-gpu",
+   "gpu_image": "mock-gpu:79e6e89768b1",
+   "gpu": "mock GPU, not a real one"
+  },
+  "moments_s": [
+   3,
+   45
+  ],
+  "tokens": 600
+ },
+ "commit": "c35f314901647062e0578ae3fb380f81ada86750",
+ "pieces": [
+  "starting-3s",
+  "starting-45s",
+  "answering"
+ ],
+ "code": "bb0bdf20b1c8",
+ "hardware": {
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8488C",
+  "vcpus": 4,
+  "cpu_flags": [
+   "avx2",
+   "avx512f",
+   "avx512_vnni",
+   "avx512_bf16",
+   "amx_int8",
+   "amx_bf16"
+  ],
+  "memory_bytes": 16468959232,
+  "kernel": "6.8.0-1076-aws",
+  "gpu": null
+ }
+}
