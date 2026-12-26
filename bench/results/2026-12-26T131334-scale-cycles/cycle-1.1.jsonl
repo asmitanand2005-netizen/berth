@@ -1,0 +1,498 @@
+{"n": 1, "tag": "wake", "at": "2026-12-26T13:14:01.678+00:00"}
+{"n": 1, "sample": {"tag": "wake", "sent": 27.36, "status": 200, "problem": null, "tokens": 4, "chunks": 4, "first_token": 27.44, "ended": 27.56, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 2, "tag": "during wake 0", "at": "2026-12-26T13:15:22.400+00:00"}
+{"n": 3, "tag": "during wake 1", "at": "2026-12-26T13:15:22.401+00:00"}
+{"n": 2, "sample": {"tag": "during wake 0", "sent": 108.08, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 108.09, "backends": [], "pods": []}}
+{"n": 4, "tag": "during wake 0", "at": "2026-12-26T13:15:23.411+00:00"}
+{"n": 4, "sample": {"tag": "during wake 0", "sent": 109.09, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 109.1, "backends": [], "pods": []}}
+{"n": 3, "sample": {"tag": "during wake 1", "sent": 108.08, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 108.13, "ended": 109.94, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 5, "tag": "during wake 1", "at": "2026-12-26T13:15:24.259+00:00"}
+{"n": 6, "tag": "during wake 0", "at": "2026-12-26T13:15:24.420+00:00"}
+{"n": 6, "sample": {"tag": "during wake 0", "sent": 110.1, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 110.11, "backends": [], "pods": []}}
+{"n": 7, "tag": "during wake 0", "at": "2026-12-26T13:15:25.429+00:00"}
+{"n": 7, "sample": {"tag": "during wake 0", "sent": 111.11, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 111.12, "backends": [], "pods": []}}
+{"n": 5, "sample": {"tag": "during wake 1", "sent": 109.94, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 109.98, "ended": 111.61, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 8, "tag": "during wake 1", "at": "2026-12-26T13:15:25.930+00:00"}
+{"n": 9, "tag": "during wake 0", "at": "2026-12-26T13:15:26.441+00:00"}
+{"n": 9, "sample": {"tag": "during wake 0", "sent": 112.12, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 112.13, "backends": [], "pods": []}}
+{"n": 10, "tag": "during wake 0", "at": "2026-12-26T13:15:27.448+00:00"}
+{"n": 10, "sample": {"tag": "during wake 0", "sent": 113.13, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 113.14, "backends": [], "pods": []}}
+{"n": 8, "sample": {"tag": "during wake 1", "sent": 111.61, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 111.67, "ended": 113.4, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 11, "tag": "during wake 1", "at": "2026-12-26T13:15:27.719+00:00"}
+{"n": 12, "tag": "during wake 0", "at": "2026-12-26T13:15:28.456+00:00"}
+{"n": 12, "sample": {"tag": "during wake 0", "sent": 114.14, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 114.15, "backends": [], "pods": []}}
+{"n": 13, "tag": "during wake 0", "at": "2026-12-26T13:15:29.467+00:00"}
+{"n": 13, "sample": {"tag": "during wake 0", "sent": 115.15, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 115.16, "backends": [], "pods": []}}
+{"n": 11, "sample": {"tag": "during wake 1", "sent": 113.4, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 113.44, "ended": 115.24, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 14, "tag": "during wake 1", "at": "2026-12-26T13:15:29.564+00:00"}
+{"n": 15, "tag": "during wake 0", "at": "2026-12-26T13:15:30.477+00:00"}
+{"n": 15, "sample": {"tag": "during wake 0", "sent": 116.16, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 116.17, "backends": [], "pods": []}}
+{"n": 16, "tag": "during wake 0", "at": "2026-12-26T13:15:31.488+00:00"}
+{"n": 16, "sample": {"tag": "during wake 0", "sent": 117.17, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 117.17, "backends": [], "pods": []}}
+{"n": 14, "sample": {"tag": "during wake 1", "sent": 115.25, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 115.29, "ended": 117.38, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 17, "tag": "during wake 1", "at": "2026-12-26T13:15:31.702+00:00"}
+{"n": 18, "tag": "during wake 0", "at": "2026-12-26T13:15:32.495+00:00"}
+{"n": 18, "sample": {"tag": "during wake 0", "sent": 118.18, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 118.18, "backends": [], "pods": []}}
+{"n": 19, "tag": "during wake 0", "at": "2026-12-26T13:15:33.503+00:00"}
+{"n": 19, "sample": {"tag": "during wake 0", "sent": 119.18, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 119.19, "backends": [], "pods": []}}
+{"n": 17, "sample": {"tag": "during wake 1", "sent": 117.38, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 117.43, "ended": 119.22, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 20, "tag": "during wake 1", "at": "2026-12-26T13:15:33.538+00:00"}
+{"n": 21, "tag": "during wake 0", "at": "2026-12-26T13:15:34.512+00:00"}
+{"n": 21, "sample": {"tag": "during wake 0", "sent": 120.19, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 120.2, "backends": [], "pods": []}}
+{"n": 20, "sample": {"tag": "during wake 1", "sent": 119.22, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 119.26, "ended": 120.97, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 22, "tag": "during wake 1", "at": "2026-12-26T13:15:35.294+00:00"}
+{"n": 23, "tag": "during wake 0", "at": "2026-12-26T13:15:35.520+00:00"}
+{"n": 23, "sample": {"tag": "during wake 0", "sent": 121.2, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 121.21, "backends": [], "pods": []}}
+{"n": 24, "tag": "during wake 0", "at": "2026-12-26T13:15:36.528+00:00"}
+{"n": 24, "sample": {"tag": "during wake 0", "sent": 122.21, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 122.22, "backends": [], "pods": []}}
+{"n": 22, "sample": {"tag": "during wake 1", "sent": 120.97, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 121.03, "ended": 122.66, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 25, "tag": "during wake 1", "at": "2026-12-26T13:15:36.979+00:00"}
+{"n": 26, "tag": "during wake 0", "at": "2026-12-26T13:15:37.537+00:00"}
+{"n": 26, "sample": {"tag": "during wake 0", "sent": 123.22, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 123.22, "backends": [], "pods": []}}
+{"n": 27, "tag": "during wake 0", "at": "2026-12-26T13:15:38.545+00:00"}
+{"n": 27, "sample": {"tag": "during wake 0", "sent": 124.23, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 124.24, "backends": [], "pods": []}}
+{"n": 25, "sample": {"tag": "during wake 1", "sent": 122.66, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 122.71, "ended": 124.5, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 28, "tag": "during wake 1", "at": "2026-12-26T13:15:38.817+00:00"}
+{"n": 29, "tag": "during wake 0", "at": "2026-12-26T13:15:39.559+00:00"}
+{"n": 29, "sample": {"tag": "during wake 0", "sent": 125.24, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 125.25, "backends": [], "pods": []}}
+{"n": 30, "tag": "during wake 0", "at": "2026-12-26T13:15:40.567+00:00"}
+{"n": 30, "sample": {"tag": "during wake 0", "sent": 126.25, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 126.25, "backends": [], "pods": []}}
+{"n": 28, "sample": {"tag": "during wake 1", "sent": 124.5, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 124.55, "ended": 126.3, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 31, "tag": "during wake 1", "at": "2026-12-26T13:15:40.623+00:00"}
+{"n": 32, "tag": "during wake 0", "at": "2026-12-26T13:15:41.575+00:00"}
+{"n": 32, "sample": {"tag": "during wake 0", "sent": 127.26, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 127.26, "backends": [], "pods": []}}
+{"n": 31, "sample": {"tag": "during wake 1", "sent": 126.3, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 126.34, "ended": 128.03, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 33, "tag": "during wake 1", "at": "2026-12-26T13:15:42.354+00:00"}
+{"n": 34, "tag": "during wake 0", "at": "2026-12-26T13:15:42.584+00:00"}
+{"n": 34, "sample": {"tag": "during wake 0", "sent": 128.27, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 128.28, "backends": [], "pods": []}}
+{"n": 35, "tag": "during wake 0", "at": "2026-12-26T13:15:43.597+00:00"}
+{"n": 35, "sample": {"tag": "during wake 0", "sent": 129.28, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 129.29, "backends": [], "pods": []}}
+{"n": 33, "sample": {"tag": "during wake 1", "sent": 128.03, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 128.07, "ended": 129.73, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 36, "tag": "during wake 1", "at": "2026-12-26T13:15:44.049+00:00"}
+{"n": 37, "tag": "during wake 0", "at": "2026-12-26T13:15:44.607+00:00"}
+{"n": 37, "sample": {"tag": "during wake 0", "sent": 130.29, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 130.29, "backends": [], "pods": []}}
+{"n": 38, "tag": "during wake 0", "at": "2026-12-26T13:15:45.615+00:00"}
+{"n": 38, "sample": {"tag": "during wake 0", "sent": 131.3, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 131.3, "backends": [], "pods": []}}
+{"n": 36, "sample": {"tag": "during wake 1", "sent": 129.73, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 129.79, "ended": 131.38, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 39, "tag": "during wake 1", "at": "2026-12-26T13:15:45.702+00:00"}
+{"n": 40, "tag": "during wake 0", "at": "2026-12-26T13:15:46.624+00:00"}
+{"n": 40, "sample": {"tag": "during wake 0", "sent": 132.31, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 132.31, "backends": [], "pods": []}}
+{"n": 39, "sample": {"tag": "during wake 1", "sent": 131.38, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 131.42, "ended": 133.13, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 41, "tag": "during wake 1", "at": "2026-12-26T13:15:47.454+00:00"}
+{"n": 42, "tag": "during wake 0", "at": "2026-12-26T13:15:47.632+00:00"}
+{"n": 42, "sample": {"tag": "during wake 0", "sent": 133.31, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 133.32, "backends": [], "pods": []}}
+{"n": 43, "tag": "during wake 0", "at": "2026-12-26T13:15:48.640+00:00"}
+{"n": 43, "sample": {"tag": "during wake 0", "sent": 134.32, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 134.33, "backends": [], "pods": []}}
+{"n": 41, "sample": {"tag": "during wake 1", "sent": 133.14, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 133.17, "ended": 135.08, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 44, "tag": "during wake 1", "at": "2026-12-26T13:15:49.398+00:00"}
+{"n": 45, "tag": "during wake 0", "at": "2026-12-26T13:15:49.653+00:00"}
+{"n": 45, "sample": {"tag": "during wake 0", "sent": 135.33, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 135.34, "backends": [], "pods": []}}
+{"n": 46, "tag": "during wake 0", "at": "2026-12-26T13:15:50.660+00:00"}
+{"n": 46, "sample": {"tag": "during wake 0", "sent": 136.34, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 136.35, "backends": [], "pods": []}}
+{"n": 44, "sample": {"tag": "during wake 1", "sent": 135.08, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 135.12, "ended": 136.82, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 47, "tag": "during wake 1", "at": "2026-12-26T13:15:51.139+00:00"}
+{"n": 48, "tag": "during wake 0", "at": "2026-12-26T13:15:51.671+00:00"}
+{"n": 48, "sample": {"tag": "during wake 0", "sent": 137.35, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 137.36, "backends": [], "pods": []}}
+{"n": 49, "tag": "during wake 0", "at": "2026-12-26T13:15:52.680+00:00"}
+{"n": 49, "sample": {"tag": "during wake 0", "sent": 138.36, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 138.37, "backends": [], "pods": []}}
+{"n": 47, "sample": {"tag": "during wake 1", "sent": 136.82, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 136.86, "ended": 138.51, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 50, "tag": "during wake 1", "at": "2026-12-26T13:15:52.826+00:00"}
+{"n": 51, "tag": "during wake 0", "at": "2026-12-26T13:15:53.688+00:00"}
+{"n": 51, "sample": {"tag": "during wake 0", "sent": 139.37, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 139.37, "backends": [], "pods": []}}
+{"n": 50, "sample": {"tag": "during wake 1", "sent": 138.51, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 138.57, "ended": 140.35, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 52, "tag": "during wake 1", "at": "2026-12-26T13:15:54.670+00:00"}
+{"n": 53, "tag": "during wake 0", "at": "2026-12-26T13:15:54.695+00:00"}
+{"n": 53, "sample": {"tag": "during wake 0", "sent": 140.38, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 140.38, "backends": [], "pods": []}}
+{"n": 54, "tag": "during wake 0", "at": "2026-12-26T13:15:55.704+00:00"}
+{"n": 54, "sample": {"tag": "during wake 0", "sent": 141.39, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 141.39, "backends": [], "pods": []}}
+{"n": 52, "sample": {"tag": "during wake 1", "sent": 140.35, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 140.39, "ended": 142.05, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 55, "tag": "during wake 1", "at": "2026-12-26T13:15:56.374+00:00"}
+{"n": 56, "tag": "during wake 0", "at": "2026-12-26T13:15:56.712+00:00"}
+{"n": 56, "sample": {"tag": "during wake 0", "sent": 142.39, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 142.4, "backends": [], "pods": []}}
+{"n": 57, "tag": "during wake 0", "at": "2026-12-26T13:15:57.725+00:00"}
+{"n": 57, "sample": {"tag": "during wake 0", "sent": 143.41, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 143.41, "backends": [], "pods": []}}
+{"n": 55, "sample": {"tag": "during wake 1", "sent": 142.05, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 142.1, "ended": 143.82, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 58, "tag": "during wake 1", "at": "2026-12-26T13:15:58.139+00:00"}
+{"n": 59, "tag": "during wake 0", "at": "2026-12-26T13:15:58.732+00:00"}
+{"n": 59, "sample": {"tag": "during wake 0", "sent": 144.41, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 144.42, "backends": [], "pods": []}}
+{"n": 60, "tag": "during wake 0", "at": "2026-12-26T13:15:59.740+00:00"}
+{"n": 60, "sample": {"tag": "during wake 0", "sent": 145.42, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 145.43, "backends": [], "pods": []}}
+{"n": 58, "sample": {"tag": "during wake 1", "sent": 143.82, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 143.89, "ended": 145.79, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 61, "tag": "during wake 1", "at": "2026-12-26T13:16:00.107+00:00"}
+{"n": 62, "tag": "during wake 0", "at": "2026-12-26T13:16:00.748+00:00"}
+{"n": 62, "sample": {"tag": "during wake 0", "sent": 146.43, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 146.44, "backends": [], "pods": []}}
+{"n": 63, "tag": "during wake 0", "at": "2026-12-26T13:16:01.757+00:00"}
+{"n": 63, "sample": {"tag": "during wake 0", "sent": 147.44, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 147.44, "backends": [], "pods": []}}
+{"n": 61, "sample": {"tag": "during wake 1", "sent": 145.79, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 145.85, "ended": 147.49, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 64, "tag": "during wake 1", "at": "2026-12-26T13:16:01.807+00:00"}
+{"n": 65, "tag": "during wake 0", "at": "2026-12-26T13:16:02.764+00:00"}
+{"n": 65, "sample": {"tag": "during wake 0", "sent": 148.45, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 148.45, "backends": [], "pods": []}}
+{"n": 64, "sample": {"tag": "during wake 1", "sent": 147.49, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 147.53, "ended": 149.29, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 66, "tag": "during wake 1", "at": "2026-12-26T13:16:03.611+00:00"}
+{"n": 67, "tag": "during wake 0", "at": "2026-12-26T13:16:03.773+00:00"}
+{"n": 67, "sample": {"tag": "during wake 0", "sent": 149.45, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 149.46, "backends": [], "pods": []}}
+{"n": 68, "tag": "during wake 0", "at": "2026-12-26T13:16:04.780+00:00"}
+{"n": 68, "sample": {"tag": "during wake 0", "sent": 150.46, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 150.47, "backends": [], "pods": []}}
+{"n": 66, "sample": {"tag": "during wake 1", "sent": 149.29, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 149.33, "ended": 151.03, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 69, "tag": "during wake 1", "at": "2026-12-26T13:16:05.348+00:00"}
+{"n": 70, "tag": "during wake 0", "at": "2026-12-26T13:16:05.788+00:00"}
+{"n": 70, "sample": {"tag": "during wake 0", "sent": 151.47, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 151.48, "backends": [], "pods": []}}
+{"n": 71, "tag": "during wake 0", "at": "2026-12-26T13:16:06.797+00:00"}
+{"n": 71, "sample": {"tag": "during wake 0", "sent": 152.48, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 152.48, "backends": [], "pods": []}}
+{"n": 69, "sample": {"tag": "during wake 1", "sent": 151.03, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 151.07, "ended": 152.7, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 72, "tag": "during wake 1", "at": "2026-12-26T13:16:07.016+00:00"}
+{"n": 73, "tag": "during wake 0", "at": "2026-12-26T13:16:07.804+00:00"}
+{"n": 73, "sample": {"tag": "during wake 0", "sent": 153.49, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 153.49, "backends": [], "pods": []}}
+{"n": 74, "tag": "during wake 0", "at": "2026-12-26T13:16:08.815+00:00"}
+{"n": 74, "sample": {"tag": "during wake 0", "sent": 154.5, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 154.5, "backends": [], "pods": []}}
+{"n": 72, "sample": {"tag": "during wake 1", "sent": 152.7, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 152.75, "ended": 154.76, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 75, "tag": "during wake 1", "at": "2026-12-26T13:16:09.083+00:00"}
+{"n": 76, "tag": "during wake 0", "at": "2026-12-26T13:16:09.824+00:00"}
+{"n": 76, "sample": {"tag": "during wake 0", "sent": 155.51, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 155.51, "backends": [], "pods": []}}
+{"n": 75, "sample": {"tag": "during wake 1", "sent": 154.76, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 154.81, "ended": 156.47, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 77, "tag": "during wake 1", "at": "2026-12-26T13:16:10.792+00:00"}
+{"n": 78, "tag": "during wake 0", "at": "2026-12-26T13:16:10.836+00:00"}
+{"n": 78, "sample": {"tag": "during wake 0", "sent": 156.52, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 156.53, "backends": [], "pods": []}}
+{"n": 79, "tag": "during wake 0", "at": "2026-12-26T13:16:11.853+00:00"}
+{"n": 79, "sample": {"tag": "during wake 0", "sent": 157.53, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 157.54, "backends": [], "pods": []}}
+{"n": 77, "sample": {"tag": "during wake 1", "sent": 156.47, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 156.52, "ended": 158.29, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 80, "tag": "during wake 1", "at": "2026-12-26T13:16:12.610+00:00"}
+{"n": 81, "tag": "during wake 0", "at": "2026-12-26T13:16:12.863+00:00"}
+{"n": 81, "sample": {"tag": "during wake 0", "sent": 158.54, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 158.57, "backends": [], "pods": []}}
+{"n": 82, "tag": "during wake 0", "at": "2026-12-26T13:16:13.891+00:00"}
+{"n": 82, "sample": {"tag": "during wake 0", "sent": 159.57, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 159.58, "backends": [], "pods": []}}
+{"n": 80, "sample": {"tag": "during wake 1", "sent": 158.29, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 158.33, "ended": 160.14, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 83, "tag": "during wake 1", "at": "2026-12-26T13:16:14.461+00:00"}
+{"n": 84, "tag": "during wake 0", "at": "2026-12-26T13:16:14.905+00:00"}
+{"n": 84, "sample": {"tag": "during wake 0", "sent": 160.59, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 160.6, "backends": [], "pods": []}}
+{"n": 85, "tag": "during wake 0", "at": "2026-12-26T13:16:15.923+00:00"}
+{"n": 85, "sample": {"tag": "during wake 0", "sent": 161.61, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 161.61, "backends": [], "pods": []}}
+{"n": 83, "sample": {"tag": "during wake 1", "sent": 160.14, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 160.18, "ended": 161.85, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 86, "tag": "during wake 1", "at": "2026-12-26T13:16:16.170+00:00"}
+{"n": 87, "tag": "during wake 0", "at": "2026-12-26T13:16:16.936+00:00"}
+{"n": 87, "sample": {"tag": "during wake 0", "sent": 162.62, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 162.62, "backends": [], "pods": []}}
+{"n": 86, "sample": {"tag": "during wake 1", "sent": 161.85, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 161.93, "ended": 163.48, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 88, "tag": "during wake 1", "at": "2026-12-26T13:16:17.801+00:00"}
+{"n": 89, "tag": "during wake 0", "at": "2026-12-26T13:16:17.946+00:00"}
+{"n": 89, "sample": {"tag": "during wake 0", "sent": 163.63, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 163.64, "backends": [], "pods": []}}
+{"n": 90, "tag": "during wake 0", "at": "2026-12-26T13:16:18.962+00:00"}
+{"n": 90, "sample": {"tag": "during wake 0", "sent": 164.64, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 164.65, "backends": [], "pods": []}}
+{"n": 88, "sample": {"tag": "during wake 1", "sent": 163.48, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 163.53, "ended": 165.41, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 91, "tag": "during wake 1", "at": "2026-12-26T13:16:19.728+00:00"}
+{"n": 92, "tag": "during wake 0", "at": "2026-12-26T13:16:19.972+00:00"}
+{"n": 92, "sample": {"tag": "during wake 0", "sent": 165.65, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 165.67, "backends": [], "pods": []}}
+{"n": 93, "tag": "during wake 0", "at": "2026-12-26T13:16:20.991+00:00"}
+{"n": 93, "sample": {"tag": "during wake 0", "sent": 166.67, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 166.69, "backends": [], "pods": []}}
+{"n": 91, "sample": {"tag": "during wake 1", "sent": 165.41, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 165.45, "ended": 167.17, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 94, "tag": "during wake 1", "at": "2026-12-26T13:16:21.488+00:00"}
+{"n": 95, "tag": "during wake 0", "at": "2026-12-26T13:16:22.007+00:00"}
+{"n": 95, "sample": {"tag": "during wake 0", "sent": 167.69, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 167.73, "backends": [], "pods": []}}
+{"n": 96, "tag": "during wake 0", "at": "2026-12-26T13:16:23.057+00:00"}
+{"n": 96, "sample": {"tag": "during wake 0", "sent": 168.74, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 168.75, "backends": [], "pods": []}}
+{"n": 94, "sample": {"tag": "during wake 1", "sent": 167.17, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 167.22, "ended": 168.96, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 97, "tag": "during wake 1", "at": "2026-12-26T13:16:23.284+00:00"}
+{"n": 98, "tag": "during wake 0", "at": "2026-12-26T13:16:24.070+00:00"}
+{"n": 98, "sample": {"tag": "during wake 0", "sent": 169.75, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 169.76, "backends": [], "pods": []}}
+{"n": 97, "sample": {"tag": "during wake 1", "sent": 168.97, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 169.04, "ended": 170.65, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 99, "tag": "during wake 1", "at": "2026-12-26T13:16:24.966+00:00"}
+{"n": 100, "tag": "during wake 0", "at": "2026-12-26T13:16:25.079+00:00"}
+{"n": 100, "sample": {"tag": "during wake 0", "sent": 170.76, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 170.77, "backends": [], "pods": []}}
+{"n": 101, "tag": "during wake 0", "at": "2026-12-26T13:16:26.091+00:00"}
+{"n": 101, "sample": {"tag": "during wake 0", "sent": 171.77, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 171.8, "backends": [], "pods": []}}
+{"n": 99, "sample": {"tag": "during wake 1", "sent": 170.65, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 170.7, "ended": 172.33, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 102, "tag": "during wake 1", "at": "2026-12-26T13:16:26.646+00:00"}
+{"n": 103, "tag": "during wake 0", "at": "2026-12-26T13:16:27.125+00:00"}
+{"n": 103, "sample": {"tag": "during wake 0", "sent": 172.81, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 172.82, "backends": [], "pods": []}}
+{"n": 104, "tag": "during wake 0", "at": "2026-12-26T13:16:28.144+00:00"}
+{"n": 104, "sample": {"tag": "during wake 0", "sent": 173.83, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 173.84, "backends": [], "pods": []}}
+{"n": 102, "sample": {"tag": "during wake 1", "sent": 172.33, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 172.38, "ended": 174.26, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 105, "tag": "during wake 1", "at": "2026-12-26T13:16:28.583+00:00"}
+{"n": 106, "tag": "during wake 0", "at": "2026-12-26T13:16:29.158+00:00"}
+{"n": 106, "sample": {"tag": "during wake 0", "sent": 174.84, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 174.85, "backends": [], "pods": []}}
+{"n": 107, "tag": "during wake 0", "at": "2026-12-26T13:16:30.168+00:00"}
+{"n": 107, "sample": {"tag": "during wake 0", "sent": 175.85, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 175.87, "backends": [], "pods": []}}
+{"n": 105, "sample": {"tag": "during wake 1", "sent": 174.26, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 174.32, "ended": 176.1, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 108, "tag": "during wake 1", "at": "2026-12-26T13:16:30.416+00:00"}
+{"n": 109, "tag": "during wake 0", "at": "2026-12-26T13:16:31.190+00:00"}
+{"n": 109, "sample": {"tag": "during wake 0", "sent": 176.87, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 176.88, "backends": [], "pods": []}}
+{"n": 108, "sample": {"tag": "during wake 1", "sent": 176.1, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 176.13, "ended": 177.8, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 110, "tag": "during wake 1", "at": "2026-12-26T13:16:32.125+00:00"}
+{"n": 111, "tag": "during wake 0", "at": "2026-12-26T13:16:32.199+00:00"}
+{"n": 111, "sample": {"tag": "during wake 0", "sent": 177.88, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 177.89, "backends": [], "pods": []}}
+{"n": 112, "tag": "during wake 0", "at": "2026-12-26T13:16:33.207+00:00"}
+{"n": 112, "sample": {"tag": "during wake 0", "sent": 178.89, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 178.91, "backends": [], "pods": []}}
+{"n": 110, "sample": {"tag": "during wake 1", "sent": 177.81, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 177.85, "ended": 179.58, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 113, "tag": "during wake 1", "at": "2026-12-26T13:16:33.902+00:00"}
+{"n": 114, "tag": "during wake 0", "at": "2026-12-26T13:16:34.228+00:00"}
+{"n": 114, "sample": {"tag": "during wake 0", "sent": 179.91, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 179.92, "backends": [], "pods": []}}
+{"n": 115, "tag": "during wake 0", "at": "2026-12-26T13:16:35.236+00:00"}
+{"n": 115, "sample": {"tag": "during wake 0", "sent": 180.92, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 180.93, "backends": [], "pods": []}}
+{"n": 113, "sample": {"tag": "during wake 1", "sent": 179.58, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 179.63, "ended": 181.25, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 116, "tag": "during wake 1", "at": "2026-12-26T13:16:35.566+00:00"}
+{"n": 117, "tag": "during wake 0", "at": "2026-12-26T13:16:36.247+00:00"}
+{"n": 117, "sample": {"tag": "during wake 0", "sent": 181.93, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 181.94, "backends": [], "pods": []}}
+{"n": 118, "tag": "during wake 0", "at": "2026-12-26T13:16:37.255+00:00"}
+{"n": 118, "sample": {"tag": "during wake 0", "sent": 182.94, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 182.94, "backends": [], "pods": []}}
+{"n": 116, "sample": {"tag": "during wake 1", "sent": 181.25, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 181.28, "ended": 183.03, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 119, "tag": "during wake 1", "at": "2026-12-26T13:16:37.346+00:00"}
+{"n": 120, "tag": "during wake 0", "at": "2026-12-26T13:16:38.265+00:00"}
+{"n": 120, "sample": {"tag": "during wake 0", "sent": 183.95, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 183.96, "backends": [], "pods": []}}
+{"n": 119, "sample": {"tag": "during wake 1", "sent": 183.03, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 183.06, "ended": 184.92, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 121, "tag": "during wake 1", "at": "2026-12-26T13:16:39.237+00:00"}
+{"n": 122, "tag": "during wake 0", "at": "2026-12-26T13:16:39.276+00:00"}
+{"n": 122, "sample": {"tag": "during wake 0", "sent": 184.96, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 184.96, "backends": [], "pods": []}}
+{"n": 123, "tag": "during wake 0", "at": "2026-12-26T13:16:40.285+00:00"}
+{"n": 123, "sample": {"tag": "during wake 0", "sent": 185.97, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 185.98, "backends": [], "pods": []}}
+{"n": 121, "sample": {"tag": "during wake 1", "sent": 184.92, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 184.96, "ended": 186.59, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 124, "tag": "during wake 1", "at": "2026-12-26T13:16:40.909+00:00"}
+{"n": 125, "tag": "during wake 0", "at": "2026-12-26T13:16:41.297+00:00"}
+{"n": 125, "sample": {"tag": "during wake 0", "sent": 186.98, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 186.99, "backends": [], "pods": []}}
+{"n": 126, "tag": "during wake 0", "at": "2026-12-26T13:16:42.306+00:00"}
+{"n": 126, "sample": {"tag": "during wake 0", "sent": 187.99, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 188.0, "backends": [], "pods": []}}
+{"n": 127, "tag": "during wake 0", "at": "2026-12-26T13:16:43.319+00:00"}
+{"n": 127, "sample": {"tag": "during wake 0", "sent": 189.0, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 189.01, "backends": [], "pods": []}}
+{"n": 124, "sample": {"tag": "during wake 1", "sent": 186.59, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 186.66, "ended": 189.02, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 128, "tag": "during wake 1", "at": "2026-12-26T13:16:43.341+00:00"}
+{"n": 129, "tag": "during wake 0", "at": "2026-12-26T13:16:44.334+00:00"}
+{"n": 129, "sample": {"tag": "during wake 0", "sent": 190.02, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 190.02, "backends": [], "pods": []}}
+{"n": 128, "sample": {"tag": "during wake 1", "sent": 189.02, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 189.07, "ended": 190.79, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 130, "tag": "during wake 1", "at": "2026-12-26T13:16:45.105+00:00"}
+{"n": 131, "tag": "during wake 0", "at": "2026-12-26T13:16:45.343+00:00"}
+{"n": 131, "sample": {"tag": "during wake 0", "sent": 191.02, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 191.03, "backends": [], "pods": []}}
+{"n": 132, "tag": "during wake 0", "at": "2026-12-26T13:16:46.351+00:00"}
+{"n": 132, "sample": {"tag": "during wake 0", "sent": 192.03, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 192.04, "backends": [], "pods": []}}
+{"n": 130, "sample": {"tag": "during wake 1", "sent": 190.79, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 190.84, "ended": 192.47, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 133, "tag": "during wake 1", "at": "2026-12-26T13:16:46.786+00:00"}
+{"n": 134, "tag": "during wake 0", "at": "2026-12-26T13:16:47.359+00:00"}
+{"n": 134, "sample": {"tag": "during wake 0", "sent": 193.04, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 193.05, "backends": [], "pods": []}}
+{"n": 135, "tag": "during wake 0", "at": "2026-12-26T13:16:48.368+00:00"}
+{"n": 135, "sample": {"tag": "during wake 0", "sent": 194.05, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 194.06, "backends": [], "pods": []}}
+{"n": 133, "sample": {"tag": "during wake 1", "sent": 192.47, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 192.51, "ended": 194.35, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 136, "tag": "during wake 1", "at": "2026-12-26T13:16:48.666+00:00"}
+{"n": 137, "tag": "during wake 0", "at": "2026-12-26T13:16:49.383+00:00"}
+{"n": 137, "sample": {"tag": "during wake 0", "sent": 195.06, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 195.07, "backends": [], "pods": []}}
+{"n": 138, "tag": "during wake 0", "at": "2026-12-26T13:16:50.391+00:00"}
+{"n": 138, "sample": {"tag": "during wake 0", "sent": 196.07, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 196.08, "backends": [], "pods": []}}
+{"n": 136, "sample": {"tag": "during wake 1", "sent": 194.35, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 194.42, "ended": 196.13, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 139, "tag": "during wake 1", "at": "2026-12-26T13:16:50.451+00:00"}
+{"n": 140, "tag": "during wake 0", "at": "2026-12-26T13:16:51.399+00:00"}
+{"n": 140, "sample": {"tag": "during wake 0", "sent": 197.08, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 197.09, "backends": [], "pods": []}}
+{"n": 139, "sample": {"tag": "during wake 1", "sent": 196.13, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 196.17, "ended": 197.89, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 141, "tag": "during wake 1", "at": "2026-12-26T13:16:52.213+00:00"}
+{"n": 142, "tag": "during wake 0", "at": "2026-12-26T13:16:52.408+00:00"}
+{"n": 142, "sample": {"tag": "during wake 0", "sent": 198.09, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 198.1, "backends": [], "pods": []}}
+{"n": 143, "tag": "during wake 0", "at": "2026-12-26T13:16:53.421+00:00"}
+{"n": 143, "sample": {"tag": "during wake 0", "sent": 199.1, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 199.11, "backends": [], "pods": []}}
+{"n": 141, "sample": {"tag": "during wake 1", "sent": 197.89, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 197.94, "ended": 199.67, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 144, "tag": "during wake 1", "at": "2026-12-26T13:16:53.986+00:00"}
+{"n": 145, "tag": "during wake 0", "at": "2026-12-26T13:16:54.428+00:00"}
+{"n": 145, "sample": {"tag": "during wake 0", "sent": 200.11, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 200.11, "backends": [], "pods": []}}
+{"n": 146, "tag": "during wake 0", "at": "2026-12-26T13:16:55.435+00:00"}
+{"n": 146, "sample": {"tag": "during wake 0", "sent": 201.12, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 201.12, "backends": [], "pods": []}}
+{"n": 144, "sample": {"tag": "during wake 1", "sent": 199.67, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 199.72, "ended": 201.34, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 147, "tag": "during wake 1", "at": "2026-12-26T13:16:55.656+00:00"}
+{"n": 148, "tag": "during wake 0", "at": "2026-12-26T13:16:56.445+00:00"}
+{"n": 148, "sample": {"tag": "during wake 0", "sent": 202.13, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 202.13, "backends": [], "pods": []}}
+{"n": 147, "sample": {"tag": "during wake 1", "sent": 201.34, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 201.37, "ended": 203.04, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 149, "tag": "during wake 1", "at": "2026-12-26T13:16:57.364+00:00"}
+{"n": 150, "tag": "during wake 0", "at": "2026-12-26T13:16:57.453+00:00"}
+{"n": 150, "sample": {"tag": "during wake 0", "sent": 203.13, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 203.14, "backends": [], "pods": []}}
+{"n": 151, "tag": "during wake 0", "at": "2026-12-26T13:16:58.460+00:00"}
+{"n": 151, "sample": {"tag": "during wake 0", "sent": 204.14, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 204.16, "backends": [], "pods": []}}
+{"n": 149, "sample": {"tag": "during wake 1", "sent": 203.05, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 203.08, "ended": 204.92, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 152, "tag": "during wake 1", "at": "2026-12-26T13:16:59.238+00:00"}
+{"n": 153, "tag": "during wake 0", "at": "2026-12-26T13:16:59.485+00:00"}
+{"n": 153, "sample": {"tag": "during wake 0", "sent": 205.17, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 205.17, "backends": [], "pods": []}}
+{"n": 154, "tag": "during wake 0", "at": "2026-12-26T13:17:00.493+00:00"}
+{"n": 154, "sample": {"tag": "during wake 0", "sent": 206.17, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 206.18, "backends": [], "pods": []}}
+{"n": 152, "sample": {"tag": "during wake 1", "sent": 204.92, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 204.95, "ended": 206.51, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 155, "tag": "during wake 1", "at": "2026-12-26T13:17:00.834+00:00"}
+{"n": 156, "tag": "during wake 0", "at": "2026-12-26T13:17:01.501+00:00"}
+{"n": 156, "sample": {"tag": "during wake 0", "sent": 207.18, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 207.19, "backends": [], "pods": []}}
+{"n": 157, "tag": "during wake 0", "at": "2026-12-26T13:17:02.514+00:00"}
+{"n": 157, "sample": {"tag": "during wake 0", "sent": 208.19, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 208.2, "backends": [], "pods": []}}
+{"n": 155, "sample": {"tag": "during wake 1", "sent": 206.51, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 206.58, "ended": 208.27, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 158, "tag": "during wake 1", "at": "2026-12-26T13:17:02.590+00:00"}
+{"n": 159, "tag": "during wake 0", "at": "2026-12-26T13:17:03.521+00:00"}
+{"n": 159, "sample": {"tag": "during wake 0", "sent": 209.2, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 209.21, "backends": [], "pods": []}}
+{"n": 158, "sample": {"tag": "during wake 1", "sent": 208.27, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 208.31, "ended": 210.17, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 160, "tag": "during wake 1", "at": "2026-12-26T13:17:04.487+00:00"}
+{"n": 161, "tag": "during wake 0", "at": "2026-12-26T13:17:04.529+00:00"}
+{"n": 161, "sample": {"tag": "during wake 0", "sent": 210.21, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 210.21, "backends": [], "pods": []}}
+{"n": 162, "tag": "during wake 0", "at": "2026-12-26T13:17:05.535+00:00"}
+{"n": 162, "sample": {"tag": "during wake 0", "sent": 211.22, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 211.22, "backends": [], "pods": []}}
+{"n": 160, "sample": {"tag": "during wake 1", "sent": 210.17, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 210.2, "ended": 211.86, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 163, "tag": "during wake 1", "at": "2026-12-26T13:17:06.182+00:00"}
+{"n": 164, "tag": "during wake 0", "at": "2026-12-26T13:17:06.544+00:00"}
+{"n": 164, "sample": {"tag": "during wake 0", "sent": 212.23, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 212.23, "backends": [], "pods": []}}
+{"n": 165, "tag": "during wake 0", "at": "2026-12-26T13:17:07.552+00:00"}
+{"n": 165, "sample": {"tag": "during wake 0", "sent": 213.23, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 213.24, "backends": [], "pods": []}}
+{"n": 163, "sample": {"tag": "during wake 1", "sent": 211.86, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 211.91, "ended": 213.55, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 166, "tag": "during wake 1", "at": "2026-12-26T13:17:07.873+00:00"}
+{"n": 167, "tag": "during wake 0", "at": "2026-12-26T13:17:08.560+00:00"}
+{"n": 167, "sample": {"tag": "during wake 0", "sent": 214.24, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 214.25, "backends": [], "pods": []}}
+{"n": 168, "tag": "during wake 0", "at": "2026-12-26T13:17:09.571+00:00"}
+{"n": 168, "sample": {"tag": "during wake 0", "sent": 215.25, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 215.26, "backends": [], "pods": []}}
+{"n": 166, "sample": {"tag": "during wake 1", "sent": 213.55, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 213.62, "ended": 215.53, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 169, "tag": "during wake 1", "at": "2026-12-26T13:17:09.847+00:00"}
+{"n": 170, "tag": "during wake 0", "at": "2026-12-26T13:17:10.578+00:00"}
+{"n": 170, "sample": {"tag": "during wake 0", "sent": 216.26, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 216.27, "backends": [], "pods": []}}
+{"n": 169, "sample": {"tag": "during wake 1", "sent": 215.53, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 215.57, "ended": 217.21, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 171, "tag": "during wake 1", "at": "2026-12-26T13:17:11.529+00:00"}
+{"n": 172, "tag": "during wake 0", "at": "2026-12-26T13:17:11.586+00:00"}
+{"n": 172, "sample": {"tag": "during wake 0", "sent": 217.27, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 217.27, "backends": [], "pods": []}}
+{"n": 173, "tag": "during wake 0", "at": "2026-12-26T13:17:12.594+00:00"}
+{"n": 173, "sample": {"tag": "during wake 0", "sent": 218.28, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 218.28, "backends": [], "pods": []}}
+{"n": 171, "sample": {"tag": "during wake 1", "sent": 217.21, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 217.24, "ended": 218.93, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 174, "tag": "during wake 1", "at": "2026-12-26T13:17:13.245+00:00"}
+{"n": 175, "tag": "during wake 0", "at": "2026-12-26T13:17:13.603+00:00"}
+{"n": 175, "sample": {"tag": "during wake 0", "sent": 219.28, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 219.29, "backends": [], "pods": []}}
+{"n": 176, "tag": "during wake 0", "at": "2026-12-26T13:17:14.611+00:00"}
+{"n": 176, "sample": {"tag": "during wake 0", "sent": 220.29, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 220.3, "backends": [], "pods": []}}
+{"n": 174, "sample": {"tag": "during wake 1", "sent": 218.93, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 218.98, "ended": 220.57, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 177, "tag": "during wake 1", "at": "2026-12-26T13:17:14.890+00:00"}
+{"n": 178, "tag": "during wake 0", "at": "2026-12-26T13:17:15.619+00:00"}
+{"n": 178, "sample": {"tag": "during wake 0", "sent": 221.3, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 221.31, "backends": [], "pods": []}}
+{"n": 177, "sample": {"tag": "during wake 1", "sent": 220.57, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 220.62, "ended": 222.3, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 179, "tag": "during wake 1", "at": "2026-12-26T13:17:16.615+00:00"}
+{"n": 180, "tag": "during wake 0", "at": "2026-12-26T13:17:16.627+00:00"}
+{"n": 180, "sample": {"tag": "during wake 0", "sent": 222.31, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 222.31, "backends": [], "pods": []}}
+{"n": 181, "tag": "during wake 0", "at": "2026-12-26T13:17:17.633+00:00"}
+{"n": 181, "sample": {"tag": "during wake 0", "sent": 223.31, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 223.32, "backends": [], "pods": []}}
+{"n": 179, "sample": {"tag": "during wake 1", "sent": 222.3, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 222.34, "ended": 224.31, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 182, "tag": "during wake 1", "at": "2026-12-26T13:17:18.630+00:00"}
+{"n": 183, "tag": "during wake 0", "at": "2026-12-26T13:17:18.642+00:00"}
+{"n": 183, "sample": {"tag": "during wake 0", "sent": 224.32, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 224.33, "backends": [], "pods": []}}
+{"n": 184, "tag": "during wake 0", "at": "2026-12-26T13:17:19.650+00:00"}
+{"n": 184, "sample": {"tag": "during wake 0", "sent": 225.33, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 225.34, "backends": [], "pods": []}}
+{"n": 182, "sample": {"tag": "during wake 1", "sent": 224.31, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 224.36, "ended": 226.13, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 185, "tag": "during wake 1", "at": "2026-12-26T13:17:20.445+00:00"}
+{"n": 186, "tag": "during wake 0", "at": "2026-12-26T13:17:20.660+00:00"}
+{"n": 186, "sample": {"tag": "during wake 0", "sent": 226.34, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 226.35, "backends": [], "pods": []}}
+{"n": 187, "tag": "during wake 0", "at": "2026-12-26T13:17:21.668+00:00"}
+{"n": 187, "sample": {"tag": "during wake 0", "sent": 227.35, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 227.36, "backends": [], "pods": []}}
+{"n": 185, "sample": {"tag": "during wake 1", "sent": 226.13, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 226.16, "ended": 227.85, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 188, "tag": "during wake 1", "at": "2026-12-26T13:17:22.170+00:00"}
+{"n": 189, "tag": "during wake 0", "at": "2026-12-26T13:17:22.677+00:00"}
+{"n": 189, "sample": {"tag": "during wake 0", "sent": 228.36, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 228.36, "backends": [], "pods": []}}
+{"n": 190, "tag": "during wake 0", "at": "2026-12-26T13:17:23.683+00:00"}
+{"n": 190, "sample": {"tag": "during wake 0", "sent": 229.36, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 229.37, "backends": [], "pods": []}}
+{"n": 188, "sample": {"tag": "during wake 1", "sent": 227.85, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 227.9, "ended": 229.62, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 191, "tag": "during wake 1", "at": "2026-12-26T13:17:23.941+00:00"}
+{"n": 192, "tag": "during wake 0", "at": "2026-12-26T13:17:24.695+00:00"}
+{"n": 192, "sample": {"tag": "during wake 0", "sent": 230.38, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 230.38, "backends": [], "pods": []}}
+{"n": 191, "sample": {"tag": "during wake 1", "sent": 229.62, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 229.67, "ended": 231.21, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 193, "tag": "during wake 1", "at": "2026-12-26T13:17:25.527+00:00"}
+{"n": 194, "tag": "during wake 0", "at": "2026-12-26T13:17:25.703+00:00"}
+{"n": 194, "sample": {"tag": "during wake 0", "sent": 231.38, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 231.39, "backends": [], "pods": []}}
+{"n": 195, "tag": "during wake 0", "at": "2026-12-26T13:17:26.712+00:00"}
+{"n": 195, "sample": {"tag": "during wake 0", "sent": 232.39, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 232.4, "backends": [], "pods": []}}
+{"n": 193, "sample": {"tag": "during wake 1", "sent": 231.21, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 231.26, "ended": 232.96, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 196, "tag": "during wake 1", "at": "2026-12-26T13:17:27.280+00:00"}
+{"n": 197, "tag": "during wake 0", "at": "2026-12-26T13:17:27.720+00:00"}
+{"n": 197, "sample": {"tag": "during wake 0", "sent": 233.4, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 233.41, "backends": [], "pods": []}}
+{"n": 198, "tag": "during wake 0", "at": "2026-12-26T13:17:28.727+00:00"}
+{"n": 198, "sample": {"tag": "during wake 0", "sent": 234.41, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 234.44, "backends": [], "pods": []}}
+{"n": 196, "sample": {"tag": "during wake 1", "sent": 232.96, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 233.0, "ended": 235.28, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 199, "tag": "during wake 1", "at": "2026-12-26T13:17:29.597+00:00"}
+{"n": 200, "tag": "during wake 0", "at": "2026-12-26T13:17:29.764+00:00"}
+{"n": 200, "sample": {"tag": "during wake 0", "sent": 235.45, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 235.46, "backends": [], "pods": []}}
+{"n": 201, "tag": "during wake 0", "at": "2026-12-26T13:17:30.781+00:00"}
+{"n": 201, "sample": {"tag": "during wake 0", "sent": 236.46, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 236.47, "backends": [], "pods": []}}
+{"n": 202, "tag": "during wake 0", "at": "2026-12-26T13:17:31.793+00:00"}
+{"n": 202, "sample": {"tag": "during wake 0", "sent": 237.47, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 237.48, "backends": [], "pods": []}}
+{"n": 199, "sample": {"tag": "during wake 1", "sent": 235.28, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 235.32, "ended": 237.61, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 203, "tag": "during wake 1", "at": "2026-12-26T13:17:31.929+00:00"}
+{"n": 204, "tag": "during wake 0", "at": "2026-12-26T13:17:32.804+00:00"}
+{"n": 204, "sample": {"tag": "during wake 0", "sent": 238.49, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 238.49, "backends": [], "pods": []}}
+{"n": 203, "sample": {"tag": "during wake 1", "sent": 237.61, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 237.67, "ended": 239.47, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 205, "tag": "during wake 1", "at": "2026-12-26T13:17:33.791+00:00"}
+{"n": 206, "tag": "during wake 0", "at": "2026-12-26T13:17:33.812+00:00"}
+{"n": 206, "sample": {"tag": "during wake 0", "sent": 239.49, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 239.5, "backends": [], "pods": []}}
+{"n": 207, "tag": "during wake 0", "at": "2026-12-26T13:17:34.824+00:00"}
+{"n": 207, "sample": {"tag": "during wake 0", "sent": 240.51, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 240.52, "backends": [], "pods": []}}
+{"n": 205, "sample": {"tag": "during wake 1", "sent": 239.47, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 239.51, "ended": 241.15, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 208, "tag": "during wake 1", "at": "2026-12-26T13:17:35.466+00:00"}
+{"n": 209, "tag": "during wake 0", "at": "2026-12-26T13:17:35.839+00:00"}
+{"n": 209, "sample": {"tag": "during wake 0", "sent": 241.52, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 241.54, "backends": [], "pods": []}}
+{"n": 210, "tag": "during wake 0", "at": "2026-12-26T13:17:36.857+00:00"}
+{"n": 210, "sample": {"tag": "during wake 0", "sent": 242.54, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 242.55, "backends": [], "pods": []}}
+{"n": 208, "sample": {"tag": "during wake 1", "sent": 241.15, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 241.18, "ended": 242.94, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 211, "tag": "during wake 1", "at": "2026-12-26T13:17:37.255+00:00"}
+{"n": 212, "tag": "during wake 0", "at": "2026-12-26T13:17:37.868+00:00"}
+{"n": 212, "sample": {"tag": "during wake 0", "sent": 243.55, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 243.58, "backends": [], "pods": []}}
+{"n": 213, "tag": "during wake 0", "at": "2026-12-26T13:17:38.900+00:00"}
+{"n": 213, "sample": {"tag": "during wake 0", "sent": 244.58, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 244.59, "backends": [], "pods": []}}
+{"n": 211, "sample": {"tag": "during wake 1", "sent": 242.94, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 242.98, "ended": 244.97, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 214, "tag": "during wake 1", "at": "2026-12-26T13:17:39.292+00:00"}
+{"n": 215, "tag": "during wake 0", "at": "2026-12-26T13:17:39.909+00:00"}
+{"n": 215, "sample": {"tag": "during wake 0", "sent": 245.59, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 245.61, "backends": [], "pods": []}}
+{"n": 216, "tag": "during wake 0", "at": "2026-12-26T13:17:40.933+00:00"}
+{"n": 216, "sample": {"tag": "during wake 0", "sent": 246.61, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 246.64, "backends": [], "pods": []}}
+{"n": 214, "sample": {"tag": "during wake 1", "sent": 244.97, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 245.01, "ended": 246.79, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 217, "tag": "during wake 1", "at": "2026-12-26T13:17:41.108+00:00"}
+{"n": 218, "tag": "during wake 0", "at": "2026-12-26T13:17:41.963+00:00"}
+{"n": 218, "sample": {"tag": "during wake 0", "sent": 247.64, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 247.66, "backends": [], "pods": []}}
+{"n": 217, "sample": {"tag": "during wake 1", "sent": 246.79, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 246.83, "ended": 248.44, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 219, "tag": "during wake 1", "at": "2026-12-26T13:17:42.756+00:00"}
+{"n": 220, "tag": "during wake 0", "at": "2026-12-26T13:17:42.984+00:00"}
+{"n": 220, "sample": {"tag": "during wake 0", "sent": 248.67, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 248.69, "backends": [], "pods": []}}
+{"n": 221, "tag": "during wake 0", "at": "2026-12-26T13:17:44.016+00:00"}
+{"n": 221, "sample": {"tag": "during wake 0", "sent": 249.7, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 249.71, "backends": [], "pods": []}}
+{"n": 219, "sample": {"tag": "during wake 1", "sent": 248.44, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 248.47, "ended": 250.38, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 222, "tag": "during wake 1", "at": "2026-12-26T13:17:44.696+00:00"}
+{"n": 223, "tag": "during wake 0", "at": "2026-12-26T13:17:45.027+00:00"}
+{"n": 223, "sample": {"tag": "during wake 0", "sent": 250.71, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 250.73, "backends": [], "pods": []}}
+{"n": 224, "tag": "during wake 0", "at": "2026-12-26T13:17:46.046+00:00"}
+{"n": 224, "sample": {"tag": "during wake 0", "sent": 251.73, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 251.74, "backends": [], "pods": []}}
+{"n": 222, "sample": {"tag": "during wake 1", "sent": 250.38, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 250.41, "ended": 252.12, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 225, "tag": "during wake 1", "at": "2026-12-26T13:17:46.435+00:00"}
+{"n": 226, "tag": "during wake 0", "at": "2026-12-26T13:17:47.063+00:00"}
+{"n": 226, "sample": {"tag": "during wake 0", "sent": 252.74, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 252.77, "backends": [], "pods": []}}
+{"n": 227, "tag": "during wake 0", "at": "2026-12-26T13:17:48.086+00:00"}
+{"n": 227, "sample": {"tag": "during wake 0", "sent": 253.77, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 253.78, "backends": [], "pods": []}}
+{"n": 225, "sample": {"tag": "during wake 1", "sent": 252.12, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 252.17, "ended": 253.85, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 228, "tag": "during wake 1", "at": "2026-12-26T13:17:48.171+00:00"}
+{"n": 229, "tag": "during wake 0", "at": "2026-12-26T13:17:49.103+00:00"}
+{"n": 229, "sample": {"tag": "during wake 0", "sent": 254.78, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 254.79, "backends": [], "pods": []}}
+{"n": 228, "sample": {"tag": "during wake 1", "sent": 253.85, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 253.91, "ended": 255.64, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 230, "tag": "during wake 1", "at": "2026-12-26T13:17:49.963+00:00"}
+{"n": 231, "tag": "during wake 0", "at": "2026-12-26T13:17:50.114+00:00"}
+{"n": 231, "sample": {"tag": "during wake 0", "sent": 255.79, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 255.8, "backends": [], "pods": []}}
+{"n": 232, "tag": "during wake 0", "at": "2026-12-26T13:17:51.122+00:00"}
+{"n": 232, "sample": {"tag": "during wake 0", "sent": 256.8, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 256.81, "backends": [], "pods": []}}
+{"n": 230, "sample": {"tag": "during wake 1", "sent": 255.64, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 255.78, "ended": 257.41, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 233, "tag": "during wake 1", "at": "2026-12-26T13:17:51.734+00:00"}
+{"n": 234, "tag": "during wake 0", "at": "2026-12-26T13:17:52.132+00:00"}
+{"n": 234, "sample": {"tag": "during wake 0", "sent": 257.81, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 257.84, "backends": [], "pods": []}}
+{"n": 235, "tag": "during wake 0", "at": "2026-12-26T13:17:53.157+00:00"}
+{"n": 235, "sample": {"tag": "during wake 0", "sent": 258.84, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 258.86, "backends": [], "pods": []}}
+{"n": 233, "sample": {"tag": "during wake 1", "sent": 257.41, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 257.45, "ended": 259.53, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 236, "tag": "during wake 1", "at": "2026-12-26T13:17:53.849+00:00"}
+{"n": 237, "tag": "during wake 0", "at": "2026-12-26T13:17:54.180+00:00"}
+{"n": 237, "sample": {"tag": "during wake 0", "sent": 259.86, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 259.87, "backends": [], "pods": []}}
+{"n": 238, "tag": "during wake 0", "at": "2026-12-26T13:17:55.186+00:00"}
+{"n": 238, "sample": {"tag": "during wake 0", "sent": 260.87, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 260.88, "backends": [], "pods": []}}
+{"n": 236, "sample": {"tag": "during wake 1", "sent": 259.53, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 259.57, "ended": 261.19, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 239, "tag": "during wake 1", "at": "2026-12-26T13:17:55.510+00:00"}
+{"n": 240, "tag": "during wake 0", "at": "2026-12-26T13:17:56.196+00:00"}
+{"n": 240, "sample": {"tag": "during wake 0", "sent": 261.88, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 261.89, "backends": [], "pods": []}}
+{"n": 241, "tag": "during wake 0", "at": "2026-12-26T13:17:57.208+00:00"}
+{"n": 241, "sample": {"tag": "during wake 0", "sent": 262.89, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 262.91, "backends": [], "pods": []}}
+{"n": 239, "sample": {"tag": "during wake 1", "sent": 261.19, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 261.23, "ended": 262.94, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 242, "tag": "during wake 1", "at": "2026-12-26T13:17:57.261+00:00"}
+{"n": 243, "tag": "during wake 0", "at": "2026-12-26T13:17:58.231+00:00"}
+{"n": 243, "sample": {"tag": "during wake 0", "sent": 263.91, "status": 503, "problem": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "tokens": 0, "chunks": 0, "code": "overloaded", "ended": 263.94, "backends": [], "pods": []}}
+{"n": 242, "sample": {"tag": "during wake 1", "sent": 262.94, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 262.99, "ended": 264.78, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 244, "tag": "during wake 1", "at": "2026-12-26T13:17:59.101+00:00"}
+{"n": 245, "tag": "during wake 0", "at": "2026-12-26T13:17:59.258+00:00"}
+{"n": 244, "sample": {"tag": "during wake 1", "sent": 264.78, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 264.93, "ended": 269.67, "backends": ["mock-gpu"], "pods": ["vllm-745cb58785-8hq8m"]}}
+{"n": 245, "sample": {"tag": "during wake 0", "sent": 264.94, "status": 200, "problem": null, "tokens": 48, "chunks": 48, "first_token": 265.05, "ended": 269.79, "backends": ["mock-gpu"], "pods": ["vllm-745cb58785-8hq8m"]}}
+{"n": 246, "tag": "warm", "at": "2026-12-26T13:18:04.109+00:00"}
+{"n": 247, "tag": "warm", "at": "2026-12-26T13:18:04.109+00:00"}
+{"n": 248, "tag": "warm", "at": "2026-12-26T13:18:04.110+00:00"}
+{"n": 249, "tag": "warm", "at": "2026-12-26T13:18:04.110+00:00"}
+{"n": 247, "sample": {"tag": "warm", "sent": 269.79, "status": 200, "problem": null, "tokens": 30, "chunks": 30, "first_token": 269.9, "ended": 272.83, "backends": ["mock-gpu"], "pods": ["vllm-745cb58785-8hq8m"]}}
+{"n": 249, "sample": {"tag": "warm", "sent": 269.79, "status": 200, "problem": null, "tokens": 30, "chunks": 30, "first_token": 269.9, "ended": 272.83, "backends": ["mock-gpu"], "pods": ["vllm-745cb58785-8hq8m"]}}
+{"n": 246, "sample": {"tag": "warm", "sent": 269.79, "status": 200, "problem": null, "tokens": 30, "chunks": 30, "first_token": 269.9, "ended": 272.83, "backends": ["mock-gpu"], "pods": ["vllm-745cb58785-8hq8m"]}}
+{"n": 248, "sample": {"tag": "warm", "sent": 269.79, "status": 200, "problem": null, "tokens": 30, "chunks": 30, "first_token": 269.9, "ended": 272.83, "backends": ["mock-gpu"], "pods": ["vllm-745cb58785-8hq8m"]}}
