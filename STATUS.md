@@ -1,13 +1,37 @@
 # Status
 
-Read this first after a restart. Last update: 2026-12-25, 19:05 UTC, end of the first T4 session.
+Read this first after a restart. Last update: 2026-12-26, after the CPU work for the second T4 session.
 
-- **M1 to M4:** done. **M5:** steps 1 to 6 of `docs/M5_RUNBOOK.md` ran on the T4. Step 7 did not.
-- **vLLM works on the T4.** It loads Qwen3-1.7B and answers through the router.
-- **M5's two boxes in PLAN.md stay open:** the way back to CPU and M3's checks are not done.
-- **Next, on CPU:** the first list under "What step 7 needs".
+- **M1 to M4:** done. **M5:** steps 1 to 6 of `docs/M5_RUNBOOK.md` ran on the T4 on 2026-12-25.
+- **Next:** step 7 in a second T4 session. Follow "A second session" in the runbook.
+- **M5's two boxes in PLAN.md stay open.** The checks against real vLLM have not run. The way back to
+  CPU worked on 2026-12-26, but only a later rebuild has saved output, and the T4 session needed one
+  manual `kubectl`.
 
-## What passed
+## Fixed on CPU since the first session
+
+| Problem | Now | Evidence |
+| --- | --- | --- |
+| A vLLM pod stopped while starting held the GPU for 600 s | A server that has never answered is killed. The mock, made to ignore the signal, was gone after 1.3 and 2.5 s, and still there after 150 s without the fix | `2026-12-26T140850-scale-stop`, before: `2026-12-26T122041-scale-stop` |
+| A new cluster started a GPU pod without traffic | `studio-up` creates the Deployment at zero | `docs/verification/M5-back-on-cpu.txt` |
+| The 240 s line was close to the worst start, 227.88 s | 300 s. One request and a 311 s start were fine with KEDA | `2026-12-26T135536-cold`, D19 |
+| Image import over its 8 minutes | Limit 20 minutes. Not made faster | runbook, step 4 |
+| Step 7 was planned with a 90 s start | Rehearsed with 228 s: 705 requests, none cut off, moved or failed. A cycle takes about 400 of 450 s | `2026-12-26T131334-scale-cycles` |
+| `test-faults` needed two CPU slots | Two clients, one slot: an answer or a justified 503, never a hang | `2026-12-26T143348-faults` |
+
+An independent reviewer read everything since `7cdba8d` twice. No blocker. What it found is fixed.
+
+## What is still unknown
+
+- **Why vLLM hung on the T4.** Not proven (D21). The fix does not depend on the cause, but nobody
+  has seen it free a real GPU. `make test-stop` tests that first.
+- **Whether vLLM starts more slowly while the CPU model is busy.** A cycle has about 290 s for the
+  start. Stop if the first cycle needs more than 270 s.
+- **The CPU fallback at 1 at a time on the T4 machine:** 50 of 200 requests so far, p95 2.80 s.
+- **Time:** about 154 minutes for the session, 179 with the fallback. Both are estimates, and leave
+  little or nothing for problems before a 3-hour stop.
+
+## Results of the first T4 session
 
 | Step | Result | Evidence |
 | --- | --- | --- |
@@ -19,8 +43,6 @@ Read this first after a restart. Last update: 2026-12-25, 19:05 UTC, end of the 
 
 Median time per phase: KEDA 7.3 s, imports and weights 78.7 s, engine start 123.7 s, warm-up 5.4 s.
 Weights and image were on the disk. The Studio, the cluster and the image import are not included.
-
-## What failed or is incomplete
 
 - **Step 3, the CPU fallback, is slow here and was not finished.** The owner stopped it after the
   requests at 2 at once.
@@ -34,28 +56,3 @@ Weights and image were on the disk. The Studio, the cluster and the image import
   requests and does not exist yet. The first run says `passed: false` because half of it was not run.
 - **llama.cpp did recognise this CPU:** Cascade Lake build, AVX-512 VNNI on
   (`docs/verification/M5-llama-cpu.txt`). Nothing was tuned.
-- **vLLM hung when it was stopped while starting.** A new Deployment begins with one pod, KEDA
-  removed it after about a minute, and it then held the GPU until its 600 s grace period ran out.
-  Until it is gone, no new pod can start. Log: `M5-vllm-stuck-while-terminating.txt`.
-  Not fixed. The cause inside vLLM is not known.
-- **The image import took 14 min 51 s,** over the runbook's 8 minutes. That includes pulling two
-  small images, which are on the disk now.
-- **Fixed:** `studio-up` lost the output of the GPU smoke test (`kubectl logs --filename` does not
-  exist). The fixed version ran once and showed the T4.
-
-## What step 7 needs
-
-On CPU first:
-
-1. Finish "recovers after T4 to CPU": `time make studio-up 2>&1 | tee docs/verification/M5-back-on-cpu.txt`.
-2. Decide how to stop a pod that is still starting. Otherwise every new T4 cluster loses about
-   10 minutes of GPU time to the hang above.
-3. Check the time limits of step 7's pieces. They were rehearsed with a mock that starts in 90 s,
-   and vLLM needs about 220 s. A cycle took 271 s then, so about 400 s is likely (an estimate),
-   and a piece is stopped at 450 s. The drain piece has a cold start before it and one inside it.
-4. Update PLAN.md, HANDOFF.md and the runbook: limit 1, the import time, "nothing has run on a T4".
-
-Then, in a second T4 session, follow "A second session" in the runbook: steps 1, 4, 6, 7, 8.
-Allow about 15 minutes for the image import. All 18 pieces of step 7 are still to do.
-
-Cold starts are only 12 s under the 240 s rule. KEDA gives up after about 360 s, so they fit today.
