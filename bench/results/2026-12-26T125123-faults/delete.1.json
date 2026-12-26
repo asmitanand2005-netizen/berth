@@ -1,0 +1,75 @@
+{
+ "piece": "delete",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-26T12:54:55.550+00:00",
+ "cluster": "9d679a3a2ff5",
+ "killed_at": 10.84,
+ "gpu_back_after_s": 96.25,
+ "streams_started": 8,
+ "streams_lost": 8,
+ "streams_completed": 0,
+ "all_requests_lost": 10,
+ "chunks_before_loss": [
+  129,
+  129,
+  129,
+  129,
+  129,
+  129,
+  129,
+  129
+ ],
+ "new_requests_running_at_the_kill": {
+  "requests": 2,
+  "admitted": 2,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 0,
+  "on_gpu": 2
+ },
+ "new_requests_first_5_s": {
+  "requests": 7,
+  "admitted": 4,
+  "refused_503": 3,
+  "failed_with_error": 0,
+  "admitted_with_problem": 2,
+  "no_answer": 0,
+  "on_cpu": 2,
+  "on_gpu": 2
+ },
+ "new_requests_after_that": {
+  "requests": 257,
+  "admitted": 86,
+  "refused_503": 171,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 84,
+  "on_gpu": 2
+ },
+ "new_requests_while_down": {
+  "requests": 255,
+  "admitted": 84,
+  "refused_503": 171,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 84,
+  "on_gpu": 0
+ },
+ "longest_wait_after_the_fault_s": 3.12,
+ "checks": {
+  "streams_were_running_on_the_gpu": true,
+  "new_requests_were_answered_from_cpu": true,
+  "the_others_got_a_clean_503": true,
+  "refused_only_while_the_cpu_slot_was_taken": true,
+  "refused_at_once": true,
+  "none_waited_longer_than_the_idle_limit": true,
+  "no_new_request_failed_after_that": true
+ },
+ "passed": true,
+ "ended": "2026-12-26T12:56:45.746+00:00"
+}
