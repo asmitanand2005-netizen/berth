@@ -271,7 +271,9 @@ are one line each at the end.
 - **Decided by the owner on 2026-12-26:** the runbook goes on if the worst cold start is under
   300 s. The cooldown stays at 300 s. The old line was 240 s, and the worst start was 227.88 s.
 - **What the line is not:** a limit in the cluster. KEDA removes a pod after one request when
-  the demand window and the cooldown are over, about 360 s, ready or not. 300 s leaves one minute.
+  the demand window and the cooldown are over, about 360 s, ready or not. 300 s leaves less than
+  one minute: in one measurement the pod went 351.82 s after the last request
+  (`2026-12-26T133913-scale-idle`).
   Checked with a mock that starts in 300 s: one request, ready and answering after 311.28 s, not
   removed (`2026-12-26T135536-cold`).
 - **Weakness:** if a start needs more than about 360 s and nobody asks again, the pod is
