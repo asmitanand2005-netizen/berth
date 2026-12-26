@@ -1,0 +1,14 @@
+{
+ "piece": "starting-3s",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-26T12:24:14.401+00:00",
+ "cluster": "a2f120155d07",
+ "error": "the GPU pod did not go away: {'uid': '15c9569f-85cd-4106-992e-3378f183c066', 'generation': 10, 'wanted': 0, 'ready': 0, 'pods': 1, 'restarts': 0}",
+ "server_ran_for_s": 3.2,
+ "checks": {
+  "gone_within_30_s": false
+ },
+ "passed": false,
+ "ended": "2026-12-26T12:26:55.924+00:00"
+}
