@@ -300,6 +300,8 @@ are one line each at the end.
 - **Cause: not proven.** What the source of vLLM 0.32.0 and the log show:
   - vLLM installs its SIGTERM handler after its imports. Before that, Linux drops the signal,
     because vLLM was process 1. This is a real gap, but the pod on the T4 was past it.
+    Shown with the real image on the CPU machine: a signal 4 s after the start was ignored. With
+    the fix the container ended after 1.1 s (`docs/verification/M5-stop-real-image.txt`).
   - There, the engine process waited 5 minutes for a front end that did not reply. A likely
     reason is that the signal arrived while the engine process was being started, so that the
     clean-up did not know about it. That does not explain why the pod stayed after the engine

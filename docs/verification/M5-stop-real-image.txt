@@ -1,0 +1,14 @@
+real vLLM image on the CPU machine, SIGTERM to process 1, 4 s after the start
+Sat Dec 26 13:12:23 UTC 2026
+--- as on the T4: vllm is process 1
+SIGTERM sent
+plain: ended 22430 ms after SIGTERM, exit code 1
+2026-12-26T13:12:45.775421625Z     s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)
+2026-12-26T13:12:45.775500383Z   File "/usr/local/lib/python3.12/dist-packages/vllm/config/device.py", line 55, in __post_init__
+2026-12-26T13:12:45.776173341Z     raise RuntimeError(
+2026-12-26T13:12:45.776180231Z RuntimeError: Failed to infer device type, please set the environment variable `VLLM_LOGGING_LEVEL=DEBUG` to turn on verbose logging to help debug the issue.
+
+--- with gpu_server.py as process 1
+SIGTERM sent
+wrapped: ended 1088 ms after SIGTERM, exit code 137
+2026-12-26T13:12:56.221154339Z gpu_server: stopped before the first answer, killing the server
