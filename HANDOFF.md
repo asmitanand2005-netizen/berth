@@ -84,7 +84,8 @@ clients for two CPU slots.
 - **A start slower than about 360 s defeats itself.** KEDA removes the pod before it is ready.
   The worst of three real starts was 227.88 s. D19 proposes a fix, not built.
 - **Why vLLM hung when it was stopped while starting is not proven** (D21). The fix kills it
-  whatever the cause, but has only run with the mock.
+  whatever the cause. It has run with the mock, and with the real image during its imports on
+  a machine without a GPU, but not on the T4.
 - **A frozen GPU server costs up to 30 s** for the requests it holds. They fail, and new ones
   go to CPU (D13). Both limits are guesses until M5.
 - **The GPU probes start a Python process every 2 s** while the pod runs, which costs some CPU.

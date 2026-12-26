@@ -53,6 +53,7 @@ Keep this list in step with the Makefile.
 - `make test-live`: checks against the running cluster, including the dashboard
 - `make check-cache`: checksums of everything on the Studio disk, and the free space
 - `make test-scale`, `make test-scale-long`, `make test-scale-idle`: scale-to-zero checks
+- `make test-stop`: stop the GPU pod while it starts and while it answers
 - `make test-faults`: crash, delete or freeze the mock GPU, break its start-up, stop KEDA
 - `make image-tags`: run after changing `router/` or `mock_gpu/`, so Git names the new images
 - `tests/idempotent.sh`: run `studio-up` again and fail if anything changed

@@ -111,7 +111,7 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
   router gives up on the GPU, and a liveness probe restarts it (D13, D14). Whether 30 s is
   right for vLLM on a T4 is unknown until M5.
 - **Stopping vLLM while it starts (M5).** It hung on the T4 and held the GPU for 600 s. The
-  cause is not proven. The fix works for any cause (D21), but real vLLM has not run with it.
+  cause is not proven. The fix does not depend on the cause (D21), but has not run on the T4.
 - **Draining delays the next wake (M5).** The T4 fits one pod, so a new one stays
   Pending until the old one has finished its last answer.
 - **The T4 machine's CPU is slower.** It has no AMX, which speeds up prompt processing.

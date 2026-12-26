@@ -12,3 +12,40 @@ plain: ended 22430 ms after SIGTERM, exit code 1
 SIGTERM sent
 wrapped: ended 1088 ms after SIGTERM, exit code 137
 2026-12-26T13:12:56.221154339Z gpu_server: stopped before the first answer, killing the server
+
+=== The script that made this (a throwaway, not part of the project) ===
+export KUBECONFIG=~/berth-cache/kubeconfig PATH=~/berth-cache/bin:$PATH
+mk() {
+cat <<E | kubectl create -f - >/dev/null
+apiVersion: v1
+kind: Pod
+metadata: {name: $1, namespace: default}
+spec:
+  restartPolicy: Never
+  enableServiceLinks: false
+  terminationGracePeriodSeconds: 60
+  containers:
+    - name: vllm
+      image: vllm/vllm-openai:v0.32.0-x86_64-cu129
+      command: $2
+      args: [/models/Qwen3-1.7B, --dtype=float16, --max-model-len=4096]
+      env: [{name: HF_HUB_OFFLINE, value: "1"}]
+      volumeMounts:
+        - {name: models, mountPath: /models, readOnly: true}
+        - {name: probe, mountPath: /probe, readOnly: true}
+        - {name: codec, mountPath: /usr/local/lib/python3.12/dist-packages/torchcodec, readOnly: true}
+  volumes:
+    - {name: models, hostPath: {path: /models}}
+    - {name: probe, configMap: {name: gpu-probe}}
+    - {name: codec, emptyDir: {}}
+E
+}
+kubectl create configmap gpu-probe -n default --from-file=deploy/base/gpu_probe.py --from-file=deploy/base/gpu_server.py >/dev/null
+end() { kubectl get pod "$1" -n default -o jsonpath='{.status.containerStatuses[0].state.terminated.exitCode}'; }
+try() { mk "$1" "$2"; kubectl wait -n default "pod/$1" --for=jsonpath='{.status.phase}'=Running --timeout=90s >/dev/null; sleep 4; local t=$(date +%s%N); kubectl exec -n default "$1" -- python3 -c 'import os; os.kill(1, 15)'; echo "SIGTERM sent"
+ while [[ -z "$(end $1)" ]] && (( $(date +%s%N) - t < 150000000000 )); do sleep 0.2; done
+ echo "$1: ended $(( ($(date +%s%N)-t)/1000000 )) ms after SIGTERM, exit code $(end $1)"; kubectl logs -n default "$1" --tail=4 --timestamps | cut -c1-260; }
+echo "real vLLM image on the CPU machine, SIGTERM to process 1, 4 s after the start"; date -u
+echo "--- as on the T4: vllm is process 1"; try plain '[vllm, serve]'
+echo; echo "--- with gpu_server.py as process 1"; try wrapped '[python3, /probe/gpu_server.py, vllm, serve]'
+kubectl delete pod plain wrapped -n default >/dev/null; kubectl delete configmap gpu-probe -n default >/dev/null
