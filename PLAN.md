@@ -3,7 +3,7 @@
 Scale-to-zero LLM serving on Kubernetes. A smaller model on the CPU answers
 immediately while the GPU pod wakes from zero.
 
-**Status: M1 to M4 are done on CPU. M5 is prepared there, but nothing has run on a T4.** Work through the milestones in order. Do not start
+**Status: M1 to M4 are done on CPU. M5: real vLLM has started and answered on the T4 (2026-12-25). M3's checks against it are still to do.** Work through the milestones in order. Do not start
 one until the previous "Done when" list passes. About 60 hands-on hours, solo.
 
 ## Environment
@@ -88,8 +88,8 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 | Item | Default |
 | --- | --- |
 | GPU model | Qwen3-1.7B on vLLM, `--dtype float16` (T4 has no native bfloat16), thinking off |
-| CPU fallback | Qwen3-0.6B, a smaller model than the GPU's, on llama.cpp with 2 CPUs and 2 slots. 4-bit `Q4_K_M` from `unsloth/Qwen3-0.6B-GGUF`: Qwen's own GGUF repos only have Q8_0 |
-| Fallback speed | p95 TTFT with 256-token prompts and 2 concurrent, on the CPU machine, four runs: 1.93 s (`bench/results/2026-12-25T0543-c72546b-fallback.json`), 1.93 s (`2026-12-25T0955-9701768`), 2.12 s (`2026-12-25T120923-fallback-256`) and 1.83 s (`2026-12-25T163310-fallback-256`). At 1 concurrent: 1.00 s (the last file). At 512 tokens: 4.12, 4.11 and 4.29 s (`2026-12-25T0554-c72546b`, `2026-12-25T1005-9701768`, `2026-12-25T121925-fallback-512`). The number to publish comes from the T4 machine, by the rule in D18 |
+| CPU fallback | Qwen3-0.6B, a smaller model than the GPU's, on llama.cpp with 2 CPUs and 1 slot (D18). 4-bit `Q4_K_M` from `unsloth/Qwen3-0.6B-GGUF`: Qwen's own GGUF repos only have Q8_0 |
+| Fallback speed | On the T4 machine, p95 TTFT with 256-token prompts at 2 concurrent was 5.85 s (`bench/results/2026-12-25T174558-fallback-256`), so the router allows 1 (D18). The full run at 1 there is still to do. p95 TTFT with 256-token prompts and 2 concurrent, on the CPU machine, four runs: 1.93 s (`bench/results/2026-12-25T0543-c72546b-fallback.json`), 1.93 s (`2026-12-25T0955-9701768`), 2.12 s (`2026-12-25T120923-fallback-256`) and 1.83 s (`2026-12-25T163310-fallback-256`). At 1 concurrent: 1.00 s (the last file). At 512 tokens: 4.12, 4.11 and 4.29 s (`2026-12-25T0554-c72546b`, `2026-12-25T1005-9701768`, `2026-12-25T121925-fallback-512`). The number to publish comes from the T4 machine, by the rule in D18 |
 | Why not 1.7B | Too slow on 2 CPUs: p95 2.19 s at 1 concurrent and 8.87 s at 4 (`bench/results/2026-12-24T1130-69512b1-fallback.json`). Every result names the 0.6B model, and M6 measures its quality gap |
 | Autoscaling | min 0, max 1, 300 s cooldown |
 
@@ -97,24 +97,25 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 
 - **CPU and memory on the T4 machine (M5).** With llama.cpp at 2 CPUs, pods request
   2.75 of the 4 CPUs here, which leaves 1.25 CPUs for vLLM.
-  vLLM needs CPU while it loads, and that is when the fallback is busiest. The T4
-  machine's CPU count, memory and CPU model have not been checked. Before M5,
-  record them, then set vLLM's requests and measure TTFT during a real wake-up.
+  vLLM needs CPU while it loads, and that is when the fallback is busiest. The T4 machine
+  has 4 vCPUs too (`docs/verification/M5-machine.txt`), and vLLM starts there. How both
+  behave together under traffic is not measured yet.
 - **A slow cold start can defeat itself (M5).** After a single request, KEDA removes the
   pod again after about 360 s (the demand window plus the cooldown). If vLLM needs
-  longer than that to become ready, the pod dies before it serves anything.
+  longer than that to become ready, the pod dies before it serves anything. The worst of
+  three starts on the T4 took 227.88 s. D19 proposes a fix, not built.
 - **A Prometheus outage can remove a busy pod.** If it lasts longer than the cooldown,
   KEDA may scale down in the middle of a stream. D17 proposes a fix, not built. Draining lets the stream finish, so the
   grace period matters as much as the in-flight trigger.
 - **A hung GPU server.** Handled and tested with the mock: after 30 s without any output the
   router gives up on the GPU, and a liveness probe restarts it (D13, D14). Whether 30 s is
   right for vLLM on a T4 is unknown until M5.
-- **The first T4 `studio-up` (M5).** The vLLM overlay is written and checked without a GPU.
-  vLLM has never loaded the model with it.
+- **Stopping vLLM while it starts (M5).** It hung on the T4 and held the GPU for 600 s. The
+  cause is not proven. The fix works for any cause (D21), but real vLLM has not run with it.
 - **Draining delays the next wake (M5).** The T4 fits one pod, so a new one stays
   Pending until the old one has finished its last answer.
-- **The T4 machine's CPU may be slower.** The CPU here has AMX, which speeds up prompt
-  processing. M5 measures the fallback there before anything else and applies D18's rule.
+- **The T4 machine's CPU is slower.** It has no AMX, which speeds up prompt processing.
+  D18's rule therefore set the limit to 1 request at a time.
 
 ## Layout
 
@@ -186,7 +187,8 @@ Done when:
 
 Done when:
 
-- [x] A single request that finishes on CPU in under a second still wakes the GPU pod
+- [x] A single request that finishes on CPU in under a second still wakes the GPU pod (from
+      M5 on, the check asks for less than one 5 s scrape interval, see D20)
 - [x] 10 cold-warm-cold cycles run and every admitted request finishes on the
       backend it started on
 - [x] A stream longer than the cooldown is not cut

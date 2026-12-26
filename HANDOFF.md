@@ -1,6 +1,7 @@
-# Handoff, 2026-12-25
+# Handoff, 2026-12-26
 
-M1 to M4 are done and M5 is prepared, all on the CPU machine. The GPU in every M3 and M4 result
+M1 to M4 are done on the CPU machine. In M5, real vLLM has started and answered on the T4, but
+M3's checks have not run against it. The GPU in every M3 and M4 result
 is a mock that waits 90 s and then sends about 10 tokens a second. Those results show
 that the scaling, routing and recovery work. They say nothing about a real GPU.
 
@@ -76,17 +77,21 @@ clients for two CPU slots.
 
 ## Known weaknesses
 
-- **Two CPU requests slow each other down.** p95 was between 1.83 and 2.12 s in four
-  runs, and 1.00 s for one request at a time. The T4 machine decides whether two stay (D18). At 512 tokens p95 is over
-  4 s, and the router accepts prompts that long.
-- **CPU takes two requests at a time.** A third gets a 503, also during a fault.
+- **CPU takes one request at a time.** A second gets a 503, also during a fault. On the T4
+  machine p95 at two was 5.85 s, over the 2.5 s of D18's rule. The number at one is only
+  partial there: 2.80 s from 50 requests. At 512 tokens it was over 4 s at two on the faster CPU
+  machine, and the router accepts prompts that long.
+- **A start slower than about 360 s defeats itself.** KEDA removes the pod before it is ready.
+  The worst of three real starts was 227.88 s. D19 proposes a fix, not built.
+- **Why vLLM hung when it was stopped while starting is not proven** (D21). The fix kills it
+  whatever the cause, but has only run with the mock.
 - **A frozen GPU server costs up to 30 s** for the requests it holds. They fail, and new ones
   go to CPU (D13). Both limits are guesses until M5.
 - **The GPU probes start a Python process every 2 s** while the pod runs, which costs some CPU.
 - **A Prometheus outage longer than the cooldown can scale down a busy pod** (D2). D17 proposes a fix, not built.
 - **A request can be missed** if it is the first one after a router restart, before
   Prometheus has scraped it (D1).
-- **Not tested:** anything on a T4, a real machine switch, KEDA stopped while the GPU is warm.
+- **Not tested:** scaling, draining and faults with real vLLM, KEDA stopped while the GPU is warm.
   The dashboard's queries were checked, but nobody has looked at it in a browser.
 - **`studio-up` needs GitHub** and the chart repositories, not only the Studio disk.
 
@@ -115,5 +120,6 @@ clients for two CPU slots.
 
 Everything that needs no GPU is prepared. [docs/M5_RUNBOOK.md](docs/M5_RUNBOOK.md) has the
 commands, time limits and stop rules. [docs/verification/M5-prep.txt](docs/verification/M5-prep.txt)
-has the evidence and the list of what could not be tested. The rule for the CPU
+has the evidence and the list of what could not be tested. [STATUS.md](STATUS.md) has the results
+of the first T4 session. The rule for the CPU
 fallback there is fixed in D18.
