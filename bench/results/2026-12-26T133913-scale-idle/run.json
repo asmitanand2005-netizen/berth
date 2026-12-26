@@ -1,0 +1,39 @@
+{
+ "id": "2026-12-26T133913-scale-idle",
+ "test": "scale-idle",
+ "started": "2026-12-26T13:39:13.367+00:00",
+ "config": {
+  "mode": "idle",
+  "backends": {
+   "cpu_model": "Qwen3-0.6B-Q4_K_M",
+   "gpu_model": "mock-gpu",
+   "gpu_image": "mock-gpu:79e6e89768b1",
+   "gpu": "mock GPU, not a real one"
+  },
+  "cooldown_s": 300,
+  "cooldown": "as in Git"
+ },
+ "commit": "9d0dc896f34c4335ddc04875db71fbc8a454e052",
+ "pieces": [
+  "quiet",
+  "idle",
+  "zero-1",
+  "zero-2"
+ ],
+ "code": "7dbd4282cb2a",
+ "hardware": {
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8488C",
+  "vcpus": 4,
+  "cpu_flags": [
+   "avx2",
+   "avx512f",
+   "avx512_vnni",
+   "avx512_bf16",
+   "amx_int8",
+   "amx_bf16"
+  ],
+  "memory_bytes": 16468959232,
+  "kernel": "6.8.0-1076-aws",
+  "gpu": null
+ }
+}
