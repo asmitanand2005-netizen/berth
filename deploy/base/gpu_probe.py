@@ -2,13 +2,15 @@
 
   ready   the server has written at least one real token, and is not draining
   live    it has written tokens since the last check, or can write one now
-  drain   leave the Service, then wait for running answers to end
+  drain   leave the Service, then wait for running answers to end. A server that has never
+          answered has none, so gpu_server.py kills it at once
 
 vLLM's /health only notices an engine that has died. It stays 200 for one that hangs, so
 "live" looks for tokens. A busy server is never given extra work: its counter moves.
 """
 
 import json
+import os
 import re
 import sys
 import time
@@ -48,7 +50,10 @@ def this_start() -> str:
 
 def mark(name: str, value: str = "") -> None:
     STATE.mkdir(exist_ok=True)
-    (STATE / name).write_text(f"{this_start()} {value}")
+    # Other processes read the marks, and must never see half of one.
+    temporary = STATE / f"{name}.{os.getpid()}"
+    temporary.write_text(f"{this_start()} {value}")
+    temporary.replace(STATE / name)
 
 
 def marked(name: str) -> str | None:
@@ -60,13 +65,19 @@ def marked(name: str) -> str | None:
     return value if start == this_start() else None
 
 
-def ready() -> None:
+def not_draining() -> None:
     if marked("draining") is not None:
         raise RuntimeError("draining")
+
+
+def ready() -> None:
+    not_draining()
     call("/health", 2)
     if marked("answered") is None:
         write_a_token(25)
         mark("answered")
+    # Again, after the mark: a server that drain() found without it must never become ready.
+    not_draining()
 
 
 def live() -> None:
@@ -79,6 +90,9 @@ def live() -> None:
 
 def drain() -> None:
     mark("draining")
+    if marked("answered") is None:
+        mark("never answered")
+        return
     time.sleep(LEAVE_SECONDS)
     deadline, errors = time.monotonic() + DRAIN_SECONDS, 0
     while time.monotonic() < deadline and errors < 3:

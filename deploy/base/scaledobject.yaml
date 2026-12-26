@@ -20,6 +20,8 @@ spec:
   maxReplicaCount: 1
   pollingInterval: 5
   # Starts when both triggers are quiet. The demand window adds up to a minute.
+  # A pod that needs longer than both together (about 360 s) to start is removed before it is
+  # ready, unless more requests come. D19 proposes a fix.
   cooldownPeriod: 300
   triggers:
     # Demand, including requests served by CPU. An increase over a window, because a

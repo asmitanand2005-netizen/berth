@@ -13,6 +13,7 @@ configMapGenerator:
   - name: gpu-probe
     files:
       - gpu_probe.py
+      - gpu_server.py
 images:
   # Hash of the router source. "make image-tags" updates it, "make test" checks it.
   - name: berth-router

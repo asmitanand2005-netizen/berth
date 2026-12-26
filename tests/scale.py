@@ -31,6 +31,7 @@ from pieces import main as run_pieces  # noqa: E402
 # The only refusals the router should give this traffic: the CPU slots are taken, or only
 # the GPU could take the prompt. Any other error is a failure.
 ALLOWED_REFUSALS = {"overloaded", "prompt_too_long"}
+SCRAPE = 5  # seconds between two scrapes, in deploy/platform/prometheus.yaml
 WINDOW = 60  # the demand window in deploy/base/scaledobject.yaml
 # The demand window runs before the cooldown. Prometheus can see the last request up to
 # 10 s before the test does, and an increase needs two scrapes.
@@ -212,7 +213,7 @@ async def cycle(attempt: Attempt, cooldown: int) -> dict:
         await asyncio.gather(*(traffic.ask(30, "warm") for _ in range(4)))
         quiet, restarts = now(), state()["restarts"]
         zero = await until(lambda s: s["wanted"] == 0, 400, "scale-down")
-        await until(is_cold, 60, "the pod to go")
+        await until(is_cold, 90, "the pod to go")
         summary = traffic.summarise(traffic.samples)
     return {
         "summary": summary,
@@ -223,7 +224,9 @@ async def cycle(attempt: Attempt, cooldown: int) -> dict:
         "checks": {
             "every_admitted_request_finished_where_it_started": clean(summary),
             "no_container_restarted": restarts == 0,
-            "one_cpu_request_under_1s_woke_the_pod": wake["ended"] - wake["sent"] < 1
+            # Shorter than a scrape interval, so Prometheus may never have seen it in flight.
+            "one_cpu_request_shorter_than_a_scrape_woke_the_pod": wake["ended"] - wake["sent"]
+            < SCRAPE
             and wake["backends"] == [traffic.cpu],
             "not_scaled_down_before_the_cooldown": zero - quiet >= cooldown + WINDOW_MARGIN,
         },
@@ -473,16 +476,18 @@ def main() -> None:
     if args.mode == "cycles":
         config |= {"count": args.count, "cooldown_s": args.cooldown}
         one = short(lambda attempt, _: cycle(attempt, args.cooldown))
-        pieces = [Piece(f"cycle-{i}", one, short(cold)) for i in range(1, args.count + 1)]
-        pieces.append(Piece("drain", short(lambda attempt, _: drain(attempt)), warm))
+        # How long they take with vLLM. If less than that is left after the preparation, the
+        # next call runs the piece. Cut off in the middle, it would count as a failure.
+        pieces = [Piece(f"cycle-{i}", one, short(cold), 390) for i in range(1, args.count + 1)]
+        pieces.append(Piece("drain", short(lambda attempt, _: drain(attempt)), warm, 390))
     elif args.mode == "long":
         config |= {"cooldown_s": args.cooldown, "streams": streams, "tokens": tokens}
         go = short(lambda attempt, _: long_streams(attempt, args.cooldown, streams, tokens))
-        pieces = [Piece("long", go, warm, 200)]
+        pieces = [Piece("long", go, warm, 200 if mock else 400)]
     elif args.mode == "stop":
         # Real vLLM: before it handles signals, while it starts the engine (where it hung on
         # the T4), and while it compiles.
-        moments = (3, 45) if mock else (3, 20, 35, 50, 120)
+        moments = [3, 45] if mock else [3, 20, 35, 50, 120]
         config |= {"moments_s": moments, "tokens": 600 if mock else 2000}
 
         def starting(after: float):

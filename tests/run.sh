@@ -92,6 +92,13 @@ check "the root Application has no placeholder left" "" "$(render_root some-bran
 check "Git never sets the GPU replica count" "" \
   "$(grep -rlE '^ *name: vllm$' "$ROOT/deploy" | xargs grep -nE '^ *replicas:')"
 
+for overlay in local gpu; do
+  file="$ROOT/deploy/overlays/$overlay/$([[ $overlay == gpu ]] && echo vllm || echo mock-gpu).yaml"
+  made="$({ cat "$ROOT/deploy/base/router.yaml"; echo ---; cat "$file"; } | gpu_deployment)"
+  check "the $overlay GPU Deployment starts at zero, and nothing else is created" "1 0 vllm" \
+    "$(grep -c '^kind:' <<<"$made") $(sed -n 's/^  replicas: //p' <<<"$made") $(sed -n 's/^  name: //p' <<<"$made")"
+done
+
 # Without a namespace, vLLM would be deployed next to the mock's name in "default".
 check "vLLM is deployed to the namespace of the ScaledObject" berth \
   "$(sed -n '/^kind: Deployment/,/^spec:/s/^  namespace: //p' "$ROOT/deploy/overlays/gpu/vllm.yaml")"

@@ -59,6 +59,7 @@ if [[ "$machine" == gpu ]]; then
 fi
 
 log "Everything else, from Git"
+ensure_gpu_at_zero "$overlay" || die "could not create the GPU Deployment"
 render_root "$branch" "$overlay" | kubectl apply --filename -
 clear_gpu_pause
 wait_synced "$revision" || { diagnose; die "Argo CD did not reach $revision"; }

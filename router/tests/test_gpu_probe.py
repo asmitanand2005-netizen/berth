@@ -70,6 +70,7 @@ async def test_drain_waits_for_running_answers(probe):
         url = f"{probe.URL}/v1/chat/completions"
         answer = asyncio.create_task(client.post(url, json=payload(max_tokens=30)))
         await asyncio.sleep(0.3)
+        probe.mark("answered")
         drain = asyncio.create_task(asyncio.to_thread(probe.drain))
         await asyncio.sleep(0.5)
         assert not drain.done() and not answer.done()
@@ -80,3 +81,19 @@ async def test_drain_waits_for_running_answers(probe):
 async def test_drain_gives_up_on_a_server_that_is_gone(probe):
     probe.URL = "http://127.0.0.1:1"
     await asyncio.wait_for(asyncio.to_thread(probe.drain), 5)
+
+
+async def test_a_server_that_never_answered_is_not_waited_for(probe):
+    async with serve(create_mock(60, 0)) as probe.URL:
+        probe.LEAVE_SECONDS = 60
+        await asyncio.wait_for(asyncio.to_thread(probe.drain), 1)
+        assert probe.marked("never answered") is not None
+
+
+async def test_a_server_that_answers_only_after_the_stop_never_becomes_ready(probe):
+    async with serve(create_mock(0, 0.5)) as probe.URL:
+        ready = asyncio.create_task(asyncio.to_thread(probe.ready))
+        await asyncio.sleep(0.2)  # it is waiting for its token now
+        await asyncio.to_thread(probe.drain)
+        with pytest.raises(RuntimeError, match="draining"):
+            await ready

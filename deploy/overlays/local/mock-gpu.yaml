@@ -19,6 +19,9 @@ spec:
       containers:
         - name: vllm
           image: mock-gpu
+          # The image's own command, wrapped as vLLM is. gpu_server.py explains why.
+          command: [python3, /probe/gpu_server.py]
+          args: [uvicorn, "mock_gpu.app:create_app", --factory, --host, 0.0.0.0, --port, "8000", --no-access-log]
           env:
             - {name: START_SECONDS, value: "90"}
             - {name: TOKEN_SECONDS, value: "0.1"}

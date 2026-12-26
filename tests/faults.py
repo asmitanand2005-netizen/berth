@@ -13,6 +13,7 @@ another backend, so the streams a kill cuts off are counted, not hidden.
 import asyncio
 import contextlib
 import json
+import random
 import subprocess
 import sys
 import time
@@ -28,17 +29,21 @@ from pieces import main as run_pieces  # noqa: E402
 STREAMS = 8
 SETTLE = 5  # seconds in which a request may still meet the dying pod
 IDLE_LIMIT = 30  # GPU_IDLE_SECONDS in deploy/base/router.yaml
+OVERLAP = 0.5  # seconds between a client seeing its last byte and the router freeing the slot
 
 
 @contextlib.asynccontextmanager
 async def new_requests(traffic: Traffic, samples: list[dict]):
-    """Two clients that keep asking. CPU has two slots, so a refusal would be a fault."""
+    """Two clients that keep asking. The CPU takes one at a time, so the other may be refused.
+
+    served() says which refusals are right."""
     stop = asyncio.Event()
 
     async def worker() -> None:
         while not stop.is_set():
             samples.append(await traffic.ask(24, "new"))
-            await asyncio.sleep(0.2)
+            # Both would otherwise keep in step, and always the same one be refused.
+            await asyncio.sleep(random.uniform(0.2, 0.6))
 
     tasks = [asyncio.create_task(worker()) for _ in range(2)]
     try:
@@ -48,11 +53,34 @@ async def new_requests(traffic: Traffic, samples: list[dict]):
         await asyncio.gather(*tasks)
 
 
+def served(traffic: Traffic, samples: list[dict], everything: list[dict]) -> dict[str, bool]:
+    """Every request was answered in full on the CPU or refused at once, for a good reason."""
+    answered = [s for s in samples if s["problem"] is None and s["backends"] == [traffic.cpu]]
+    refused = [s for s in samples if traffic.refused(s)]
+    on_cpu = [s for s in everything if s["backends"] == [traffic.cpu]]
+
+    def slot_was_taken(sample: dict) -> bool:
+        return any(
+            s["sent"] <= sample["ended"] and s["ended"] >= sample["sent"] - OVERLAP for s in on_cpu
+        )
+
+    return {
+        "new_requests_were_answered_from_cpu": bool(answered),
+        "the_others_got_a_clean_503": len(answered) + len(refused) == len(samples),
+        "refused_only_while_the_cpu_slot_was_taken": all(map(slot_was_taken, refused)),
+        "refused_at_once": all(s["ended"] - s["sent"] < 1 for s in refused),
+        "none_waited_longer_than_the_idle_limit": all(
+            s["ended"] - s["sent"] <= IDLE_LIMIT + 2 for s in samples
+        ),
+    }
+
+
 def signal_server(name: str) -> None:
-    """From the node, because PID 1 ignores SIGKILL and SIGSTOP from inside."""
+    """To the server itself, not to process 1, which only watches it (gpu_server.py)."""
     script = (
         "set -e; id=$(crictl ps --state Running --label io.kubernetes.container.name=vllm -q); "
-        f"kill -{name} $(crictl inspect -o go-template --template '{{{{.info.pid}}}}' $id)"
+        "first=$(crictl inspect -o go-template --template '{{.info.pid}}' $id); "
+        f"kill -{name} $(cat /proc/$first/task/$first/children)"
     )
     subprocess.run(["docker", "exec", "k3d-berth-server-0", "sh", "-c", script], check=True)
 
@@ -87,7 +115,7 @@ async def kill_under_load(traffic: Traffic, kill) -> dict:
         await asyncio.to_thread(kill)
         log("the fault is in place")
         cut = await asyncio.gather(*streams)
-        # Watch the two clients instead of adding a third: CPU has only two slots.
+        # Watch the two clients instead of adding a third, which would only be refused.
         deadline = time.perf_counter() + 300
         while not (back := gpu_again(samples, killed + SETTLE, traffic.gpu)):
             if time.perf_counter() > deadline:
@@ -119,19 +147,19 @@ async def kill_under_load(traffic: Traffic, kill) -> dict:
         ),
         "checks": {
             "streams_were_running_on_the_gpu": all(s["backends"] == [traffic.gpu] for s in cut),
-            "new_requests_were_answered_from_cpu": bool(down)
-            and all(s["problem"] is None and s["backends"] == [traffic.cpu] for s in down),
-            "no_new_request_failed_after_that": all(s["problem"] is None for s in late),
+            **served(traffic, down, samples),
+            "no_new_request_failed_after_that": all(
+                s["problem"] is None or traffic.refused(s) for s in late
+            ),
         },
     }
 
 
-async def cpu_only(traffic: Traffic, seconds: float) -> tuple[list[dict], bool]:
+async def cpu_only(traffic: Traffic, seconds: float) -> tuple[list[dict], dict[str, bool]]:
     samples: list[dict] = []
     async with new_requests(traffic, samples):
         await asyncio.sleep(seconds)
-    fine = all(s["problem"] is None and s["backends"] == [traffic.cpu] for s in samples)
-    return samples, bool(samples) and fine
+    return samples, served(traffic, samples, samples)
 
 
 async def failed_start(traffic: Traffic) -> dict:
@@ -158,7 +186,7 @@ async def failed_start(traffic: Traffic) -> dict:
         "checks": {
             "the_server_kept_crashing": any(c["restartCount"] >= 2 for c in statuses)
             and not any(c["ready"] for c in statuses),
-            "new_requests_were_answered_from_cpu": fine,
+            **fine,
         },
     }
 
@@ -180,7 +208,7 @@ async def keda_stopped(traffic: Traffic) -> dict:
         "new_requests": traffic.summarise(samples),
         "checks": {
             "demand_did_not_start_the_gpu": at_zero["wanted"] == 0,
-            "new_requests_were_answered_from_cpu": fine,
+            **fine,
         },
     }
 

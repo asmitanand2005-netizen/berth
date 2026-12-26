@@ -485,6 +485,27 @@ clear_gpu_pause() {
   kubectl annotate scaledobject vllm -n berth "$mark-" >/dev/null
 }
 
+# gpu_deployment: from the manifests on stdin, the Deployment "vllm" with zero replicas.
+gpu_deployment() {
+  awk 'BEGIN { RS = "---\n" }
+    /(^|\n)kind: Deployment\n/ && /\n  name: vllm\n/ { sub(/\nspec:\n/, "\nspec:\n  replicas: 0\n"); print }'
+}
+
+# Git leaves the replica count out, because KEDA owns it, and Kubernetes then starts one pod
+# for a new Deployment. On the T4 that pod held the GPU for ten minutes without any traffic.
+# So create the Deployment at zero before Argo CD does. Argo CD takes it over, and leaves the
+# count alone. Only for a new cluster: later the count is KEDA's.
+ensure_gpu_at_zero() {
+  local found manifest
+  found="$(kubectl get deployment vllm -n berth --ignore-not-found -o name)" || return 1
+  [[ -z "$found" ]] || return 0
+  manifest="$(kubectl kustomize "$ROOT/deploy/overlays/$1" | gpu_deployment)"
+  [[ -n "$manifest" ]] || { echo "no Deployment vllm in the $1 overlay" >&2; return 1; }
+  info "creating the GPU Deployment with no pod"
+  kubectl get namespace berth >/dev/null 2>&1 || kubectl create namespace berth >/dev/null || return 1
+  kubectl create --filename - <<<"$manifest" >/dev/null
+}
+
 # Asks for a refresh instead of waiting up to three minutes for the next poll.
 wait_synced() {
   local behind name state last="" deadline=$((SECONDS + 900))
