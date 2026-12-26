@@ -1,12 +1,13 @@
-make studio-up on the CPU machine, cluster rebuilt from nothing
-Sat Dec 26 12:29:10 UTC 2026
-4af61d7c37f17972d264a4cd824997d9204c2083
-Model name:                              Intel(R) Xeon(R) Platinum 8488C
+make studio-up on the CPU machine, cluster rebuilt from nothing.
+The switch back itself: the owner ran make studio-up on 2026-12-26 at 11:59 UTC, on the machine they had switched
+back to CPU. It created a new cluster, which was healthy at 12:06. That run's output was not saved.
+Sat Dec 26 14:05:18 UTC 2026
+aa470cabed0b6dc6b75d7b9f251c2bf3f4f1a040
 
 ==> Machine: local, overlay: local
 
 ==> Git
-    Argo CD will follow m5-a2, now at 4af61d7
+    Argo CD will follow m5-a2, now at aa470ca
 
 ==> Tools
     k3d v5.9.0, kubectl v1.36.8, Helm v4.3.3
@@ -68,15 +69,15 @@ secret/grafana-admin created
 application.argoproj.io/root created
     waiting for: root old-commit,prometheus old-commit,grafana old-commit,keda old-commit,berth old-commit
     waiting for: root OutOfSync,prometheus old-commit,grafana old-commit,keda old-commit,berth old-commit
-    waiting for: prometheus old-commit,grafana old-commit,keda old-commit,berth OutOfSync
     waiting for: prometheus old-commit,grafana OutOfSync,keda OutOfSync,berth OutOfSync
     waiting for: prometheus OutOfSync,grafana OutOfSync,keda OutOfSync,berth OutOfSync
-    waiting for: prometheus OutOfSync,grafana Progressing,keda OutOfSync,berth Progressing
+    waiting for: prometheus OutOfSync,grafana Progressing,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus Progressing,grafana Progressing,keda Progressing,berth OutOfSync
     waiting for: prometheus Progressing,grafana Progressing,keda Progressing,berth Progressing
     waiting for: prometheus Progressing,keda Progressing
+    waiting for: prometheus Progressing
     waiting for: prometheus Progressing,berth Degraded
-    waiting for: berth Degraded
-    root prometheus grafana keda berth: synced and healthy at 4af61d7
+    root prometheus grafana keda berth: synced and healthy at aa470ca
 
 ==> Readiness
     all workloads are ready
@@ -88,32 +89,20 @@ To use kubectl from your shell:
 REMINDER: 1 uncommitted file(s) and 0 unpushed commit(s).
 A machine switch may lose the local .git folder. Push before you switch.
 
-real	3m15.776s
-user	0m11.167s
-sys	0m7.373s
+real	2m57.450s
+user	0m9.743s
+sys	0m6.275s
 exit 0
-Sat Dec 26 12:32:26 UTC 2026
-
---- every pod the GPU Deployment has had (events and ReplicaSets)
-<nil>                  vllm                         KEDAScalersStarted   Scaler prometheus is built
-<nil>                  vllm                         KEDAScalersStarted   Scaler prometheus is built
-<nil>                  vllm                         KEDAScalerFailed     Get "http://prometheus-server.monitoring.svc/api/v1/query?query=sum%28berth_inflight_requests%7Bbackend%3D%22gpu%22%7D%29&time=2026-12-26T12:32:18Z": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)
-<nil>                  vllm                         KEDAScalersStarted   Scaler prometheus is built
-<nil>                  vllm                         KEDAScalerFailed     Get "http://prometheus-server.monitoring.svc/api/v1/query?query=sum%28berth_inflight_requests%7Bbackend%3D%22gpu%22%7D%29&time=2026-12-26T12:32:12Z": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
-<nil>                  vllm                         KEDAScalersStarted   Scaler prometheus is built
-<nil>                  vllm                         KEDAScalerFailed     Get "http://prometheus-server.monitoring.svc/api/v1/query?query=sum%28berth_inflight_requests%7Bbackend%3D%22gpu%22%7D%29&time=2026-12-26T12:32:06Z": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)
-<nil>                  vllm                         ScaledObjectReady    ScaledObject is ready for scaling
-<nil>                  vllm                         ScaledObjectReady    ScaledObject is ready for scaling
-<nil>                  vllm                         KEDAScalersStarted   Started scalers watch
+Sat Dec 26 14:08:16 UTC 2026
+--- pods of the GPU Deployment: none was ever created
 NAME                                   DESIRED   CURRENT   READY   AGE
-replicaset.apps/llama-cpp-6cb88c8896   1         1         1       50s
-replicaset.apps/router-5d54d49c5b      1         1         1       50s
-replicaset.apps/vllm-8cf88578d         0         0         0       92s
+replicaset.apps/llama-cpp-6cb88c8896   1         1         1       45s
+replicaset.apps/router-5d54d49c5b      1         1         1       45s
+replicaset.apps/vllm-8cf88578d         0         0         0       75s
 
 NAME                             READY   STATUS    RESTARTS   AGE
-pod/llama-cpp-6cb88c8896-69f4n   1/1     Running   0          50s
-pod/router-5d54d49c5b-sgchm      1/1     Running   0          50s
-replicas 0 generation 2
+pod/llama-cpp-6cb88c8896-kmvf5   1/1     Running   0          45s
+pod/router-5d54d49c5b-g76dx      1/1     Running   0          45s
 NAME         SYNC STATUS   HEALTH STATUS
 berth        Synced        Healthy
 grafana      Synced        Healthy
