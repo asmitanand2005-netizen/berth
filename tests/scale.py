@@ -490,7 +490,8 @@ def main() -> None:
         go = short(lambda attempt, _: long_streams(attempt, args.cooldown, streams, tokens))
         pieces = [Piece("long", go, warm, 200 if mock else 400)]
     elif args.mode == "stop":
-        # The answer is long, so that vLLM's own 30 s after SIGTERM cannot be what saves it.
+        # vLLM's own 30 s after SIGTERM could also save a short answer. Only one that ends more
+        # than about 42 s after the stop shows that preStop waited for it.
         # Real vLLM: before it handles signals, while it starts the engine (where it hung on
         # the T4), and while it compiles.
         moments = [3, 45] if mock else [3, 20, 35, 50, 120]
