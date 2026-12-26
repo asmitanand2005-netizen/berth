@@ -146,10 +146,12 @@ class Traffic:
     def summarise(self, samples: list[dict]) -> dict:
         return summarise(samples, self.cpu, self.gpu)
 
-    async def wake(self, seconds: float = 420) -> None:
-        """Keep asking until the GPU answers."""
+    async def wake(self, seconds: float = 420, old_pods: frozenset = frozenset()) -> None:
+        """Keep asking until the GPU answers, and not from one of the old pods."""
         deadline = time.perf_counter() + seconds
-        while (await self.ask(4, "waking the GPU"))["backends"] != [self.gpu]:
+        while (sample := await self.ask(4, "waking the GPU"))["backends"] != [self.gpu] or (
+            old_pods & set(sample["pods"])
+        ):
             if time.perf_counter() > deadline:
                 raise RuntimeError("the GPU did not wake up")
             await asyncio.sleep(1)
@@ -242,9 +244,10 @@ async def drain(attempt: Attempt) -> dict:
         for _ in range(4):
             await traffic.ask(8, "during drain")
         await until(lambda s: s["wanted"] == 1, 120, "scale-up")
-        await traffic.wake()
-        summary = traffic.summarise(traffic.samples)
         started_on = {pod for s in traffic.samples if s["tag"] == "warm" for pod in s["pods"]}
+        # The old pod may answer for a few seconds more.
+        await traffic.wake(old_pods=frozenset(started_on))
+        summary = traffic.summarise(traffic.samples)
         ended_on = set(traffic.samples[-1]["pods"])
     return {
         "summary": summary,
@@ -310,8 +313,10 @@ async def stop_while_starting(attempt: Attempt, after: float) -> dict:
     try:
         gone, memory["after"] = await go_to_zero(150)
     except RuntimeError as error:
-        # Do not leave the pod to the next piece. This is the clean-up, not the result.
-        kubectl("delete", "pod", "-l", "app=vllm", "--grace-period=0", "--force")
+        # Do not leave the mock to the next piece. This is the clean-up, not the result. On a
+        # real GPU it could hide a process that still holds the memory, so leave that alone.
+        if traffic.gpu == "mock-gpu":
+            kubectl("delete", "pod", "-l", "app=vllm", "--grace-period=0", "--force")
         return {
             "error": str(error),
             "server_ran_for_s": round(seconds, 1),
@@ -485,10 +490,11 @@ def main() -> None:
         go = short(lambda attempt, _: long_streams(attempt, args.cooldown, streams, tokens))
         pieces = [Piece("long", go, warm, 200 if mock else 400)]
     elif args.mode == "stop":
+        # The answer is long, so that vLLM's own 30 s after SIGTERM cannot be what saves it.
         # Real vLLM: before it handles signals, while it starts the engine (where it hung on
         # the T4), and while it compiles.
         moments = [3, 45] if mock else [3, 20, 35, 50, 120]
-        config |= {"moments_s": moments, "tokens": 600 if mock else 2000}
+        config |= {"moments_s": moments, "tokens": 600 if mock else 3800}
 
         def starting(after: float):
             async def go(attempt: Attempt, _: dict) -> dict:

@@ -24,8 +24,8 @@ spec:
       terminationGracePeriodSeconds: 600
       containers:
         - name: vllm
-          # The last release built for CUDA 12.9. Later ones need a driver with CUDA 13,
-          # and the T4 machine's driver is not known yet. See DECISIONS.md, D12.
+          # The last release built for CUDA 12.9, chosen before the T4 machine's driver was
+          # known (595.91.07). See DECISIONS.md, D12.
           image: vllm/vllm-openai:v0.32.0-x86_64-cu129
           # The image's entrypoint is "vllm serve". gpu_server.py explains why it is wrapped.
           command: [python3, /probe/gpu_server.py, vllm, serve]

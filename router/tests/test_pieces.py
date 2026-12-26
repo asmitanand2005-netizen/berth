@@ -255,3 +255,25 @@ def test_a_scale_down_before_the_cooldown_fails_and_a_missed_one_is_repeated(mon
     assert not result["checks"]["returned_to_zero_after_the_cooldown"]
     with pytest.raises(pieces.Redo):
         asyncio.run(scale.before_zero(300, None, quiet(400)))
+
+
+def test_a_new_pod_has_not_taken_over_while_the_old_one_still_answers(monkeypatch):
+    monkeypatch.setattr(scale, "backends", lambda: {"gpu_model": "g", "cpu_model": "c"})
+    answers = [(["g"], ["old"]), (["c"], ["cpu"]), (["g"], ["new"])]
+
+    async def go():
+        async with scale.Traffic(None) as traffic:
+
+            async def ask(*_):
+                models, pods = answers.pop(0)
+                return {"backends": models, "pods": pods}
+
+            traffic.ask = ask
+            await traffic.wake(old_pods=frozenset({"old"}))
+
+    async def at_once(_):
+        pass
+
+    monkeypatch.setattr(scale.asyncio, "sleep", at_once)
+    asyncio.run(go())
+    assert not answers
