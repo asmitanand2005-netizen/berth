@@ -1,0 +1,29 @@
+{
+ "piece": "cycle-3",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-28T08:29:20.021+00:00",
+ "cluster": "64ea47b61543",
+ "summary": {
+  "requests": 163,
+  "admitted": 47,
+  "refused_503": 116,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 42,
+  "on_gpu": 5
+ },
+ "wake_request_s": 0.17,
+ "reaction_s": 5.07,
+ "first_gpu_answer_s": 199.51,
+ "idle_before_zero_s": 111.32,
+ "checks": {
+  "every_admitted_request_finished_where_it_started": true,
+  "no_container_restarted": true,
+  "one_cpu_request_shorter_than_a_scrape_woke_the_pod": true,
+  "not_scaled_down_before_the_cooldown": true
+ },
+ "passed": true,
+ "ended": "2026-12-28T08:34:56.121+00:00"
+}
