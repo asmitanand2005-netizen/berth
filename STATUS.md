@@ -1,12 +1,40 @@
 # Status
 
-Read this first after a restart. Last update: 2026-12-26, after the CPU work for the second T4 session.
+Read this first after a restart. Last update: 2026-12-28, at the end of the second T4 session.
 
-- **M1 to M4:** done. **M5:** steps 1 to 6 of `docs/M5_RUNBOOK.md` ran on the T4 on 2026-12-25.
-- **Next:** step 7 in a second T4 session. Follow "A second session" in the runbook.
-- **M5's two boxes in PLAN.md stay open.** The checks against real vLLM have not run. The way back to
-  CPU worked on 2026-12-26, but only a later rebuild has saved output, and the T4 session needed one
-  manual `kubectl`.
+- **M1 to M4:** done. **M5:** step 7 of `docs/M5_RUNBOOK.md` passed against real vLLM on 2026-12-28.
+- **Next:** switch back to CPU by hand and run `make studio-up` there (runbook, step 8). PLAN.md's
+  first M5 box stays open until that has passed with saved output.
+
+## Results of the second T4 session
+
+No code, test, limit or setting was changed. No piece was repeated or interrupted.
+
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 4. Rebuild | healthy, without a manual `kubectl` | `docs/verification/M5-B-studio-up.txt` |
+| 6. Second run, live checks | 142 items compared, none changed. Both checks passed | `M5-B-idempotent.txt`, `M5-B-live.txt` |
+| 7. `test-stop` | 6 of 6. Stopped 3, 20, 35, 50 and 120 s after the start, the pod was gone after 1.7 to 3.0 s. A running answer arrived in full, 75.5 s after the stop | `2026-12-28T075011-scale-stop` |
+| 7. `test-scale` | 10 cycles and a drain. 1,854 requests: 626 admitted (565 CPU, 61 GPU), 1,228 refused with 503, none cut off, moved or failed | `2026-12-28T081630-scale-cycles` |
+| 7. `test-scale-long` | 16 of 16 answers of about 361 s, none cut off, at a 60 s cooldown | `2026-12-28T092835-scale-long` |
+| 7. `test-scale-idle` | to zero 360.59 s after the last request, still at zero after 603.3 s | `2026-12-28T093447-scale-idle` |
+| CPU fallback, 1 at a time, 256 tokens | 200 of 200. p50 1.93 s, **p95 2.59 s**, max 3.23 s | `2026-12-28T095058-fallback-256` |
+
+First GPU answer after the waking request, 10 cycles: median 204.74 s, worst 234.85 s.
+
+What this does not show:
+
+- **GPU memory was in use before only one of the five stops during start-up**, the one at 120 s
+  (4,315 MiB, then 0). At 3 to 50 s it was still 0. Each moment was tried once, and why vLLM hung
+  in the first session is still not proven.
+- The cycles and long answers used a 60 s cooldown. Only the idle check used the 300 s in Git.
+- **The refusals are mostly the test's own doing:** two clients share one CPU slot, and the refused
+  one asks again every second. They are not a refusal rate for real traffic.
+- **The fallback got slower during its run:** p95 per piece 2.14, 2.09, 2.74, 2.62 and 2.74 s. The
+  cause is not known.
+- The CPU model's streamed answer in `M5-B-live.txt` contains a stray `</think>` although thinking
+  is off. The live checks do not look for that. Look into it before M6 measures quality.
+- Faults (crash, freeze, failed start) have only run with the mock.
 
 ## Fixed on CPU since the first session
 
@@ -20,16 +48,6 @@ Read this first after a restart. Last update: 2026-12-26, after the CPU work for
 | `test-faults` needed two CPU slots | Two clients, one slot: an answer or a justified 503, never a hang | `2026-12-26T143348-faults` |
 
 An independent reviewer read everything since `7cdba8d` twice. No blocker. What it found is fixed.
-
-## What is still unknown
-
-- **Why vLLM hung on the T4.** Not proven (D21). The fix does not depend on the cause, but nobody
-  has seen it free a real GPU. `make test-stop` tests that first.
-- **Whether vLLM starts more slowly while the CPU model is busy.** A cycle has about 290 s for the
-  start. Stop if the first cycle needs more than 270 s.
-- **The CPU fallback at 1 at a time on the T4 machine:** 50 of 200 requests so far, p95 2.80 s.
-- **Time:** about 154 minutes for the session, 179 with the fallback. Both are estimates, and leave
-  little or nothing for problems before a 3-hour stop.
 
 ## Results of the first T4 session
 
@@ -52,7 +70,6 @@ Weights and image were on the disk. The Studio, the cluster and the image import
   | 2 | 200 of 200 | 3.88 s | **5.85 s** | 7.37 s | `2026-12-25T174558-fallback-256` |
   | 1, **partial** | 50 of 50 | 2.14 s | 2.80 s | 2.88 s | `2026-12-25T185625-fallback-256` |
 
-  D18's rule therefore set the limit to 1 request and 1 slot. The number to publish at 1 needs 200
-  requests and does not exist yet. The first run says `passed: false` because half of it was not run.
+  D18's rule therefore set the limit to 1 request and 1 slot. The full run at 1 is in the second session, above. The first run says `passed: false` because half of it was not run.
 - **llama.cpp did recognise this CPU:** Cascade Lake build, AVX-512 VNNI on
   (`docs/verification/M5-llama-cpu.txt`). Nothing was tuned.

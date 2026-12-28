@@ -1,7 +1,7 @@
 # Handoff, 2026-12-26
 
-M1 to M4 are done on the CPU machine. In M5, real vLLM has started and answered on the T4, but
-M3's checks have not run against it. The GPU in every M3 and M4 result
+M1 to M4 are done on the CPU machine. In M5, M3's checks passed against real vLLM on the T4 on
+2026-12-28: see [STATUS.md](STATUS.md), which is newer than the text below. The GPU in every M3 and M4 result
 is a mock that waits 90 s and then sends about 10 tokens a second. Those results show
 that the scaling, routing and recovery work. They say nothing about a real GPU.
 

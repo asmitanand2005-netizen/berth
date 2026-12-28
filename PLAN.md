@@ -3,7 +3,7 @@
 Scale-to-zero LLM serving on Kubernetes. A smaller model on the CPU answers
 immediately while the GPU pod wakes from zero.
 
-**Status: M1 to M4 are done on CPU. M5: real vLLM has started and answered on the T4 (2026-12-25). M3's checks against it are still to do.** Work through the milestones in order. Do not start
+**Status: M1 to M4 are done on CPU. M5: M3's checks passed against real vLLM on the T4 (2026-12-28). The way back to CPU is still to be checked.** Work through the milestones in order. Do not start
 one until the previous "Done when" list passes. About 60 hands-on hours, solo.
 
 ## Environment
@@ -89,7 +89,7 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 | --- | --- |
 | GPU model | Qwen3-1.7B on vLLM, `--dtype float16` (T4 has no native bfloat16), thinking off |
 | CPU fallback | Qwen3-0.6B, a smaller model than the GPU's, on llama.cpp with 2 CPUs and 1 slot (D18). 4-bit `Q4_K_M` from `unsloth/Qwen3-0.6B-GGUF`: Qwen's own GGUF repos only have Q8_0 |
-| Fallback speed | On the T4 machine, p95 TTFT with 256-token prompts at 2 concurrent was 5.85 s (`bench/results/2026-12-25T174558-fallback-256`), so the router allows 1 (D18). The full run at 1 there is still to do. p95 TTFT with 256-token prompts and 2 concurrent, on the CPU machine, four runs: 1.93 s (`bench/results/2026-12-25T0543-c72546b-fallback.json`), 1.93 s (`2026-12-25T0955-9701768`), 2.12 s (`2026-12-25T120923-fallback-256`) and 1.83 s (`2026-12-25T163310-fallback-256`). At 1 concurrent: 1.00 s (the last file). At 512 tokens: 4.12, 4.11 and 4.29 s (`2026-12-25T0554-c72546b`, `2026-12-25T1005-9701768`, `2026-12-25T121925-fallback-512`). The number to publish comes from the T4 machine, by the rule in D18 |
+| Fallback speed | On the T4 machine, p95 TTFT with 256-token prompts at 2 concurrent was 5.85 s (`bench/results/2026-12-25T174558-fallback-256`), so the router allows 1 (D18). At 1 there, 200 of 200 answered: p95 2.59 s (`bench/results/2026-12-28T095058-fallback-256`). p95 TTFT with 256-token prompts and 2 concurrent, on the CPU machine, four runs: 1.93 s (`bench/results/2026-12-25T0543-c72546b-fallback.json`), 1.93 s (`2026-12-25T0955-9701768`), 2.12 s (`2026-12-25T120923-fallback-256`) and 1.83 s (`2026-12-25T163310-fallback-256`). At 1 concurrent: 1.00 s (the last file). At 512 tokens: 4.12, 4.11 and 4.29 s (`2026-12-25T0554-c72546b`, `2026-12-25T1005-9701768`, `2026-12-25T121925-fallback-512`). The number to publish comes from the T4 machine, by the rule in D18 |
 | Why not 1.7B | Too slow on 2 CPUs: p95 2.19 s at 1 concurrent and 8.87 s at 4 (`bench/results/2026-12-24T1130-69512b1-fallback.json`). Every result names the 0.6B model, and M6 measures its quality gap |
 | Autoscaling | min 0, max 1, 300 s cooldown |
 
@@ -111,7 +111,8 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
   router gives up on the GPU, and a liveness probe restarts it (D13, D14). Whether 30 s is
   right for vLLM on a T4 is unknown until M5.
 - **Stopping vLLM while it starts (M5).** It hung on the T4 and held the GPU for 600 s. The
-  cause is not proven. The fix does not depend on the cause (D21), but has not run on the T4.
+  cause is not proven. The fix does not depend on the cause (D21). On the T4, pods stopped at five
+  moments of the start were gone within 3.0 s (`bench/results/2026-12-28T075011-scale-stop`).
 - **Draining delays the next wake (M5).** The T4 fits one pod, so a new one stays
   Pending until the old one has finished its last answer.
 - **The T4 machine's CPU is slower.** It has no AMX, which speeds up prompt processing.
@@ -234,7 +235,9 @@ Done when:
 
 - [ ] `make studio-up` recovers the cluster after CPU to T4 and T4 to CPU, with no
       manual `kubectl`
-- [ ] M3's checks pass against real vLLM
+- [x] M3's checks pass against real vLLM
+
+Results: `STATUS.md`, second T4 session.
 
 ### M6: benchmarks (8 h hands-on, at most 27 T4-hours)
 
