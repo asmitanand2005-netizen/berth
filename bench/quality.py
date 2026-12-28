@@ -30,13 +30,16 @@ def prompt(question: dict) -> str:
 
 
 def letter(answer: str) -> str | None:
-    """The last letter named as the answer, else one at the very start, else None."""
-    one = r"[\s*(]*([A-D])\b(?!\s+[a-z])"  # not the article in "A carbon atom"
+    """The last letter named as the answer, else one at the very start, else the only one."""
+    single = r"\b([B-D]\b|A\b(?!\s+(?!is\b)[a-z]))"  # not the article in "A carbon atom"
+    one = r"[\s*(]*" + single
     named = re.findall(r"(?i:answer(?:\s+is)?)\s*:?" + one, answer)
     if named:
         return named[-1]
-    found = re.match(one, answer)
-    return found[1] if found else None
+    if found := re.match(one, answer):
+        return found[1]
+    letters = set(re.findall(single, answer))
+    return letters.pop() if len(letters) == 1 else None
 
 
 async def ask(client: httpx.AsyncClient, question: dict) -> dict:

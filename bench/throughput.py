@@ -75,8 +75,8 @@ def summarise(samples: list[dict], seconds: float) -> dict:
         "ttft_p99_s": finite(percentile(ttft, 99)),
         "ttft_max_s": finite(max(ttft)),
         "total_p50_s": finite(percentile([s["total_s"] for s in ok], 50)) if ok else None,
-        "output_tokens_per_s": round(sum(s["output_tokens"] for s in ok) / seconds, 2),
-        "duration_s": round(seconds, 2),
+        "output_tokens_per_s": finite(sum(s["output_tokens"] for s in ok) / seconds),
+        "duration_s": finite(seconds),
     }
 
 
@@ -92,6 +92,8 @@ def right_size(sample: dict, model: str, output_tokens: int, real: bool) -> bool
 async def block(
     attempt: Attempt, clients: int, count: int, output_tokens: int, names: dict, url: str, seed: int
 ) -> dict:
+    # A repeated block needs new prompts: vLLM may still have the old ones in its cache.
+    seed = f"{seed} {attempt.path.parent.name} {attempt.path.stem}"
     texts = make_prompts(PROMPT_TOKENS, count + 2 * clients, seed)
     samples: list[dict] = []
     async with httpx.AsyncClient(base_url=url, timeout=300) as http:
@@ -119,6 +121,7 @@ async def block(
     cached = {name: after[name] - counters.get(name, 0) for name in after}
     return {
         "clients": clients,
+        "seed": seed,
         "seconds": seconds,
         "summary": summarise(measured, seconds),
         "vllm_cpus_used": round(cpu / seconds, 2),
@@ -144,7 +147,8 @@ def headline(levels: dict[str, dict]) -> dict:
     fit = {
         name: level
         for name, level in levels.items()
-        if level["ok"] == level["requests"]
+        if level["complete"]
+        and level["ok"] == level["requests"]
         and level["ttft_p99_s"] is not None
         and level["ttft_p99_s"] <= TTFT_LIMIT
     }
@@ -162,19 +166,22 @@ def combine(folder: Path, done: dict[str, dict], names: dict, count: int) -> dic
     for name, piece in done.items():
         group = groups.setdefault(
             name.split("-")[0].removesuffix("clients"),
-            {"samples": [], "seconds": 0.0, "blocks": {}, "errors": [], "lost": 0},
+            {"samples": [], "seconds": 0.0, "blocks": {}, "errors": [], "lost": 0, "passed": True},
         )
         found, _ = requests(folder, name, piece["attempt"])
         group["samples"] += [s for s in found if s["tag"] == "measured"]
-        group["seconds"] += piece.get("seconds", 0)
+        # Without its time, a broken block would make the level look faster than it was.
+        group["seconds"] += piece.get("seconds", math.nan)
+        group["passed"] &= piece["passed"]
         group["blocks"][name] = {
             key: piece.get(key) for key in ("summary", "vllm_cpus_used", "gpu_use_percent")
         }
         group["errors"] += [piece["error"]] if "error" in piece else []
         group["lost"] += sum(a.get("requests_cut_off", 0) for a in attempts(folder, name))
     levels = {
-        clients: summarise(group["samples"], group["seconds"] or math.inf)
+        clients: summarise(group["samples"], group["seconds"])
         | {
+            "complete": group["passed"] and len(group["samples"]) == count,
             "piece_errors": group["errors"],
             "requests_cut_off_by_interruptions": group["lost"],
             "blocks": group["blocks"],

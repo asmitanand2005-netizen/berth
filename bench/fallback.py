@@ -30,7 +30,7 @@ DECIDING_REQUESTS = 200
 class Prompts:
     """Random single-token words. Every prompt starts with a different first token."""
 
-    def __init__(self, tokenizer: CompiledTokenizer, seed: int) -> None:
+    def __init__(self, tokenizer: CompiledTokenizer, seed: int | str) -> None:
         self.tokenizer = tokenizer
         self.random = random.Random(seed)
         vocab = tokenizer.get_vocab()
@@ -48,7 +48,7 @@ class Prompts:
                 return text
 
 
-def make_prompts(prompt_tokens: int, count: int, seed: int) -> list[str]:
+def make_prompts(prompt_tokens: int, count: int, seed: int | str) -> list[str]:
     path = CACHE / "models/qwen3-tokenizer.json"
     prompts = Prompts(Tokenizer.from_file(str(path)).compile(), seed)
     # The chat template adds the rest. The servers' own count confirms the total.

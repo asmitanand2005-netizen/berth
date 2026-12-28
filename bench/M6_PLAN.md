@@ -26,6 +26,7 @@ published, also what got worse.
 | Also saved | CPU seconds used, memory peak, and seconds stalled on CPU, disk and memory, from the container's cgroup |
 | Sample | Part B: 5 starts. Final design: 20 starts |
 | Reported | Median and worst of the total and of each stage, and every single start |
+| Failed starts | Have no total, so the median and worst are of the complete starts. The number of failed ones stands next to them |
 | Passes if | Every start ended with a complete GPU answer, the CPU answered the first request, and no container restarted. Failed starts are listed and counted |
 | Not included | Start of the Studio, the cluster and the image import. Image and weights are on the disk |
 
@@ -43,7 +44,7 @@ numbered, so this stays visible.
 | Tokens/s | Output tokens of complete answers, divided by the summed time of the blocks |
 | Also saved | GPU use, CPUs used by the vLLM container, and prefix-cache hits |
 | Passes if | All 300 requests of each level were sent, each complete answer has the planned size and came from the GPU model, and at most 1% of prompt tokens came from the prefix cache |
-| Headline | The highest tokens/s among levels with a **p99 time to first token of 1.0 s or less** and no failed request. If no level qualifies, that is the result |
+| Headline | Only levels with all 300 requests and all blocks passed. The highest tokens/s among those with a **p99 time to first token of 1.0 s or less** and no failed request. If no level qualifies, that is the result |
 
 ## 3. CPU fallback latency
 
@@ -72,18 +73,22 @@ numbered, so this stays visible.
 question.** 47 of 200 CPU answers were cut off at 8 tokens before they named a letter, and the rule
 could take the article "A" for an answer. New: 256 output tokens, the request "Reply with one letter
 only: A, B, C or D.", and this rule: the last letter named as the answer ("answer is C"), else a letter
-at the very start, else none. The wording was tried on 40 questions of the *validation* split, looking
-only at whether a letter could be read (40 of 40). For openness: the rehearsal had printed the CPU
-model's score under the old rule, 42%. The 200 questions, the sample and the reporting stay the same.
+at the very start, else the only letter in the answer, else none. The wording was tried on 40 questions of the *validation* split, looking
+only at whether a letter could be read (`docs/verification/M6-quality-wording.json`). The rule was then
+corrected once more after the review: only "A" can be an article, and a letter that is the only one in
+the answer counts. For openness: the rehearsal had printed the CPU model's score under the old rule,
+42% (`docs/verification/M6-quality-old-rule.json`). The 200 questions, the sample and the reporting stay the same.
 
 ## 5. When a change is kept (Part C)
 
 One change at a time. The measurement before and after each has 5 cold starts, on the same machine
 type. A change is kept only if all of these hold:
 
-1. **It helps.** For a cold-start change, the median after is lower than the *fastest* start before.
-   For a throughput change, tokens/s at the headline level rises by more than 5%. For a CPU change,
-   the fallback's p95 falls by more than 10%.
+1. **It helps.** For a cold-start change, at least 4 of the 5 starts after are faster than *every* start
+   before. A change without any effect passes this by luck in 2.4% of cases (6 of 252 orders). For a
+   throughput change, tokens/s rises by more than 5% at the headline level of Part B, or at 8 clients
+   if there is no headline, with 300 requests before and after. For a CPU change, the fallback's p95
+   falls by more than 10%, with 200 requests before and after.
 2. **Nothing else pays for it unseen.** If the change can touch throughput, level 8 is measured again
    with 300 requests: tokens/s may fall by at most 5% and p99 may rise by at most 10%. More than that
    is shown to the owner, who decides.
@@ -91,6 +96,10 @@ type. A change is kept only if all of these hold:
    cycle of `make test-scale`.
 
 Rejected changes and their numbers are published too.
+
+Sections 1, 2 and 5 were made clearer on 2026-12-28 after an independent review, before any M6
+measurement. The rule for cold starts was "the median after is lower than the fastest start before",
+which luck passes in 8.3% of cases.
 
 ## 6. Cost
 

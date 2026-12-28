@@ -23,7 +23,8 @@ def sample(ttft=0.2, error=None, status=200):
 
 
 def level(rate, p99, ok=300):
-    return {"output_tokens_per_s": rate, "ttft_p99_s": p99, "ok": ok, "requests": 300}
+    found = {"output_tokens_per_s": rate, "ttft_p99_s": p99, "ok": ok, "requests": 300}
+    return found | {"complete": True}
 
 
 def test_p99_of_300_is_the_4th_worst_and_failures_count_as_the_slowest():
@@ -39,7 +40,9 @@ def test_p99_of_300_is_the_4th_worst_and_failures_count_as_the_slowest():
 def test_the_headline_is_the_fastest_level_within_the_limit():
     levels = {"1": level(47, 0.3), "4": level(110, 1.0), "8": level(150, 1.01)}
     assert throughput.headline(levels)["clients"] == 4
-    levels["4"]["ok"] = 299
+    levels["4"]["complete"] = False
+    assert throughput.headline(levels)["clients"] == 1
+    levels["4"] |= {"complete": True, "ok": 299}
     assert throughput.headline(levels)["clients"] == 1
     assert throughput.headline({"8": level(150, None)})["clients"] is None
 
@@ -51,16 +54,33 @@ def test_levels_use_every_request_and_the_time_of_all_blocks(tmp_path):
         attempt = pieces.Attempt(tmp_path / f"{name}.1.jsonl")
         for tag in ("warm-up", "measured", "measured"):
             attempt.ended(attempt.sent(tag), sample(ttft) | {"tag": tag})
-        done[name] = {"attempt": 1, "seconds": 2.0}
+        done[name] = {"attempt": 1, "seconds": 2.0, "passed": True}
     found = throughput.combine(tmp_path, done, NAMES, 4)
     assert found["levels"]["8"]["requests"] == 4
     assert found["levels"]["8"]["output_tokens_per_s"] == 4 * 128 / 4
     assert found["levels"]["8"]["ttft_p99_s"] == 0.9
     assert all(found["checks"].values())
-    # A block that broke has no time and fewer requests. It must not look like a fast one.
-    done["8clients-2"] = {"attempt": 9, "error": "TimeoutError()"}
+    assert found["headline"]["clients"] == 8
+    # A block that broke after its requests has no time. The level must not look faster.
+    done["8clients-2"] = {"attempt": 1, "error": "kubectl", "passed": False}
     found = throughput.combine(tmp_path, done, NAMES, 4)
-    assert not all(found["checks"].values())
+    assert found["levels"]["8"]["output_tokens_per_s"] is None
+    assert found["headline"]["clients"] is None
+
+
+def test_a_repeated_block_gets_new_prompts(tmp_path, monkeypatch):
+    seen = []
+
+    def stop(tokens, count, seed):
+        seen.append(fallback.random.Random(seed).random())
+        raise RuntimeError("enough")
+
+    monkeypatch.setattr(throughput, "make_prompts", stop)
+    for name in ("run-1/8clients-1.1", "run-1/8clients-1.2", "run-2/8clients-1.1"):
+        attempt = pieces.Attempt(tmp_path / f"{name}.jsonl")
+        with pytest.raises(RuntimeError):
+            throughput.asyncio.run(throughput.block(attempt, 8, 1, 1, NAMES, "http://x", 1))
+    assert len(set(seen)) == 3
 
 
 def test_an_answer_from_the_cpu_or_of_another_size_is_noticed():
@@ -105,6 +125,11 @@ def test_the_letter_rule():
     texts = ("B", "**C**.", "Answer: D", "A. Because", "The correct answer is: **D. Heat**")
     assert [quality.letter(t) for t in texts] == list("BCDAD")
     assert quality.letter("A is wrong. The answer is B") == "B"
+    readable = ("C is correct", "The correct answer is C since", "Answer: C as it", "C\nthe")
+    readable += ("The correct option is C", "\\boxed{C}")
+    assert {quality.letter(t) for t in readable} == {"C"}
+    assert quality.letter("A is correct") == "A"
+    assert quality.letter("Not B, not C") is None
     assert quality.letter("A carbon atom has protons") is None
     assert quality.letter("Because of heat") is None
     assert quality.letter("t0 t1") is None
