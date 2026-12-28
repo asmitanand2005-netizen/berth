@@ -1,0 +1,90 @@
+# M6 measurement plan
+
+Written on 2026-12-28, before any M6 measurement. **Metrics, sample sizes and rules do not change
+after a result is seen.** A mistake found later is written down here with its date, and the old text
+stays.
+
+The old targets (35 s, 1.8 s, 180 tokens/s, 750 ms) are not pass rules. Whatever is measured is
+published, also what got worse.
+
+## Rules for every run
+
+- Fixed plan in `run.json` before the first request, one piece of at most 8 minutes per call, and
+  every request written down before it is sent (`bench/pieces.py`).
+- A failed piece or request is a result. It is never repeated for a better number. A failed or
+  refused request counts as infinitely slow in every percentile.
+- Percentiles are nearest rank, over all requests of a level together, never averaged over pieces.
+- Only runs with `"gpu": "real vLLM"` are published. Runs with the mock only test the scripts.
+- "Passed" means that the run measured what it claims. It does not mean fast.
+
+## 1. Cold start, by stage
+
+| | |
+| --- | --- |
+| Metric | Seconds from sending one request with the GPU pod at zero until the GPU has answered a client, and the same split into stages |
+| How | `make bench-cold`. Stages come from Kubernetes (whole seconds) and the timestamps of vLLM's log. A stage without its log lines is `null`, and what no stage covers is reported as `unattributed_s` |
+| Also saved | CPU seconds used, memory peak, and seconds stalled on CPU, disk and memory, from the container's cgroup |
+| Sample | Part B: 5 starts. Final design: 20 starts |
+| Reported | Median and worst of the total and of each stage, and every single start |
+| Passes if | Every start ended with a complete GPU answer, the CPU answered the first request, and no container restarted. Failed starts are listed and counted |
+| Not included | Start of the Studio, the cluster and the image import. Image and weights are on the disk |
+
+The first start after a rebuild may read weights from disk and later ones from memory. Starts are
+numbered, so this stays visible.
+
+## 2. Throughput and time to first token
+
+| | |
+| --- | --- |
+| Metric | Output tokens per second of all clients together, and p50, p95, p99 and max time to the first nonempty token |
+| How | `make bench-throughput`. 1, 2, 4 and 8 clients, each sending its next request when the last one ends, through the router. 256 prompt tokens, 128 output tokens, `ignore_eos`, temperature 0, streamed |
+| Sample | 300 requests per level, in 4 blocks of 75. The blocks of the levels take turns, so a slow drift hits all levels. Warm-up requests (2 per client and block) are saved but not counted |
+| Precision | p99 of 300 is the 4th worst request. It is a rough figure, and is published with the max |
+| Tokens/s | Output tokens of complete answers, divided by the summed time of the blocks |
+| Also saved | GPU use, CPUs used by the vLLM container, and prefix-cache hits |
+| Passes if | All 300 requests of each level were sent, each complete answer has the planned size and came from the GPU model, and at most 1% of prompt tokens came from the prefix cache |
+| Headline | The highest tokens/s among levels with a **p99 time to first token of 1.0 s or less** and no failed request. If no level qualifies, that is the result |
+
+## 3. CPU fallback latency
+
+| | |
+| --- | --- |
+| Metric | Time to the first nonempty token with the GPU pod held at zero: p50, p95, max |
+| How | `make bench-fallback`: 1 request at a time (D18), 256 prompt tokens, 64 output tokens, on the T4 machine |
+| Sample | 200 requests in 5 pieces of 40 |
+| Baseline | `bench/results/2026-12-28T095058-fallback-256`: p50 1.93 s, p95 2.59 s, max 3.23 s. Not repeated in Part B |
+| Passes if | All 200 were sent and had the planned size, with no prompt cache |
+
+## 4. Quality gap between the two models
+
+`../M6_BLIND_QUALITY.md` did not exist when this was written, so this design is ours.
+
+| | |
+| --- | --- |
+| Metric | Share of correct answers of each backend, and the difference |
+| How | `make bench-quality`. 200 fixed multiple-choice questions from the public ARC-Challenge test set (`bench/quality_prompts.json`), the same text to both, temperature 0, 8 output tokens |
+| Blind | A fixed rule scores the answers and does not see which model wrote them: the first single letter A to D counts. No letter counts as wrong and is reported apart |
+| Reported | Both shares, how often only one was right, and the difference with a 95% interval (paired bootstrap, 10,000 draws, seed 1) |
+| Passes if | All 400 answers arrived from the planned backend. Any gap is a valid result |
+| Limit | Tests short factual reasoning, not writing. Says nothing about long answers |
+
+## 5. When a change is kept (Part C)
+
+One change at a time. The measurement before and after each has 5 cold starts, on the same machine
+type. A change is kept only if all of these hold:
+
+1. **It helps.** For a cold-start change, the median after is lower than the *fastest* start before.
+   For a throughput change, tokens/s at the headline level rises by more than 5%. For a CPU change,
+   the fallback's p95 falls by more than 10%.
+2. **Nothing else pays for it unseen.** If the change can touch throughput, level 8 is measured again
+   with 300 requests: tokens/s may fall by at most 5% and p99 may rise by at most 10%. More than that
+   is shown to the owner, who decides.
+3. **All existing tests pass:** `make test`, `make test-live`, and on the T4 `make test-stop` and one
+   cycle of `make test-scale`.
+
+Rejected changes and their numbers are published too.
+
+## 6. Cost
+
+Calculated, not measured: `credits_per_hour / (tokens_per_s * 3600 * use) * 1e6` at 100% and 10% use,
+from the headline of section 2. The price per hour comes from the owner's bill.
