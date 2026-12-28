@@ -3,7 +3,7 @@
 Scale-to-zero LLM serving on Kubernetes. A smaller model on the CPU answers
 immediately while the GPU pod wakes from zero.
 
-**Status: M1 to M5 are done (2026-12-28). M6: parts A and B are done, part C needs the owner's OK.** Work through the milestones in order. Do not start
+**Status: M1 to M5 are done (2026-12-28). M6: parts A and B are done, three changes of part C are approved and being built on CPU.** Work through the milestones in order. Do not start
 one until the previous "Done when" list passes. About 60 hands-on hours, solo.
 
 ## Environment
@@ -263,7 +263,8 @@ Done when:
 
 ### M7: README (3 h)
 
-Summary, diagram, quickstart, results table and limitations.
+Summary, diagram, quickstart, results table and limitations. The limitations must say that the CPU answers one
+request at a time during a cold start and refuses a second one with a 503 (owner, 2026-12-28).
 
 ## Resume claims
 

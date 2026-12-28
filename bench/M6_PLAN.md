@@ -107,7 +107,28 @@ which luck passes in 8.3% of cases.
 **Decided by the owner on 2026-12-28, before any T4 measurement of M6:** the p99 limit of 1.0 s stays, and
 8 clients get 1,000 requests instead of 300. A change in Part C is compared with as many requests.
 
+**Two rules added on 2026-12-28, approved by the owner after Part B and before any run of Part C.** Nothing
+above changes.
+
+1. **Change 1, the router's connection retry, has its own keep rule**, because it is meant to remove failures
+   and not to raise tokens/s. It is kept if both hold:
+   - On CPU, a test in which the first connection to the GPU fails and the GPU still answers.
+   - On the T4, 1,000 requests at 8 clients with at most 10 failures. Refused requests and CPU answers count
+     as failures, as in section 2.
+
+   The router logs which step failed (DNS or connect) and counts every failed attempt. The benchmark reports
+   those counts next to the failures, so that a retry cannot hide the problem. A clean T4 run alone proves
+   little: in Part B this happened once in 1,000 requests at 8 clients.
+2. **Change 2, the compile cache, gets one start that is not counted**, to fill the cache before its 5 measured
+   starts. It is reported separately. The change also needs a check of the memory peak against the 7 GiB limit,
+   and a test that a half-written cache is handled.
+
+Approved: changes 1 (retry), 2 (compile cache) and 3 (`--kv-cache-memory`), one at a time, in this order. Each
+is compared with the state before it. Fewer CUDA graph sizes (change 4) is not approved.
+
 ## 6. Cost
 
 Calculated, not measured: `credits_per_hour / (tokens_per_s * 3600 * use) * 1e6` at 100% and 10% use,
 from the headline of section 2. The price per hour comes from the owner's bill.
+
+Since 2026-12-28: 0.55 credits an hour, **unverified**. Every published cost says so until the bill confirms it.
