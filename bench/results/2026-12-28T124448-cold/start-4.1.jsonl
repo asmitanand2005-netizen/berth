@@ -1,0 +1,8 @@
+{"n": 1, "tag": "wake", "at": "2026-12-28T13:03:14.129+00:00"}
+{"n": 1, "sample": {"tag": "wake", "sent": 0.61, "status": 200, "problem": null, "tokens": 4, "chunks": 4, "first_token": 0.76, "ended": 0.99, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 2, "tag": "is it the GPU?", "at": "2026-12-28T13:06:40.428+00:00"}
+{"n": 2, "sample": {"tag": "is it the GPU?", "sent": 206.91, "status": 200, "problem": null, "tokens": 4, "chunks": 4, "first_token": 206.97, "ended": 207.11, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 3, "tag": "is it the GPU?", "at": "2026-12-28T13:06:40.832+00:00"}
+{"n": 3, "sample": {"tag": "is it the GPU?", "sent": 207.31, "status": 200, "problem": null, "tokens": 4, "chunks": 4, "first_token": 207.37, "ended": 207.52, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
+{"n": 4, "tag": "is it the GPU?", "at": "2026-12-28T13:06:41.238+00:00"}
+{"n": 4, "sample": {"tag": "is it the GPU?", "sent": 207.72, "status": 200, "problem": null, "tokens": 4, "chunks": 4, "first_token": 207.77, "ended": 207.83, "backends": ["Qwen3-1.7B"], "pods": ["vllm-55889c6d98-xf4qp"]}}
