@@ -57,9 +57,11 @@ that the scaling, routing and recovery work. They say nothing about a real GPU.
 **GitOps:** a commit changed the running model's context size 63 s after the push. The
 revert took 193 s. [Evidence](docs/verification/M4-git-commit.txt)
 
-Two failed runs are kept in `bench/results`. Both were mistakes in the tests:
+Runs that did not pass are kept in `bench/results`. Two were mistakes in the tests:
 `0734-...-scale-full` asked for more tokens than fit, and `0851-...-faults` used three
-clients for two CPU slots.
+clients for two CPU slots. `120923-fallback-256` missed the old 2 s limit. `174558-fallback-256`
+was stopped by the owner halfway. `2026-12-26T122041-scale-stop` and `122349-scale-stop` show the pod that
+did not stop, before the fix. `2026-12-26T123240-faults` was not finished.
 
 ## The five decisions that matter most
 
@@ -93,8 +95,9 @@ clients for two CPU slots.
 - **A Prometheus outage longer than the cooldown can scale down a busy pod** (D2). D17 proposes a fix, not built.
 - **A request can be missed** if it is the first one after a router restart, before
   Prometheus has scraped it (D1).
-- **A stray `</think>`** was in one streamed CPU answer on the T4 machine although thinking is off.
-  Not explained yet. Look into it before M6 measures quality.
+- **A stray `</think>`** in a CPU answer of the live checks came from the test: `ignore_eos` makes the
+  model write on after its answer has ended. With it 2 of 30 answers had one, without it 0 of 30
+  (`docs/verification/M6-numbers.md`).
 - **Not tested:** faults with real vLLM, KEDA stopped while the GPU is warm.
   The dashboard's queries were checked, but nobody has looked at it in a browser.
 - **`studio-up` needs GitHub** and the chart repositories, not only the Studio disk.

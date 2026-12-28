@@ -1,8 +1,8 @@
 # Nothing is blocked
 
 **Solved on 2026-12-25 by the owner's decision, D18 in DECISIONS.md.** The CPU fallback had
-missed its 2 s limit. The limit is gone: the project keeps 2 requests at once and publishes
-the number measured on the T4 machine.
+missed its 2 s limit. The limit is gone, and the number to publish comes from the T4 machine. There,
+D18's rule set the router to 1 request at a time.
 
 ## What had happened
 

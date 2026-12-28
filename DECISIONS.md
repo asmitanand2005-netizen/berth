@@ -84,9 +84,8 @@ are one line each at the end.
 - **Reviewer:** picked A. Grafana's chart generates a random password on every render, so
   Argo CD would see a permanent difference. A needs a reworded PLAN.md, which says
   "every cluster change".
-- **Test that settled it:** each chart was rendered twice. Grafana differed (`65220b60`,
-  `e7b63168`), but with `admin.existingSecret` both renders were `667eec02`. Prometheus and
-  KEDA were already stable.
+- **Test that settled it:** each chart was rendered twice. Grafana's renders differed, but were the
+  same with `admin.existingSecret`. Prometheus and KEDA were already stable. (Output not saved.)
 - **Trade-off:** Argo CD downloads the three charts itself, so our checksums cover only
   the copies used to fill the image cache. Chart versions are written in two files, and
   `make test` compares them.
@@ -152,7 +151,8 @@ are one line each at the end.
   ([issue 60821](https://github.com/vllm-project/vllm/issues/60821)), in new releases too.
 - **Reviewer:** the same choice. Against it: on a recent driver B would work and be newer.
   The reviewer did not know about the bug.
-- **Evidence:** `docs/verification/M5-prep.txt`. Never run on a GPU.
+- **Evidence:** `docs/verification/M5-prep.txt`. On a T4 since 2026-12-25:
+  `docs/verification/M5-vllm-first-start.txt`.
 - **Undo:** the image line, the pins in `versions.env` and the `no-torchcodec` volume.
 
 ## D13. A GPU that stops answering (M5)
@@ -171,7 +171,8 @@ are one line each at the end.
 - **Requests without streaming** are now streamed from the GPU and put together in the
   router. Otherwise slow and frozen look the same.
 - **Trade-off:** a client that does not retry sees an error that the CPU could have avoided.
-  One stuck request among healthy ones waits 300 s. Both limits are guesses until M5.
+  One stuck request among healthy ones waits 300 s. Both limits are still guesses: a freeze has
+  only run with the mock.
 - **Reviewer:** the same choices, and it proposed the limit across all requests. It would
   clear a stall at a pod restart; I ask for a token, which also covers a server that recovers.
 - **Undo:** `GPU_IDLE_SECONDS` and `GPU_TOKEN_SECONDS` in `deploy/base/router.yaml`.
@@ -265,6 +266,7 @@ are one line each at the end.
 - **What is missing:** the owner stopped that run before its 200 requests at 1 at once, to save
   T4 time. So there is no full number to publish at 1 yet. One later piece of 50 requests, with
   the new setting, had p95 2.80 s (`2026-12-25T185625-fallback-256`, partial).
+  **Closed on 2026-12-28:** 200 of 200 at 1, p95 2.59 s (`2026-12-28T095058-fallback-256`).
 
 ## D19. Slow starts and KEDA: a known weakness and a proposal, not built (M5)
 
@@ -325,6 +327,18 @@ are one line each at the end.
   Argo CD fight KEDA (D10).
 - **Trade-off:** one more small process of our own in the GPU pod.
 - **Undo:** remove `command` in both overlays, and `ensure_gpu_at_zero`.
+
+## D22. How M6 measures (M6)
+
+- **From the owner:** 1, 2, 4 and 8 clients, 20 cold starts on the final design only, no forced targets.
+- **Chosen by me, open to change until the first T4 result:** 300 requests per level, so that all four
+  levels fit into Part B. A p99 limit of 1.0 s for the headline. 5 starts before and after a change.
+- **Through the router, not straight to vLLM:** that is what a client sees, and the traffic itself keeps
+  the pod up. The cost of the router is inside the numbers.
+- **Levels take turns in blocks**, so that a slow drift (the fallback had one) does not hit one level only.
+- **Quality:** the brief `M6_BLIND_QUALITY.md` did not exist. Multiple choice with a fixed rule needs no
+  judge, so nobody can favour a model. It does not test writing.
+- **Trade-off:** p99 of 300 requests is the 4th worst one. Rough, and said so wherever it is published.
 
 ## Small choices
 

@@ -68,7 +68,7 @@ This uses the mock GPU, so vLLM cannot disturb step 3.
 ## 3. Fallback benchmark (*repeat*, limit 8 minutes a piece, 8 pieces)
 
 ```sh
-make bench-fallback      # 200 requests at 2 at once, then 200 at 1 at once
+make bench-fallback ARGS="--runs 0.6B:2:2,0.6B:2:1 --piece 50"   # 200 at 2 at once, then 200 at 1
 ```
 
 **Whatever the result, go on to step 4.** Slow is a result, not a failure. `PASSED` only means
@@ -210,25 +210,7 @@ above, switch by hand, and then:
 The tests continue at the next piece, unless the code or the machine changed: then they say so
 and need `ARGS="... --new"`. 
 
-### Its expected time
-
-Mostly from a rehearsal on the CPU machine with a mock that starts in 228 s, the worst real start
-(`2026-12-26T131334-scale-cycles`), plus the times of the first T4 session. Estimates, not results.
-
-| Step | Minutes | Based on |
-| --- | ---: | --- |
-| 1. Record the machine | 2 | its limit |
-| 4. Real cluster | 20 | 14 min 51 s for the images, 196 s for a rebuild |
-| 6. Idempotency, live checks | 3 | the first rehearsal |
-| 7. `test-stop` | 20 | five short pieces, and one with a full start |
-| 7. `test-scale` | 77 | 10 cycles of 400 s, 597 s for the drain |
-| 7. `test-scale-long` | 7 | a full start and the answers |
-| 7. `test-scale-idle` | 20 | 959 s, plus a start |
-| 8. Save and leave | 5 | its limit |
-| **Sum** | **154** | about 2.6 hours if nothing breaks |
-| Fallback at 1 at a time | 25 | 376 s for 50 requests on the T4 machine |
-
-With the fallback that is 179 minutes, so **a hard stop at 3 hours leaves no time for a problem**.
+It ran on 2026-12-28 from 07:32 to 10:13 UTC, with the fallback, and nothing had to be repeated.
 
 ## Expected time of a full first session
 
@@ -238,9 +220,9 @@ probably slower to start. Times are rounded up to whole minutes.
 | Step | Minutes | Based on |
 | --- | ---: | --- |
 | 1. Record the machine | 2 | its limit |
-| 2. Cluster without the GPU | 4 | 194 s for a rebuild |
+| 2. Cluster without the GPU | 4 | 193 s for a rebuild (`M5-B-back-on-cpu.txt`) |
 | 3. Fallback | 26 | 8 calls, 1,534 s in total |
-| 4. Real cluster | 10 | the same 194 s, and 366 s to import the vLLM image |
+| 4. Real cluster | 10 | the same 193 s, and 366 s to import the vLLM image |
 | 5. Three cold starts | 11 | 6 calls of 106 to 108 s |
 | 6. Idempotency, live checks | 3 | 99 and 29 s |
 | 7. M3's checks | 80 | 271 s a cycle, 324 s for the drain, 148 s long, 966 s idle |
@@ -252,17 +234,4 @@ So expect **3.4 to 4.4 T4-hours**. Steps 1 to 6 are 56 of these minutes, which l
 hours for fixes before the 3-hour rule sends step 7 to a second session. That one needs steps 1,
 4, 6, 7 and 8 again: about 100 minutes.
 
-## M6 in pieces of 8 minutes
-
-M6 does not start with this runbook. This is how its tests are split, so that the sleep
-cannot destroy one. All of them use `bench/pieces.py`.
-
-| Test | Pieces | Exists |
-| --- | --- | --- |
-| 20 cold starts | `make bench-cold`: one per piece, 20 pieces, two calls each | yes |
-| TTFT while cold, 1,000 requests at 1 concurrent, and at 2 if step 3 kept 2 | `make bench-fallback ARGS="--requests 1000"`: 40 pieces. After a switch to 1: `ARGS="--runs 0.6B:2:1 --requests 1000"`, 20 pieces | yes |
-| Throughput at 1, 4, 8, 16, 32, 64 | One level in blocks of requests, sized in a rehearsal to stay under 6 minutes. Hold the pod at 1 replica: requests sent straight to vLLM are invisible to KEDA | no, M6 |
-| Quality, 200 prompts, 2 backends | 50 prompts per piece and backend, 8 pieces | no, M6 |
-
-For M6, remember: vLLM ignores `cache_prompt: false`, which only llama.cpp knows. Its prompt
-cache is on, so every benchmark prompt must be new.
+M6 has its own runbook: [M6_RUNBOOK.md](M6_RUNBOOK.md).
