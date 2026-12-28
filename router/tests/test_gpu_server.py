@@ -2,7 +2,6 @@
 
 import contextlib
 import os
-import shutil
 import signal
 import subprocess
 import sys
@@ -175,7 +174,6 @@ if {answered}: gpu_probe.mark("answered")
 cache = CompileCache(Path({str(tmp_path / "disk")!r}), Path({str(tmp_path)!r}, "private"))
 sys.exit(gpu_server.run([sys.executable, "-c", {child!r}], cache))
 """
-    shutil.rmtree(tmp_path / "private", ignore_errors=True)
     process = subprocess.Popen(
         [sys.executable, "-c", code], stdout=subprocess.PIPE, text=True, start_new_session=True
     )

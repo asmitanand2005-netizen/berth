@@ -37,6 +37,8 @@ class CompileCache:
     def load(self) -> None:
         began = time.monotonic()
         try:
+            # It outlives a restart of the container, and may hold what stopped the last server.
+            self.empty_private()
             checksum, _, data = self.kept.read_bytes().partition(b"\n")
             if hashlib.sha256(data).hexdigest().encode() != checksum:
                 raise ValueError("the checksum is wrong")
@@ -89,7 +91,10 @@ class CompileCache:
 
     def empty_private(self) -> None:
         for path in self.private.glob("*"):
-            shutil.rmtree(path) if path.is_dir() else path.unlink()
+            if path.is_dir():
+                shutil.rmtree(path, ignore_errors=True)
+            else:
+                path.unlink(missing_ok=True)
 
 
 def from_env() -> CompileCache | None:
