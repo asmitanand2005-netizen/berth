@@ -1,0 +1,61 @@
+M6 part C, the three changes on the CPU machine with the mock GPU, 2026-12-28.
+These runs test the behaviour. Their speeds mean nothing, so the result files are not in Git.
+
+=== Change 1: 1 in 8 new connections to the GPU pod dropped in the node, 8 clients, 400 requests, 8 tokens ===
+Rule: iptables -I FORWARD -p tcp --dport 8000 --syn -m u32 --u32 "0>>22&0x3C@0>>16&0xE=0" -j DROP
+(1 in 8 source ports. A retransmission has the same port, so such a connection never opens.)
+before (router 708d4aca5ccc):      requests 400, ok 71, refused 322, answered_by_cpu 7, failed 0, ttft_p50_s null, ttft_p99_s null, ttft_max_s null
+first version (8840f951d23d):      requests 400, ok 175, refused 224, answered_by_cpu 1, failed 0, ttft_p50_s null, ttft_p99_s null, ttft_max_s null
+    One request failed three times in a row and switched the GPU off for everybody. Fixed.
+final (8d42609731db), run 1:       requests 400, ok 398, refused 0, answered_by_cpu 2, failed 0, ttft_p50_s 0.1068, ttft_p99_s 1.3115, ttft_max_s null
+final (8d42609731db), run 2:       requests 400, ok 400, refused 0, answered_by_cpu 0, failed 0, ttft_p50_s 0.1063, ttft_p99_s 1.3119, ttft_max_s 1.3149
+final, nothing dropped, 1,000:     requests 1000, ok 1000, refused 0, answered_by_cpu 0, failed 0, ttft_p50_s 0.1065, ttft_p99_s 0.1177, ttft_max_s 0.1202
+Run 1 counted 50 failed request connections and 48 retries, all in the step "connect", and 2 failed health
+connections. An earlier attempt with another rule dropped 0 packets and is not used.
+With the number of attempts set to 1, the 9 selected new unit tests fail, so they do test the retry.
+
+=== Change 2: the kept compile cache, mock GPU in the cluster ===
+Fill start, then a counted start: compiled and saved, then loaded.
+A. half a file on the disk
+  compile cache: ignored, the server will compile: ValueError('the checksum is wrong')
+  compile cache: saved 1 files, 10240 bytes in 0.01 s
+  0 restarts, ready=true
+  on the disk: compile-cache
+B. a good checksum, but the content stops the server
+  first try:  compile cache: loaded 10240 bytes in 0.01 s
+  first try:      raise SyntaxError(f"{index} is damaged")
+  first try:  SyntaxError: /tmp/cache/vllm/index is damaged
+  first try:  compile cache: the server did not start with it, throwing it away
+  compile cache: empty, the server will compile
+  compile cache: saved 1 files, 10240 bytes in 0.01 s
+  1 restarts, ready=true
+  on the disk: compile-cache
+C. an empty disk, and the pod is killed 10 s into its start
+  on the disk after the kill: ''
+  compile cache: empty, the server will compile
+  compile cache: saved 1 files, 10240 bytes in 0.00 s
+  0 restarts, ready=true
+  on the disk: compile-cache
+Before the fix, case B did not recover: 6 restarts in 5 min 39 s, because the private folder outlives a restart of
+the container.
+
+The real image vllm/vllm-openai:v0.32.0-x86_64-cu129 on this machine, no GPU:
+python 3.12.3
+compile cache: empty, the server will compile
+compile cache: saved 1 files, 20008960 bytes in 0.06 s
+compile cache: loaded 20008960 bytes in 0.05 s
+compile cache: ignored, the server will compile: ValueError('the checksum is wrong')      (half a file)
+vLLM's cache folder: /cache/vllm | Triton: /cache/triton
+
+=== Change 3: the flag, in the argument parser of the real image ===
+ACCEPTED kv_cache_memory_bytes = 8237500109 | gpu_memory_utilization = 0.85
+misspelled flag (--kv-cache-memory-bytez=1): refused, exit 2
+
+=== The existing tests with the new code, mock GPU ===
+make test-live: passed
+make test-faults: PASSED, bench/results/2026-12-28T194627-faults
+make test-scale ARGS="--count=1": PASSED, bench/results/2026-12-28T200054-scale-cycles
+make test-stop: PASSED, bench/results/2026-12-28T201320-scale-stop
+
+=== What CPU cannot show ===
+Whether vLLM loads its own cache on the T4, how much time changes 2 and 3 save, and the memory peak against 7 GiB.

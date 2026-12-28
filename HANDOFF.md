@@ -95,9 +95,8 @@ did not stop, before the fix. `2026-12-26T123240-faults` was not finished.
 - **A Prometheus outage longer than the cooldown can scale down a busy pod** (D2). D17 proposes a fix, not built.
 - **A request can be missed** if it is the first one after a router restart, before
   Prometheus has scraped it (D1).
-- **The router can fail to connect to a healthy GPU pod.** It happened to 1 request of a rehearsal with
-  the mock: 2 s without a connection, then a CPU answer. It did not come back in 2,700 more requests, and the
-  cause is not known (`docs/verification/M6-rehearsal.txt`).
+- **The router can fail to connect to a healthy GPU pod**, once in a rehearsal with the mock and once on the T4,
+  where it cost 62 of 1,000 requests. The router now tries again and counts it (D23). The cause is still not known.
 - **A stray `</think>`** in a CPU answer of the live checks came from the test: `ignore_eos` makes the
   model write on after its answer has ended. With it 2 of 30 answers had one, without it 0 of 30
   (`docs/verification/M6-think-tag.json`).

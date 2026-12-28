@@ -32,26 +32,59 @@ Then switch back to CPU, and stop: Part C needs the owner's OK.
   minutes, plus about 20 s for each of the 20 blocks for warm-up and saving. 8 clients at the speed of one
   is the worst case. The owner chose these sizes on 2026-12-28, before any T4 measurement of M6. 2, 4 and 8 clients have never been measured.
 
-## Part C, a first estimate
+## Part C
 
-It depends on what Part B shows and what the owner approves. Based on the saved T4 times of cold starts
-(5.5 min each), `test-stop` (26 min) and a cycle with its drain (15 min). The quality test has never run
-against vLLM: its 20 minutes are a guess.
+**The owner switches the machine by hand, and switches back as soon as a session is done.** In Part B the T4 was
+idle for about 4.9 of its 6.5 hours. Changes 2 and 3 wait on the branches `m6-change-2` and `m6-change-3`, so
+that `main` has only what has been measured or is being measured. The rules are in
+[bench/M6_PLAN.md](../bench/M6_PLAN.md), section 5.
 
-| Use | T4 hours |
-| --- | ---: |
-| Each change tried: 5 starts, level 8, the live, stop and cycle tests | 1.4 to 1.9 |
-| Final design: 20 cold starts | 1.8 |
-| Final design: throughput, fallback (25 min), quality (about 20 min) | 1.4 to 2.3 |
-| Each session: cluster rebuild and saving | 0.4 |
+### Session 1: the three changes, one at a time. Hard stop 5.5 hours after the switch
 
-With three changes in two sessions: about 8.2 to 10.6 hours.
+| Step | Command | Expected | Stop rule |
+| --- | --- | ---: | --- |
+| 1 | `{ date -u; lscpu; nproc; free -h; nvidia-smi; } 2>&1 \| tee docs/verification/M6-C-machine.txt` | with 2 | not a Tesla T4: stop |
+| 2 | `UNTIL=cluster make studio-up`, `UNTIL=images make studio-up`, `make studio-up`, `make test-live` | 20 to 35 min | images over 20 min, or a check fails: stop |
+| 3 | **Change 1:** `make bench-throughput ARGS="--levels 8:1000:8"` *(repeat)* | 14 min | |
+| 4 | `make test-stop` *(repeat)*, `make test-scale ARGS="--count 1"` *(repeat)* | 42 min | fails: stop, show the owner |
+| 5 | **Change 2:** `git merge --no-edit m6-change-2 && git push && make studio-up` | 3 min | |
+| 6 | `make bench-cold ARGS="--fill --count 5"` *(repeat)* | 33 min | the start after the fill compiles again, or two failed starts: stop |
+| 7 | Steps 3 and 4 again, and `make test-live` | 57 min | |
+| 8 | **Change 3:** `git merge --no-edit m6-change-3 && git push && make studio-up` | 3 min | |
+| 9 | `make bench-cold ARGS="--count 5"` *(repeat)* | 27 min | out of GPU memory: revert, that is the result |
+| 10 | Steps 3 and 4 again, and `make test-live` | 57 min | |
+| 11 | Hours in `bench/GPU_LOG.md`, commit, push | 5 min | |
 
-| | T4 hours | Credits at 0.55 an hour |
+Expected: **4.4 to 4.6 hours.** A change that misses its rule is reverted in Git before the next one, and its
+numbers stay. Not started with change 3 after 3.75 hours: go to step 11.
+
+The start before change 2 is the one of Part B. Its router was older, which matters for less than 2 s of a start.
+In steps 6 and 9, look at `compiled_model`, `memory_peak_bytes`, `times_at_the_memory_limit` and
+`killed_for_memory`.
+
+### Session 2: the final design. Hard stop 4.5 hours after the switch
+
+| Step | Command | Expected |
+| --- | --- | ---: |
+| 1 | As steps 1 and 2 above | 20 to 35 min |
+| 2 | `make bench-cold ARGS="--count 20"` *(repeat)* | 109 min |
+| 3 | `make bench-throughput` *(repeat)* | 31 min |
+| 4 | `make bench-fallback` *(repeat)* | 22 min |
+| 5 | `make bench-quality` *(repeat)* | 20 min, a guess: it has never run against vLLM |
+| 6 | Hours, commit, push | 5 min |
+
+Expected: **3.5 to 3.7 hours.**
+
+### Where the times come from
+
+- Cluster: from the boot of the T4 to the first test, 20 min in M5's second session and 34 min in Part B.
+- Measured on the T4: 5 cold starts 27.3 min, all throughput levels 30.6 min, `test-stop` 26.2 min, fallback 21.8 min.
+- 8 clients alone: 8 blocks of about 65 s, plus about 5 min to wake the GPU. One cycle with its drain: about 15 min.
+- Nothing is taken off for faster starts, because nobody has measured them yet.
+
+| | T4 hours | Credits at 0.55 an hour (unverified) |
 | --- | ---: | ---: |
-| Part B, expected | 1.6 to 2.4 | 0.9 to 1.3 |
-| Part B, hard stop | 3 | 1.7 |
-| Part C, three changes | 8.2 to 10.6 | 4.5 to 5.8 |
-| **M6, expected** | **9.8 to 13.0** | **5.4 to 7.2** |
-
-PLAN.md allows 27 hours. 0.55 is the owner's figure. Check it against the current price before the switch.
+| Session 1 | 4.4 to 4.6 | 2.4 to 2.5 |
+| Session 2 | 3.5 to 3.7 | 1.9 to 2.0 |
+| **Part C** | **7.9 to 8.3** | **4.3 to 4.6** |
+| M6 with the 6.5 hours of Part B | 14.4 to 14.8 of 27 | |

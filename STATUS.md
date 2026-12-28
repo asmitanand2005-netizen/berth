@@ -1,12 +1,13 @@
 # Status
 
-Read this first after a restart. Last update: 2026-12-28, after M6 part B on the T4.
+Read this first after a restart. Last update: 2026-12-28, after the CPU work for M6 part C.
 
 - **M1 to M5:** done. Both M5 boxes in PLAN.md are ticked. M5 used about 4.4 of its 8 T4-hours.
 - **M6 part B:** measured, results below. Nothing in the system was changed.
 - **T4 hours so far:** about 10.9, of which 6.5 (estimate) for M6 ([bench/GPU_LOG.md](bench/GPU_LOG.md)).
-- **Now, on CPU:** building part C's three approved changes with the mock: connection retry, compile cache,
-  `--kv-cache-memory` ([bench/M6_PLAN.md](bench/M6_PLAN.md), section 5). No T4 work before the owner's OK.
+- **M6 part C, on CPU:** the three approved changes are built and tested with the mock (D23 to D25,
+  `docs/verification/M6-C-cpu.txt`). The vLLM settings of changes 2 and 3 wait on `m6-change-2` and `m6-change-3`.
+- **Next:** session 1 on the T4, [docs/M6_RUNBOOK.md](docs/M6_RUNBOOK.md). Not before the owner's OK.
 
 ## Results of M6 part B
 

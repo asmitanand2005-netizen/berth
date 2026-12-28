@@ -342,6 +342,52 @@ are one line each at the end.
 - **Trade-off:** at 1, 2 and 4 clients p99 is the 4th worst of 300 requests. Rough, and said so wherever it is
   published. At 8 it is the 11th worst of 1,000.
 
+## D23. When the router cannot connect to the GPU (M6, change 1)
+
+- **Context:** in Part B one connection timed out after 2 s. The router then called the GPU down, and 62
+  of 1,000 requests failed against one CPU slot.
+- **Choice:** three attempts of 0.5 s each, 0.1 s apart, so at most 1.7 s before the CPU takes over instead of
+  2 s. Only a connection that was never opened is tried again, so a request still never moves.
+- **Only the health check says that the GPU is down**, with the same three attempts. The first version let one
+  request that failed three times switch the GPU off for everybody. With 1 in 8 connections dropped
+  that still refused 224 of 400 requests.
+- **Nothing is hidden:** the router looks the name up itself, so the log and
+  `berth_gpu_connect_failures_total{source,step}` name the step, DNS or connect, and
+  `berth_gpu_connect_retries_total` counts the new attempts. `bench-throughput` reports both.
+- **Trade-off:** a GPU that is really gone is noticed up to about 3 s later, and each request in that time
+  loses up to 1.7 s.
+- **Not solved:** why the connection failed on the T4.
+- **Evidence:** `docs/verification/M6-C-cpu.txt`.
+
+## D24. Keeping what vLLM compiles (M6, change 2)
+
+- **Context:** compiling takes 54.64 s of a start, and its result was lost with every pod.
+- **Options:** (A) mount a folder of the Studio disk as vLLM's cache. (B) bake the cache into an image.
+  (C) a private copy per pod, and one file on the disk.
+- **Choice:** C, `deploy/base/compile_cache.py`. vLLM 0.32.0 writes the model itself safely, but its index
+  `vllm_compile_cache.py` in place, and half an index raises an error at the next start (read in its source).
+  D21 kills pods in the middle of a start, so A could end in a crash loop. B needs a new 11 GB image for
+  every change of a flag.
+- **How:** saved only after the first answer, with a checksum, replaced in one step. A damaged file is
+  ignored. If the server ends by itself before its first answer, the file is thrown away and the next try compiles.
+- **Found in the cluster, not by the unit tests:** the private folder outlives a restart of the container, so
+  a broken cache kept stopping the server. Every start now begins with an empty one.
+- **Triton's kernels are kept too** (`TRITON_CACHE_DIR`), as vLLM's docs ask for when a cache is copied. They
+  may also explain part of the 30 s of warm-up that are not graph capture. That is a guess.
+- **Trade-off:** own code in the start of the GPU pod. If it fails, the server starts without a cache. A server
+  that hangs because of its cache, instead of ending, is not covered.
+- **Undo:** remove `CACHE_KEPT` from the overlay.
+
+## D25. A fixed KV cache size (M6, change 3)
+
+- **Choice:** `--kv-cache-memory-bytes=8237500109`, the value that vLLM suggested on this T4 (7.67 GiB, it uses
+  7.95 GiB today). Its log calls the flag `--kv-cache-memory`, which works only as an abbreviation.
+- **Trade-off:** if less GPU memory is free one day, the start fails instead of adapting.
+- **Alternative, not built:** `VLLM_ENABLE_STARTUP_PLAN=1` saves the same number in the cache of change 2 and
+  measures again when less memory is free. Safer, but it depends on change 2 and was not what the owner approved.
+- That plan is off by default in vLLM, so change 2 does not bring change 3 with it.
+- **Undo:** remove the line.
+
 ## Small choices
 
 - 2026-12-25: M2's final benchmark was not run again. `autopilot.md` says it was
