@@ -1,0 +1,213 @@
+make studio-up on the CPU machine, right after the owner switched back from the T4 by hand.
+$ date -u; uptime -s; git rev-parse HEAD; lscpu | grep Model.name; nproc; command -v nvidia-smi; docker ps -a
+Mon Dec 28 10:29:45 UTC 2026
+2026-12-28 10:24:20
+468dd8d0dbbd6f0623d0cafa9a48bd133061d43f
+Model name:                              Intel(R) Xeon(R) Platinum 8488C
+4
+no nvidia-smi
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ time make studio-up
+
+==> Machine: local, overlay: local
+
+==> Git
+    Argo CD will follow main, now at 468dd8d
+
+==> Tools
+    k3d v5.9.0, kubectl v1.36.8, Helm v4.3.3
+
+==> Models and our own images
+    berth-router:708d4aca5ccc
+    mock-gpu:79e6e89768b1
+
+==> Node image
+    loading berth/k3s:v1.36.8-k3s1 from the Studio disk
+
+==> Cluster
+[36mINFO[0m[0000] Using config file /dev/stdin (k3d.io/v1alpha5#simple) 
+[36mINFO[0m[0000] Prep: Network                                
+[36mINFO[0m[0000] Created network 'k3d-berth'                  
+[36mINFO[0m[0000] Created image volume k3d-berth-images        
+[36mINFO[0m[0000] Starting new tools node...                   
+[36mINFO[0m[0000] Pulling image 'ghcr.io/k3d-io/k3d-tools:5.9.0' 
+[36mINFO[0m[0001] Creating node 'k3d-berth-server-0'           
+[36mINFO[0m[0001] Starting node 'k3d-berth-tools'              
+[36mINFO[0m[0002] Using the k3d-tools node to gather environment information 
+[36mINFO[0m[0002] HostIP: using network gateway 172.18.0.1 address 
+[36mINFO[0m[0002] Starting cluster 'berth'                     
+[36mINFO[0m[0002] Starting servers...                          
+[36mINFO[0m[0002] Starting node 'k3d-berth-server-0'           
+[36mINFO[0m[0008] All agents already running.                  
+[36mINFO[0m[0008] All helpers already running.                 
+[36mINFO[0m[0008] Injecting records for hostAliases (incl. host.k3d.internal) and for 1 network members into CoreDNS configmap... 
+[36mINFO[0m[0010] Cluster 'berth' created successfully!        
+[36mINFO[0m[0010] You can now use it like this:                
+export KUBECONFIG=$(k3d kubeconfig write berth)
+kubectl cluster-info
+
+==> Images
+    importing rancher/local-path-provisioner:v0.0.38
+    importing rancher/mirrored-coredns-coredns:1.15.0
+    importing rancher/mirrored-metrics-server:v0.9.1
+    importing docker.io/rancher/mirrored-pause:3.10.2
+    importing docker.io/grafana/grafana:13.4.1-distroless
+    importing ecr-public.aws.com/docker/library/redis:8.6.4-alpine
+    importing ghcr.io/kedacore/keda-admission-webhooks:2.21.2
+    importing ghcr.io/kedacore/keda-metrics-apiserver:2.21.2
+    importing ghcr.io/kedacore/keda:2.21.2
+    importing quay.io/argoproj/argocd:v3.6.7
+    importing quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0
+    importing quay.io/prometheus/prometheus:v3.17.0
+    importing registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0
+    importing berth-router:708d4aca5ccc
+    importing ghcr.io/ggml-org/llama.cpp:server-b13681
+    importing mock-gpu:79e6e89768b1
+    16 images present
+
+==> Argo CD
+    argocd: installing
+namespace/monitoring created
+secret/grafana-admin created
+
+==> Everything else, from Git
+    creating the GPU Deployment with no pod
+application.argoproj.io/root created
+    waiting for: root old-commit,prometheus old-commit,grafana old-commit,keda old-commit,berth old-commit
+    waiting for: root OutOfSync,prometheus old-commit,grafana old-commit,keda old-commit,berth old-commit
+    waiting for: prometheus old-commit,grafana old-commit,keda old-commit,berth OutOfSync
+    waiting for: prometheus old-commit,grafana OutOfSync,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus OutOfSync,grafana OutOfSync,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus OutOfSync,grafana Progressing,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus Progressing,grafana Progressing,keda OutOfSync,berth OutOfSync
+    waiting for: prometheus Progressing,grafana Progressing,keda OutOfSync,berth Progressing
+    waiting for: prometheus Progressing,grafana Progressing,keda Progressing,berth Progressing
+    waiting for: prometheus Progressing,keda Progressing
+    waiting for: prometheus Progressing,keda Progressing,berth Degraded
+    waiting for: prometheus Progressing,berth Degraded
+    root prometheus grafana keda berth: synced and healthy at 468dd8d
+
+==> Readiness
+    all workloads are ready
+
+Cluster is healthy. The router is at http://127.0.0.1:8080/v1
+To use kubectl from your shell:
+  export KUBECONFIG=/teamspace/studios/this_studio/berth-cache/kubeconfig PATH=/teamspace/studios/this_studio/berth-cache/bin:$PATH
+
+REMINDER: 1 uncommitted file(s) and 0 unpushed commit(s).
+A machine switch may lose the local .git folder. Push before you switch.
+
+real	3m12.834s
+user	0m10.193s
+sys	0m7.098s
+exit 0
+Mon Dec 28 10:32:58 UTC 2026
+
+=== Before any request
+$ date -u
+Mon Dec 28 10:33:07 UTC 2026
+
+$ kubectl get deployment,replicaset,pods -n berth -o wide
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                     SELECTOR
+deployment.apps/llama-cpp   1/1     1            1           55s   llama-cpp    ghcr.io/ggml-org/llama.cpp:server-b13681   app=llama-cpp
+deployment.apps/router      1/1     1            1           55s   router       berth-router:708d4aca5ccc                  app=router
+deployment.apps/vllm        0/0     0            0           94s   vllm         mock-gpu:79e6e89768b1                      app=vllm
+
+NAME                                   DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                                     SELECTOR
+replicaset.apps/llama-cpp-6cb88c8896   1         1         1       55s   llama-cpp    ghcr.io/ggml-org/llama.cpp:server-b13681   app=llama-cpp,pod-template-hash=6cb88c8896
+replicaset.apps/router-5d54d49c5b      1         1         1       55s   router       berth-router:708d4aca5ccc                  app=router,pod-template-hash=5d54d49c5b
+replicaset.apps/vllm-8cf88578d         0         0         0       94s   vllm         mock-gpu:79e6e89768b1                      app=vllm,pod-template-hash=8cf88578d
+
+NAME                             READY   STATUS    RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+pod/llama-cpp-6cb88c8896-qhjs9   1/1     Running   0          55s   10.42.0.12   k3d-berth-server-0   <none>           <none>
+pod/router-5d54d49c5b-6n2nd      1/1     Running   0          55s   10.42.0.11   k3d-berth-server-0   <none>           <none>
+
+$ kubectl get pods -A -l app=vllm
+No resources found
+
+$ kubectl get events -n berth --field-selector involvedObject.kind=Pod -o custom-columns=TIME:.firstTimestamp,POD:.involvedObject.name,REASON:.reason
+TIME                   POD                          REASON
+<nil>                  llama-cpp-6cb88c8896-qhjs9   Scheduled
+2026-12-28T10:32:13Z   llama-cpp-6cb88c8896-qhjs9   Pulled
+2026-12-28T10:32:13Z   llama-cpp-6cb88c8896-qhjs9   Created
+2026-12-28T10:32:13Z   llama-cpp-6cb88c8896-qhjs9   Started
+2026-12-28T10:32:14Z   llama-cpp-6cb88c8896-qhjs9   Unhealthy
+<nil>                  router-5d54d49c5b-6n2nd      Scheduled
+2026-12-28T10:32:13Z   router-5d54d49c5b-6n2nd      Pulled
+2026-12-28T10:32:13Z   router-5d54d49c5b-6n2nd      Created
+2026-12-28T10:32:13Z   router-5d54d49c5b-6n2nd      Started
+2026-12-28T10:32:13Z   router-5d54d49c5b-6n2nd      Unhealthy
+
+$ kubectl get scaledobject -n berth
+NAME   SCALETARGETKIND      SCALETARGETNAME   MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS     AUTHENTICATIONS   AGE
+vllm   apps/v1.Deployment   vllm              0     1     True    False    False      False    prometheus                     40s
+
+$ kubectl get node -o custom-columns=NAME:.metadata.name,GPU:.status.allocatable.nvidia\.com/gpu
+NAME                 GPU
+k3d-berth-server-0   <none>
+
+$ kubectl get applications -n argocd
+NAME         SYNC STATUS   HEALTH STATUS
+berth        Synced        Healthy
+grafana      Synced        Healthy
+keda         Synced        Healthy
+prometheus   Synced        Healthy
+root         Synced        Healthy
+
+=== One request through the router
+$ date -u
+Mon Dec 28 10:33:07 UTC 2026
+
+$ curl -sS -m 60 -w \nHTTP %{http_code}, %{time_total} s\n http://127.0.0.1:8080/v1/chat/completions -H Content-Type: application/json -d {"model":"berth","messages":[{"role":"user","content":"Name three primary colours."}],"max_tokens":40}
+{"choices":[{"finish_reason":"stop","index":0,"message":{"role":"assistant","content":"Three primary colors are red, blue, and yellow."}}],"created":1798453988,"model":"Qwen3-0.6B-Q4_K_M","system_fingerprint":"b13681-1d113fe07","object":"chat.completion","usage":{"completion_tokens":12,"prompt_tokens":17,"total_tokens":29,"prompt_tokens_details":{"cached_tokens":0}},"id":"chatcmpl-W0bCEQl5pUkhe6IwGfor2WJSLgG75Sdn","timings":{"cache_n":0,"prompt_n":17,"prompt_ms":92.173,"prompt_per_token_ms":5.421941176470589,"prompt_per_second":184.4357892224404,"predicted_n":12,"predicted_ms":500.875,"predicted_per_token_ms":45.53409090909091,"predicted_per_second":21.961567257299727}}
+HTTP 200, 0.603820 s
+
+$ kubectl get pods -A -l app=vllm
+No resources found
+
+$ curl -s http://127.0.0.1:8080/metrics | grep ^berth_
+berth_demand_requests_total 1.0
+berth_inflight_requests{backend="cpu"} 0.0
+berth_inflight_requests{backend="gpu"} 0.0
+berth_backend_requests_total{backend="cpu"} 1.0
+berth_backend_requests_total{backend="gpu"} 0.0
+berth_ttft_seconds_count{backend="cpu"} 0.0
+berth_ttft_seconds_sum{backend="cpu"} 0.0
+berth_ttft_seconds_count{backend="gpu"} 0.0
+berth_ttft_seconds_sum{backend="gpu"} 0.0
+berth_refused_requests_total{reason="invalid_request"} 0.0
+berth_refused_requests_total{reason="context_exceeded"} 0.0
+berth_refused_requests_total{reason="prompt_too_long"} 0.0
+berth_refused_requests_total{reason="overloaded"} 0.0
+berth_refused_requests_total{reason="backend_unavailable"} 0.0
+berth_refused_requests_total{reason="gpu_stalled"} 0.0
+
+=== Afterwards: that request was demand, so KEDA wakes the GPU Deployment. On this machine it is the mock
+    (read only: replicas wanted, ready, and pods, printed when they change)
+10:33:20 wanted=1 ready= pods=vllm-8cf88578d-h8j22:0/1:Running
+10:34:52 wanted=1 ready=1 pods=vllm-8cf88578d-h8j22:1/1:Running
+10:39:06 wanted=0 ready= pods=vllm-8cf88578d-h8j22:1/1:Terminating
+10:39:10 wanted=0 ready= pods=vllm-8cf88578d-h8j22:0/1:Terminating
+10:39:17 wanted=0 ready= pods=
+back at zero
+
+$ kubectl get pods -A
+NAMESPACE     NAME                                                READY   STATUS    RESTARTS        AGE
+argocd        argocd-application-controller-0                     1/1     Running   0               7m46s
+argocd        argocd-applicationset-controller-7fcc5f8cc9-hfqgf   1/1     Running   0               7m46s
+argocd        argocd-redis-678cfc9cd7-f4ssb                       1/1     Running   0               7m46s
+argocd        argocd-repo-server-5d5fd86bb7-ndc6x                 1/1     Running   0               7m46s
+argocd        argocd-server-5b94497bb6-9ldp2                      1/1     Running   0               7m46s
+berth         llama-cpp-6cb88c8896-qhjs9                          1/1     Running   0               7m5s
+berth         router-5d54d49c5b-6n2nd                             1/1     Running   0               7m5s
+keda          keda-admission-webhooks-655c56ffdd-f462v            1/1     Running   1 (6m55s ago)   7m
+keda          keda-operator-dfb9f5c68-l88lf                       1/1     Running   1 (6m57s ago)   7m
+keda          keda-operator-metrics-apiserver-59857fd9c4-rvw29    1/1     Running   1 (6m55s ago)   7m
+kube-system   coredns-967bdb7cf-t2hbp                             1/1     Running   0               9m10s
+kube-system   local-path-provisioner-7984778df4-tlpbl             1/1     Running   0               9m10s
+kube-system   metrics-server-5cf8b8b795-qxlk5                     1/1     Running   0               9m10s
+monitoring    grafana-59f4474ffb-4hd9p                            1/1     Running   0               7m1s
+monitoring    prometheus-kube-state-metrics-5577f96d7c-722sm      1/1     Running   0               6m58s
+monitoring    prometheus-server-f9cdd5f-mvxhq                     2/2     Running   0               6m58s
+Mon Dec 28 10:39:17 UTC 2026
