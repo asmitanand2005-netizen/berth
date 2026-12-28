@@ -1,8 +1,8 @@
-# Handoff, 2026-12-26
+# Handoff, 2026-12-28
 
-M1 to M4 are done on the CPU machine. In M5, M3's checks passed against real vLLM on the T4 on
-2026-12-28: see [STATUS.md](STATUS.md), which is newer than the text below. The GPU in every M3 and M4 result
-is a mock that waits 90 s and then sends about 10 tokens a second. Those results show
+M1 to M5 are done. M3's checks passed against real vLLM on the T4 on 2026-12-28, and
+`make studio-up` rebuilt the cluster after both machine switches. [STATUS.md](STATUS.md) has the
+T4 results. M6 has not started. The GPU in every M3 and M4 result below is a mock that waits 90 s and then sends about 10 tokens a second. Those results show
 that the scaling, routing and recovery work. They say nothing about a real GPU.
 
 ## Results
@@ -78,21 +78,24 @@ clients for two CPU slots.
 ## Known weaknesses
 
 - **CPU takes one request at a time.** A second gets a 503, also during a fault. On the T4
-  machine p95 at two was 5.85 s, over the 2.5 s of D18's rule. The number at one is only
-  partial there: 2.80 s from 50 requests. At 512 tokens it was over 4 s at two on the faster CPU
+  machine p95 at two was 5.85 s, over the 2.5 s of D18's rule. At one it was 2.59 s
+  there (200 of 200, `2026-12-28T095058-fallback-256`), and it got slower during the run. At 512 tokens it was over 4 s at two on the faster CPU
   machine, and the router accepts prompts that long.
 - **A start slower than about 360 s defeats itself.** KEDA removes the pod before it is ready.
-  The worst of three real starts was 227.88 s. D19 proposes a fix, not built.
+  The worst of three measured cold starts was 227.88 s. In the ten cycles on the T4, the slowest
+  first GPU answer came 234.85 s after the waking request. D19 proposes a fix, not built.
 - **Why vLLM hung when it was stopped while starting is not proven** (D21). The fix kills it
-  whatever the cause. It has run with the mock, and with the real image during its imports on
-  a machine without a GPU, but not on the T4.
+  whatever the cause. On the T4, pods stopped at five moments of the start were gone within
+  3.0 s. Only one of them had used GPU memory before, and each moment was tried once.
 - **A frozen GPU server costs up to 30 s** for the requests it holds. They fail, and new ones
-  go to CPU (D13). Both limits are guesses until M5.
+  go to CPU (D13). Both limits are still guesses: a freeze has only run with the mock.
 - **The GPU probes start a Python process every 2 s** while the pod runs, which costs some CPU.
 - **A Prometheus outage longer than the cooldown can scale down a busy pod** (D2). D17 proposes a fix, not built.
 - **A request can be missed** if it is the first one after a router restart, before
   Prometheus has scraped it (D1).
-- **Not tested:** scaling, draining and faults with real vLLM, KEDA stopped while the GPU is warm.
+- **A stray `</think>`** was in one streamed CPU answer on the T4 machine although thinking is off.
+  Not explained yet. Look into it before M6 measures quality.
+- **Not tested:** faults with real vLLM, KEDA stopped while the GPU is warm.
   The dashboard's queries were checked, but nobody has looked at it in a browser.
 - **`studio-up` needs GitHub** and the chart repositories, not only the Studio disk.
 
@@ -117,10 +120,14 @@ clients for two CPU slots.
 1. KEDA and Argo CD both want to control the same Deployment. How do they not fight?
 2. Every stream was lost in the crash. Why not restart them on CPU?
 
+**M5**
+1. The GPU pod takes over 200 s from the waking request to its first answer. What keeps it from
+   being removed before it is ready, and when does that protection fail?
+2. A stopped GPU pod is sometimes killed at once and sometimes given minutes. How does it decide,
+   and why is "is it ready?" the wrong question?
+
 ## M5
 
-Everything that needs no GPU is prepared. [docs/M5_RUNBOOK.md](docs/M5_RUNBOOK.md) has the
-commands, time limits and stop rules. [docs/verification/M5-prep.txt](docs/verification/M5-prep.txt)
-has the evidence and the list of what could not be tested. [STATUS.md](STATUS.md) has the results
-of the first T4 session. The rule for the CPU
-fallback there is fixed in D18.
+Done in two T4 sessions, about 4.4 hours ([GPU_LOG](bench/GPU_LOG.md)). Results are in
+[STATUS.md](STATUS.md), the commands and stop rules in [docs/M5_RUNBOOK.md](docs/M5_RUNBOOK.md).
+The way back to CPU: [evidence](docs/verification/M5-B-back-on-cpu.txt).

@@ -3,7 +3,7 @@
 Scale-to-zero LLM serving on Kubernetes. A smaller model on the CPU answers
 immediately while the GPU pod wakes from zero.
 
-**Status: M1 to M4 are done on CPU. M5: M3's checks passed against real vLLM on the T4 (2026-12-28). The way back to CPU is still to be checked.** Work through the milestones in order. Do not start
+**Status: M1 to M5 are done (2026-12-28). M6 has not started.** Work through the milestones in order. Do not start
 one until the previous "Done when" list passes. About 60 hands-on hours, solo.
 
 ## Environment
@@ -109,7 +109,7 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
   grace period matters as much as the in-flight trigger.
 - **A hung GPU server.** Handled and tested with the mock: after 30 s without any output the
   router gives up on the GPU, and a liveness probe restarts it (D13, D14). Whether 30 s is
-  right for vLLM on a T4 is unknown until M5.
+  right for vLLM on a T4 is still unknown: a freeze has only run with the mock.
 - **Stopping vLLM while it starts (M5).** It hung on the T4 and held the GPU for 600 s. The
   cause is not proven. The fix does not depend on the cause (D21). On the T4, pods stopped at five
   moments of the start were gone within 3.0 s (`bench/results/2026-12-28T075011-scale-stop`).
@@ -233,11 +233,12 @@ crash cut off 10 of 10 running requests and a pod deletion 8 of 10. A third clie
 
 Done when:
 
-- [ ] `make studio-up` recovers the cluster after CPU to T4 and T4 to CPU, with no
+- [x] `make studio-up` recovers the cluster after CPU to T4 and T4 to CPU, with no
       manual `kubectl`
 - [x] M3's checks pass against real vLLM
 
-Results: `STATUS.md`, second T4 session.
+Results: `STATUS.md`. The two switches: `docs/verification/M5-B-studio-up.txt` (CPU to T4) and
+`docs/verification/M5-B-back-on-cpu.txt` (T4 to CPU).
 
 ### M6: benchmarks (8 h hands-on, at most 27 T4-hours)
 

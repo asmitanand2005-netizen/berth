@@ -1,10 +1,28 @@
 # Status
 
-Read this first after a restart. Last update: 2026-12-28, at the end of the second T4 session.
+Read this first after a restart. Last update: 2026-12-28, back on the CPU machine after the second T4 session.
 
-- **M1 to M4:** done. **M5:** step 7 of `docs/M5_RUNBOOK.md` passed against real vLLM on 2026-12-28.
-- **Next:** switch back to CPU by hand and run `make studio-up` there (runbook, step 8). PLAN.md's
-  first M5 box stays open until that has passed with saved output.
+- **M1 to M5:** done. Both M5 boxes in PLAN.md are ticked. M5 used about 4.4 of its 8 T4-hours.
+- **Machine now:** CPU, with a running cluster and the mock GPU.
+- **Next:** M6, after the owner's OK. Its scripts are written and rehearsed on CPU first. Before
+  the quality test, look into the stray `</think>` described below.
+
+## Back on CPU after the second T4 session
+
+One `make studio-up`, no manual step. Evidence: `docs/verification/M5-B-back-on-cpu.txt`.
+
+| Check | Result |
+| --- | --- |
+| Cluster built from nothing on the new machine | healthy after 3 min 13 s, exit code 0 |
+| GPU pod before the first request | none running, none ever created. The node has no GPU |
+| One request through the router | 200 from Qwen3-0.6B in 0.60 s |
+| After it | KEDA woke the mock GPU pod, as it should. It was removed again without help, and the count was back at zero 6 min 10 s after the request |
+
+The three KEDA pods each restarted once in their first seconds and then stayed up. Nobody
+touched them, and the cause was not looked into.
+
+The way to the T4 on the same day (`M5-B-studio-up.txt`) used the same command in three parts, to
+keep the image import apart. No manual `kubectl` either.
 
 ## Results of the second T4 session
 
