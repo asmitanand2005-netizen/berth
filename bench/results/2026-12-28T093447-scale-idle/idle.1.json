@@ -1,0 +1,18 @@
+{
+ "piece": "idle",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-28T09:37:52.918+00:00",
+ "cluster": "64ea47b61543",
+ "idle_before_zero_s": 360.59,
+ "zero": {
+  "at": 1798450849.1940315,
+  "uid": "0f11b498-21a6-47df-a74f-faf91676f8c2",
+  "generation": 40
+ },
+ "checks": {
+  "returned_to_zero_after_the_cooldown": true
+ },
+ "passed": true,
+ "ended": "2026-12-28T09:40:49.668+00:00"
+}
