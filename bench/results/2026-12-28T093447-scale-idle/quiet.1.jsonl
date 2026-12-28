@@ -1,0 +1,2 @@
+{"n": 1, "tag": "last request", "at": "2026-12-28T09:34:48.500+00:00"}
+{"n": 1, "sample": {"tag": "last request", "sent": 0.83, "status": 200, "problem": null, "tokens": 4, "chunks": 4, "first_token": 0.87, "ended": 0.93, "backends": ["Qwen3-1.7B"], "pods": ["vllm-55889c6d98-dwz76"]}}

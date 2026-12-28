@@ -1,0 +1,36 @@
+{
+ "id": "2026-12-28T093447-scale-idle",
+ "test": "scale-idle",
+ "started": "2026-12-28T09:34:47.912+00:00",
+ "config": {
+  "mode": "idle",
+  "backends": {
+   "cpu_model": "Qwen3-0.6B-Q4_K_M",
+   "gpu_model": "Qwen3-1.7B",
+   "gpu_image": "vllm/vllm-openai:v0.32.0-x86_64-cu129",
+   "gpu": "real vLLM"
+  },
+  "cooldown_s": 300,
+  "cooldown": "as in Git"
+ },
+ "commit": "bce302db17b4e9cf8dd60afd2fc24f672b53a13d",
+ "pieces": [
+  "quiet",
+  "idle",
+  "zero-1",
+  "zero-2"
+ ],
+ "code": "d485834d1604",
+ "hardware": {
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz",
+  "vcpus": 4,
+  "cpu_flags": [
+   "avx2",
+   "avx512f",
+   "avx512_vnni"
+  ],
+  "memory_bytes": 16554958848,
+  "kernel": "6.8.0-1070-aws",
+  "gpu": "Tesla T4, 595.91.07, 15360 MiB"
+ }
+}

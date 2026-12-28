@@ -1,0 +1,14 @@
+{
+ "piece": "quiet",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-28T09:34:48.244+00:00",
+ "cluster": "64ea47b61543",
+ "last_request_ended": 1798450488.5991795,
+ "checks": {
+  "the_gpu_answered": true,
+  "the_pod_stayed": true
+ },
+ "passed": true,
+ "ended": "2026-12-28T09:37:49.714+00:00"
+}
