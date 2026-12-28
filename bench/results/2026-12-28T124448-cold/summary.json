@@ -1,0 +1,117 @@
+{
+ "backends": {
+  "cpu_model": "Qwen3-0.6B-Q4_K_M",
+  "gpu_model": "Qwen3-1.7B",
+  "gpu_image": "vllm/vllm-openai:v0.32.0-x86_64-cu129",
+  "gpu": "real vLLM"
+ },
+ "starts": 5,
+ "successful": 5,
+ "total_s": {
+  "median": 208.17,
+  "worst": 233.92,
+  "n": 5
+ },
+ "every_total_s": {
+  "start-1": 233.92,
+  "start-2": 217.99,
+  "start-3": 207.22,
+  "start-4": 207.4,
+  "start-5": 208.17
+ },
+ "unattributed_s": {
+  "median": 0.0,
+  "worst": 0.01,
+  "n": 5
+ },
+ "phases_s": {
+  "keda_reaction": {
+   "median": 4.59,
+   "worst": 9.32,
+   "n": 5
+  },
+  "scheduling_and_image": {
+   "median": 0.69,
+   "worst": 0.95,
+   "n": 5
+  },
+  "python_imports": {
+   "median": 21.83,
+   "worst": 24.17,
+   "n": 5
+  },
+  "read_config": {
+   "median": 15.77,
+   "worst": 19.53,
+   "n": 5
+  },
+  "start_engine_process": {
+   "median": 18.3,
+   "worst": 18.92,
+   "n": 5
+  },
+  "start_gpu_worker": {
+   "median": 6.73,
+   "worst": 7.56,
+   "n": 5
+  },
+  "build_model": {
+   "median": 6.9,
+   "worst": 7.77,
+   "n": 5
+  },
+  "load_weights": {
+   "median": 11.84,
+   "worst": 14.37,
+   "n": 5
+  },
+  "finish_model": {
+   "median": 5.57,
+   "worst": 6.29,
+   "n": 5
+  },
+  "compile": {
+   "median": 54.64,
+   "worst": 54.95,
+   "n": 5
+  },
+  "measure_memory": {
+   "median": 16.77,
+   "worst": 17.82,
+   "n": 5
+  },
+  "warm_up_and_capture_graphs": {
+   "median": 41.53,
+   "worst": 42.56,
+   "n": 5
+  },
+  "finish_engine": {
+   "median": 2.17,
+   "worst": 3.1,
+   "n": 5
+  },
+  "server_start": {
+   "median": 1.89,
+   "worst": 2.19,
+   "n": 5
+  },
+  "warm_up_and_readiness": {
+   "median": 4.62,
+   "worst": 7.17,
+   "n": 5
+  },
+  "until_the_router_uses_it": {
+   "median": 0.92,
+   "worst": 1.69,
+   "n": 5
+  }
+ },
+ "not_included": "the start-up of the Studio, the cluster and the image import",
+ "checks": {
+  "every_start_succeeded": true
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": true
+}
