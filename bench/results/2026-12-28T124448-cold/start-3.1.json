@@ -1,0 +1,55 @@
+{
+ "piece": "start-3",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-28T12:57:51.795+00:00",
+ "cluster": "78930f5fa72e",
+ "total_s": 207.22,
+ "phases_s": {
+  "keda_reaction": 4.39,
+  "scheduling_and_image": 0.69,
+  "python_imports": 18.45,
+  "read_config": 15.77,
+  "start_engine_process": 18.38,
+  "start_gpu_worker": 6.73,
+  "build_model": 7.25,
+  "load_weights": 10.42,
+  "finish_model": 5.57,
+  "compile": 53.91,
+  "measure_memory": 16.68,
+  "warm_up_and_capture_graphs": 39.53,
+  "finish_engine": 2.08,
+  "server_start": 1.94,
+  "warm_up_and_readiness": 4.62,
+  "until_the_router_uses_it": 0.82
+ },
+ "unattributed_s": -0.01,
+ "container": {
+  "cpu_s": 191.61,
+  "memory_peak_bytes": 4837527552,
+  "stalled_s": {
+   "cpu": 14.85,
+   "io": 2.35,
+   "memory": 0.0
+  }
+ },
+ "reported_by_vllm_s": {
+  "model_built": 7.248564,
+  "weights_loaded": 10.41,
+  "model_loaded": 24.184943,
+  "compiled": 48.27,
+  "graphs_captured": 9.0,
+  "engine_started": 112.15
+ },
+ "image": [
+  "Container image \"vllm/vllm-openai:v0.32.0-x86_64-cu129\" already present on machine and can be accessed by the pod"
+ ],
+ "restarts": 0,
+ "checks": {
+  "the_cpu_answered_the_first_request": true,
+  "the_gpu_answered_completely": true,
+  "no_container_restarted": true
+ },
+ "passed": true,
+ "ended": "2026-12-28T13:01:19.573+00:00"
+}
