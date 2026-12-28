@@ -1,0 +1,38 @@
+{
+ "piece": "4clients-1",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-28T13:17:37.693+00:00",
+ "cluster": "78930f5fa72e",
+ "clients": 4,
+ "seed": "4 2026-12-28T131218-throughput 4clients-1.1",
+ "seconds": 52.227712382999925,
+ "summary": {
+  "requests": 75,
+  "ok": 75,
+  "refused": 0,
+  "answered_by_cpu": 0,
+  "failed": 0,
+  "ttft_p50_s": 0.1761,
+  "ttft_p95_s": 0.23,
+  "ttft_p99_s": 0.2381,
+  "ttft_max_s": 0.2381,
+  "total_p50_s": 2.7462,
+  "output_tokens_per_s": 183.8105,
+  "duration_s": 52.2277
+ },
+ "vllm_cpus_used": 0.42,
+ "prefix_cache_tokens": {
+  "queries": 19200.0,
+  "hits": 0.0
+ },
+ "gpu_use_percent": 97.5,
+ "checks": {
+  "every_planned_request_was_sent": true,
+  "every_answer_had_the_planned_size_and_model": true,
+  "prompts_did_not_come_from_the_cache": true,
+  "no_container_restarted": true
+ },
+ "passed": true,
+ "ended": "2026-12-28T13:18:38.165+00:00"
+}
