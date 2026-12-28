@@ -17,4 +17,4 @@ configMapGenerator:
 images:
   # Hash of the router source. "make image-tags" updates it, "make test" checks it.
   - name: berth-router
-    newTag: 708d4aca5ccc
+    newTag: 8840f951d23d

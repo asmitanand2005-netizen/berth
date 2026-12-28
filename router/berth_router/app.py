@@ -8,6 +8,7 @@ import asyncio
 import contextlib
 import json
 import logging
+import socket
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
 from typing import Any
@@ -30,11 +31,21 @@ log = logging.getLogger("berth.router")
 # request from counting as demand, and so from waking the GPU.
 COUNT_TIMEOUT = httpx.Timeout(5.0, connect=2.0)
 
+# One failed connection says little about the GPU: on the T4 a single one sent 62 requests of
+# 1,000 away. Together the attempts take at most 1.7 s, less than the single one of 2 s before.
+CONNECT_ATTEMPTS = 3
+CONNECT_SECONDS = 0.5  # for one attempt: DNS and connect together
+CONNECT_PAUSE = 0.1
+
 
 class Refused(Exception):
     def __init__(self, status: int, reason: str, message: str) -> None:
         super().__init__(message)
         self.status, self.reason = status, reason
+
+
+class CannotConnect(Exception):
+    """No attempt reached the GPU, so it has not seen the request."""
 
 
 class GpuStalled(Exception):
@@ -131,15 +142,15 @@ class Router:
                     ready = await self.gpu_writes_a_token()
                     self.gpu_suspect = not ready
                 else:
-                    url = f"{self.config.gpu_url}/health"
-                    reply = await self.gpu_client.get(url, timeout=1.0)
+                    reply = await self.gpu_send("health", "GET", "/health", read=1.0)
+                    await reply.aclose()
                     # A request may have stalled while this check was running.
                     ready, slow = reply.status_code == 200 and not self.gpu_suspect, 0
             except httpx.ReadTimeout:
                 # A busy GPU can be slow to answer once. Three times in a row is down.
                 slow += 1
                 ready = self.gpu_ready and slow < 3 and not self.gpu_suspect
-            except httpx.HTTPError:
+            except httpx.HTTPError, CannotConnect:
                 ready = False
             except Exception:
                 # If this loop died, the router would keep its last answer forever.
@@ -156,8 +167,66 @@ class Router:
             "messages": [{"role": "user", "content": "Hi"}],
             "max_tokens": 1,
         }
-        url = f"{self.config.gpu_url}/v1/chat/completions"
-        return (await self.gpu_client.post(url, json=body, timeout=10.0)).status_code == 200
+        reply = await self.gpu_send("health", "POST", "/v1/chat/completions", body, read=10.0)
+        try:
+            await reply.aread()
+        finally:
+            await reply.aclose()
+        return reply.status_code == 200
+
+    async def resolve(self, host: str, port: int) -> str:
+        """The same lookup that httpx would do, but apart, so that a failure has a name."""
+        found = await asyncio.get_running_loop().getaddrinfo(host, port, type=socket.SOCK_STREAM)
+        return found[0][4][0]
+
+    async def gpu_send(
+        self,
+        source: str,
+        method: str,
+        path: str,
+        body: dict[str, Any] | None = None,
+        read: float | None = None,
+    ) -> httpx.Response:
+        """Send to the GPU over a new connection, and try again if it cannot be opened.
+
+        Only a connection that was never opened is tried again. After that the GPU may have
+        started on the request, and a request never moves.
+        """
+        url = httpx.URL(self.config.gpu_url + path)
+        host = {"host": url.netloc.decode()}
+        for attempt in range(1, CONNECT_ATTEMPTS + 1):
+            began, step = time.monotonic(), "dns"
+            try:
+                async with asyncio.timeout(CONNECT_SECONDS):
+                    address = await self.resolve(url.host, url.port or 80)
+                step = "connect"
+                left = max(CONNECT_SECONDS - (time.monotonic() - began), 0.05)
+                request = self.gpu_client.build_request(
+                    method,
+                    url.copy_with(host=address),
+                    json=body,
+                    headers=host,
+                    timeout=httpx.Timeout(read, connect=left),
+                )
+                return await self.gpu_client.send(request, stream=True)
+            except (httpx.ConnectError, httpx.ConnectTimeout, OSError) as error:
+                # While the GPU is known to be down, its failed health checks are no news.
+                if source == "request" or self.gpu_ready:
+                    self.metrics.connect_failures.labels(source, step).inc()
+                    log.warning(
+                        "GPU connection failed: source=%s step=%s attempt=%d/%d after=%.2fs %r",
+                        source,
+                        step,
+                        attempt,
+                        CONNECT_ATTEMPTS,
+                        time.monotonic() - began,
+                        error,
+                    )
+                    if attempt < CONNECT_ATTEMPTS:
+                        self.metrics.connect_retries.labels(source).inc()
+                if attempt < CONNECT_ATTEMPTS:
+                    await asyncio.sleep(CONNECT_PAUSE)
+        raise CannotConnect
 
     async def gpu_step[T](self, step: Awaitable[T], waiting_since: float) -> T:
         """Await the GPU's next output, but give up on a GPU that has stopped working."""
@@ -194,11 +263,10 @@ class Router:
                 began = self.gpu_last_output
             yield chunk
 
-    async def open(
-        self, client: httpx.AsyncClient, url: str, body: dict[str, Any]
-    ) -> httpx.Response:
-        request = client.build_request("POST", f"{url}/v1/chat/completions", json=body)
-        return await client.send(request, stream=True)
+    async def open_cpu(self, body: dict[str, Any]) -> httpx.Response:
+        url = f"{self.config.cpu_url}/v1/chat/completions"
+        request = self.client.build_request("POST", url, json=body)
+        return await self.client.send(request, stream=True)
 
     async def count_tokens(self, body: dict[str, Any]) -> int:
         """Exact prompt length, counted by llama.cpp with the real chat template."""
@@ -260,9 +328,9 @@ class Router:
         with self.slot("gpu") as release:
             try:
                 upstream = await self.gpu_step(
-                    self.open(self.gpu_client, self.config.gpu_url, body), began
+                    self.gpu_send("request", "POST", "/v1/chat/completions", body), began
                 )
-            except httpx.ConnectError, httpx.ConnectTimeout:
+            except CannotConnect:
                 log.warning("cannot connect to the GPU backend, using CPU")
                 self.gpu_ready = False
                 return False
@@ -334,7 +402,7 @@ class Router:
         }
         with self.slot("cpu") as release:
             try:
-                upstream = await self.open(self.client, config.cpu_url, upstream_body)
+                upstream = await self.open_cpu(upstream_body)
             except httpx.HTTPError as error:
                 raise Refused(503, "backend_unavailable", "no backend is available") from error
             metrics.chosen.labels("cpu").inc()

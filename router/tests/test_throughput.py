@@ -1,5 +1,6 @@
 """The rules of bench/M6_PLAN.md, on made-up samples."""
 
+import asyncio
 import json
 import sys
 from pathlib import Path
@@ -175,3 +176,21 @@ def test_the_questions_are_200_different_ones_that_fit_the_cpu():
     assert all(q["answer"] in "ABCD" and len(q["choices"]) == 4 for q in questions)
     # A token has at least one character, and most have four. 512 tokens is the CPU's limit.
     assert max(len(quality.prompt(q)) for q in questions) < 4 * 512
+
+
+def test_retries_are_added_up_and_unknown_is_not_none():
+    text = """berth_gpu_connect_failures_total{source="request",step="dns"} 2.0
+berth_gpu_connect_retries_total{source="request"} 2.0
+berth_demand_requests_total 7.0
+"""
+    http = httpx.AsyncClient(
+        base_url="http://router",
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, text=text)),
+    )
+    found = asyncio.run(throughput.connect_counters(http))
+    assert found == {"failures request dns": 2, "retries request": 2}
+    assert throughput.grown(dict.fromkeys(found, 1), found) == dict.fromkeys(found, 1)
+    assert throughput.grown(dict.fromkeys(found, 3), found) is None  # the router restarted
+    assert throughput.grown({}, {}) is None  # a router that does not count them
+    assert throughput.total([{"a": 1}, {"a": 2}]) == {"a": 3}
+    assert throughput.total([{"a": 1}, None]) is None

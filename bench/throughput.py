@@ -31,6 +31,7 @@ LEVELS = "1:300:4,2:300:4,4:300:4,8:1000:8"  # decided by the owner before any T
 TTFT_LIMIT = 1.0  # p99, in seconds, fixed before the first result
 CACHED_LIMIT = 0.01  # share of prompt tokens
 ON_CPU = "answered by the CPU"
+CONNECT = r"^berth_gpu_connect_(failures|retries)_total\{(\S+)\} (\S+)$"
 
 
 def vllm_counters() -> dict[str, float]:
@@ -40,6 +41,22 @@ def vllm_counters() -> dict[str, float]:
         r"^vllm:prefix_cache_(queries|hits)_total\S* (\S+)$", kubectl("get", "--raw", path), re.M
     )
     return {name: sum(float(v) for n, v in found if n == name) for name, _ in found}
+
+
+async def connect_counters(http: httpx.AsyncClient) -> dict[str, float]:
+    """The router's failed connections to the GPU and its new attempts, by name."""
+    text = (await http.get("/metrics")).text
+    return {
+        " ".join([kind, *re.findall(r'"(\w+)"', labels)]): float(value)
+        for kind, labels, value in re.findall(CONNECT, text, re.M)
+    }
+
+
+def grown(before: dict[str, float], after: dict[str, float]) -> dict[str, float] | None:
+    """None if the router restarted or does not count them: unknown is not the same as none."""
+    if not after or before.keys() != after.keys() or any(after[k] < before[k] for k in after):
+        return None
+    return {key: after[key] - before[key] for key in after}
 
 
 def cpu_seconds() -> float:
@@ -118,6 +135,7 @@ async def block(
         async def load(tag: str, left: list[str]) -> None:
             await asyncio.gather(*(client(tag, left) for _ in range(clients)))
 
+        connects = await connect_counters(http)
         await load("warm-up", texts[count:])
         counters, cpu, use = vllm_counters(), cpu_seconds(), {}
         with gpu_watched(use):
@@ -126,6 +144,7 @@ async def block(
             seconds = time.perf_counter() - started
         cpu = cpu_seconds() - cpu
         after = vllm_counters()
+        connects = grown(connects, await connect_counters(http))
     measured = [s for s in samples if s["tag"] == "measured"]
     real = names["gpu"] == "real vLLM"
     cached = {name: after[name] - counters.get(name, 0) for name in after}
@@ -136,6 +155,7 @@ async def block(
         "summary": summarise(measured, seconds),
         "vllm_cpus_used": round(cpu / seconds, 2),
         "prefix_cache_tokens": cached,
+        "gpu_connections_with_warm_up": connects,
         **use,
         "checks": {
             "every_planned_request_was_sent": len(measured) == count,
@@ -150,6 +170,12 @@ async def block(
             "no_container_restarted": gpu_state()["restarts"] == 0,
         },
     }
+
+
+def total(blocks: list[dict[str, float] | None]) -> dict[str, float] | None:
+    if not blocks or None in blocks:
+        return None
+    return {key: sum(block[key] for block in blocks) for key in blocks[0]}
 
 
 def headline(levels: dict[str, dict]) -> dict:
@@ -192,7 +218,8 @@ def combine(folder: Path, done: dict[str, dict], names: dict, counts: dict[str, 
     for name, piece in done.items():
         group = groups.setdefault(
             name.split("-")[0].removesuffix("clients"),
-            {"samples": [], "seconds": 0.0, "blocks": {}, "errors": [], "lost": 0, "passed": True},
+            {"samples": [], "seconds": 0.0, "blocks": {}, "errors": [], "lost": 0, "passed": True}
+            | {"connects": []},
         )
         found, _ = requests(folder, name, piece["attempt"])
         group["samples"] += [s for s in found if s["tag"] == "measured"]
@@ -202,6 +229,7 @@ def combine(folder: Path, done: dict[str, dict], names: dict, counts: dict[str, 
         group["blocks"][name] = {
             key: piece.get(key) for key in ("summary", "vllm_cpus_used", "gpu_use_percent")
         }
+        group["connects"].append(piece.get("gpu_connections_with_warm_up"))
         group["errors"] += [piece["error"]] if "error" in piece else []
         group["lost"] += sum(a.get("requests_cut_off", 0) for a in attempts(folder, name))
     levels = {
@@ -210,6 +238,8 @@ def combine(folder: Path, done: dict[str, dict], names: dict, counts: dict[str, 
             "complete": group["passed"] and len(group["samples"]) == counts[clients],
             "piece_errors": group["errors"],
             "requests_cut_off_by_interruptions": group["lost"],
+            # Next to the failures, so that a retry cannot hide the problem.
+            "gpu_connections_with_warm_up": total(group["connects"]),
             "blocks": group["blocks"],
         }
         for clients, group in groups.items()

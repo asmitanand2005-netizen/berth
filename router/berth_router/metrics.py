@@ -17,6 +17,8 @@ REFUSALS = (
     "backend_unavailable",  # 503
     "gpu_stalled",  # 503
 )
+CONNECT_SOURCES = ("request", "health")
+CONNECT_STEPS = ("dns", "connect")
 TTFT_BUCKETS = (0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 12, 20, 30, 60)
 
 
@@ -54,11 +56,28 @@ class Metrics:
             ["reason"],
             registry=self.registry,
         )
+        # A retry can hide a problem from the client. It must not hide it from us.
+        self.connect_failures = Counter(
+            "berth_gpu_connect_failures",
+            "Failed attempts to connect to the GPU, by who tried and the step that failed",
+            ["source", "step"],
+            registry=self.registry,
+        )
+        self.connect_retries = Counter(
+            "berth_gpu_connect_retries",
+            "Attempts made because the one before could not connect to the GPU",
+            ["source"],
+            registry=self.registry,
+        )
         # Export every series at 0. Prometheus cannot see an increase if a series
         # first appears together with its first request.
         for backend in BACKENDS:
             self.inflight.labels(backend)
             self.chosen.labels(backend)
             self.ttft.labels(backend)
+        for source in CONNECT_SOURCES:
+            self.connect_retries.labels(source)
+            for step in CONNECT_STEPS:
+                self.connect_failures.labels(source, step)
         for reason in REFUSALS:
             self.refused.labels(reason)

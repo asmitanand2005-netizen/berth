@@ -4,6 +4,7 @@ buffering and disconnects behave as they do in the cluster."""
 import asyncio
 import contextlib
 import json
+import socket
 import time
 
 import httpx
@@ -195,6 +196,7 @@ async def test_every_series_starts_at_zero():
             assert await s.metric(f'berth_backend_requests_total{{backend="{backend}"}}') == 0
             assert await s.metric(f'berth_ttft_seconds_count{{backend="{backend}"}}') == 0
         assert await s.metric('berth_refused_requests_total{reason="overloaded"}') == 0
+        assert await failures(s) == dict.fromkeys(FAILURES, 0)
         assert (await s.client.get("/healthz")).status_code == 200
 
 
@@ -484,17 +486,17 @@ async def test_leaving_a_gpu_request_is_still_demand():
 async def test_a_request_the_gpu_may_have_started_is_not_moved():
     async with stack(gpu_ready=True) as s:
         router = s.app.state.router
-        real = router.open
 
-        async def gpu_dies(client, url, body):
-            if url == router.config.gpu_url:
-                raise httpx.ReadError("connection lost")
-            return await real(client, url, body)
+        async def gpu_dies(request, **_):
+            sent.append(request)
+            raise httpx.ReadError("connection lost")
 
-        router.open = gpu_dies
+        sent = []
+        router.gpu_client.send = gpu_dies
         reply = await s.post()
         assert (reply.status_code, reply.json()["error"]["code"]) == (503, "backend_unavailable")
         assert not s.cpu.bodies
+        assert sum(r.method == "POST" for r in sent) == 1  # not tried again either
         assert await s.metric("berth_demand_requests_total") == 1
 
 
@@ -529,14 +531,14 @@ async def test_the_gpu_may_take_as_long_as_it_needs():
 async def test_health_checks_survive_an_unexpected_error():
     async with stack(gpu_ready=True) as s:
         router = s.app.state.router
-        real = router.gpu_client.get
+        real = router.gpu_send
 
         async def bug(*_, **__):
             raise RuntimeError("bug")
 
-        router.gpu_client.get = bug
+        router.gpu_send = bug
         await until(lambda: not router.gpu_ready)
-        router.gpu_client.get = real
+        router.gpu_send = real
         await until(lambda: router.gpu_ready)
 
 
@@ -546,7 +548,7 @@ async def test_cpu_failure_after_the_token_count_is_503():
         async def dies(*_):
             raise httpx.ReadError("connection lost")
 
-        s.app.state.router.open = dies
+        s.app.state.router.open_cpu = dies
         reply = await s.post()
         assert (reply.status_code, reply.json()["error"]["code"]) == (503, "backend_unavailable")
         assert s.app.state.router.inflight["cpu"] == 0
@@ -594,6 +596,116 @@ async def test_the_slot_is_freed_before_the_end_is_sent(content_type):
     assert seen[-1] == (b"", None, 0)  # freed by the time the end is sent
     if content_type == "text/event-stream":
         assert seen[2] == (b"data: [DONE]\n\n", True, 0)
+
+
+# --- a connection to the GPU that fails ---------------------------------------
+
+FAILURES = [(source, step) for source in ("request", "health") for step in ("dns", "connect")]
+
+
+async def failures(s) -> dict:
+    name = 'berth_gpu_connect_failures_total{{source="{}",step="{}"}}'
+    return {key: await s.metric(name.format(*key)) for key in FAILURES}
+
+
+@contextlib.contextmanager
+def deaf_address(port: int):
+    """An address on this port that never answers a connection, like a lost packet."""
+    with socket.socket() as listener, contextlib.ExitStack() as clients:
+        listener.bind(("127.0.0.2", port))
+        listener.listen(0)  # the queue is full after one or two, and Linux drops the rest
+        for _ in range(4):
+            client = clients.enter_context(socket.socket())
+            client.setblocking(False)
+            client.connect_ex(("127.0.0.2", port))
+        yield "127.0.0.2"
+
+
+@contextlib.asynccontextmanager
+async def failing(s, step: str, times: int):
+    """The next `times` attempts fail for real, in this step. Health checks wait meanwhile."""
+    router = s.app.state.router
+    real, left = router.resolve, times
+
+    async def resolve(host, port):
+        nonlocal left
+        if left:
+            left -= 1
+            if step == "dns":
+                await asyncio.sleep(5)
+            return deaf
+        return await real(host, port)
+
+    async def no_check(*_, **__):
+        await asyncio.Event().wait()
+
+    port = httpx.URL(router.config.gpu_url).port
+    with deaf_address(port) as deaf:
+        send = router.gpu_send
+
+        async def only_requests(source, *args, **kwargs):
+            return await (no_check() if source == "health" else send(source, *args, **kwargs))
+
+        router.gpu_send = only_requests
+        await asyncio.sleep(0.1)  # a check that is running now ends first
+        router.resolve = resolve
+        yield
+
+
+@pytest.mark.parametrize("stream", [True, False])
+@pytest.mark.parametrize("step", ["dns", "connect"])
+@pytest.mark.parametrize("times", [1, 2])
+async def test_the_gpu_still_answers_when_its_first_connections_fail(step, times, stream, caplog):
+    """The keep rule of change 1 in bench/M6_PLAN.md, section 5."""
+    async with stack(gpu_ready=True) as s, failing(s, step, times):
+        reply = await s.post(stream=stream)
+        assert reply.status_code == 200
+        assert "gpu" in reply.text
+        assert not s.cpu.bodies
+        assert len(s.gpu.bodies) == 1  # the GPU saw the request once
+        assert s.app.state.router.gpu_ready  # nobody else is sent away
+        assert (await failures(s))["request", step] == times
+        assert await s.metric('berth_gpu_connect_retries_total{source="request"}') == times
+        assert await s.metric("berth_demand_requests_total") == 1
+        assert caplog.text.count(f"source=request step={step}") == times
+
+
+async def test_the_cpu_answers_when_no_attempt_reaches_the_gpu():
+    async with stack(gpu_ready=True) as s, failing(s, "connect", 99):
+        started = time.perf_counter()
+        assert (await s.post()).json()["model"] == "cpu"
+        assert time.perf_counter() - started < 2.5  # one attempt alone took 2 s before
+        assert not s.app.state.router.gpu_ready
+        assert not s.gpu.bodies
+        assert (await failures(s))["request", "connect"] == 3
+        assert await s.metric('berth_gpu_connect_retries_total{source="request"}') == 2
+
+
+async def test_one_failed_health_connection_does_not_drop_the_gpu():
+    async with stack(gpu_ready=True) as s:
+        router = s.app.state.router
+        real, left, dropped = router.resolve, 1, []
+
+        async def resolve(host, port):
+            nonlocal left
+            if left:
+                left -= 1
+                raise socket.gaierror("no answer")
+            return await real(host, port)
+
+        router.resolve = resolve
+        for _ in range(60):
+            dropped.append(not router.gpu_ready)
+            await asyncio.sleep(0.005)
+        assert not any(dropped)
+        assert (await failures(s))["health", "dns"] == 1
+
+
+async def test_failed_checks_of_a_gpu_that_is_down_are_not_counted():
+    async with stack() as s:
+        object.__setattr__(s.app.state.router.config, "gpu_url", "http://127.0.0.1:1")
+        await asyncio.sleep(0.5)
+        assert await failures(s) == dict.fromkeys(FAILURES, 0)
 
 
 # --- a GPU that stops working -------------------------------------------------
