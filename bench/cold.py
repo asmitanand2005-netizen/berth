@@ -33,15 +33,24 @@ LOG_MARKS = {
     "weights_loaded": r"Loading weights took ([\d.]+) seconds",
     "model_loaded": r"Model loading took .*? and ([\d.]+) seconds",
     "compiled": r"torch\.compile took ([\d.]+) s in total",
-    "kv_cache_sized": r"Available KV cache memory",
+    # The second form comes with --kv-cache-memory-bytes, which skips the measurement.
+    "kv_cache_sized": r"Available KV cache memory|reserved [\d.]+ GiB memory for KV Cache",
     "graphs_captured": r"Graph capturing finished in ([\d.]+) secs",
     "engine_started": r"init engine \(.*?\) took ([\d.]+) s",
     "server_started": r"Application startup complete",
 }
 # vLLM captures graphs twice. The first time belongs to measuring the memory.
 ONLY_AFTER = {"graphs_captured": "kv_cache_sized"}
+# Whether vLLM found the compiled model of an earlier pod. The mock says neither.
+COMPILED = {
+    "loaded": r"Directly load AOT compilation|mock: loaded what an earlier pod compiled",
+    "damaged, compiled again": r"Compiling model again due to a load failure",
+    "compiled": r"Starting torch\.compile",
+}
 # With the clean-up it stays under the limit of a piece.
 START_LIMIT = 410
+CACHE_LINE = " compile cache: "
+FILL = "fill-the-cache"
 PHASES = {
     "keda_reaction": ("sent", "scaled"),
     "scheduling_and_image": ("scaled", "container_started"),
@@ -82,6 +91,10 @@ def read_log(log: str) -> tuple[dict[str, float], dict[str, float]]:
     return at, took
 
 
+def compiled_model(log: str) -> str | None:
+    return next((name for name, line in COMPILED.items() if re.search(line, log)), None)
+
+
 def split(at: dict[str, float]) -> dict[str, float | None]:
     """Seconds per phase. A phase without its marks is None, never a guess."""
     return {
@@ -98,7 +111,11 @@ def unattributed(total: float, phases: dict[str, float | None]) -> float:
 def container_use(pod: str) -> dict:
     """What the container used since it started. "stalled": seconds in which something waited."""
     script = "cd /sys/fs/cgroup; cat cpu.stat; echo memory_peak $(cat memory.peak); "
-    script += "for r in cpu io memory; do echo $r $(grep some $r.pressure); done"
+    script += "for r in cpu io memory; do echo $r $(grep some $r.pressure); done; "
+    # The peak counts file cache too, which the kernel can drop. These tell them apart, and how
+    # often the limit was reached.
+    script += "echo memory_limit $(cat memory.max); grep -E '^(anon|file) ' memory.stat; "
+    script += "sed 's/^/event_/' memory.events"
     try:
         lines = kubectl("exec", pod, "--", "sh", "-c", script).splitlines()
         found = {line.split()[0]: line.split()[1:] for line in lines if line.strip()}
@@ -109,6 +126,10 @@ def container_use(pod: str) -> dict:
         return {
             "cpu_s": round(int(found["usage_usec"][0]) / 1e6, 2),
             "memory_peak_bytes": int(found["memory_peak"][0]) if found["memory_peak"] else None,
+            "memory_limit_bytes": int(found["memory_limit"][0]),
+            "memory_when_ready_bytes": {key: int(found[key][0]) for key in ("anon", "file")},
+            "times_at_the_memory_limit": int(found["event_max"][0]),
+            "killed_for_memory": int(found["event_oom_kill"][0]),
             "stalled_s": stalled,
         }
     except (RuntimeError, LookupError, ValueError) as error:
@@ -135,26 +156,29 @@ async def before(*_) -> None:
         raise RuntimeError("the pod woke up without traffic")
 
 
-def look_at_pod(at: dict[str, float]) -> tuple[dict, dict[str, float]]:
-    """Adds to `at` what the pod and its log say. Returns the pod and vLLM's own times."""
+def look_at_pod(at: dict[str, float]) -> tuple[dict, dict[str, float], dict]:
+    """Adds to `at` what the pod and its log say. Returns the pod, vLLM's own times, the cache."""
     pod = json.loads(kubectl("get", "pods", "-l", "app=vllm", "-o", "json"))["items"][0]
     running = pod["status"]["containerStatuses"][0]["state"]["running"]
     at["container_started"] = epoch(running["startedAt"])
-    marks, took = read_log(kubectl("logs", pod["metadata"]["name"], "--timestamps"))
+    log = kubectl("logs", pod["metadata"]["name"], "--timestamps")
+    marks, took = read_log(log)
     at |= marks
-    return pod, took
+    lines = [line.split("compile cache: ")[1] for line in log.splitlines() if CACHE_LINE in line]
+    return pod, took, {"compiled_model": compiled_model(log), "compile_cache": lines}
 
 
 def failed_start(at: dict[str, float], why: str) -> dict:
     """A start that did not finish still tells how far it got."""
-    seconds, took = round(time.time() - at["sent"], 2), {}
+    seconds, took, cache = round(time.time() - at["sent"], 2), {}, {}
     try:
-        _, took = look_at_pod(at)
+        _, took, cache = look_at_pod(at)
     except (LookupError, TypeError, RuntimeError) as error:
         why += f". Its pod could not be read: {error!r}"
     return {
         "error": why,
         "gave_up_after_s": seconds,
+        **cache,
         "phases_s": split(at),
         "reported_by_vllm_s": took,
         "checks": {"the_gpu_became_ready": False},
@@ -181,7 +205,7 @@ async def cold_start(attempt: Attempt, _: dict, limit: float = START_LIMIT) -> d
             await asyncio.sleep(0.2)
         at["gpu_answered"] = time.time()
         wake = await first
-    pod, took = look_at_pod(at)
+    pod, took, cache = look_at_pod(at)
     total, phases = at["gpu_answered"] - at["sent"], split(at)
     container = pod["status"]["containerStatuses"][0]
     name = pod["metadata"]["name"]
@@ -192,6 +216,7 @@ async def cold_start(attempt: Attempt, _: dict, limit: float = START_LIMIT) -> d
         "total_s": round(total, 2),
         "phases_s": phases,
         "unattributed_s": unattributed(total, phases),
+        **cache,
         "container": container_use(pod["metadata"]["name"]),
         "reported_by_vllm_s": took,
         "image": [event["message"] for event in events["items"]],
@@ -206,6 +231,9 @@ async def cold_start(attempt: Attempt, _: dict, limit: float = START_LIMIT) -> d
 
 
 def combine(_: Path, done: dict[str, dict], names: dict) -> dict:
+    # Fills the compile cache. Its time is reported, but is not one of the measured starts.
+    fill = done.get(FILL)
+    done = {name: result for name, result in done.items() if name != FILL}
     # A start that failed has no total. It is listed, and never dropped quietly.
     good = [r for r in done.values() if r["passed"]]
 
@@ -221,6 +249,12 @@ def combine(_: Path, done: dict[str, dict], names: dict) -> dict:
         "successful": len(good),
         "total_s": spread([r["total_s"] for r in good]),
         "every_total_s": {n: r.get("total_s") for n, r in done.items()},
+        "compiled_model": {n: r.get("compiled_model") for n, r in done.items()},
+        "not_counted": {
+            FILL: {k: fill.get(k) for k in ("total_s", "phases_s", "compiled_model", "passed")}
+        }
+        if fill
+        else {},
         "unattributed_s": spread([r["unattributed_s"] for r in good]),
         "phases_s": {p: spread([r["phases_s"][p] for r in good]) for p in PHASES},
         "not_included": "the start-up of the Studio, the cluster and the image import",
@@ -231,14 +265,18 @@ def combine(_: Path, done: dict[str, dict], names: dict) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--count", type=int, default=20)
+    parser.add_argument("--fill", action="store_true", help="first one start that is not counted")
     parser.add_argument("--out", type=Path, default=RESULTS)
     parser.add_argument("--new", action="store_true", help="do not continue an unfinished run")
     args = parser.parse_args()
     names = backends()
     run_pieces(
         "cold",
-        {"count": args.count, "backends": names},
-        [Piece(f"start-{i}", cold_start, before, 430) for i in range(1, args.count + 1)],
+        {"count": args.count, "backends": names} | ({"fill": True} if args.fill else {}),
+        [
+            Piece(name, cold_start, before, 430)
+            for name in [FILL] * args.fill + [f"start-{i}" for i in range(1, args.count + 1)]
+        ],
         lambda folder, done: combine(folder, done, names),
         new=args.new,
         out=args.out,

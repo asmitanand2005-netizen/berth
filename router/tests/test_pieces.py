@@ -193,11 +193,17 @@ def test_the_stages_of_a_real_start_on_the_t4_leave_no_gap():
 
 def test_a_container_without_pressure_files_does_not_fail_the_start(monkeypatch):
     full = "usage_usec 2500000\nuser_usec 1\nmemory_peak 7\n"
-    full += "cpu some avg10=0.00 avg60=0.00 avg300=0.00 total=1500000\nio\nmemory"
+    full += "cpu some avg10=0.00 avg60=0.00 avg300=0.00 total=1500000\nio\nmemory\n"
+    full += "memory_limit 9\nanon 4\nfile 3\nevent_low 0\nevent_max 2\n"
+    full += "event_oom 0\nevent_oom_kill 0"
     monkeypatch.setattr(cold, "kubectl", lambda *_: full)
     assert cold.container_use("p") == {
         "cpu_s": 2.5,
         "memory_peak_bytes": 7,
+        "memory_limit_bytes": 9,
+        "memory_when_ready_bytes": {"anon": 4, "file": 3},
+        "times_at_the_memory_limit": 2,
+        "killed_for_memory": 0,
         "stalled_s": {"cpu": 1.5, "io": None, "memory": None},
     }
 
@@ -244,7 +250,7 @@ def test_a_failed_cold_start_keeps_the_phases_it_reached(tmp_path, monkeypatch):
 
     def look(at):
         at["container_started"] = at["scaled"] + 2
-        return {}, {}
+        return {}, {}, {}
 
     monkeypatch.setattr(cold, "look_at_pod", look)
     result = asyncio.run(cold.cold_start(None, {}))
@@ -253,6 +259,38 @@ def test_a_failed_cold_start_keeps_the_phases_it_reached(tmp_path, monkeypatch):
     assert result["phases_s"]["compile"] is None
     done = {"start-1": result | {"passed": False}}
     assert cold.combine(tmp_path, done, {})["successful"] == 0
+
+
+def test_a_start_with_a_compiled_model_and_a_fixed_kv_cache_keeps_its_stages():
+    """The saved log of a real start, with the lines of vLLM 0.32.0 that would replace others."""
+    text = (cold.ROOT / "docs/verification/M6-B-vllm-start-log.txt").read_text()
+    assert cold.compiled_model(text) == "compiled"
+    lines = [
+        line
+        for line in text.splitlines()
+        if "Starting torch.compile" not in line and "finished in 13 secs" not in line
+    ]
+    text = "\n".join(lines).replace(
+        "Available KV cache memory: 7.95 GiB",
+        "Initial free memory 14.46 GiB, reserved 7.67 GiB memory for KV Cache as specified by",
+    )
+    text = text.replace("saved AOT compiled function to", "Directly load AOT compilation from path")
+    assert cold.compiled_model(text) == "loaded"
+    marks, took = cold.read_log(text)
+    assert list(marks) == list(cold.LOG_MARKS)
+    assert took["graphs_captured"] == 9
+
+
+def test_the_start_that_fills_the_cache_is_reported_but_not_counted(tmp_path):
+    def start(total):
+        phases = dict.fromkeys(cold.PHASES, 1.0)
+        return {"passed": True, "total_s": total, "unattributed_s": 0, "phases_s": phases}
+
+    done = {cold.FILL: start(200.0), "start-1": start(100.0), "start-2": start(120.0)}
+    found = cold.combine(tmp_path, done, {})
+    assert found["total_s"] == {"median": 110.0, "worst": 120.0, "n": 2}
+    assert found["starts"] == 2
+    assert found["not_counted"][cold.FILL]["total_s"] == 200.0
 
 
 @pytest.mark.parametrize("cooldown", [300, 420, 500])

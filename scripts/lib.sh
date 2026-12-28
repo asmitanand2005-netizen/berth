@@ -62,6 +62,9 @@ fetch() {
 ensure_tools() {
   local helm_tgz="$CACHE/bin/helm-$HELM_VERSION.tgz"
   mkdir -p "$CACHE"/{bin,images,models,charts}
+  # vLLM writes as root and the mock as a user without rights. Never one file for both.
+  mkdir -p "$CACHE"/compile-cache/{vllm,mock}
+  chmod 777 "$CACHE"/compile-cache/{vllm,mock}
   fetch "https://github.com/k3d-io/k3d/releases/download/$K3D_VERSION/k3d-linux-amd64" \
     "$K3D_SHA256" "$CACHE/bin/k3d"
   fetch "https://dl.k8s.io/release/$KUBECTL_VERSION/bin/linux/amd64/kubectl" \

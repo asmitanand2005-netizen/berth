@@ -12,6 +12,9 @@ volumes:
   # Weights stay on the Studio disk and are only mounted, never copied in.
   - volume: "@CACHE@/models:/models:ro"
     nodeFilters: ["server:0"]
+  # What vLLM has compiled, so that it outlives the pod and the cluster.
+  - volume: "@CACHE@/compile-cache:/compile-cache"
+    nodeFilters: ["server:0"]
 ports:
   # The router's node port, reachable from the Studio only.
   - port: "127.0.0.1:8080:30080"

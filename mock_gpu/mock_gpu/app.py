@@ -11,6 +11,7 @@ import os
 import signal
 import time
 from collections.abc import AsyncIterator
+from pathlib import Path
 
 from starlette.applications import Starlette
 from starlette.requests import Request
@@ -28,10 +29,22 @@ def create_app(start_seconds: float | None = None, token_seconds: float | None =
     ready_at = time.monotonic() + start
     if env.get("IGNORE_SIGTERM"):  # like vLLM on the T4, which did not stop while it was starting
         signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    # Like vLLM's index of compiled graphs: written in place, and half of one stops the start.
+    index = Path(env["VLLM_CACHE_ROOT"], "index") if env.get("VLLM_CACHE_ROOT") else None
+    if index and index.exists():
+        if index.read_text() != "complete":
+            raise SyntaxError(f"{index} is damaged")
+        print("mock: loaded what an earlier pod compiled", flush=True)
+    elif index:
+        index.parent.mkdir(parents=True, exist_ok=True)
+        index.write_text("comp")
     written = load = 0  # what vLLM reports in /metrics and /load
 
     async def health(_: Request) -> Response:
-        return Response(status_code=200 if time.monotonic() >= ready_at else 503)
+        ready = time.monotonic() >= ready_at
+        if ready and index:
+            index.write_text("complete")
+        return Response(status_code=200 if ready else 503)
 
     async def models(_: Request) -> Response:
         return JSONResponse({"object": "list", "data": [{"id": model, "object": "model"}]})

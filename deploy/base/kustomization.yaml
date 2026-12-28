@@ -12,6 +12,7 @@ configMapGenerator:
       - qwen3-chat-template.jinja
   - name: gpu-probe
     files:
+      - compile_cache.py
       - gpu_probe.py
       - gpu_server.py
 images:

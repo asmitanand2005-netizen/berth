@@ -25,6 +25,10 @@ spec:
           env:
             - {name: START_SECONDS, value: "90"}
             - {name: TOKEN_SECONDS, value: "0.1"}
+            # deploy/base/compile_cache.py. The mock only pretends to compile.
+            - {name: CACHE_KEPT, value: /compile-cache}
+            - {name: CACHE_PRIVATE, value: /tmp/cache}
+            - {name: VLLM_CACHE_ROOT, value: /tmp/cache/vllm}
           ports:
             - {name: http, containerPort: 8000}
           resources:
@@ -63,7 +67,10 @@ spec:
           volumeMounts:
             - {name: tmp, mountPath: /tmp}
             - {name: probe, mountPath: /probe, readOnly: true}
+            - {name: compile-cache, mountPath: /compile-cache}
       volumes:
+        - name: compile-cache
+          hostPath: {path: /compile-cache/mock, type: Directory}
         - name: tmp
           emptyDir: {}
         - name: probe
