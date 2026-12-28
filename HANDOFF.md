@@ -2,7 +2,7 @@
 
 M1 to M5 are done. M3's checks passed against real vLLM on the T4 on 2026-12-28, and
 `make studio-up` rebuilt the cluster after both machine switches. [STATUS.md](STATUS.md) has the
-T4 results. M6 has not started. The GPU in every M3 and M4 result below is a mock that waits 90 s and then sends about 10 tokens a second. Those results show
+T4 results. M6: part A is done on CPU. The GPU in every M3 and M4 result below is a mock that waits 90 s and then sends about 10 tokens a second. Those results show
 that the scaling, routing and recovery work. They say nothing about a real GPU.
 
 ## Results
@@ -97,7 +97,7 @@ did not stop, before the fix. `2026-12-26T123240-faults` was not finished.
   Prometheus has scraped it (D1).
 - **A stray `</think>`** in a CPU answer of the live checks came from the test: `ignore_eos` makes the
   model write on after its answer has ended. With it 2 of 30 answers had one, without it 0 of 30
-  (`docs/verification/M6-numbers.md`).
+  (`docs/verification/M6-think-tag.json`).
 - **Not tested:** faults with real vLLM, KEDA stopped while the GPU is warm.
   The dashboard's queries were checked, but nobody has looked at it in a browser.
 - **`studio-up` needs GitHub** and the chart repositories, not only the Studio disk.

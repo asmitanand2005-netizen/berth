@@ -1,0 +1,246 @@
+{
+ "what": "CPU model, 40 questions of the ARC-Challenge validation split. Only checks that a letter can be read",
+ "without_a_letter": 0,
+ "answers": [
+  {
+   "id": "Mercury_SC_407695",
+   "answer": "A. **A**",
+   "tokens": 6,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7103565",
+   "answer": "A. fog",
+   "tokens": 4,
+   "letter_read": "A"
+  },
+  {
+   "id": "MDSA_2009_5_16",
+   "answer": "A. **A**. The sun revolves around Earth.  \n\n**Explanation**:  \nThe sun appears to move across the sky each day because Earth rotates around it. This rotation causes the sun to appear to move across the sky as we move from one side of the Earth to the other.",
+   "tokens": 59,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7027230",
+   "answer": "A. converting sunlight into electricity",
+   "tokens": 7,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_SC_405487",
+   "answer": "A. **B**",
+   "tokens": 6,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7032743",
+   "answer": "A. speed",
+   "tokens": 4,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7205135",
+   "answer": "A. The particles gain mass.",
+   "tokens": 8,
+   "letter_read": "A"
+  },
+  {
+   "id": "MDSA_2007_4_52",
+   "answer": "A. Food is released as gas.",
+   "tokens": 9,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7103215",
+   "answer": "A. **C**. amount of garlic",
+   "tokens": 10,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_192168",
+   "answer": "A.  \n**A**. simulating scientific phenomena",
+   "tokens": 12,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_SC_412337",
+   "answer": "A. **The temperature of the liquid increased, or the liquid became a gas.**  \n\n**Explanation:**  \nWhen heat transfers from a liquid to the environment, the temperature of the liquid **decreases**. If the temperature decreases, the liquid will **cool down** and eventually become a **gas** (if it's in a closed system, like a container). This is a common process in phase changes.  \n\n**Correct answer: C**.",
+   "tokens": 94,
+   "letter_read": "C"
+  },
+  {
+   "id": "Mercury_7162838",
+   "answer": "A. **D**. the supplements",
+   "tokens": 9,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7159775",
+   "answer": "A. measuring the amount of fatigue  \n\n**Explanation:**  \nThe investigation would be most difficult to replicate if the **measuring of fatigue** is not standardized or inconsistent. If Carmen is measuring fatigue in a different way (e.g., using a different scale, different time frame, or different context), it would make the results unreliable. This is the most critical factor in replicating the investigation.  \n\n**Answer: A**.",
+   "tokens": 87,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7195440",
+   "answer": "A. a decrease in soil erosion",
+   "tokens": 8,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7017990",
+   "answer": "A. tasting chemical samples  \n\n**Correct answer: A**",
+   "tokens": 13,
+   "letter_read": "A"
+  },
+  {
+   "id": "TIMSS_2007_4_pg90",
+   "answer": "A. The cold water dissolved the most sugar.",
+   "tokens": 11,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7198380",
+   "answer": "A. **B**\n\n**Explanation:**  \nThe factor that most likely increased competition among herbivorous rodents in the same ecosystem is the **population of producers**. Producers (like plants) are the base of the food chain, and their abundance directly affects the availability of food for herbivores. More producers mean more food for the rodents, leading to increased competition for resources.",
+   "tokens": 78,
+   "letter_read": "A"
+  },
+  {
+   "id": "NAEP_2005_8_S11+14",
+   "answer": "A. The appendix",
+   "tokens": 5,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_192290",
+   "answer": "A. their preference for eating fish",
+   "tokens": 8,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7192990",
+   "answer": "A. a decrease in the thickness of soil\n\n**Explanation:**  \nForest fires occur in many areas due to drought conditions. If drought conditions continue for a long period, it can lead to soil degradation, which may reduce the ability of the soil to support tree growth. This directly threatens repopulation of trees.",
+   "tokens": 64,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7217053",
+   "answer": "A. **A**",
+   "tokens": 6,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7179358",
+   "answer": "A. **A**  \n**Explanation**: Preventing natural fires would reduce the frequency and intensity of forest fires, leading to a decline in biodiversity and ecosystem stability. This would likely result in the dominance of certain species, such as broadleaf trees, over pine species.",
+   "tokens": 55,
+   "letter_read": "A"
+  },
+  {
+   "id": "MCAS_2005_8_5",
+   "answer": "A. The planet is heated on only one side.",
+   "tokens": 12,
+   "letter_read": "A"
+  },
+  {
+   "id": "MCAS_2000_8_10",
+   "answer": "A. Many plants are green.",
+   "tokens": 8,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7187915",
+   "answer": "A. **D**. electrical energy moving through the light bulb",
+   "tokens": 14,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7189823",
+   "answer": "A. mosses",
+   "tokens": 5,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_405454",
+   "answer": "A.",
+   "tokens": 3,
+   "letter_read": "A"
+  },
+  {
+   "id": "MCAS_2012_5_8",
+   "answer": "A. B\n\n**Explanation:**  \nB. a diagram of the measurements of his room best helps Cameron make sure the desk will fit in the corner of his room. This provides the necessary dimensions and layout to ensure the desk fits properly.",
+   "tokens": 49,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_SC_LBS10040",
+   "answer": "A. B",
+   "tokens": 4,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7115063",
+   "answer": "A. **A**",
+   "tokens": 6,
+   "letter_read": "A"
+  },
+  {
+   "id": "MCAS_2015_8_7",
+   "answer": "A. **B**\n\n**Explanation:**  \nWhen the student heats water on the stove using the highest setting, the heat transfer is governed by the principle of conservation of energy. Since both pans contain water and are heated until boiling, the temperature of the water in both pans will remain constant at the boiling point (100°C) until all the water has been completely boiled. Therefore, the water in both pans boils at the same time and at the same temperature.",
+   "tokens": 95,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_184765",
+   "answer": "A. The percentage of oxygen over the area will increase.  \n**Answer: A**",
+   "tokens": 19,
+   "letter_read": "A"
+  },
+  {
+   "id": "ACTAAP_2013_7_17",
+   "answer": "A. **A**.",
+   "tokens": 7,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7248238",
+   "answer": "A. **Availability of food influenced the breeding preferences of the fish.**\n\n**Explanation:**  \nThe question describes how mosquito fish, which live in isolated ponds, now exhibit a preference for fish from their original pond when placed into a new pond. This suggests that the fish are **reproducing in their original ponds**, which implies a **breeding preference** based on their origin. This is most consistent with **speciation due to reproductive isolation**, which leads to differences in breeding behavior. However, the most likely answer is:\n\n**D. Speciation due to reproductive isolation influenced the breeding preferences.**\n\n**Correct answer: D**.",
+   "tokens": 129,
+   "letter_read": "D"
+  },
+  {
+   "id": "Mercury_SC_410964",
+   "answer": "A, B, C or D.  \n**A**. All doorbells make pretty sounds.",
+   "tokens": 22,
+   "letter_read": "A"
+  },
+  {
+   "id": "MCAS_8_2015_11",
+   "answer": "A. the amount of matter in the block",
+   "tokens": 10,
+   "letter_read": "A"
+  },
+  {
+   "id": "Mercury_7183733",
+   "answer": "A. **B**. prey habitat area\n\nThe scenario illustrates how the survival of alligators depends on the **prey habitat area**. When water levels rise, animals disperse and lose body condition due to reduced food availability, while when water levels fall, they gather in smaller areas to hunt more effectively. This directly relates to the availability of prey in the habitat.",
+   "tokens": 76,
+   "letter_read": "A"
+  },
+  {
+   "id": "MDSA_2010_5_18",
+   "answer": "D. The winds could be converted to electrical energy.",
+   "tokens": 12,
+   "letter_read": "D"
+  },
+  {
+   "id": "LEAP__7_10354",
+   "answer": "D. because all scientific discoveries must be examined critically before they can be accepted",
+   "tokens": 16,
+   "letter_read": "D"
+  },
+  {
+   "id": "Mercury_7282608",
+   "answer": "A. washing dishes and drinking\n\n**Correct answer: A**",
+   "tokens": 14,
+   "letter_read": "A"
+  }
+ ]
+}

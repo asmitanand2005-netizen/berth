@@ -37,3 +37,8 @@ and needs 26 s for each answer, so with 50 questions a piece ran into the 450 s 
 ### bench/quality.py --questions 20 --piece 10 | call 3: 22 s, exit 3
 ### bench/quality.py --questions 20 --piece 10 | call 4: 21 s, exit 0
 PASSED, wrote rehearsal3/2026-12-28T111727-quality/summary.json
+
+throughput.py again, after the fixes from the independent review:
+### bench/throughput.py --clients 1,8 --requests 16 --blocks 1 --output-tokens 16 | call 1: 119 s, exit 3
+### bench/throughput.py --clients 1,8 --requests 16 --blocks 1 --output-tokens 16 | call 2: 11 s, exit 1
+FAILED, wrote rehearsal4/2026-12-28T113535-throughput/summary.json

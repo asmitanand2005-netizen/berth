@@ -28,7 +28,7 @@ results and were only compared with the manifests.
 - What the M5 session was expected to take: marked as estimates.
 
 **The stray `</think>`.** Checked on the CPU machine through the router, with the GPU held at zero: the
-question of the live checks, 60 tokens, seeds 0 to 29. With `ignore_eos` 2 of 30 answers contained the
+question of the live checks, 60 tokens, seeds 0 to 29, all answers in `M6-think-tag.json`. With `ignore_eos` 2 of 30 answers contained the
 tag, always after the finished answer. Without it 0 of 30 did. Only tests send `ignore_eos`.
 
 **Two speeds of real vLLM that were in saved files but not in the docs.** One stream wrote 3,800 tokens

@@ -33,7 +33,9 @@ Then switch back to CPU, and stop: Part C needs the owner's OK.
 
 ## Part C, a first estimate
 
-It depends on what Part B shows and what the owner approves.
+It depends on what Part B shows and what the owner approves. Based on the saved T4 times of cold starts
+(5.5 min each), `test-stop` (26 min) and a cycle with its drain (15 min). The quality test has never run
+against vLLM: its 20 minutes are a guess.
 
 | Use | T4 hours |
 | --- | ---: |
