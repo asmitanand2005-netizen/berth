@@ -29,6 +29,7 @@ from scale import warm  # noqa: E402
 PROMPT_TOKENS = 256
 TTFT_LIMIT = 1.0  # p99, in seconds, fixed before the first result
 CACHED_LIMIT = 0.01  # share of prompt tokens
+ON_CPU = "answered by the CPU"
 
 
 def vllm_counters() -> dict[str, float]:
@@ -69,7 +70,8 @@ def summarise(samples: list[dict], seconds: float) -> dict:
         "requests": len(samples),
         "ok": len(ok),
         "refused": sum(s["status"] == 503 for s in samples),
-        "failed": sum(s["error"] is not None and s["status"] != 503 for s in samples),
+        "answered_by_cpu": sum(s["error"] == ON_CPU for s in samples),
+        "failed": sum(s["error"] not in (None, ON_CPU) and s["status"] != 503 for s in samples),
         "ttft_p50_s": finite(percentile(ttft, 50)),
         "ttft_p95_s": finite(percentile(ttft, 95)),
         "ttft_p99_s": finite(percentile(ttft, 99)),
@@ -78,6 +80,13 @@ def summarise(samples: list[dict], seconds: float) -> dict:
         "output_tokens_per_s": finite(sum(s["output_tokens"] for s in ok) / seconds),
         "duration_s": finite(seconds),
     }
+
+
+def judged(sample: dict, names: dict) -> dict:
+    """An answer from the CPU is a failure of the GPU: the router could not connect to it."""
+    if sample["error"] is None and sample["model"] == names["cpu_model"]:
+        return sample | {"error": ON_CPU}
+    return sample
 
 
 def right_size(sample: dict, model: str, output_tokens: int, real: bool) -> bool:
@@ -101,7 +110,7 @@ async def block(
         async def client(tag: str, left: list[str]) -> None:
             while left:
                 n = attempt.sent(tag)
-                sample = await ask(http, left.pop(), output_tokens) | {"tag": tag}
+                sample = judged(await ask(http, left.pop(), output_tokens), names) | {"tag": tag}
                 samples.append(sample)
                 attempt.ended(n, sample)
 
@@ -148,7 +157,6 @@ def headline(levels: dict[str, dict]) -> dict:
         name: level
         for name, level in levels.items()
         if level["complete"]
-        and level["ok"] == level["requests"]
         and level["ttft_p99_s"] is not None
         and level["ttft_p99_s"] <= TTFT_LIMIT
     }

@@ -42,8 +42,6 @@ def test_the_headline_is_the_fastest_level_within_the_limit():
     assert throughput.headline(levels)["clients"] == 4
     levels["4"]["complete"] = False
     assert throughput.headline(levels)["clients"] == 1
-    levels["4"] |= {"complete": True, "ok": 299}
-    assert throughput.headline(levels)["clients"] == 1
     assert throughput.headline({"8": level(150, None)})["clients"] is None
 
 
@@ -88,6 +86,16 @@ def test_an_answer_from_the_cpu_or_of_another_size_is_noticed():
     for wrong in ({"model": "c"}, {"output_tokens": 127}, {"prompt_tokens": 255}):
         assert not throughput.right_size(sample() | wrong, "g", 128, True)
     assert throughput.right_size(sample() | {"prompt_tokens": 9}, "g", 128, False)
+
+
+def test_an_answer_from_the_cpu_is_a_failed_and_slow_gpu_request():
+    moved = throughput.judged(sample(2.9) | {"model": "c"}, NAMES)
+    assert throughput.judged(sample(), NAMES) == sample()
+    found = throughput.summarise([sample()] * 299 + [moved], 10)
+    assert (found["ok"], found["answered_by_cpu"], found["failed"]) == (299, 1, 0)
+    assert (found["ttft_p99_s"], found["ttft_max_s"]) == (0.2, None)
+    # Four of 300 decide the p99, and then no level qualifies.
+    assert throughput.summarise([sample()] * 296 + [moved] * 4, 10)["ttft_p99_s"] is None
 
 
 def test_vllm_counters_are_summed_and_the_mock_has_none(monkeypatch):

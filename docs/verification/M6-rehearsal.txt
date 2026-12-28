@@ -42,3 +42,17 @@ throughput.py again, after the fixes from the independent review:
 ### bench/throughput.py --clients 1,8 --requests 16 --blocks 1 --output-tokens 16 | call 1: 119 s, exit 3
 ### bench/throughput.py --clients 1,8 --requests 16 --blocks 1 --output-tokens 16 | call 2: 11 s, exit 1
 FAILED, wrote rehearsal4/2026-12-28T113535-throughput/summary.json
+That run failed: 1 of the 16 requests at 8 clients was answered by the CPU, with its first token after 2.90 s.
+Router log, 11:37:41 UTC: "cannot connect to the GPU backend, using CPU". The pod had been ready since 11:37:03.
+
+Did it come back? Same path, 2 output tokens, mock GPU:
+  1 client,    300 requests: 0 on CPU, 0 errors, first token p50 0.106 s, max 0.118 s
+  8 clients, 2,400 requests: 0 on CPU, 0 errors, first token p50 0.107 s, max 0.153 s
+The router's count of repeated connection attempts stayed at 3. The cause is not known.
+
+After the change that counts such a request as a failed GPU request:
+### bench/throughput.py --requests 32 --blocks 1 --output-tokens 16 | call 1: 57 s, exit 3
+### bench/throughput.py --requests 32 --blocks 1 --output-tokens 16 | call 2: 31 s, exit 3
+### bench/throughput.py --requests 32 --blocks 1 --output-tokens 16 | call 3: 19 s, exit 3
+### bench/throughput.py --requests 32 --blocks 1 --output-tokens 16 | call 4: 11 s, exit 0
+PASSED, wrote rehearsal5/2026-12-28T114107-throughput/summary.json
