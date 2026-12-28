@@ -331,8 +331,9 @@ class Router:
                     self.gpu_send("request", "POST", "/v1/chat/completions", body), began
                 )
             except CannotConnect:
+                # Only this request goes to the CPU. Whether the GPU is down for everybody is
+                # for watch_gpu to say, within about 3 s.
                 log.warning("cannot connect to the GPU backend, using CPU")
-                self.gpu_ready = False
                 return False
             except asyncio.CancelledError:
                 demand.inc()  # the client left, but it did want an answer

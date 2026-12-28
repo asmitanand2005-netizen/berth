@@ -569,12 +569,15 @@ async def test_a_stuck_llama_cpp_does_not_hide_demand(monkeypatch):
         assert await s.metric("berth_demand_requests_total") == 1
 
 
-async def test_a_refused_connection_marks_the_gpu_as_down():
+async def test_only_the_health_check_marks_the_gpu_as_down():
     router = Router(Config(cpu_url="", cpu_model="", gpu_url="http://127.0.0.1:1"))
     router.gpu_ready = True
     assert not await router.try_gpu({}, 0.0, None)
-    assert not router.gpu_ready
+    assert router.gpu_ready  # one unlucky request does not send the others away
     assert router.inflight["gpu"] == 0
+    watcher = asyncio.create_task(router.watch_gpu())
+    await until(lambda: not router.gpu_ready)
+    watcher.cancel()
 
 
 @pytest.mark.parametrize("content_type", ["text/event-stream", "application/json"])
@@ -670,13 +673,13 @@ async def test_the_gpu_still_answers_when_its_first_connections_fail(step, times
         assert caplog.text.count(f"source=request step={step}") == times
 
 
-async def test_the_cpu_answers_when_no_attempt_reaches_the_gpu():
-    async with stack(gpu_ready=True) as s, failing(s, "connect", 99):
+async def test_a_request_that_never_reaches_the_gpu_goes_to_the_cpu_alone():
+    async with stack(gpu_ready=True) as s, failing(s, "connect", 3):
         started = time.perf_counter()
         assert (await s.post()).json()["model"] == "cpu"
         assert time.perf_counter() - started < 2.5  # one attempt alone took 2 s before
-        assert not s.app.state.router.gpu_ready
         assert not s.gpu.bodies
+        assert (await s.post()).json()["model"] == "gpu"  # the next one is not sent away
         assert (await failures(s))["request", "connect"] == 3
         assert await s.metric('berth_gpu_connect_retries_total{source="request"}') == 2
 
