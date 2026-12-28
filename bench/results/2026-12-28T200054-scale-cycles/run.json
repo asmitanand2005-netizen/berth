@@ -1,0 +1,37 @@
+{
+ "id": "2026-12-28T200054-scale-cycles",
+ "test": "scale-cycles",
+ "started": "2026-12-28T20:00:54.737+00:00",
+ "config": {
+  "mode": "cycles",
+  "backends": {
+   "cpu_model": "Qwen3-0.6B-Q4_K_M",
+   "gpu_model": "mock-gpu",
+   "gpu_image": "mock-gpu:1a37d62cf01a",
+   "gpu": "mock GPU, not a real one"
+  },
+  "count": 1,
+  "cooldown_s": 60
+ },
+ "commit": "f21d68f2924e6b438ce8c64cfacaba6220ef20ae",
+ "pieces": [
+  "cycle-1",
+  "drain"
+ ],
+ "code": "994ce0850bf7",
+ "hardware": {
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8488C",
+  "vcpus": 4,
+  "cpu_flags": [
+   "avx2",
+   "avx512f",
+   "avx512_vnni",
+   "avx512_bf16",
+   "amx_int8",
+   "amx_bf16"
+  ],
+  "memory_bytes": 16468971520,
+  "kernel": "6.8.0-1076-aws",
+  "gpu": null
+ }
+}
