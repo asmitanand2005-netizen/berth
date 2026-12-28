@@ -23,19 +23,39 @@ from pieces import main as run_pieces
 sys.path.insert(0, str(ROOT / "tests"))
 from scale import Traffic, is_cold  # noqa: E402
 
-# Lines of vLLM v0.32.0. The mock only has the last one.
+# Lines of vLLM v0.32.0, in their order. The mock only has the last one.
 LOG_MARKS = {
+    "first_line": r"\bversion \d+\.\d+",
+    "config_read": r"Resolved architecture",
+    "engine_process_up": r"Initializing a V1 LLM engine",
+    "gpu_worker_up": r"Loading model from scratch",
+    "model_built": r"Initializing model took ([\d.]+) seconds",
     "weights_loaded": r"Loading weights took ([\d.]+) seconds",
+    "model_loaded": r"Model loading took .*? and ([\d.]+) seconds",
+    "compiled": r"torch\.compile took ([\d.]+) s in total",
+    "kv_cache_sized": r"Available KV cache memory",
+    "graphs_captured": r"Graph capturing finished in ([\d.]+) secs",
     "engine_started": r"init engine \(.*?\) took ([\d.]+) s",
     "server_started": r"Application startup complete",
 }
+# vLLM captures graphs twice. The first time belongs to measuring the memory.
+ONLY_AFTER = {"graphs_captured": "kv_cache_sized"}
 # With the clean-up it stays under the limit of a piece.
 START_LIMIT = 410
 PHASES = {
     "keda_reaction": ("sent", "scaled"),
     "scheduling_and_image": ("scaled", "container_started"),
-    "imports_and_weights": ("container_started", "weights_loaded"),
-    "engine_start": ("weights_loaded", "engine_started"),
+    "python_imports": ("container_started", "first_line"),
+    "read_config": ("first_line", "config_read"),
+    "start_engine_process": ("config_read", "engine_process_up"),
+    "start_gpu_worker": ("engine_process_up", "gpu_worker_up"),
+    "build_model": ("gpu_worker_up", "model_built"),
+    "load_weights": ("model_built", "weights_loaded"),
+    "finish_model": ("weights_loaded", "model_loaded"),
+    "compile": ("model_loaded", "compiled"),
+    "measure_memory": ("compiled", "kv_cache_sized"),
+    "warm_up_and_capture_graphs": ("kv_cache_sized", "graphs_captured"),
+    "finish_engine": ("graphs_captured", "engine_started"),
     "server_start": ("engine_started", "server_started"),
     "warm_up_and_readiness": ("server_started", "ready"),
     "until_the_router_uses_it": ("ready", "gpu_answered"),
@@ -53,6 +73,8 @@ def read_log(log: str) -> tuple[dict[str, float], dict[str, float]]:
     for line in log.splitlines():
         stamp, _, text = line.partition(" ")
         for name, pattern in LOG_MARKS.items():
+            if name in ONLY_AFTER and ONLY_AFTER[name] not in at:
+                continue
             if name not in at and (found := re.search(pattern, text)):
                 at[name] = epoch(stamp)
                 if found.groups():
@@ -66,6 +88,31 @@ def split(at: dict[str, float]) -> dict[str, float | None]:
         phase: round(at[end] - at[start], 2) if start in at and end in at else None
         for phase, (start, end) in PHASES.items()
     }
+
+
+def unattributed(total: float, phases: dict[str, float | None]) -> float:
+    """What no stage covers, because a log line was missing."""
+    return round(total - sum(v for v in phases.values() if v is not None), 2)
+
+
+def container_use(pod: str) -> dict:
+    """What the container used since it started. "stalled": seconds in which something waited."""
+    script = "cd /sys/fs/cgroup; cat cpu.stat; echo memory_peak $(cat memory.peak); "
+    script += "for r in cpu io memory; do echo $r $(grep some $r.pressure); done"
+    try:
+        lines = kubectl("exec", pod, "--", "sh", "-c", script).splitlines()
+        found = {line.split()[0]: line.split()[1:] for line in lines if line.strip()}
+        stalled = {
+            r: round(int(found[r][-1].removeprefix("total=")) / 1e6, 2) if found[r] else None
+            for r in ("cpu", "io", "memory")
+        }
+        return {
+            "cpu_s": round(int(found["usage_usec"][0]) / 1e6, 2),
+            "memory_peak_bytes": int(found["memory_peak"][0]) if found["memory_peak"] else None,
+            "stalled_s": stalled,
+        }
+    except (RuntimeError, LookupError, ValueError) as error:
+        return {"error": repr(error)}  # an extra, so it never fails a start
 
 
 def quiet() -> bool:
@@ -135,14 +182,17 @@ async def cold_start(attempt: Attempt, _: dict, limit: float = START_LIMIT) -> d
         at["gpu_answered"] = time.time()
         wake = await first
     pod, took = look_at_pod(at)
+    total, phases = at["gpu_answered"] - at["sent"], split(at)
     container = pod["status"]["containerStatuses"][0]
     name = pod["metadata"]["name"]
     # Exact words matter: "already present on machine" means the image was cached.
     selector = f"involvedObject.name={name},reason=Pulled"
     events = json.loads(kubectl("get", "events", "--field-selector", selector, "-o", "json"))
     return {
-        "total_s": round(at["gpu_answered"] - at["sent"], 2),
-        "phases_s": split(at),
+        "total_s": round(total, 2),
+        "phases_s": phases,
+        "unattributed_s": unattributed(total, phases),
+        "container": container_use(pod["metadata"]["name"]),
         "reported_by_vllm_s": took,
         "image": [event["message"] for event in events["items"]],
         "restarts": container["restartCount"],
@@ -170,6 +220,8 @@ def combine(_: Path, done: dict[str, dict], names: dict) -> dict:
         "starts": len(done),
         "successful": len(good),
         "total_s": spread([r["total_s"] for r in good]),
+        "every_total_s": {n: r.get("total_s") for n, r in done.items()},
+        "unattributed_s": spread([r["unattributed_s"] for r in good]),
         "phases_s": {p: spread([r["phases_s"][p] for r in good]) for p in PHASES},
         "not_included": "the start-up of the Studio, the cluster and the image import",
         "checks": {"every_start_succeeded": len(good) == len(done)},

@@ -58,7 +58,8 @@ Keep this list in step with the Makefile.
 - `make image-tags`: run after changing `router/` or `mock_gpu/`, so Git names the new images
 - `tests/idempotent.sh`: run `studio-up` again and fail if anything changed
 - `make bench-fallback`: time to first token on CPU
-- `make bench-cold`: cold starts, split by phase
+- `make bench-cold`: cold starts, split by stage
+- `make bench-throughput`: tokens/s and time to first token of the GPU at 1, 2, 4 and 8 clients
+- `make bench-quality`: 200 fixed questions to both models
 - The tests and benchmarks above run one piece of at most 8 minutes per call, then commit
   and push it. Repeat the same command until it prints PASSED or FAILED
-- Planned for M6: `make bench-ttft`, `make bench-load`, `make bench-quality`

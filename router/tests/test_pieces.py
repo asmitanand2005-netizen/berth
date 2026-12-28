@@ -171,9 +171,41 @@ def test_cold_start_phases_add_up_and_missing_ones_are_not_guessed():
     at = marks | {"sent": start, "scaled": start + 5, "container_started": start + 7}
     at |= {"ready": start + 55, "gpu_answered": start + 56}
     phases = cold.split(at)
-    assert sum(phases.values()) == pytest.approx(56, abs=0.05)
-    del at["engine_started"]
-    assert cold.split(at)["engine_start"] is None
+    # Stages whose lines are missing are None, and what they hide is still reported.
+    assert phases["compile"] is None
+    assert cold.unattributed(56, phases) == pytest.approx(43.5, abs=0.05)
+
+
+def test_the_stages_of_a_real_start_on_the_t4_leave_no_gap():
+    text = (ROOT / "docs/verification/M5-vllm-first-start.txt").read_text()
+    marks, took = cold.read_log(text)
+    assert list(marks) == list(cold.LOG_MARKS)  # all found, in this order
+    assert took["weights_loaded"] == 13.83 and took["compiled"] == 47.31
+    assert took["graphs_captured"] == 9  # the second time, not the 15 s while measuring memory
+    at = {"container_started": marks["first_line"] - 15, "ready": marks["server_started"] + 5}
+    at |= marks | {"sent": at["container_started"] - 8, "scaled": at["container_started"] - 1}
+    at["gpu_answered"] = at["ready"] + 1
+    phases = cold.split(at)
+    assert None not in phases.values() and min(phases.values()) >= 0
+    total = at["gpu_answered"] - at["sent"]
+    assert cold.unattributed(total, phases) == pytest.approx(0, abs=0.1)
+
+
+def test_a_container_without_pressure_files_does_not_fail_the_start(monkeypatch):
+    full = "usage_usec 2500000\nuser_usec 1\nmemory_peak 7\n"
+    full += "cpu some avg10=0.00 avg60=0.00 avg300=0.00 total=1500000\nio\nmemory"
+    monkeypatch.setattr(cold, "kubectl", lambda *_: full)
+    assert cold.container_use("p") == {
+        "cpu_s": 2.5,
+        "memory_peak_bytes": 7,
+        "stalled_s": {"cpu": 1.5, "io": None, "memory": None},
+    }
+
+    def broken(*_):
+        raise RuntimeError("no such pod")
+
+    monkeypatch.setattr(cold, "kubectl", broken)
+    assert "no such pod" in cold.container_use("p")["error"]
 
 
 def test_a_lost_answer_is_never_clean():
@@ -218,7 +250,7 @@ def test_a_failed_cold_start_keeps_the_phases_it_reached(tmp_path, monkeypatch):
     result = asyncio.run(cold.cold_start(None, {}))
     assert "KEDA removed" in result["error"] and not all(result["checks"].values())
     assert result["phases_s"]["scheduling_and_image"] == 2
-    assert result["phases_s"]["engine_start"] is None
+    assert result["phases_s"]["compile"] is None
     done = {"start-1": result | {"passed": False}}
     assert cold.combine(tmp_path, done, {})["successful"] == 0
 

@@ -48,6 +48,15 @@ class Prompts:
                 return text
 
 
+def make_prompts(prompt_tokens: int, count: int, seed: int) -> list[str]:
+    path = CACHE / "models/qwen3-tokenizer.json"
+    prompts = Prompts(Tokenizer.from_file(str(path)).compile(), seed)
+    # The chat template adds the rest. The servers' own count confirms the total.
+    template = "<|im_start|>user\n<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    extra = len(prompts.tokenizer.encode(template, add_special_tokens=False).ids)
+    return [prompts.make(prompt_tokens - extra) for _ in range(count)]
+
+
 def percentile(values: list[float], p: float) -> float:
     """Nearest rank, so the result is always a value that was really measured."""
     return sorted(values)[math.ceil(p / 100 * len(values)) - 1]
@@ -95,11 +104,11 @@ def rule(runs: dict[str, dict], prompt_tokens: int, on_t4: bool) -> dict | None:
     }
 
 
-async def ask(client: httpx.AsyncClient, prompt: str) -> dict:
+async def ask(client: httpx.AsyncClient, prompt: str, tokens: int = OUTPUT_TOKENS) -> dict:
     body = {
         "model": "berth",
         "messages": [{"role": "user", "content": prompt}],
-        "max_tokens": OUTPUT_TOKENS,
+        "max_tokens": tokens,
         "ignore_eos": True,  # fixes the output length
         "cache_prompt": False,
         "temperature": 0,
@@ -125,7 +134,9 @@ async def ask(client: httpx.AsyncClient, prompt: str) -> dict:
                     sample["model"] = event["model"]
                     sample["prompt_tokens"] = usage["prompt_tokens"]
                     sample["output_tokens"] = usage["completion_tokens"]
-                    sample["cached_tokens"] = usage["prompt_tokens_details"]["cached_tokens"]
+                    # vLLM and the mock leave the details out.
+                    details = usage.get("prompt_tokens_details") or {}
+                    sample["cached_tokens"] = details.get("cached_tokens")
         sample["total_s"] = round(time.perf_counter() - started, 4)
         if sample["ttft_s"] is None:
             sample["error"] = "no content token"
@@ -187,13 +198,7 @@ async def run(
     seed: int,
 ) -> dict:
     deploy(model, cpus)
-    prompts = Prompts(
-        Tokenizer.from_file(str(CACHE / "models/qwen3-tokenizer.json")).compile(), seed
-    )
-    # The chat template adds the rest. check_samples confirms the total.
-    template = "<|im_start|>user\n<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
-    extra = len(prompts.tokenizer.encode(template, add_special_tokens=False).ids)
-    texts = [prompts.make(prompt_tokens - extra) for _ in range(count + 2 * concurrency)]
+    texts = make_prompts(prompt_tokens, count + 2 * concurrency, seed)
     samples: list[dict] = []
 
     async with httpx.AsyncClient(base_url=url, timeout=300) as client:
@@ -288,12 +293,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--runs",
-        default="0.6B:2:2,0.6B:2:1",
+        default="0.6B:2:1",  # one slot, by D18
         help="comma-separated MODEL:CPUS:CONCURRENCY (default: %(default)s)",
     )
     parser.add_argument("--prompt-tokens", type=int, default=PROMPT_TOKENS)
     parser.add_argument("--requests", type=int, default=200, help="per run")
-    parser.add_argument("--piece", type=int, default=50, help="requests per piece")
+    parser.add_argument("--piece", type=int, default=40, help="requests per piece")
     parser.add_argument("--url", default="http://127.0.0.1:8080")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--out", type=Path, default=RESULTS)

@@ -68,6 +68,14 @@ numbered, so this stays visible.
 | Passes if | All 400 answers arrived from the planned backend. Any gap is a valid result |
 | Limit | Tests short factual reasoning, not writing. Says nothing about long answers |
 
+**Changed on 2026-12-28, after the rehearsal on the CPU machine and before the GPU model answered any
+question.** 47 of 200 CPU answers were cut off at 8 tokens before they named a letter, and the rule
+could take the article "A" for an answer. New: 256 output tokens, the request "Reply with one letter
+only: A, B, C or D.", and this rule: the last letter named as the answer ("answer is C"), else a letter
+at the very start, else none. The wording was tried on 40 questions of the *validation* split, looking
+only at whether a letter could be read (40 of 40). For openness: the rehearsal had printed the CPU
+model's score under the old rule, 42%. The 200 questions, the sample and the reporting stay the same.
+
 ## 5. When a change is kept (Part C)
 
 One change at a time. The measurement before and after each has 5 cold starts, on the same machine

@@ -1,4 +1,4 @@
-.PHONY: studio-up studio-down test test-shell test-router test-live test-scale test-scale-long test-scale-idle test-stop test-faults image-tags venv bench-fallback bench-cold check-cache
+.PHONY: studio-up studio-down test test-shell test-router test-live test-scale test-scale-long test-scale-idle test-stop test-faults image-tags venv bench-fallback bench-cold bench-throughput bench-quality check-cache
 
 studio-up: ## Create or repair the cluster for the current machine
 	@scripts/studio-up.sh
@@ -47,8 +47,14 @@ test-stop: venv ## Stop the GPU pod while it starts and while it answers. Mock 3
 test-faults: venv ## Crash, delete, freeze, failed start-up, KEDA stopped, 5 pieces
 	@~/berth-cache/venv/bin/python tests/faults.py $(ARGS)
 
-bench-fallback: venv ## TTFT of the CPU model, 2 at once, then 1, 8 pieces. ARGS="--help" for options
+bench-fallback: venv ## TTFT of the CPU model, 1 at a time, 5 pieces. ARGS="--help" for options
 	@~/berth-cache/venv/bin/python bench/fallback.py $(ARGS)
 
 bench-cold: venv ## Cold starts split by phase, one per piece. ARGS="--count 3"
 	@~/berth-cache/venv/bin/python bench/cold.py $(ARGS)
+
+bench-throughput: venv ## Tokens/s and TTFT of the GPU at 1, 2, 4 and 8 clients, 16 pieces
+	@~/berth-cache/venv/bin/python bench/throughput.py $(ARGS)
+
+bench-quality: venv ## 200 fixed questions to both models, 8 pieces
+	@~/berth-cache/venv/bin/python bench/quality.py $(ARGS)
