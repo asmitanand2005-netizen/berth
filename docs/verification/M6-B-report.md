@@ -96,3 +96,63 @@ Two additions to `bench/M6_PLAN.md` are needed before any new run, if the owner 
    answers, plus at most 10 failures in 1,000 requests at 8 clients on the T4.
 2. **Change 2 needs one uncounted start** to fill the cache before its 5 measured starts. That start is
    reported too.
+
+## Questions for the owner
+
+Nothing in Part C starts before these are answered. Write after "Answer:".
+
+1. **When did the T4 session end?** About 1.6 h if at 13:45, about 6.5 h if it ran until the CPU machine
+   booted at 18:39.
+   - Answer:
+2. **Which changes are approved?** Suggested: 1, 2 and 3, one at a time.
+   - Answer:
+3. **Is about 137 s still an acceptable cold start?** That is the best case if changes 2 and 3 save their full
+   stages (208.17 - 54.64 - 16.77 s). It is not a prediction. Suggested: accept, and publish what is measured.
+   - Answer:
+4. **Is one CPU request at a time acceptable during a cold start?** A second one gets a 503. Suggested: keep
+   it and say so in the README, because p95 at two was 5.85 s.
+   - Answer:
+5. **Is this keep rule for change 1 accepted?** A CPU test where the first connection fails and the GPU still
+   answers, plus at most 10 failures in 1,000 on the T4.
+   - Answer:
+6. **May change 2 have one uncounted start to fill the cache?** It would be reported separately.
+   - Answer:
+7. **Is 0.55 credits an hour still the right price?** All cost figures depend on it.
+   - Answer:
+
+## Doubts
+
+About the failure at 8 clients:
+
+- The cause is unknown. DNS is only a guess.
+- One retry may not be enough. The GPU stayed marked as down for 2.8 s, although the router checks about every
+  second. The health check may have failed too, so the problem may have outlasted one connection.
+- A retry could hide the real cause. Proposed: log the failing step (DNS or connect) and shorten the 2 s timeout.
+- A clean T4 rerun proves little, because this happened only once in 1,000 requests. The CPU test is the stronger
+  evidence.
+
+About the cold start changes:
+
+- Compile cache: never tried here. Loading it takes time, and a pod killed while writing could leave a damaged
+  cache. That needs a test.
+- KV cache size: the flag has not been checked against the real image. A fixed size could run out of GPU memory.
+- The unexplained 30 s in the warm-up stage come from the log of start 5, the only one saved.
+- Python start-up takes about 56 s (imports, config, engine process). No cheap fix is known.
+- CPU may be the limit: vLLM used 191 to 201 CPU-seconds per start.
+- Start 1 reached the 7 GiB memory limit, so there may be little headroom.
+
+## Limits of the numbers
+
+- The median cold start may flatter the system. Start 1 was the slowest, and later starts probably had files in
+  memory. A first start after a rebuild may look more like 234 s.
+- p99 at 1, 2 and 4 clients is the 4th worst of 300.
+- The maximum throughput is unknown. Tokens/s was still rising at 8 clients.
+- The load is artificial: fixed lengths, one session, and the test client shares 4 vCPUs with the cluster.
+- The fallback slowed during its last run: p95 per piece went from 2.14 to 2.74 s, cause unknown.
+
+## Still untested or out of date
+
+- Crash, freeze and failed start have only run with the mock GPU.
+- The quality test has never run against vLLM.
+- The cluster has not been checked since the last boot of the CPU machine.
+- `STATUS.md` still says to switch back to CPU.
