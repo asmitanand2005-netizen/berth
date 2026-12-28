@@ -53,7 +53,7 @@ bench-fallback: venv ## TTFT of the CPU model, 1 at a time, 5 pieces. ARGS="--he
 bench-cold: venv ## Cold starts split by phase, one per piece. ARGS="--count 3"
 	@~/berth-cache/venv/bin/python bench/cold.py $(ARGS)
 
-bench-throughput: venv ## Tokens/s and TTFT of the GPU at 1, 2, 4 and 8 clients, 16 pieces
+bench-throughput: venv ## Tokens/s and TTFT of the GPU at 1, 2, 4 and 8 clients, 20 pieces
 	@~/berth-cache/venv/bin/python bench/throughput.py $(ARGS)
 
 bench-quality: venv ## 200 fixed questions to both models, 8 pieces

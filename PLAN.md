@@ -251,8 +251,8 @@ size and rule before anything is measured.
 - **Part C, only after the owner's OK:** fixes, cheapest first, one at a time, each measured before
   and after. Then 20 cold starts on the final design, the CPU fallback, the quality gap and the cost.
 
-Compared with the first version of this plan: 1 to 8 concurrent instead of 1 to 64, 300 requests per
-level instead of 1,000, and 200 fallback requests instead of 1,000.
+Compared with the first version of this plan: 1 to 8 concurrent instead of 1 to 64, 1,000 requests
+at 8 concurrent and 300 at the other levels instead of 1,000 everywhere, and 200 fallback requests instead of 1,000.
 
 Done when:
 

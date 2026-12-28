@@ -56,3 +56,11 @@ After the change that counts such a request as a failed GPU request:
 ### bench/throughput.py --requests 32 --blocks 1 --output-tokens 16 | call 3: 19 s, exit 3
 ### bench/throughput.py --requests 32 --blocks 1 --output-tokens 16 | call 4: 11 s, exit 0
 PASSED, wrote rehearsal5/2026-12-28T114107-throughput/summary.json
+
+throughput.py again, after the owner chose 1,000 requests at 8 clients and 300 at the others. Smaller here:
+### bench/throughput.py --levels 1:4:1,2:8:1,4:16:1,8:64:2 --output-tokens 16 | call 1: 113 s, exit 3
+### bench/throughput.py --levels 1:4:1,2:8:1,4:16:1,8:64:2 --output-tokens 16 | call 2: 11 s, exit 3
+### bench/throughput.py --levels 1:4:1,2:8:1,4:16:1,8:64:2 --output-tokens 16 | call 3: 12 s, exit 3
+### bench/throughput.py --levels 1:4:1,2:8:1,4:16:1,8:64:2 --output-tokens 16 | call 4: 12 s, exit 3
+### bench/throughput.py --levels 1:4:1,2:8:1,4:16:1,8:64:2 --output-tokens 16 | call 5: 12 s, exit 0
+PASSED, wrote rehearsal6/2026-12-28T120528-throughput/summary.json

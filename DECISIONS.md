@@ -331,14 +331,16 @@ are one line each at the end.
 ## D22. How M6 measures (M6)
 
 - **From the owner:** 1, 2, 4 and 8 clients, 20 cold starts on the final design only, no forced targets.
-- **Chosen by me, open to change until the first T4 result:** 300 requests per level, so that all four
-  levels fit into Part B. A p99 limit of 1.0 s for the headline. 5 starts before and after a change.
+- **Decided by the owner on 2026-12-28, before any T4 measurement of M6:** a p99 limit of 1.0 s for the
+  headline, 1,000 requests at 8 clients, and 300 at 1, 2 and 4.
+- **Chosen by me:** 5 starts before and after a change.
 - **Through the router, not straight to vLLM:** that is what a client sees, and the traffic itself keeps
   the pod up. The cost of the router is inside the numbers.
 - **Levels take turns in blocks**, so that a slow drift (the fallback had one) does not hit one level only.
 - **Quality:** the brief `M6_BLIND_QUALITY.md` did not exist. Multiple choice with a fixed rule needs no
   judge, so nobody can favour a model. It does not test writing.
-- **Trade-off:** p99 of 300 requests is the 4th worst one. Rough, and said so wherever it is published.
+- **Trade-off:** at 1, 2 and 4 clients p99 is the 4th worst of 300 requests. Rough, and said so wherever it is
+  published. At 8 it is the 11th worst of 1,000.
 
 ## Small choices
 

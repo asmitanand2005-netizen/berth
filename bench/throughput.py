@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 from scale import warm  # noqa: E402
 
 PROMPT_TOKENS = 256
+LEVELS = "1:300:4,2:300:4,4:300:4,8:1000:8"  # decided by the owner before any T4 result
 TTFT_LIMIT = 1.0  # p99, in seconds, fixed before the first result
 CACHED_LIMIT = 0.01  # share of prompt tokens
 ON_CPU = "answered by the CPU"
@@ -168,7 +169,24 @@ def headline(levels: dict[str, dict]) -> dict:
     }
 
 
-def combine(folder: Path, done: dict[str, dict], names: dict, count: int) -> dict:
+def parse_levels(text: str) -> dict[int, tuple[int, int]]:
+    """CLIENTS:REQUESTS:BLOCKS, comma-separated."""
+    levels = {}
+    for level in text.split(","):
+        clients, count, blocks = map(int, level.split(":"))
+        if count % blocks:
+            raise ValueError(f"{count} requests do not split into {blocks} equal blocks")
+        levels[clients] = (count, blocks)
+    return levels
+
+
+def order(levels: dict[int, tuple[int, int]]) -> list[tuple[int, int]]:
+    """(clients, block number), with the blocks of every level spread evenly over the run."""
+    every = [(c, n) for c, (_, blocks) in levels.items() for n in range(1, blocks + 1)]
+    return sorted(every, key=lambda at: ((at[1] - 0.5) / levels[at[0]][1], at[0]))
+
+
+def combine(folder: Path, done: dict[str, dict], names: dict, counts: dict[str, int]) -> dict:
     """One result per level, from every single request of its blocks."""
     groups: dict[str, dict] = {}
     for name, piece in done.items():
@@ -189,7 +207,7 @@ def combine(folder: Path, done: dict[str, dict], names: dict, count: int) -> dic
     levels = {
         clients: summarise(group["samples"], group["seconds"])
         | {
-            "complete": group["passed"] and len(group["samples"]) == count,
+            "complete": group["passed"] and len(group["samples"]) == counts[clients],
             "piece_errors": group["errors"],
             "requests_cut_off_by_interruptions": group["lost"],
             "blocks": group["blocks"],
@@ -201,7 +219,8 @@ def combine(folder: Path, done: dict[str, dict], names: dict, count: int) -> dic
         "levels": levels,
         "headline": headline(levels),
         "checks": {
-            f"{clients} clients: every planned request was sent": level["requests"] == count
+            f"{clients} clients: every planned request was sent": level["requests"]
+            == counts[clients]
             for clients, level in levels.items()
         },
     }
@@ -209,20 +228,24 @@ def combine(folder: Path, done: dict[str, dict], names: dict, count: int) -> dic
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--clients", default="1,2,4,8", help="levels (default: %(default)s)")
-    parser.add_argument("--requests", type=int, default=300, help="per level")
-    parser.add_argument("--blocks", type=int, default=4, help="per level")
+    parser.add_argument(
+        "--levels",
+        type=parse_levels,
+        default=LEVELS,
+        help="comma-separated CLIENTS:REQUESTS:BLOCKS (default: %(default)s)",
+    )
     parser.add_argument("--output-tokens", type=int, default=128)
     parser.add_argument("--url", default="http://127.0.0.1:8080")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--out", type=Path, default=RESULTS)
     parser.add_argument("--new", action="store_true", help="do not continue an unfinished run")
     args = parser.parse_args()
-    if args.requests % args.blocks:
-        parser.error("--requests must be a multiple of --blocks")
-    names, count = backends(), args.requests // args.blocks
+    names = backends()
 
     def piece(clients: int, number: int, seed: int) -> Piece:
+        requests_per_level, blocks = args.levels[clients]
+        count = requests_per_level // blocks
+
         async def go(attempt: Attempt, _: dict) -> dict:
             return await block(attempt, clients, count, args.output_tokens, names, args.url, seed)
 
@@ -230,16 +253,15 @@ def main() -> None:
         return Piece(f"{clients}clients-{number}", go, warm, 300)
 
     pieces: list[Piece] = []
-    for number in range(1, args.blocks + 1):
-        for clients in map(int, args.clients.split(",")):
-            # Another seed for every piece, so no prompt comes back.
-            pieces.append(piece(clients, number, args.seed + len(pieces)))
+    for clients, number in order(args.levels):
+        # Another seed for every piece, so no prompt comes back.
+        pieces.append(piece(clients, number, args.seed + len(pieces)))
+    counts = {str(clients): count for clients, (count, _) in args.levels.items()}
     run_pieces(
         "throughput",
         {
-            "clients": args.clients,
-            "requests_per_level": args.requests,
-            "blocks_per_level": args.blocks,
+            "requests_per_level": counts,
+            "blocks_per_level": {str(c): blocks for c, (_, blocks) in args.levels.items()},
             "prompt_tokens": PROMPT_TOKENS,
             "output_tokens": args.output_tokens,
             "ttft_p99_limit_s": TTFT_LIMIT,
@@ -248,7 +270,7 @@ def main() -> None:
             "measured_at": "client on the Studio, through the router",
         },
         pieces,
-        lambda folder, done: combine(folder, done, names, args.requests),
+        lambda folder, done: combine(folder, done, names, counts),
         new=args.new,
         out=args.out,
     )

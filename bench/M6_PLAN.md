@@ -39,12 +39,12 @@ numbered, so this stays visible.
 | --- | --- |
 | Metric | Output tokens per second of all clients together, and p50, p95, p99 and max time to the first nonempty token |
 | How | `make bench-throughput`. 1, 2, 4 and 8 clients, each sending its next request when the last one ends, through the router. 256 prompt tokens, 128 output tokens, `ignore_eos`, temperature 0, streamed |
-| Sample | 300 requests per level, in 4 blocks of 75. The blocks of the levels take turns, so a slow drift hits all levels. Warm-up requests (2 per client and block) are saved but not counted |
-| Precision | p99 of 300 is the 4th worst request. It is a rough figure, and is published with the max |
+| Sample | 1,000 requests at 8 clients, in 8 blocks of 125. 300 each at 1, 2 and 4 clients, in 4 blocks of 75. The blocks of the levels take turns, so a slow drift hits all levels. Warm-up requests (2 per client and block) are saved but not counted |
+| Precision | p99 of 1,000 is the 11th worst request, and of 300 the 4th worst, which is rough. Each is published with its sample size and the max |
 | Tokens/s | Output tokens of complete answers, divided by the summed time of the blocks |
 | Also saved | GPU use, CPUs used by the vLLM container, and prefix-cache hits |
-| Passes if | All 300 requests of each level were sent, each complete GPU answer has the planned size, and at most 1% of prompt tokens came from the prefix cache |
-| Headline | Only levels with all 300 requests and all blocks passed. The highest tokens/s among those with a **p99 time to first token of 1.0 s or less**. If no level qualifies, that is the result |
+| Passes if | All planned requests of each level were sent, each complete GPU answer has the planned size, and at most 1% of prompt tokens came from the prefix cache |
+| Headline | Only levels with all their requests and all blocks passed. The highest tokens/s among those with a **p99 time to first token of 1.0 s or less**. If no level qualifies, that is the result |
 
 ## 3. CPU fallback latency
 
@@ -87,10 +87,10 @@ type. A change is kept only if all of these hold:
 1. **It helps.** For a cold-start change, at least 4 of the 5 starts after are faster than *every* start
    before. A change without any effect passes this by luck in 2.4% of cases (6 of 252 orders). For a
    throughput change, tokens/s rises by more than 5% at the headline level of Part B, or at 8 clients
-   if there is no headline, with 300 requests before and after. For a CPU change, the fallback's p95
+   if there is no headline, with as many requests as that level had in Part B. For a CPU change, the fallback's p95
    falls by more than 10%, with 200 requests before and after.
 2. **Nothing else pays for it unseen.** If the change can touch throughput, level 8 is measured again
-   with 300 requests: tokens/s may fall by at most 5% and p99 may rise by at most 10%. More than that
+   with 1,000 requests, as in Part B: tokens/s may fall by at most 5% and p99 may rise by at most 10%. More than that
    is shown to the owner, who decides.
 3. **All existing tests pass:** `make test`, `make test-live`, and on the T4 `make test-stop` and one
    cycle of `make test-scale`.
@@ -100,9 +100,12 @@ Rejected changes and their numbers are published too.
 Sections 1, 2 and 5 were made clearer on 2026-12-28 after an independent review, before any M6
 measurement. After one more rehearsal, a request that the CPU answered became a failed GPU request:
 infinitely slow, without tokens, and reported apart (`answered_by_cpu`). Before, it failed the whole block.
-The headline no longer needs zero failed requests, because more than 3 failures in 300 already leave a level
+The headline no longer needs zero failed requests, because more than 3 failures in 300, or 10 in 1,000, already leave a level
 without a p99. The rule for cold starts was "the median after is lower than the fastest start before",
 which luck passes in 8.3% of cases.
+
+**Decided by the owner on 2026-12-28, before any T4 measurement of M6:** the p99 limit of 1.0 s stays, and
+8 clients get 1,000 requests instead of 300. A change in Part C is compared with as many requests.
 
 ## 6. Cost
 

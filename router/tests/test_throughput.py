@@ -53,7 +53,7 @@ def test_levels_use_every_request_and_the_time_of_all_blocks(tmp_path):
         for tag in ("warm-up", "measured", "measured"):
             attempt.ended(attempt.sent(tag), sample(ttft) | {"tag": tag})
         done[name] = {"attempt": 1, "seconds": 2.0, "passed": True}
-    found = throughput.combine(tmp_path, done, NAMES, 4)
+    found = throughput.combine(tmp_path, done, NAMES, {"8": 4})
     assert found["levels"]["8"]["requests"] == 4
     assert found["levels"]["8"]["output_tokens_per_s"] == 4 * 128 / 4
     assert found["levels"]["8"]["ttft_p99_s"] == 0.9
@@ -61,7 +61,7 @@ def test_levels_use_every_request_and_the_time_of_all_blocks(tmp_path):
     assert found["headline"]["clients"] == 8
     # A block that broke after its requests has no time. The level must not look faster.
     done["8clients-2"] = {"attempt": 1, "error": "kubectl", "passed": False}
-    found = throughput.combine(tmp_path, done, NAMES, 4)
+    found = throughput.combine(tmp_path, done, NAMES, {"8": 4})
     assert found["levels"]["8"]["output_tokens_per_s"] is None
     assert found["headline"]["clients"] is None
 
@@ -79,6 +79,17 @@ def test_a_repeated_block_gets_new_prompts(tmp_path, monkeypatch):
         with pytest.raises(RuntimeError):
             throughput.asyncio.run(throughput.block(attempt, 8, 1, 1, NAMES, "http://x", 1))
     assert len(set(seen)) == 3
+
+
+def test_the_levels_are_the_ones_the_owner_chose_and_take_turns():
+    levels = throughput.parse_levels(throughput.LEVELS)
+    assert {c: count for c, (count, _) in levels.items()} == {1: 300, 2: 300, 4: 300, 8: 1000}
+    plan = throughput.order(levels)
+    assert len(plan) == len(set(plan)) == 20
+    for half in (plan[:10], plan[10:]):
+        assert sorted(c for c, _ in half) == [1, 1, 2, 2, 4, 4, 8, 8, 8, 8]
+    with pytest.raises(ValueError):
+        throughput.parse_levels("8:1000:3")
 
 
 def test_an_answer_from_the_cpu_or_of_another_size_is_noticed():
