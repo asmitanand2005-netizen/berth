@@ -4,8 +4,8 @@ Read this first after a restart. Last update: 2026-12-28, back on the CPU machin
 
 - **M1 to M5:** done. Both M5 boxes in PLAN.md are ticked. M5 used about 4.4 of its 8 T4-hours.
 - **Machine now:** CPU, with a running cluster and the mock GPU.
-- **Next:** M6, after the owner's OK. Its scripts are written and rehearsed on CPU first. Before
-  the quality test, look into the stray `</think>` described below.
+- **Next:** M6. Part A is done on CPU: the plan ([bench/M6_PLAN.md](bench/M6_PLAN.md)), the
+  scripts and their rehearsal. Next is Part B on the T4: [docs/M6_RUNBOOK.md](docs/M6_RUNBOOK.md).
 
 ## Back on CPU after the second T4 session
 
@@ -51,7 +51,8 @@ What this does not show:
 - **The fallback got slower during its run:** p95 per piece 2.14, 2.09, 2.74, 2.62 and 2.74 s. The
   cause is not known.
 - The CPU model's streamed answer in `M5-B-live.txt` contains a stray `</think>` although thinking
-  is off. The live checks do not look for that. Look into it before M6 measures quality.
+  is off. Explained since: the test sends `ignore_eos`, which makes the model write on after its
+  answer has ended (`docs/verification/M6-numbers.md`).
 - Faults (crash, freeze, failed start) have only run with the mock.
 
 ## Fixed on CPU since the first session
@@ -62,7 +63,7 @@ What this does not show:
 | A new cluster started a GPU pod without traffic | `studio-up` creates the Deployment at zero | `docs/verification/M5-back-on-cpu.txt` |
 | The 240 s line was close to the worst start, 227.88 s | 300 s. One request and a 311 s start were fine with KEDA | `2026-12-26T135536-cold`, D19 |
 | Image import over its 8 minutes | Limit 20 minutes. Not made faster | runbook, step 4 |
-| Step 7 was planned with a 90 s start | Rehearsed with 228 s: 705 requests, none cut off, moved or failed. A cycle takes about 400 of 450 s | `2026-12-26T131334-scale-cycles` |
+| Step 7 was planned with a 90 s start | Rehearsed with 228 s: 705 requests, none cut off, moved or failed. A cycle took 368 and 371 s of its 450 s | `2026-12-26T131334-scale-cycles` |
 | `test-faults` needed two CPU slots | Two clients, one slot: an answer or a justified 503, never a hang | `2026-12-26T143348-faults` |
 
 An independent reviewer read everything since `7cdba8d` twice. No blocker. What it found is fixed.

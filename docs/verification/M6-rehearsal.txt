@@ -1,0 +1,39 @@
+Rehearsal of the M6 scripts on the CPU machine with the mock GPU, 2026-12-28, 10:49 to 11:26 UTC.
+These runs test the scripts only. Their GPU figures mean nothing, so the result files are not in Git.
+Exit 3 means: one piece done, more to do.
+
+kill a throughput block in the middle (SIGKILL)
+killed
+### bench/throughput.py --requests 16 --blocks 2 --output-tokens 16 | call 1: 18 s, exit 3
+### bench/throughput.py --requests 16 --blocks 2 --output-tokens 16 | call 2: 11 s, exit 3
+### bench/throughput.py --requests 16 --blocks 2 --output-tokens 16 | call 3: 9 s, exit 3
+### bench/throughput.py --requests 16 --blocks 2 --output-tokens 16 | call 4: 7 s, exit 3
+### bench/throughput.py --requests 16 --blocks 2 --output-tokens 16 | call 5: 18 s, exit 3
+### bench/throughput.py --requests 16 --blocks 2 --output-tokens 16 | call 6: 11 s, exit 3
+### bench/throughput.py --requests 16 --blocks 2 --output-tokens 16 | call 7: 9 s, exit 3
+### bench/throughput.py --requests 16 --blocks 2 --output-tokens 16 | call 8: 7 s, exit 0
+PASSED, wrote rehearsal/2026-12-28T104958-throughput/summary.json
+### bench/quality.py | call 1: 82 s, exit 3
+### bench/quality.py | call 2: 82 s, exit 3
+### bench/quality.py | call 3: 63 s, exit 3
+### bench/quality.py | call 4: 55 s, exit 0
+PASSED, wrote rehearsal/2026-12-28T105134-quality/summary.json
+### bench/cold.py --count 2 | call 1: 97 s, exit 3
+### bench/cold.py --count 2 | call 2: 103 s, exit 3
+### bench/cold.py --count 2 | call 3: 104 s, exit 3
+### bench/cold.py --count 2 | call 4: 103 s, exit 0
+PASSED, wrote rehearsal/2026-12-28T105616-cold/summary.json
+### bench/fallback.py --requests 20 --piece 10 | call 1: 63 s, exit 3
+### bench/fallback.py --requests 20 --piece 10 | call 2: 53 s, exit 0
+PASSED, wrote rehearsal/2026-12-28T110303-fallback-256/summary.json
+REHEARSAL-END
+
+The killed block was run again. Its lost request stayed on record: requests_cut_off_by_interruptions 1.
+
+quality.py again, after the change in bench/M6_PLAN.md, section 4. The mock always writes all 256 tokens
+and needs 26 s for each answer, so with 50 questions a piece ran into the 450 s limit. Smaller here:
+### bench/quality.py --questions 20 --piece 10 | call 1: 259 s, exit 3
+### bench/quality.py --questions 20 --piece 10 | call 2: 259 s, exit 3
+### bench/quality.py --questions 20 --piece 10 | call 3: 22 s, exit 3
+### bench/quality.py --questions 20 --piece 10 | call 4: 21 s, exit 0
+PASSED, wrote rehearsal3/2026-12-28T111727-quality/summary.json

@@ -3,7 +3,7 @@
 Scale-to-zero LLM serving on Kubernetes. A smaller model on the CPU answers
 immediately while the GPU pod wakes from zero.
 
-**Status: M1 to M5 are done (2026-12-28). M6 has not started.** Work through the milestones in order. Do not start
+**Status: M1 to M5 are done (2026-12-28). M6: part A is done on CPU, part B needs the T4.** Work through the milestones in order. Do not start
 one until the previous "Done when" list passes. About 60 hands-on hours, solo.
 
 ## Environment
@@ -89,7 +89,7 @@ Optional, only after M6: replace this with a KEDA external push scaler over gRPC
 | --- | --- |
 | GPU model | Qwen3-1.7B on vLLM, `--dtype float16` (T4 has no native bfloat16), thinking off |
 | CPU fallback | Qwen3-0.6B, a smaller model than the GPU's, on llama.cpp with 2 CPUs and 1 slot (D18). 4-bit `Q4_K_M` from `unsloth/Qwen3-0.6B-GGUF`: Qwen's own GGUF repos only have Q8_0 |
-| Fallback speed | On the T4 machine, p95 TTFT with 256-token prompts at 2 concurrent was 5.85 s (`bench/results/2026-12-25T174558-fallback-256`), so the router allows 1 (D18). At 1 there, 200 of 200 answered: p95 2.59 s (`bench/results/2026-12-28T095058-fallback-256`). p95 TTFT with 256-token prompts and 2 concurrent, on the CPU machine, four runs: 1.93 s (`bench/results/2026-12-25T0543-c72546b-fallback.json`), 1.93 s (`2026-12-25T0955-9701768`), 2.12 s (`2026-12-25T120923-fallback-256`) and 1.83 s (`2026-12-25T163310-fallback-256`). At 1 concurrent: 1.00 s (the last file). At 512 tokens: 4.12, 4.11 and 4.29 s (`2026-12-25T0554-c72546b`, `2026-12-25T1005-9701768`, `2026-12-25T121925-fallback-512`). The number to publish comes from the T4 machine, by the rule in D18 |
+| Fallback speed | On the T4 machine, p95 TTFT with 256-token prompts at 2 concurrent was 5.85 s (`bench/results/2026-12-25T174558-fallback-256`), so the router allows 1 (D18). At 1 there, 200 of 200 answered: p95 2.59 s (`bench/results/2026-12-28T095058-fallback-256`). p95 TTFT with 256-token prompts and 2 concurrent, on the CPU machine, four runs with 2 slots: 1.93 s (`bench/results/2026-12-25T0543-c72546b-fallback.json`), 1.93 s (`2026-12-25T0955-9701768`), 2.12 s (`2026-12-25T120923-fallback-256`) and 1.83 s (`2026-12-25T163310-fallback-256`). At 1 concurrent: 1.00 s (the last file). At 512 tokens: 4.12, 4.11 and 4.29 s (`2026-12-25T0554-c72546b`, `2026-12-25T1005-9701768`, `2026-12-25T121925-fallback-512`). The number to publish comes from the T4 machine, by the rule in D18 |
 | Why not 1.7B | Too slow on 2 CPUs: p95 2.19 s at 1 concurrent and 8.87 s at 4 (`bench/results/2026-12-24T1130-69512b1-fallback.json`). Every result names the 0.6B model, and M6 measures its quality gap |
 | Autoscaling | min 0, max 1, 300 s cooldown |
 
@@ -242,27 +242,24 @@ Results: `STATUS.md`. The two switches: `docs/verification/M5-B-studio-up.txt` (
 
 ### M6: benchmarks (8 h hands-on, at most 27 T4-hours)
 
-Write and rehearse every script against `mock_gpu` on CPU first.
+Changed by the owner on 2026-12-28. [bench/M6_PLAN.md](bench/M6_PLAN.md) fixes every metric, sample
+size and rule before anything is measured.
 
-1. **Cold start.** 20 runs on a running T4 Studio, GPU pod at zero, fallback off.
-   Report median and worst, split by phase, and whether weights and image were
-   cached. This excludes the Studio's own start-up, so say so.
-2. **TTFT while cold.** On the T4 machine, hold the GPU pod at zero. Send at least
-   1,000 requests at 1 concurrent, and at 2 if D18's rule kept 2. Report p95 with prompt length
-   and concurrency. Report TTFT seen during real wake cycles separately.
-3. **vLLM throughput.** Its own serving benchmark at 1, 4, 8, 16, 32 and 64
-   concurrent. Set the p99 TTFT limit first, then report the best output tokens/s
-   under it. Use at least 1,000 requests per level, and 10,000 at the level
-   you publish if hours allow.
-4. **Quality.** 200 fixed prompts from a small public test to both backends.
-5. **Cost.** `credits_per_hour / (output_tokens_per_s * 3600 * utilisation) * 1e6`
-   at full and 10% load. Convert to dollars only with a documented price. Compare
-   with a hosted API only if one serves the same model.
+- **Part A, on CPU:** check every number in the docs, write the plan, build and rehearse the scripts.
+- **Part B, on the T4, at most 3 hours:** 5 cold starts by stage, and throughput with p99 time to first
+  token at 1, 2, 4 and 8 concurrent, as the system is now. Then stop and show where the time goes.
+- **Part C, only after the owner's OK:** fixes, cheapest first, one at a time, each measured before
+  and after. Then 20 cold starts on the final design, the CPU fallback, the quality gap and the cost.
 
-Every run writes `bench/results/<date>-<git-sha>.json` with hardware, CPU limits,
-versions, config and raw samples.
+Compared with the first version of this plan: 1 to 8 concurrent instead of 1 to 64, 300 requests per
+level instead of 1,000, and 200 fallback requests instead of 1,000.
 
-Done when one `make bench-*` command reproduces each published number.
+Done when:
+
+- [ ] Every published number comes from one `make bench-*` command and a file in `bench/results`
+- [ ] The owner has seen the stages of Part B and chosen the changes of Part C
+- [ ] 20 cold starts have run on the final design
+- [ ] An independent review has checked the numbers
 
 ### M7: README (3 h)
 
