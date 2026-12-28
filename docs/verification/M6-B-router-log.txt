@@ -1,0 +1,17 @@
+Router log, all but metrics and health checks. Part B on the T4, 2026-12-28.
+2026-12-28T12:43:00.930557714Z INFO:     Started server process [1]
+2026-12-28T12:43:00.930899313Z INFO:     Waiting for application startup.
+2026-12-28T12:43:01.049241301Z INFO:     Application startup complete.
+2026-12-28T12:43:01.054830074Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-12-28T12:44:33.415923856Z INFO:berth.router:client left, upstream request cancelled
+2026-12-28T12:50:18.207964616Z INFO:berth.router:GPU backend is ready
+2026-12-28T12:50:27.261966818Z INFO:berth.router:GPU backend is not ready
+2026-12-28T12:55:55.056620957Z INFO:berth.router:GPU backend is ready
+2026-12-28T12:56:03.100362358Z INFO:berth.router:GPU backend is not ready
+2026-12-28T13:01:18.968549077Z INFO:berth.router:GPU backend is ready
+2026-12-28T13:01:27.038389763Z INFO:berth.router:GPU backend is not ready
+2026-12-28T13:06:40.880639236Z INFO:berth.router:GPU backend is ready
+2026-12-28T13:06:48.937528920Z INFO:berth.router:GPU backend is not ready
+2026-12-28T13:12:04.738702382Z INFO:berth.router:GPU backend is ready
+2026-12-28T13:12:52.394536818Z WARNING:berth.router:cannot connect to the GPU backend, using CPU
+2026-12-28T13:12:55.228051098Z INFO:berth.router:GPU backend is ready

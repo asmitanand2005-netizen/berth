@@ -1,11 +1,31 @@
 # Status
 
-Read this first after a restart. Last update: 2026-12-28, back on the CPU machine after the second T4 session.
+Read this first after a restart. Last update: 2026-12-28, after M6 part B on the T4.
 
 - **M1 to M5:** done. Both M5 boxes in PLAN.md are ticked. M5 used about 4.4 of its 8 T4-hours.
-- **Machine now:** CPU, with a running cluster and the mock GPU.
-- **Next:** M6. Part A is done on CPU: the plan ([bench/M6_PLAN.md](bench/M6_PLAN.md)), the
-  scripts and their rehearsal. Next is Part B on the T4: [docs/M6_RUNBOOK.md](docs/M6_RUNBOOK.md).
+- **M6 part B:** measured, results below. Nothing in the system was changed.
+- **Next:** switch back to CPU by hand and run `make studio-up`. Part C needs the owner's choice of
+  changes ([bench/M6_PLAN.md](bench/M6_PLAN.md), section 5).
+
+## Results of M6 part B
+
+Cold starts, `2026-12-28T124448-cold`: 5 of 5. **Median 208.17 s, worst 233.92 s.** Largest stages
+(medians): compile 54.64 s, warm-up and graph capture 41.53 s, Python imports 21.83 s.
+
+Throughput, `2026-12-28T131218-throughput`, 256 prompt and 128 output tokens:
+
+| Clients | Good requests | Tokens/s | p99 time to first token |
+| ---: | --- | ---: | ---: |
+| 1 | 300 of 300 | 60.7331 | 0.1332 s |
+| 2 | 300 of 300 | 105.6848 | 0.174 s |
+| 4 (headline) | 300 of 300 | 184.9673 | 0.2414 s |
+| 8 | 938 of 1,000 | 289.4613 | none: too many failed requests |
+
+- **8 clients cannot be the headline.** In its first block 61 requests were refused and 1 was answered
+  by the CPU. At 13:12:52 UTC the router could not connect to the GPU pod once, and stopped using it for
+  2.8 s (`docs/verification/M6-B-router-log.txt`). The other 7 blocks had no failure. The same warning
+  appeared in the rehearsal on CPU. Why the connection failed is not known.
+- The benchmark says `passed: true`. That means it measured what it claims, not that nothing failed.
 
 ## Back on CPU after the second T4 session
 

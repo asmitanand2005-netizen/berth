@@ -1,0 +1,229 @@
+LAST SEEN   TYPE      REASON                     OBJECT                            MESSAGE
+41m         Normal    KEDAScalersStopped         scaledobject/vllm                 Stopped scalers watch
+58m         Normal    KEDAScaleTargetActivated   scaledobject/vllm                 Scaled apps/v1.Deployment berth/vllm from 0 to 1, triggered by s0-prometheus
+58m         Normal    KEDAScalersStarted         scaledobject/vllm                 Started scalers watch
+58m         Normal    KEDAScalersStarted         scaledobject/vllm                 Scaler prometheus is built
+58m         Normal    ScaledObjectUnpaused       scaledobject/vllm                 pause annotation removed for ScaledObject
+59m         Normal    KEDAScalersStopped         scaledobject/vllm                 Stopped scalers watch
+59m         Normal    ScaledObjectPaused         scaledobject/vllm                 ScaledObject is paused
+60m         Normal    Scheduled                  pod/nvidia-smi-smoke              Successfully assigned berth/nvidia-smi-smoke to k3d-berth-server-0
+59m         Normal    KEDAScalersStarted         scaledobject/vllm                 Scaler prometheus is built
+59m         Warning   KEDAScalerFailed           scaledobject/vllm                 Get "http://prometheus-server.monitoring.svc/api/v1/query?query=sum%28berth_inflight_requests%7Bbackend%3D%22gpu%22%7D%29&time=2026-12-28T12:43:47Z": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)
+59m         Normal    KEDAScalersStarted         scaledobject/vllm                 Scaler prometheus is built
+60m         Normal    Scheduled                  pod/router-6fb6544956-7k4gp       Successfully assigned berth/router-6fb6544956-7k4gp to k3d-berth-server-0
+59m         Warning   KEDAScalerFailed           scaledobject/vllm                 Get "http://prometheus-server.monitoring.svc/api/v1/query?query=sum%28increase%28berth_demand_requests_total%5B1m%5D%29%29&time=2026-12-28T12:43:41Z": context deadline exceeded
+59m         Normal    KEDAScalersStarted         scaledobject/vllm                 Scaler prometheus is built
+59m         Warning   KEDAScalerFailed           scaledobject/vllm                 Get "http://prometheus-server.monitoring.svc/api/v1/query?query=sum%28berth_inflight_requests%7Bbackend%3D%22gpu%22%7D%29&time=2026-12-28T12:43:35Z": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)
+59m         Normal    ScaledObjectReady          scaledobject/vllm                 ScaledObject is ready for scaling
+59m         Normal    ScaledObjectReady          scaledobject/vllm                 ScaledObject is ready for scaling
+59m         Normal    KEDAScalersStarted         scaledobject/vllm                 Started scalers watch
+50m         Normal    Scheduled                  pod/vllm-55889c6d98-7nctn         Successfully assigned berth/vllm-55889c6d98-7nctn to k3d-berth-server-0
+34m         Normal    KEDAScaleTargetActivated   scaledobject/vllm                 Scaled apps/v1.Deployment berth/vllm from 0 to 1, triggered by s0-prometheus
+34m         Normal    ScaledObjectUnpaused       scaledobject/vllm                 pause annotation removed for ScaledObject
+34m         Normal    KEDAScalersStarted         scaledobject/vllm                 Started scalers watch
+34m         Normal    KEDAScalersStarted         scaledobject/vllm                 Scaler prometheus is built
+34m         Normal    ScaledObjectUnpaused       scaledobject/vllm                 pause annotation removed for ScaledObject
+58m         Normal    Scheduled                  pod/vllm-55889c6d98-7xwlt         Successfully assigned berth/vllm-55889c6d98-7xwlt to k3d-berth-server-0
+59m         Normal    KEDAScalersStarted         scaledobject/vllm                 Scaler prometheus is built
+45m         Normal    KEDAScaleTargetActivated   scaledobject/vllm                 Scaled apps/v1.Deployment berth/vllm from 0 to 1, triggered by s0-prometheus
+58m         Normal    ScaledObjectPaused         scaledobject/vllm                 ScaledObject is paused
+41m         Normal    ScaledObjectPaused         scaledobject/vllm                 ScaledObject is paused
+60m         Normal    Scheduled                  pod/llama-cpp-6cb88c8896-zm7vq    Successfully assigned berth/llama-cpp-6cb88c8896-zm7vq to k3d-berth-server-0
+45m         Normal    Scheduled                  pod/vllm-55889c6d98-92pst         Successfully assigned berth/vllm-55889c6d98-92pst to k3d-berth-server-0
+36m         Normal    ScaledObjectPaused         scaledobject/vllm                 ScaledObject is paused
+39m         Normal    KEDAScaleTargetActivated   scaledobject/vllm                 Scaled apps/v1.Deployment berth/vllm from 0 to 1, triggered by s0-prometheus
+40m         Normal    ScaledObjectUnpaused       scaledobject/vllm                 pause annotation removed for ScaledObject
+40m         Normal    KEDAScalersStarted         scaledobject/vllm                 Started scalers watch
+40m         Normal    KEDAScalersStarted         scaledobject/vllm                 Scaler prometheus is built
+34m         Normal    Scheduled                  pod/vllm-55889c6d98-t847j         Successfully assigned berth/vllm-55889c6d98-t847j to k3d-berth-server-0
+40m         Normal    ScaledObjectUnpaused       scaledobject/vllm                 pause annotation removed for ScaledObject
+58m         Normal    KEDAScalersStopped         scaledobject/vllm                 Stopped scalers watch
+36m         Normal    KEDAScalersStopped         scaledobject/vllm                 Stopped scalers watch
+58m         Normal    ScaledObjectUnpaused       scaledobject/vllm                 pause annotation removed for ScaledObject
+39m         Normal    Scheduled                  pod/vllm-55889c6d98-xf4qp         Successfully assigned berth/vllm-55889c6d98-xf4qp to k3d-berth-server-0
+45m         Normal    ScaledObjectUnpaused       scaledobject/vllm                 pause annotation removed for ScaledObject
+45m         Normal    KEDAScalersStarted         scaledobject/vllm                 Started scalers watch
+45m         Normal    KEDAScalersStarted         scaledobject/vllm                 Scaler prometheus is built
+45m         Normal    ScaledObjectUnpaused       scaledobject/vllm                 pause annotation removed for ScaledObject
+47m         Normal    KEDAScalersStopped         scaledobject/vllm                 Stopped scalers watch
+56m         Normal    Scheduled                  pod/vllm-55889c6d98-xztwv         Successfully assigned berth/vllm-55889c6d98-xztwv to k3d-berth-server-0
+47m         Normal    ScaledObjectPaused         scaledobject/vllm                 ScaledObject is paused
+50m         Normal    KEDAScaleTargetActivated   scaledobject/vllm                 Scaled apps/v1.Deployment berth/vllm from 0 to 1, triggered by s0-prometheus
+51m         Normal    ScaledObjectUnpaused       scaledobject/vllm                 pause annotation removed for ScaledObject
+51m         Normal    KEDAScalersStarted         scaledobject/vllm                 Started scalers watch
+51m         Normal    KEDAScalersStarted         scaledobject/vllm                 Scaler prometheus is built
+57m         Normal    ScaledObjectUnpaused       scaledobject/vllm                 pause annotation removed for ScaledObject
+51m         Normal    ScaledObjectUnpaused       scaledobject/vllm                 pause annotation removed for ScaledObject
+52m         Normal    KEDAScalersStopped         scaledobject/vllm                 Stopped scalers watch
+52m         Normal    ScaledObjectPaused         scaledobject/vllm                 ScaledObject is paused
+56m         Normal    KEDAScaleTargetActivated   scaledobject/vllm                 Scaled apps/v1.Deployment berth/vllm from 0 to 1, triggered by s0-prometheus
+57m         Normal    KEDAScalersStarted         scaledobject/vllm                 Started scalers watch
+57m         Normal    KEDAScalersStarted         scaledobject/vllm                 Scaler prometheus is built
+60m         Normal    Pulled                     pod/nvidia-smi-smoke              Container image "nvcr.io/nvidia/cuda:12.4.1-base-ubuntu22.04" already present on machine and can be accessed by the pod
+60m         Normal    Created                    pod/nvidia-smi-smoke              Container created
+60m         Normal    Started                    pod/nvidia-smi-smoke              Container started
+60m         Normal    SuccessfulCreate           replicaset/router-6fb6544956      Created pod: router-6fb6544956-7k4gp
+60m         Normal    ScalingReplicaSet          deployment/router                 Scaled up replica set router-6fb6544956 from 0 to 1
+60m         Normal    SuccessfulCreate           replicaset/llama-cpp-6cb88c8896   Created pod: llama-cpp-6cb88c8896-zm7vq
+60m         Normal    ScalingReplicaSet          deployment/llama-cpp              Scaled up replica set llama-cpp-6cb88c8896 from 0 to 1
+60m         Normal    Pulled                     pod/router-6fb6544956-7k4gp       Container image "berth-router:708d4aca5ccc" already present on machine and can be accessed by the pod
+60m         Normal    Created                    pod/router-6fb6544956-7k4gp       Container created
+60m         Normal    Created                    pod/llama-cpp-6cb88c8896-zm7vq    Container created
+60m         Normal    Pulled                     pod/llama-cpp-6cb88c8896-zm7vq    Container image "ghcr.io/ggml-org/llama.cpp:server-b13681" already present on machine and can be accessed by the pod
+60m         Normal    Started                    pod/router-6fb6544956-7k4gp       Container started
+60m         Warning   Unhealthy                  pod/router-6fb6544956-7k4gp       Readiness probe failed: Get "http://10.42.0.13:8080/healthz": dial tcp 10.42.0.13:8080: connect: connection refused
+60m         Normal    Started                    pod/llama-cpp-6cb88c8896-zm7vq    Container started
+60m         Warning   Unhealthy                  pod/llama-cpp-6cb88c8896-zm7vq    Startup probe failed: HTTP probe failed with statuscode: 503
+58m         Normal    SuccessfulCreate           replicaset/vllm-55889c6d98        Created pod: vllm-55889c6d98-7xwlt
+58m         Normal    Pulled                     pod/vllm-55889c6d98-7xwlt         Container image "vllm/vllm-openai:v0.32.0-x86_64-cu129" already present on machine and can be accessed by the pod
+58m         Normal    Created                    pod/vllm-55889c6d98-7xwlt         Container created
+58m         Normal    Started                    pod/vllm-55889c6d98-7xwlt         Container started
+58m         Normal    Killing                    pod/vllm-55889c6d98-7xwlt         Stopping container vllm
+58m         Normal    SuccessfulDelete           replicaset/vllm-55889c6d98        Deleted pod: vllm-55889c6d98-7xwlt
+58m         Warning   Unhealthy                  pod/vllm-55889c6d98-7xwlt         Startup probe failed: ready: URLError(ConnectionRefusedError(111, 'Connection refused'))
+56m         Normal    SuccessfulCreate           replicaset/vllm-55889c6d98        Created pod: vllm-55889c6d98-xztwv
+56m         Normal    Created                    pod/vllm-55889c6d98-xztwv         Container created
+56m         Normal    Pulled                     pod/vllm-55889c6d98-xztwv         Container image "vllm/vllm-openai:v0.32.0-x86_64-cu129" already present on machine and can be accessed by the pod
+56m         Normal    Started                    pod/vllm-55889c6d98-xztwv         Container started
+54m         Warning   Unhealthy                  pod/vllm-55889c6d98-xztwv         Startup probe failed: ready: URLError(ConnectionRefusedError(111, 'Connection refused'))
+52m         Normal    Killing                    pod/vllm-55889c6d98-xztwv         Stopping container vllm
+52m         Normal    SuccessfulDelete           replicaset/vllm-55889c6d98        Deleted pod: vllm-55889c6d98-xztwv
+50m         Normal    SuccessfulCreate           replicaset/vllm-55889c6d98        Created pod: vllm-55889c6d98-7nctn
+50m         Normal    Created                    pod/vllm-55889c6d98-7nctn         Container created
+50m         Normal    Pulled                     pod/vllm-55889c6d98-7nctn         Container image "vllm/vllm-openai:v0.32.0-x86_64-cu129" already present on machine and can be accessed by the pod
+50m         Normal    Started                    pod/vllm-55889c6d98-7nctn         Container started
+48m         Warning   Unhealthy                  pod/vllm-55889c6d98-7nctn         Startup probe failed: ready: URLError(ConnectionRefusedError(111, 'Connection refused'))
+47m         Normal    SuccessfulDelete           replicaset/vllm-55889c6d98        Deleted pod: vllm-55889c6d98-7nctn
+47m         Normal    Killing                    pod/vllm-55889c6d98-7nctn         Stopping container vllm
+45m         Normal    SuccessfulCreate           replicaset/vllm-55889c6d98        Created pod: vllm-55889c6d98-92pst
+45m         Normal    Pulled                     pod/vllm-55889c6d98-92pst         Container image "vllm/vllm-openai:v0.32.0-x86_64-cu129" already present on machine and can be accessed by the pod
+45m         Normal    Created                    pod/vllm-55889c6d98-92pst         Container created
+45m         Normal    Started                    pod/vllm-55889c6d98-92pst         Container started
+43m         Warning   Unhealthy                  pod/vllm-55889c6d98-92pst         Startup probe failed: ready: URLError(ConnectionRefusedError(111, 'Connection refused'))
+41m         Normal    SuccessfulDelete           replicaset/vllm-55889c6d98        Deleted pod: vllm-55889c6d98-92pst
+41m         Normal    Killing                    pod/vllm-55889c6d98-92pst         Stopping container vllm
+39m         Normal    Created                    pod/vllm-55889c6d98-xf4qp         Container created
+39m         Normal    SuccessfulCreate           replicaset/vllm-55889c6d98        Created pod: vllm-55889c6d98-xf4qp
+39m         Normal    Pulled                     pod/vllm-55889c6d98-xf4qp         Container image "vllm/vllm-openai:v0.32.0-x86_64-cu129" already present on machine and can be accessed by the pod
+39m         Normal    Started                    pod/vllm-55889c6d98-xf4qp         Container started
+37m         Warning   Unhealthy                  pod/vllm-55889c6d98-xf4qp         Startup probe failed: ready: URLError(ConnectionRefusedError(111, 'Connection refused'))
+36m         Normal    ScalingReplicaSet          deployment/vllm                   Scaled down replica set vllm-55889c6d98 from 1 to 0
+36m         Normal    Killing                    pod/vllm-55889c6d98-xf4qp         Stopping container vllm
+36m         Normal    SuccessfulDelete           replicaset/vllm-55889c6d98        Deleted pod: vllm-55889c6d98-xf4qp
+34m         Normal    SuccessfulCreate           replicaset/vllm-55889c6d98        Created pod: vllm-55889c6d98-t847j
+34m         Normal    ScalingReplicaSet          deployment/vllm                   Scaled up replica set vllm-55889c6d98 from 0 to 1
+34m         Normal    Pulled                     pod/vllm-55889c6d98-t847j         Container image "vllm/vllm-openai:v0.32.0-x86_64-cu129" already present on machine and can be accessed by the pod
+34m         Normal    Created                    pod/vllm-55889c6d98-t847j         Container created
+34m         Normal    Started                    pod/vllm-55889c6d98-t847j         Container started
+32m         Warning   Unhealthy                  pod/vllm-55889c6d98-t847j         Startup probe failed: ready: URLError(ConnectionRefusedError(111, 'Connection refused'))
+Name:                vllm-55889c6d98-t847j
+Namespace:           berth
+Priority:            0
+Runtime Class Name:  nvidia
+Service Account:     default
+Node:                k3d-berth-server-0/172.18.0.2
+Start Time:          Mon, 28 Dec 2026 13:08:40 +0000
+Labels:              app=vllm
+                     pod-template-hash=55889c6d98
+Annotations:         <none>
+Status:              Running
+IP:                  10.42.0.26
+IPs:
+  IP:           10.42.0.26
+Controlled By:  ReplicaSet/vllm-55889c6d98
+Containers:
+  vllm:
+    Container ID:  containerd://6ee153c17f71e2b8c74fcbb1d874d1af9d3e2c399bf0ce28fb64de0ab4d885be
+    Image:         vllm/vllm-openai:v0.32.0-x86_64-cu129
+    Image ID:      sha256:d6067812685a9b1b0eb4883277ab6d1efc3990c81f1f40ae7a7be39c48fab36a
+    Port:          8000/TCP (http)
+    Host Port:     0/TCP (http)
+    Command:
+      python3
+      /probe/gpu_server.py
+      vllm
+      serve
+    Args:
+      /models/Qwen3-1.7B
+      --served-model-name=Qwen3-1.7B
+      --port=8000
+      --dtype=float16
+      --max-model-len=4096
+      --gpu-memory-utilization=0.85
+      --chat-template=/template/qwen3-chat-template.jinja
+      --enable-server-load-tracking
+      --shutdown-timeout=30
+      --fingerprint-mode=custom
+      --fingerprint-value=$(POD_NAME)
+    State:          Running
+      Started:      Mon, 28 Dec 2026 13:08:42 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      memory:          7Gi
+      nvidia.com/gpu:  1
+    Requests:
+      cpu:             1
+      memory:          4Gi
+      nvidia.com/gpu:  1
+    Liveness:          exec [python3 /probe/gpu_probe.py live] delay=0s timeout=28s period=30s #success=1 #failure=2
+    Readiness:         exec [python3 /probe/gpu_probe.py ready] delay=0s timeout=30s period=2s #success=1 #failure=2
+    Startup:           exec [python3 /probe/gpu_probe.py ready] delay=0s timeout=30s period=5s #success=1 #failure=180
+    Environment:
+      POD_NAME:             vllm-55889c6d98-t847j (v1:metadata.name)
+      HF_HUB_OFFLINE:       1
+      VLLM_NO_USAGE_STATS:  1
+      OMP_NUM_THREADS:      1
+    Mounts:
+      /dev/shm from shm (rw)
+      /models from models (ro)
+      /probe from probe (ro)
+      /template from template (ro)
+      /usr/local/lib/python3.12/dist-packages/torchcodec from no-torchcodec (ro)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-ggk2m (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  models:
+    Type:          HostPath (bare host directory volume)
+    Path:          /models
+    HostPathType:  Directory
+  template:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      qwen3-chat-template-k5f2htk97t
+    Optional:  false
+  probe:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      gpu-probe-7ddb854b5d
+    Optional:  false
+  shm:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     Memory
+    SizeLimit:  1Gi
+  no-torchcodec:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  kube-api-access-ggk2m:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                 From               Message
+  ----     ------     ----                ----               -------
+  Normal   Scheduled  34m                 default-scheduler  Successfully assigned berth/vllm-55889c6d98-t847j to k3d-berth-server-0
+  Normal   Pulled     34m                 kubelet            spec.containers{vllm}: Container image "vllm/vllm-openai:v0.32.0-x86_64-cu129" already present on machine and can be accessed by the pod
+  Normal   Created    34m                 kubelet            spec.containers{vllm}: Container created
+  Normal   Started    34m                 kubelet            spec.containers{vllm}: Container started
+  Warning  Unhealthy  32m (x25 over 34m)  kubelet            spec.containers{vllm}: Startup probe failed: ready: URLError(ConnectionRefusedError(111, 'Connection refused'))
