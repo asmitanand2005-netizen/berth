@@ -1,0 +1,107 @@
+{
+ "runs": {
+  "0.6B-2cpu-1at-once": {
+   "requests": 200,
+   "ok": 200,
+   "refused": 0,
+   "failed": 0,
+   "ttft_p50_s": 1.9271,
+   "ttft_p95_s": 2.588,
+   "ttft_max_s": 3.2345,
+   "total_p95_s": 7.1925,
+   "planned_requests": 200,
+   "requests_cut_off_by_interruptions": 0,
+   "piece_errors": [],
+   "pieces": {
+    "0.6B-2cpu-1at-once-1": {
+     "requests": 40,
+     "ok": 40,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 1.4915,
+     "ttft_p95_s": 2.1398,
+     "ttft_max_s": 2.2905,
+     "total_p95_s": 5.8536,
+     "planned_requests": 40,
+     "duration_s": 210.23,
+     "output_tokens_per_s": 12.18,
+     "cpus_used": 1.83,
+     "throttled_share_of_periods": 0.0513
+    },
+    "0.6B-2cpu-1at-once-2": {
+     "requests": 40,
+     "ok": 40,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 1.4436,
+     "ttft_p95_s": 2.0907,
+     "ttft_max_s": 2.1601,
+     "total_p95_s": 6.0315,
+     "planned_requests": 40,
+     "duration_s": 210.31,
+     "output_tokens_per_s": 12.17,
+     "cpus_used": 1.83,
+     "throttled_share_of_periods": 0.0561
+    },
+    "0.6B-2cpu-1at-once-3": {
+     "requests": 40,
+     "ok": 40,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 1.8047,
+     "ttft_p95_s": 2.743,
+     "ttft_max_s": 3.2345,
+     "total_p95_s": 7.3805,
+     "planned_requests": 40,
+     "duration_s": 236.59,
+     "output_tokens_per_s": 10.82,
+     "cpus_used": 1.81,
+     "throttled_share_of_periods": 0.041
+    },
+    "0.6B-2cpu-1at-once-4": {
+     "requests": 40,
+     "ok": 40,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 2.23,
+     "ttft_p95_s": 2.6241,
+     "ttft_max_s": 2.8062,
+     "total_p95_s": 7.1936,
+     "planned_requests": 40,
+     "duration_s": 267.48,
+     "output_tokens_per_s": 9.57,
+     "cpus_used": 1.79,
+     "throttled_share_of_periods": 0.0362
+    },
+    "0.6B-2cpu-1at-once-5": {
+     "requests": 40,
+     "ok": 40,
+     "refused": 0,
+     "failed": 0,
+     "ttft_p50_s": 2.2663,
+     "ttft_p95_s": 2.7405,
+     "ttft_max_s": 3.204,
+     "total_p95_s": 7.2351,
+     "planned_requests": 40,
+     "duration_s": 266.05,
+     "output_tokens_per_s": 9.62,
+     "cpus_used": 1.8,
+     "throttled_share_of_periods": 0.0379
+    }
+   }
+  }
+ },
+ "versions": {
+  "llama_cpp_image": "ghcr.io/ggml-org/llama.cpp:server-b13681",
+  "router_image": "berth-router:708d4aca5ccc",
+  "kubernetes": "v1.36.8+k3s1"
+ },
+ "concurrency_rule": null,
+ "checks": {
+  "0.6B-2cpu-1at-once: every planned request was sent": true
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": true
+}
