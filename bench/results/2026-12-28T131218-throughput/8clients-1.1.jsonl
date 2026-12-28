@@ -1,0 +1,282 @@
+{"n": 1, "tag": "warm-up", "at": "2026-12-28T13:12:19.643+00:00"}
+{"n": 2, "tag": "warm-up", "at": "2026-12-28T13:12:19.644+00:00"}
+{"n": 3, "tag": "warm-up", "at": "2026-12-28T13:12:19.647+00:00"}
+{"n": 4, "tag": "warm-up", "at": "2026-12-28T13:12:19.647+00:00"}
+{"n": 5, "tag": "warm-up", "at": "2026-12-28T13:12:19.648+00:00"}
+{"n": 6, "tag": "warm-up", "at": "2026-12-28T13:12:19.648+00:00"}
+{"n": 7, "tag": "warm-up", "at": "2026-12-28T13:12:19.649+00:00"}
+{"n": 8, "tag": "warm-up", "at": "2026-12-28T13:12:19.649+00:00"}
+{"n": 1, "sample": {"status": 200, "error": null, "ttft_s": 0.1322, "total_s": 3.4384, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 9, "tag": "warm-up", "at": "2026-12-28T13:12:23.082+00:00"}
+{"n": 2, "sample": {"status": 200, "error": null, "ttft_s": 0.4581, "total_s": 3.4619, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 10, "tag": "warm-up", "at": "2026-12-28T13:12:23.107+00:00"}
+{"n": 5, "sample": {"status": 200, "error": null, "ttft_s": 0.4564, "total_s": 3.4657, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 11, "tag": "warm-up", "at": "2026-12-28T13:12:23.114+00:00"}
+{"n": 3, "sample": {"status": 200, "error": null, "ttft_s": 0.4568, "total_s": 3.4684, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 12, "tag": "warm-up", "at": "2026-12-28T13:12:23.115+00:00"}
+{"n": 4, "sample": {"status": 200, "error": null, "ttft_s": 0.4575, "total_s": 3.4719, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 13, "tag": "warm-up", "at": "2026-12-28T13:12:23.120+00:00"}
+{"n": 6, "sample": {"status": 200, "error": null, "ttft_s": 0.4571, "total_s": 3.4741, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 14, "tag": "warm-up", "at": "2026-12-28T13:12:23.123+00:00"}
+{"n": 7, "sample": {"status": 200, "error": null, "ttft_s": 0.4571, "total_s": 3.4755, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 15, "tag": "warm-up", "at": "2026-12-28T13:12:23.126+00:00"}
+{"n": 8, "sample": {"status": 200, "error": null, "ttft_s": 0.4572, "total_s": 3.4784, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 16, "tag": "warm-up", "at": "2026-12-28T13:12:23.128+00:00"}
+{"n": 9, "sample": {"status": 200, "error": null, "ttft_s": 0.072, "total_s": 3.2954, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 13, "sample": {"status": 200, "error": null, "ttft_s": 0.2813, "total_s": 3.3431, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 15, "sample": {"status": 200, "error": null, "ttft_s": 0.2757, "total_s": 3.3376, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 12, "sample": {"status": 200, "error": null, "ttft_s": 0.2876, "total_s": 3.3497, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 11, "sample": {"status": 200, "error": null, "ttft_s": 0.29, "total_s": 3.3523, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 14, "sample": {"status": 200, "error": null, "ttft_s": 0.2816, "total_s": 3.3438, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 10, "sample": {"status": 200, "error": null, "ttft_s": 0.391, "total_s": 3.3601, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 16, "sample": {"status": 200, "error": null, "ttft_s": 0.3701, "total_s": 3.34, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "warm-up"}}
+{"n": 17, "tag": "measured", "at": "2026-12-28T13:12:26.807+00:00"}
+{"n": 18, "tag": "measured", "at": "2026-12-28T13:12:26.808+00:00"}
+{"n": 19, "tag": "measured", "at": "2026-12-28T13:12:26.809+00:00"}
+{"n": 20, "tag": "measured", "at": "2026-12-28T13:12:26.810+00:00"}
+{"n": 21, "tag": "measured", "at": "2026-12-28T13:12:26.812+00:00"}
+{"n": 22, "tag": "measured", "at": "2026-12-28T13:12:26.813+00:00"}
+{"n": 23, "tag": "measured", "at": "2026-12-28T13:12:26.814+00:00"}
+{"n": 24, "tag": "measured", "at": "2026-12-28T13:12:26.815+00:00"}
+{"n": 17, "sample": {"status": 200, "error": null, "ttft_s": 0.11, "total_s": 3.3421, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 25, "tag": "measured", "at": "2026-12-28T13:12:30.150+00:00"}
+{"n": 18, "sample": {"status": 200, "error": null, "ttft_s": 0.3887, "total_s": 3.3755, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 26, "tag": "measured", "at": "2026-12-28T13:12:30.184+00:00"}
+{"n": 21, "sample": {"status": 200, "error": null, "ttft_s": 0.386, "total_s": 3.375, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 27, "tag": "measured", "at": "2026-12-28T13:12:30.188+00:00"}
+{"n": 20, "sample": {"status": 200, "error": null, "ttft_s": 0.3882, "total_s": 3.3796, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 28, "tag": "measured", "at": "2026-12-28T13:12:30.191+00:00"}
+{"n": 19, "sample": {"status": 200, "error": null, "ttft_s": 0.3908, "total_s": 3.3839, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 29, "tag": "measured", "at": "2026-12-28T13:12:30.194+00:00"}
+{"n": 22, "sample": {"status": 200, "error": null, "ttft_s": 0.3878, "total_s": 3.3828, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 30, "tag": "measured", "at": "2026-12-28T13:12:30.196+00:00"}
+{"n": 23, "sample": {"status": 200, "error": null, "ttft_s": 0.3872, "total_s": 3.3847, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 31, "tag": "measured", "at": "2026-12-28T13:12:30.199+00:00"}
+{"n": 24, "sample": {"status": 200, "error": null, "ttft_s": 0.3829, "total_s": 3.3849, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 32, "tag": "measured", "at": "2026-12-28T13:12:30.203+00:00"}
+{"n": 25, "sample": {"status": 200, "error": null, "ttft_s": 0.0809, "total_s": 3.3116, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 33, "tag": "measured", "at": "2026-12-28T13:12:33.462+00:00"}
+{"n": 26, "sample": {"status": 200, "error": null, "ttft_s": 0.1758, "total_s": 3.4026, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 34, "tag": "measured", "at": "2026-12-28T13:12:33.587+00:00"}
+{"n": 27, "sample": {"status": 200, "error": null, "ttft_s": 0.1725, "total_s": 3.4016, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 35, "tag": "measured", "at": "2026-12-28T13:12:33.590+00:00"}
+{"n": 28, "sample": {"status": 200, "error": null, "ttft_s": 0.3808, "total_s": 3.4143, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 36, "tag": "measured", "at": "2026-12-28T13:12:33.607+00:00"}
+{"n": 30, "sample": {"status": 200, "error": null, "ttft_s": 0.3768, "total_s": 3.4143, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 37, "tag": "measured", "at": "2026-12-28T13:12:33.611+00:00"}
+{"n": 31, "sample": {"status": 200, "error": null, "ttft_s": 0.3746, "total_s": 3.4144, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 38, "tag": "measured", "at": "2026-12-28T13:12:33.614+00:00"}
+{"n": 32, "sample": {"status": 200, "error": null, "ttft_s": 0.3715, "total_s": 3.4122, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 39, "tag": "measured", "at": "2026-12-28T13:12:33.615+00:00"}
+{"n": 29, "sample": {"status": 200, "error": null, "ttft_s": 0.3801, "total_s": 3.4226, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 40, "tag": "measured", "at": "2026-12-28T13:12:33.618+00:00"}
+{"n": 33, "sample": {"status": 200, "error": null, "ttft_s": 0.1267, "total_s": 3.3621, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 41, "tag": "measured", "at": "2026-12-28T13:12:36.825+00:00"}
+{"n": 34, "sample": {"status": 200, "error": null, "ttft_s": 0.094, "total_s": 3.3421, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 42, "tag": "measured", "at": "2026-12-28T13:12:36.930+00:00"}
+{"n": 35, "sample": {"status": 200, "error": null, "ttft_s": 0.1988, "total_s": 3.3644, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 43, "tag": "measured", "at": "2026-12-28T13:12:36.955+00:00"}
+{"n": 36, "sample": {"status": 200, "error": null, "ttft_s": 0.1828, "total_s": 3.3495, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 44, "tag": "measured", "at": "2026-12-28T13:12:36.956+00:00"}
+{"n": 37, "sample": {"status": 200, "error": null, "ttft_s": 0.3475, "total_s": 3.3667, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 45, "tag": "measured", "at": "2026-12-28T13:12:36.979+00:00"}
+{"n": 38, "sample": {"status": 200, "error": null, "ttft_s": 0.3444, "total_s": 3.3665, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 46, "tag": "measured", "at": "2026-12-28T13:12:36.981+00:00"}
+{"n": 40, "sample": {"status": 200, "error": null, "ttft_s": 0.342, "total_s": 3.3655, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 47, "tag": "measured", "at": "2026-12-28T13:12:36.984+00:00"}
+{"n": 39, "sample": {"status": 200, "error": null, "ttft_s": 0.3437, "total_s": 3.369, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 48, "tag": "measured", "at": "2026-12-28T13:12:36.985+00:00"}
+{"n": 41, "sample": {"status": 200, "error": null, "ttft_s": 0.1036, "total_s": 3.331, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 49, "tag": "measured", "at": "2026-12-28T13:12:40.157+00:00"}
+{"n": 42, "sample": {"status": 200, "error": null, "ttft_s": 0.102, "total_s": 3.3367, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 50, "tag": "measured", "at": "2026-12-28T13:12:40.267+00:00"}
+{"n": 43, "sample": {"status": 200, "error": null, "ttft_s": 0.1685, "total_s": 3.3358, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 51, "tag": "measured", "at": "2026-12-28T13:12:40.291+00:00"}
+{"n": 44, "sample": {"status": 200, "error": null, "ttft_s": 0.1676, "total_s": 3.336, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 52, "tag": "measured", "at": "2026-12-28T13:12:40.293+00:00"}
+{"n": 45, "sample": {"status": 200, "error": null, "ttft_s": 0.3143, "total_s": 3.3413, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 53, "tag": "measured", "at": "2026-12-28T13:12:40.320+00:00"}
+{"n": 47, "sample": {"status": 200, "error": null, "ttft_s": 0.3102, "total_s": 3.3383, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 54, "tag": "measured", "at": "2026-12-28T13:12:40.323+00:00"}
+{"n": 48, "sample": {"status": 200, "error": null, "ttft_s": 0.3085, "total_s": 3.3391, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 55, "tag": "measured", "at": "2026-12-28T13:12:40.325+00:00"}
+{"n": 46, "sample": {"status": 200, "error": null, "ttft_s": 0.3113, "total_s": 3.3445, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 56, "tag": "measured", "at": "2026-12-28T13:12:40.326+00:00"}
+{"n": 49, "sample": {"status": 200, "error": null, "ttft_s": 0.1092, "total_s": 3.3559, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 57, "tag": "measured", "at": "2026-12-28T13:12:43.513+00:00"}
+{"n": 50, "sample": {"status": 200, "error": null, "ttft_s": 0.0995, "total_s": 3.3537, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 58, "tag": "measured", "at": "2026-12-28T13:12:43.621+00:00"}
+{"n": 51, "sample": {"status": 200, "error": null, "ttft_s": 0.1363, "total_s": 3.353, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 59, "tag": "measured", "at": "2026-12-28T13:12:43.644+00:00"}
+{"n": 52, "sample": {"status": 200, "error": null, "ttft_s": 0.3498, "total_s": 3.377, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 60, "tag": "measured", "at": "2026-12-28T13:12:43.671+00:00"}
+{"n": 53, "sample": {"status": 200, "error": null, "ttft_s": 0.3229, "total_s": 3.3519, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 61, "tag": "measured", "at": "2026-12-28T13:12:43.673+00:00"}
+{"n": 54, "sample": {"status": 200, "error": null, "ttft_s": 0.3213, "total_s": 3.3518, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 62, "tag": "measured", "at": "2026-12-28T13:12:43.675+00:00"}
+{"n": 55, "sample": {"status": 200, "error": null, "ttft_s": 0.3191, "total_s": 3.3508, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 63, "tag": "measured", "at": "2026-12-28T13:12:43.677+00:00"}
+{"n": 56, "sample": {"status": 200, "error": null, "ttft_s": 0.3185, "total_s": 3.3524, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 64, "tag": "measured", "at": "2026-12-28T13:12:43.679+00:00"}
+{"n": 57, "sample": {"status": 200, "error": null, "ttft_s": 0.1071, "total_s": 3.3541, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 65, "tag": "measured", "at": "2026-12-28T13:12:46.868+00:00"}
+{"n": 58, "sample": {"status": 200, "error": null, "ttft_s": 0.1006, "total_s": 3.3554, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 66, "tag": "measured", "at": "2026-12-28T13:12:46.977+00:00"}
+{"n": 59, "sample": {"status": 200, "error": null, "ttft_s": 0.1379, "total_s": 3.3606, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 67, "tag": "measured", "at": "2026-12-28T13:12:47.005+00:00"}
+{"n": 60, "sample": {"status": 200, "error": null, "ttft_s": 0.3297, "total_s": 3.3642, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 68, "tag": "measured", "at": "2026-12-28T13:12:47.036+00:00"}
+{"n": 61, "sample": {"status": 200, "error": null, "ttft_s": 0.3279, "total_s": 3.3643, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 69, "tag": "measured", "at": "2026-12-28T13:12:47.038+00:00"}
+{"n": 62, "sample": {"status": 200, "error": null, "ttft_s": 0.3259, "total_s": 3.3634, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 70, "tag": "measured", "at": "2026-12-28T13:12:47.039+00:00"}
+{"n": 63, "sample": {"status": 200, "error": null, "ttft_s": 0.3243, "total_s": 3.3621, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 71, "tag": "measured", "at": "2026-12-28T13:12:47.040+00:00"}
+{"n": 64, "sample": {"status": 200, "error": null, "ttft_s": 0.3225, "total_s": 3.3607, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 72, "tag": "measured", "at": "2026-12-28T13:12:47.040+00:00"}
+{"n": 65, "sample": {"status": 200, "error": null, "ttft_s": 0.1102, "total_s": 3.3506, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 73, "tag": "measured", "at": "2026-12-28T13:12:50.219+00:00"}
+{"n": 66, "sample": {"status": 200, "error": null, "ttft_s": 0.103, "total_s": 3.3495, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 74, "tag": "measured", "at": "2026-12-28T13:12:50.327+00:00"}
+{"n": 67, "sample": {"status": 200, "error": null, "ttft_s": 0.35, "total_s": 3.3723, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 75, "tag": "measured", "at": "2026-12-28T13:12:50.378+00:00"}
+{"n": 68, "sample": {"status": 200, "error": null, "ttft_s": 0.3203, "total_s": 3.3441, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 76, "tag": "measured", "at": "2026-12-28T13:12:50.380+00:00"}
+{"n": 71, "sample": {"status": 200, "error": null, "ttft_s": 0.3173, "total_s": 3.342, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 77, "tag": "measured", "at": "2026-12-28T13:12:50.382+00:00"}
+{"n": 69, "sample": {"status": 200, "error": null, "ttft_s": 0.3202, "total_s": 3.3464, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 78, "tag": "measured", "at": "2026-12-28T13:12:50.384+00:00"}
+{"n": 72, "sample": {"status": 200, "error": null, "ttft_s": 0.318, "total_s": 3.3468, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 79, "tag": "measured", "at": "2026-12-28T13:12:50.387+00:00"}
+{"n": 70, "sample": {"status": 200, "error": null, "ttft_s": 0.3209, "total_s": 3.3505, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 80, "tag": "measured", "at": "2026-12-28T13:12:50.390+00:00"}
+{"n": 73, "sample": {"status": 200, "error": null, "ttft_s": 0.1073, "total_s": 3.2472, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 81, "tag": "measured", "at": "2026-12-28T13:12:53.468+00:00"}
+{"n": 74, "sample": {"status": 200, "error": null, "ttft_s": 0.0997, "total_s": 3.2226, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 82, "tag": "measured", "at": "2026-12-28T13:12:53.553+00:00"}
+{"n": 81, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 83, "tag": "measured", "at": "2026-12-28T13:12:53.564+00:00"}
+{"n": 82, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 84, "tag": "measured", "at": "2026-12-28T13:12:53.660+00:00"}
+{"n": 75, "sample": {"status": 200, "error": null, "ttft_s": 0.2853, "total_s": 3.2864, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 85, "tag": "measured", "at": "2026-12-28T13:12:53.665+00:00"}
+{"n": 77, "sample": {"status": 200, "error": null, "ttft_s": 0.2836, "total_s": 3.286, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 86, "tag": "measured", "at": "2026-12-28T13:12:53.669+00:00"}
+{"n": 76, "sample": {"status": 200, "error": null, "ttft_s": 0.284, "total_s": 3.2909, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 87, "tag": "measured", "at": "2026-12-28T13:12:53.673+00:00"}
+{"n": 79, "sample": {"status": 200, "error": null, "ttft_s": 0.2774, "total_s": 3.2874, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 88, "tag": "measured", "at": "2026-12-28T13:12:53.675+00:00"}
+{"n": 80, "sample": {"status": 200, "error": null, "ttft_s": 0.2757, "total_s": 3.2865, "model": "Qwen3-1.7B", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": null, "tag": "measured"}}
+{"n": 89, "tag": "measured", "at": "2026-12-28T13:12:53.677+00:00"}
+{"n": 84, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 90, "tag": "measured", "at": "2026-12-28T13:12:53.706+00:00"}
+{"n": 83, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 91, "tag": "measured", "at": "2026-12-28T13:12:53.714+00:00"}
+{"n": 90, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 92, "tag": "measured", "at": "2026-12-28T13:12:53.747+00:00"}
+{"n": 89, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 93, "tag": "measured", "at": "2026-12-28T13:12:53.753+00:00"}
+{"n": 88, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 94, "tag": "measured", "at": "2026-12-28T13:12:53.765+00:00"}
+{"n": 85, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 95, "tag": "measured", "at": "2026-12-28T13:12:53.773+00:00"}
+{"n": 86, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 96, "tag": "measured", "at": "2026-12-28T13:12:53.776+00:00"}
+{"n": 91, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 97, "tag": "measured", "at": "2026-12-28T13:12:53.781+00:00"}
+{"n": 87, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 98, "tag": "measured", "at": "2026-12-28T13:12:53.784+00:00"}
+{"n": 92, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 99, "tag": "measured", "at": "2026-12-28T13:12:53.787+00:00"}
+{"n": 94, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 100, "tag": "measured", "at": "2026-12-28T13:12:53.793+00:00"}
+{"n": 93, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 101, "tag": "measured", "at": "2026-12-28T13:12:53.808+00:00"}
+{"n": 95, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 102, "tag": "measured", "at": "2026-12-28T13:12:53.814+00:00"}
+{"n": 97, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 103, "tag": "measured", "at": "2026-12-28T13:12:53.816+00:00"}
+{"n": 98, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 104, "tag": "measured", "at": "2026-12-28T13:12:53.827+00:00"}
+{"n": 99, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 105, "tag": "measured", "at": "2026-12-28T13:12:53.830+00:00"}
+{"n": 100, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 106, "tag": "measured", "at": "2026-12-28T13:12:53.835+00:00"}
+{"n": 101, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 107, "tag": "measured", "at": "2026-12-28T13:12:53.846+00:00"}
+{"n": 103, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 108, "tag": "measured", "at": "2026-12-28T13:12:53.850+00:00"}
+{"n": 104, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 109, "tag": "measured", "at": "2026-12-28T13:12:53.856+00:00"}
+{"n": 102, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 110, "tag": "measured", "at": "2026-12-28T13:12:53.864+00:00"}
+{"n": 106, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 111, "tag": "measured", "at": "2026-12-28T13:12:53.869+00:00"}
+{"n": 105, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 112, "tag": "measured", "at": "2026-12-28T13:12:53.873+00:00"}
+{"n": 109, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 113, "tag": "measured", "at": "2026-12-28T13:12:53.891+00:00"}
+{"n": 107, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 114, "tag": "measured", "at": "2026-12-28T13:12:53.896+00:00"}
+{"n": 96, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 115, "tag": "measured", "at": "2026-12-28T13:12:53.898+00:00"}
+{"n": 110, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 116, "tag": "measured", "at": "2026-12-28T13:12:53.902+00:00"}
+{"n": 108, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 117, "tag": "measured", "at": "2026-12-28T13:12:53.911+00:00"}
+{"n": 111, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 118, "tag": "measured", "at": "2026-12-28T13:12:53.922+00:00"}
+{"n": 115, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 119, "tag": "measured", "at": "2026-12-28T13:12:53.925+00:00"}
+{"n": 112, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 120, "tag": "measured", "at": "2026-12-28T13:12:53.927+00:00"}
+{"n": 116, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 121, "tag": "measured", "at": "2026-12-28T13:12:53.929+00:00"}
+{"n": 113, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 122, "tag": "measured", "at": "2026-12-28T13:12:53.932+00:00"}
+{"n": 117, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 123, "tag": "measured", "at": "2026-12-28T13:12:53.936+00:00"}
+{"n": 114, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 124, "tag": "measured", "at": "2026-12-28T13:12:53.948+00:00"}
+{"n": 118, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 125, "tag": "measured", "at": "2026-12-28T13:12:53.955+00:00"}
+{"n": 119, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 126, "tag": "measured", "at": "2026-12-28T13:12:53.959+00:00"}
+{"n": 123, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 127, "tag": "measured", "at": "2026-12-28T13:12:53.971+00:00"}
+{"n": 121, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 128, "tag": "measured", "at": "2026-12-28T13:12:53.975+00:00"}
+{"n": 120, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 129, "tag": "measured", "at": "2026-12-28T13:12:53.981+00:00"}
+{"n": 122, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 130, "tag": "measured", "at": "2026-12-28T13:12:53.999+00:00"}
+{"n": 125, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 131, "tag": "measured", "at": "2026-12-28T13:12:54.004+00:00"}
+{"n": 127, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 132, "tag": "measured", "at": "2026-12-28T13:12:54.010+00:00"}
+{"n": 129, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 133, "tag": "measured", "at": "2026-12-28T13:12:54.026+00:00"}
+{"n": 126, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 134, "tag": "measured", "at": "2026-12-28T13:12:54.027+00:00"}
+{"n": 124, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 135, "tag": "measured", "at": "2026-12-28T13:12:54.029+00:00"}
+{"n": 131, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 136, "tag": "measured", "at": "2026-12-28T13:12:54.031+00:00"}
+{"n": 128, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 137, "tag": "measured", "at": "2026-12-28T13:12:54.044+00:00"}
+{"n": 133, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 138, "tag": "measured", "at": "2026-12-28T13:12:54.055+00:00"}
+{"n": 130, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 139, "tag": "measured", "at": "2026-12-28T13:12:54.060+00:00"}
+{"n": 132, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 140, "tag": "measured", "at": "2026-12-28T13:12:54.062+00:00"}
+{"n": 137, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 141, "tag": "measured", "at": "2026-12-28T13:12:54.070+00:00"}
+{"n": 138, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 134, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 135, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 136, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 141, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 140, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 139, "sample": {"status": 503, "error": "{\"error\":{\"message\":\"all CPU slots are busy\",\"type\":\"server_error\",\"param\":null,\"code\":\"overloaded\"}}", "ttft_s": null, "total_s": null, "tag": "measured"}}
+{"n": 78, "sample": {"status": 200, "error": "answered by the CPU", "ttft_s": 4.7129, "total_s": 14.4688, "model": "Qwen3-0.6B-Q4_K_M", "prompt_tokens": 256, "output_tokens": 128, "cached_tokens": 0, "tag": "measured"}}
