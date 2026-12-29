@@ -1,0 +1,66 @@
+{
+ "id": "2026-12-29T145148-throughput",
+ "test": "throughput",
+ "started": "2026-12-29T14:51:48.193+00:00",
+ "config": {
+  "requests_per_level": {
+   "1": 300,
+   "2": 300,
+   "4": 300,
+   "8": 1000
+  },
+  "blocks_per_level": {
+   "1": 4,
+   "2": 4,
+   "4": 4,
+   "8": 8
+  },
+  "prompt_tokens": 256,
+  "output_tokens": 128,
+  "ttft_p99_limit_s": 1.0,
+  "seed": 1,
+  "backends": {
+   "cpu_model": "Qwen3-0.6B-Q4_K_M",
+   "gpu_model": "Qwen3-1.7B",
+   "gpu_image": "vllm/vllm-openai:v0.32.0-x86_64-cu129",
+   "gpu": "real vLLM"
+  },
+  "measured_at": "client on the Studio, through the router"
+ },
+ "commit": "e9ca81a5f33a34cbd0d2597a57e08c90183b85b7",
+ "pieces": [
+  "8clients-1",
+  "1clients-1",
+  "2clients-1",
+  "4clients-1",
+  "8clients-2",
+  "8clients-3",
+  "1clients-2",
+  "2clients-2",
+  "4clients-2",
+  "8clients-4",
+  "8clients-5",
+  "1clients-3",
+  "2clients-3",
+  "4clients-3",
+  "8clients-6",
+  "8clients-7",
+  "1clients-4",
+  "2clients-4",
+  "4clients-4",
+  "8clients-8"
+ ],
+ "code": "c52f271f32b9",
+ "hardware": {
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz",
+  "vcpus": 4,
+  "cpu_flags": [
+   "avx2",
+   "avx512f",
+   "avx512_vnni"
+  ],
+  "memory_bytes": 16554962944,
+  "kernel": "6.8.0-1070-aws",
+  "gpu": "Tesla T4, 595.91.07, 15360 MiB"
+ }
+}
