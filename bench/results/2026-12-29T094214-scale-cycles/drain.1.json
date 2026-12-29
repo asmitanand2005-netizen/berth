@@ -1,0 +1,24 @@
+{
+ "piece": "drain",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-29T09:48:44.008+00:00",
+ "cluster": "5b0bf9e28120",
+ "summary": {
+  "requests": 86,
+  "admitted": 86,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 80,
+  "on_gpu": 6
+ },
+ "checks": {
+  "a_pod_was_draining": true,
+  "every_admitted_request_finished_where_it_started": true,
+  "a_new_pod_took_over": true
+ },
+ "passed": true,
+ "ended": "2026-12-29T09:52:47.445+00:00"
+}
