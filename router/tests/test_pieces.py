@@ -336,8 +336,20 @@ def test_the_late_stop_must_hit_a_loaded_pod_that_never_answered(ready, used, fa
     monkeypatch.setattr(scale, "state", lambda: {"pods": 1, "ready": ready})
     monkeypatch.setattr(scale, "gpu_memory", lambda: used)
     monkeypatch.setattr(scale, "go_to_zero", to_zero)
-    checks = asyncio.run(scale.stop_while_starting(None, 95, loaded=True))["checks"]
+    checks = asyncio.run(scale.stop_while_starting(None, 70, loaded=True))["checks"]
     assert {name for name, ok in checks.items() if not ok} == failed
+
+
+def test_the_stop_test_on_vllm_ends_with_a_stop_during_an_answer(monkeypatch):
+    seen = []
+    monkeypatch.setattr(scale, "run_pieces", lambda test, config, plan, *_, **__: seen.extend(plan))
+    monkeypatch.setattr(scale, "backends", lambda: {"gpu_model": "g", "cpu_model": "c"})
+    in_git = json.dumps({"spec": {"cooldownPeriod": 300}})
+    monkeypatch.setattr(scale, "kubectl", lambda *_: in_git)
+    monkeypatch.setattr(sys, "argv", ["scale", "stop"])
+    scale.main()
+    starting = [f"starting-{s}s" for s in (3, 20, 35, 50, 70)]
+    assert [piece.name for piece in seen] == [*starting, "answering"]
 
 
 @pytest.mark.parametrize("cooldown", [300, 420, 500])

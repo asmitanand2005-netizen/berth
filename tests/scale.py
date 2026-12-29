@@ -497,10 +497,11 @@ def main() -> None:
         # vLLM's own 30 s after SIGTERM could also save a short answer. Only one that ends more
         # than about 42 s after the stop shows that preStop waited for it.
         # Real vLLM: before it handles signals, while it starts the engine (where it hung on
-        # the T4), and with the model on the GPU. The last one was 120 s, but a start that loads
-        # the kept compile cache may have answered by then. In M6 part B the model was on the GPU
-        # after 82 to 96 s, and without compiling and measuring a start may take only about 100 s.
-        moments = [3, 45] if mock else [3, 20, 35, 50, 95]
+        # the T4), and with the model on the GPU. The last one was 120 s, then 95 s. With the
+        # compile cache and the fixed KV cache size a pod had answered by 95 s, so that run failed
+        # (2026-12-29T103619-scale-stop). In the 5 cold starts of that design the weights were
+        # loaded after 63 to 69 s and the pod was ready after 90 to 96 s.
+        moments = [3, 45] if mock else [3, 20, 35, 50, 70]
         config |= {"moments_s": moments, "tokens": 600 if mock else 3800}
 
         def starting(after: float):
