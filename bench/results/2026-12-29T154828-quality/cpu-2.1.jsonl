@@ -1,0 +1,100 @@
+{"n": 1, "tag": "cpu", "at": "2026-12-29T15:53:42.401+00:00"}
+{"n": 1, "sample": {"id": "Mercury_416376", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**. **Temperature**  \n\nAn increase in **temperature** would cause an increase in the oxygen content of ocean water. Higher temperatures increase the solubility of dissolved oxygen in water."}}
+{"n": 2, "tag": "cpu", "at": "2026-12-29T15:53:44.671+00:00"}
+{"n": 2, "sample": {"id": "Mercury_7159250", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. pathogenic fungi"}}
+{"n": 3, "tag": "cpu", "at": "2026-12-29T15:53:45.799+00:00"}
+{"n": 3, "sample": {"id": "Mercury_7127943", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A.  \n**A**. to explain the mechanism that caused the continents to move."}}
+{"n": 4, "tag": "cpu", "at": "2026-12-29T15:53:48.551+00:00"}
+{"n": 4, "sample": {"id": "Mercury_SC_416177", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **D**"}}
+{"n": 5, "tag": "cpu", "at": "2026-12-29T15:53:49.643+00:00"}
+{"n": 5, "sample": {"id": "Mercury_SC_LBS10662", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**"}}
+{"n": 6, "tag": "cpu", "at": "2026-12-29T15:53:50.468+00:00"}
+{"n": 6, "sample": {"id": "Mercury_SC_400052", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A, B, C or D."}}
+{"n": 7, "tag": "cpu", "at": "2026-12-29T15:53:51.389+00:00"}
+{"n": 7, "sample": {"id": "LEAP__5_10315", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. The water changes from a solid into a gas.  \n**Answer: A**"}}
+{"n": 8, "tag": "cpu", "at": "2026-12-29T15:53:53.339+00:00"}
+{"n": 8, "sample": {"id": "Mercury_SC_413089", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. The Sun has many organisms living on it.  \n**Correct answer: D**."}}
+{"n": 9, "tag": "cpu", "at": "2026-12-29T15:53:54.828+00:00"}
+{"n": 9, "sample": {"id": "Mercury_7057085", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. current wind conditions"}}
+{"n": 10, "tag": "cpu", "at": "2026-12-29T15:53:55.785+00:00"}
+{"n": 10, "sample": {"id": "Mercury_SC_400579", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **C**. sharp vision and hearing"}}
+{"n": 11, "tag": "cpu", "at": "2026-12-29T15:53:57.224+00:00"}
+{"n": 11, "sample": {"id": "Mercury_SC_401265", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **D**. predicting what will happen in an investigation."}}
+{"n": 12, "tag": "cpu", "at": "2026-12-29T15:53:59.283+00:00"}
+{"n": 12, "sample": {"id": "Mercury_409317", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. 0.7 km/sec  \n**Correct answer: A**"}}
+{"n": 13, "tag": "cpu", "at": "2026-12-29T15:54:01.161+00:00"}
+{"n": 13, "sample": {"id": "Mercury_7234308", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**.  \n\n**Explanation**:  \nThe scientist would reevaluate the determination of the region as a transform plate boundary if there is evidence that contradicts this. A key factor in determining whether a region is a transform plate boundary is the presence of **seismic activity** and **faulting**. If the region also shows **volcanism** (option A), it could indicate a different geological process, such as a **divergent plate boundary** or a **volcanic hotspot**. However, if the region shows **faulting of sediments** (option C), it would support the idea of a transform boundary. The other options\u2014volcanism (A) and equal crust densities (D)\u2014are more consistent with other geological processes. Therefore, the correct answer is **A**."}}
+{"n": 14, "tag": "cpu", "at": "2026-12-29T15:54:12.126+00:00"}
+{"n": 14, "sample": {"id": "TIMSS_2011_8_pg102", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "D. neutralization\n\nThe process occurred when Robert added ammonia solution to the indicator, which caused the red color to disappear. This is a chemical reaction where the indicator (usually a pH indicator) reacts with the ammonia solution to neutralize the pH, resulting in a color change."}}
+{"n": 15, "tag": "cpu", "at": "2026-12-29T15:54:15.126+00:00"}
+{"n": 15, "sample": {"id": "Mercury_7252088", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A, B, C or D."}}
+{"n": 16, "tag": "cpu", "at": "2026-12-29T15:54:16.567+00:00"}
+{"n": 16, "sample": {"id": "MDSA_2007_8_30", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **C**. throwing away aluminum cans"}}
+{"n": 17, "tag": "cpu", "at": "2026-12-29T15:54:18.153+00:00"}
+{"n": 17, "sample": {"id": "Mercury_SC_405019", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "D. use a thermometer to measure the change in temperature\n\nThe question is asking what Alicia could do to get a more accurate conclusion. The initial conclusion that a reaction occurred and that it gave off heat is based on the observation of the cup feeling hot. However, without a thermometer, the temperature change might not be accurately measured. Therefore, using a thermometer would provide a more precise and reliable measurement of the temperature change, which would support the conclusion more effectively."}}
+{"n": 18, "tag": "cpu", "at": "2026-12-29T15:54:24.372+00:00"}
+{"n": 18, "sample": {"id": "NAEP_2000_8_S11+10", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**  \n**Answer: A**  \n\n**Explanation:**  \nThe correct answer is **A**.  \nThe other options (B, C, D) are all useful in separating a mixture of sand and salt.  \n- **B** (a glass cup) is used for filtering.  \n- **C** (a filter paper and funnel) is used for separating.  \n- **D** (water) is used to dissolve the mixture."}}
+{"n": 19, "tag": "cpu", "at": "2026-12-29T15:54:30.211+00:00"}
+{"n": 19, "sample": {"id": "MEA_2016_8_15", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Earth, the Sun, solar system, the Milky Way galaxy  \n**B. the Moon, the Sun, Earth, the Milky Way galaxy**  \n**C. the Sun, the Moon, Earth, the Milky Way galaxy**  \n**D. solar system, the Milky Way galaxy, Earth, the Moon**  \n\n**Correct answer: A**"}}
+{"n": 20, "tag": "cpu", "at": "2026-12-29T15:54:34.505+00:00"}
+{"n": 20, "sample": {"id": "Mercury_406550", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "D. The tapeworm helps the dog survive."}}
+{"n": 21, "tag": "cpu", "at": "2026-12-29T15:54:36.073+00:00"}
+{"n": 21, "sample": {"id": "NYSEDREGENTS_2008_4_3", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A, B, C or D.  \n**D. mechanical**"}}
+{"n": 22, "tag": "cpu", "at": "2026-12-29T15:54:37.949+00:00"}
+{"n": 22, "sample": {"id": "Mercury_7238945", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. R\n\n**Explanation:**  \nThe man has an **RR** genotype, and the woman has an **rr** genotype. The zygote will have the genotype **Rr**.  \n\nSo, the correct answer is: **C. Rr**."}}
+{"n": 23, "tag": "cpu", "at": "2026-12-29T15:54:42.303+00:00"}
+{"n": 23, "sample": {"id": "Mercury_SC_415406", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. a delta and a canyon"}}
+{"n": 24, "tag": "cpu", "at": "2026-12-29T15:54:43.740+00:00"}
+{"n": 24, "sample": {"id": "LEAP_2001_8_10379", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Water molecules hitting the food coloring molecules caused the mixing.  \n\n**Explanation:**  \nThe blue food coloring, when added to the water, interacts with the water molecules. This interaction causes the molecules to mix, leading to the color spreading throughout the water. The mixing is due to the physical interaction between the food coloring and water molecules, not light or chemical reactions."}}
+{"n": 25, "tag": "cpu", "at": "2026-12-29T15:54:49.788+00:00"}
+{"n": 25, "sample": {"id": "Mercury_SC_408657", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A."}}
+{"n": 26, "tag": "cpu", "at": "2026-12-29T15:54:50.518+00:00"}
+{"n": 26, "sample": {"id": "MCAS_2000_4_26", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A,"}}
+{"n": 27, "tag": "cpu", "at": "2026-12-29T15:54:51.520+00:00"}
+{"n": 27, "sample": {"id": "Mercury_7165218", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. D."}}
+{"n": 28, "tag": "cpu", "at": "2026-12-29T15:54:52.691+00:00"}
+{"n": 28, "sample": {"id": "Mercury_SC_400057", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **D**. learning a new behavior."}}
+{"n": 29, "tag": "cpu", "at": "2026-12-29T15:54:54.035+00:00"}
+{"n": 29, "sample": {"id": "Mercury_408922", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Different predictions about the chemical were made.  \n\n**Reasoning**: The question asks how the scientific process helped scientists understand that DDT was harmful to birds. The key here is that repeated testing (option C) led to the same conclusion, which is why the use of DDT was stopped. This supports the correct answer."}}
+{"n": 30, "tag": "cpu", "at": "2026-12-29T15:54:59.295+00:00"}
+{"n": 30, "sample": {"id": "Mercury_407517", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. 20"}}
+{"n": 31, "tag": "cpu", "at": "2026-12-29T15:55:00.239+00:00"}
+{"n": 31, "sample": {"id": "Mercury_SC_LBS10027", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. The energy an object has due to its motion."}}
+{"n": 32, "tag": "cpu", "at": "2026-12-29T15:55:01.700+00:00"}
+{"n": 32, "sample": {"id": "Mercury_7029558", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. aphid is a first-level consumer."}}
+{"n": 33, "tag": "cpu", "at": "2026-12-29T15:55:03.117+00:00"}
+{"n": 33, "sample": {"id": "ACTAAP_2015_7_9", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. The planet closest to the Sun."}}
+{"n": 34, "tag": "cpu", "at": "2026-12-29T15:55:04.266+00:00"}
+{"n": 34, "sample": {"id": "Mercury_417128", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **C**"}}
+{"n": 35, "tag": "cpu", "at": "2026-12-29T15:55:05.273+00:00"}
+{"n": 35, "sample": {"id": "TIMSS_1995_8_Q15", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Boiling water\n\n**Correct Answer: A**"}}
+{"n": 36, "tag": "cpu", "at": "2026-12-29T15:55:06.979+00:00"}
+{"n": 36, "sample": {"id": "TIMSS_2011_4_pg5", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A, B, C or D."}}
+{"n": 37, "tag": "cpu", "at": "2026-12-29T15:55:08.367+00:00"}
+{"n": 37, "sample": {"id": "Mercury_7034808", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**"}}
+{"n": 38, "tag": "cpu", "at": "2026-12-29T15:55:09.995+00:00"}
+{"n": 38, "sample": {"id": "Mercury_SC_400582", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A."}}
+{"n": 39, "tag": "cpu", "at": "2026-12-29T15:55:10.720+00:00"}
+{"n": 39, "sample": {"id": "NCEOGA_2013_5_9", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. cloudy conditions"}}
+{"n": 40, "tag": "cpu", "at": "2026-12-29T15:55:11.610+00:00"}
+{"n": 40, "sample": {"id": "Mercury_7214340", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **C**. **Latitude**"}}
+{"n": 41, "tag": "cpu", "at": "2026-12-29T15:55:12.929+00:00"}
+{"n": 41, "sample": {"id": "Mercury_7218820", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A,"}}
+{"n": 42, "tag": "cpu", "at": "2026-12-29T15:55:13.789+00:00"}
+{"n": 42, "sample": {"id": "Mercury_SC_407400", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Repeat the investigation."}}
+{"n": 43, "tag": "cpu", "at": "2026-12-29T15:55:14.676+00:00"}
+{"n": 43, "sample": {"id": "Mercury_7102323", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "D. number of fruits"}}
+{"n": 44, "tag": "cpu", "at": "2026-12-29T15:55:16.021+00:00"}
+{"n": 44, "sample": {"id": "ACTAAP_2010_7_14", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A, B, C or D."}}
+{"n": 45, "tag": "cpu", "at": "2026-12-29T15:55:17.818+00:00"}
+{"n": 45, "sample": {"id": "Mercury_7270393", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "D: an infectious, chronic disease\n\nThe disease is an infectious, cell-cycle disease that causes chronic effects."}}
+{"n": 46, "tag": "cpu", "at": "2026-12-29T15:55:20.604+00:00"}
+{"n": 46, "sample": {"id": "NCEOGA_2013_5_19", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "D. his ability to play the drums"}}
+{"n": 47, "tag": "cpu", "at": "2026-12-29T15:55:22.339+00:00"}
+{"n": 47, "sample": {"id": "Mercury_400440", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "D. NaCl + H\u2082O"}}
+{"n": 48, "tag": "cpu", "at": "2026-12-29T15:55:23.554+00:00"}
+{"n": 48, "sample": {"id": "NYSEDREGENTS_2008_4_11", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. B\n\n**Explanation:**  \nWhen a rubber band is stretched, its **length** remains constant, while its **shape** changes. The **mass** and **width** do not stay the same when stretched."}}
+{"n": 49, "tag": "cpu", "at": "2026-12-29T15:55:26.342+00:00"}
+{"n": 49, "sample": {"id": "Mercury_7004953", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A,"}}
+{"n": 50, "tag": "cpu", "at": "2026-12-29T15:55:27.806+00:00"}
+{"n": 50, "sample": {"id": "Mercury_SC_401766", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. eyeglasses"}}
