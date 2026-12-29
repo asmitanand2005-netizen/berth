@@ -1,0 +1,67 @@
+{
+ "piece": "start-20",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-29T14:49:54.010+00:00",
+ "cluster": "0931a18dfe5b",
+ "total_s": 105.45,
+ "phases_s": {
+  "keda_reaction": 9.52,
+  "scheduling_and_image": 0.43,
+  "python_imports": 24.21,
+  "read_config": 0.03,
+  "start_engine_process": 18.32,
+  "start_gpu_worker": 6.92,
+  "build_model": 6.12,
+  "load_weights": 11.44,
+  "finish_model": 6.22,
+  "compile": 5.01,
+  "measure_memory": 1.36,
+  "warm_up_and_capture_graphs": 9.37,
+  "finish_engine": 2.56,
+  "server_start": 2.22,
+  "warm_up_and_readiness": 1.62,
+  "until_the_router_uses_it": 0.1
+ },
+ "unattributed_s": -0.0,
+ "compiled_model": "loaded",
+ "compile_cache": [
+  "loaded 55623680 bytes in 0.85 s",
+  "nothing new"
+ ],
+ "container": {
+  "cpu_s": 88.28,
+  "memory_peak_bytes": 4555284480,
+  "memory_limit_bytes": 7516192768,
+  "memory_when_ready_bytes": {
+   "anon": 2544316416,
+   "file": 1831952384
+  },
+  "times_at_the_memory_limit": 0,
+  "killed_for_memory": 0,
+  "stalled_s": {
+   "cpu": 10.02,
+   "io": 3.13,
+   "memory": 0.01
+  }
+ },
+ "reported_by_vllm_s": {
+  "model_built": 6.115274,
+  "weights_loaded": 11.43,
+  "model_loaded": 24.687765,
+  "compiled": 0.42,
+  "graphs_captured": 9.0,
+  "engine_started": 18.25
+ },
+ "image": [
+  "Container image \"vllm/vllm-openai:v0.32.0-x86_64-cu129\" already present on machine and can be accessed by the pod"
+ ],
+ "restarts": 0,
+ "checks": {
+  "the_cpu_answered_the_first_request": true,
+  "the_gpu_answered_completely": true,
+  "no_container_restarted": true
+ },
+ "passed": true,
+ "ended": "2026-12-29T14:51:39.900+00:00"
+}

@@ -1,0 +1,155 @@
+{
+ "backends": {
+  "cpu_model": "Qwen3-0.6B-Q4_K_M",
+  "gpu_model": "Qwen3-1.7B",
+  "gpu_image": "vllm/vllm-openai:v0.32.0-x86_64-cu129",
+  "gpu": "real vLLM"
+ },
+ "starts": 20,
+ "successful": 20,
+ "total_s": {
+  "median": 105.53,
+  "worst": 107.15,
+  "n": 20
+ },
+ "every_total_s": {
+  "start-1": 96.29,
+  "start-2": 105.95,
+  "start-3": 105.6,
+  "start-4": 105.7,
+  "start-5": 96.29,
+  "start-6": 107.15,
+  "start-7": 101.23,
+  "start-8": 101.71,
+  "start-9": 106.02,
+  "start-10": 101.45,
+  "start-11": 101.37,
+  "start-12": 101.8,
+  "start-13": 106.21,
+  "start-14": 105.68,
+  "start-15": 106.42,
+  "start-16": 106.08,
+  "start-17": 100.72,
+  "start-18": 95.8,
+  "start-19": 105.85,
+  "start-20": 105.45
+ },
+ "compiled_model": {
+  "start-1": "loaded",
+  "start-2": "loaded",
+  "start-3": "loaded",
+  "start-4": "loaded",
+  "start-5": "loaded",
+  "start-6": "loaded",
+  "start-7": "loaded",
+  "start-8": "loaded",
+  "start-9": "loaded",
+  "start-10": "loaded",
+  "start-11": "loaded",
+  "start-12": "loaded",
+  "start-13": "loaded",
+  "start-14": "loaded",
+  "start-15": "loaded",
+  "start-16": "loaded",
+  "start-17": "loaded",
+  "start-18": "loaded",
+  "start-19": "loaded",
+  "start-20": "loaded"
+ },
+ "not_counted": {},
+ "unattributed_s": {
+  "median": -0.0,
+  "worst": 0.02,
+  "n": 20
+ },
+ "phases_s": {
+  "keda_reaction": {
+   "median": 9.41,
+   "worst": 9.77,
+   "n": 20
+  },
+  "scheduling_and_image": {
+   "median": 0.6,
+   "worst": 1.08,
+   "n": 20
+  },
+  "python_imports": {
+   "median": 22.27,
+   "worst": 24.21,
+   "n": 20
+  },
+  "read_config": {
+   "median": 0.03,
+   "worst": 0.05,
+   "n": 20
+  },
+  "start_engine_process": {
+   "median": 18.51,
+   "worst": 19.62,
+   "n": 20
+  },
+  "start_gpu_worker": {
+   "median": 6.28,
+   "worst": 8.27,
+   "n": 20
+  },
+  "build_model": {
+   "median": 6.19,
+   "worst": 8.35,
+   "n": 20
+  },
+  "load_weights": {
+   "median": 12.35,
+   "worst": 14.91,
+   "n": 20
+  },
+  "finish_model": {
+   "median": 5.48,
+   "worst": 6.33,
+   "n": 20
+  },
+  "compile": {
+   "median": 5.19,
+   "worst": 5.5,
+   "n": 20
+  },
+  "measure_memory": {
+   "median": 1.12,
+   "worst": 1.36,
+   "n": 20
+  },
+  "warm_up_and_capture_graphs": {
+   "median": 9.43,
+   "worst": 10.09,
+   "n": 20
+  },
+  "finish_engine": {
+   "median": 2.56,
+   "worst": 3.02,
+   "n": 20
+  },
+  "server_start": {
+   "median": 1.71,
+   "worst": 2.38,
+   "n": 20
+  },
+  "warm_up_and_readiness": {
+   "median": 3.05,
+   "worst": 6.54,
+   "n": 20
+  },
+  "until_the_router_uses_it": {
+   "median": 0.48,
+   "worst": 1.41,
+   "n": 20
+  }
+ },
+ "not_included": "the start-up of the Studio, the cluster and the image import",
+ "checks": {
+  "every_start_succeeded": true
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": true
+}
