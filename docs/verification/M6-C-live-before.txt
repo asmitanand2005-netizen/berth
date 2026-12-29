@@ -1,0 +1,18 @@
+Tue Dec 29 07:46:58 UTC 2026
+$ make test-live
+not streaming: 'Three primary colours are red, blue and yellow.' from Qwen3-0.6B-Q4_K_M
+streaming: 'The three primary colors in the traditional color theory (RYB, Red, Yellow, Blue, Green, Indigo, Violet) are **Red**, **Yellow**, and **Blue**. These are', 40 chunks over 3.55 s
+asked for 2000 tokens: 256 length
+600 words: 503, demand +1, {'message': 'the prompt has 613 tokens and only the GPU backend, which is not ready, takes more than 512', 'type': 'server_error', 'param': None, 'code': 'prompt_too_long'}
+5000 words: 400, demand +0, {'message': '5013 prompt tokens plus 1 output tokens exceed the 4096-token context', 'type': 'invalid_request_error', 'param': None, 'code': 'context_exceeded'}
+third request: 503 overloaded 5
+after both left: slots free, next answer in 0.06 s
+LIVE CHECKS PASSED
+GPU replicas / wanted: {'-': '0'}
+GPU replicas / ready: {'-': '0'}
+Requests per second by backend / {{backend}}: {'cpu': '0.008410641025641024', 'gpu': '0'}
+Time to first token / {{backend}} p50: {'cpu': '0.1', 'gpu': 'NaN'}
+Time to first token / {{backend}} p95: {'cpu': '0.29', 'gpu': 'NaN'}
+DASHBOARD CHECKS PASSED
+exit 0
+Tue Dec 29 07:47:31 UTC 2026
