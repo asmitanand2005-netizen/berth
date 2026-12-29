@@ -37,6 +37,10 @@ spec:
             - --dtype=float16
             - --max-model-len=4096
             - --gpu-memory-utilization=0.85
+            # Skips measuring the memory. The value that vLLM itself suggested on this T4, 7.67 GiB
+            # (docs/verification/M6-B-vllm-start-log.txt). If a start runs out of GPU memory,
+            # remove this line and read the new value from the log.
+            - --kv-cache-memory-bytes=8237500109
             # Qwen's own template, shared with llama.cpp. The router turns thinking off.
             - --chat-template=/template/qwen3-chat-template.jinja
             # The drain waits for /load to reach 0.
