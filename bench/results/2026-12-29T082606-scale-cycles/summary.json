@@ -1,0 +1,50 @@
+{
+ "backends": {
+  "cpu_model": "Qwen3-0.6B-Q4_K_M",
+  "gpu_model": "Qwen3-1.7B",
+  "gpu_image": "vllm/vllm-openai:v0.32.0-x86_64-cu129",
+  "gpu": "real vLLM"
+ },
+ "summary": {
+  "requests": 354,
+  "admitted": 197,
+  "refused_503": 157,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 186,
+  "on_gpu": 11
+ },
+ "set_up_requests": {
+  "requests": 154,
+  "admitted": 154,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 152,
+  "on_gpu": 2
+ },
+ "pieces": {
+  "cycle-1": {
+   "wake_request_s": 0.21,
+   "reaction_s": 5.28,
+   "first_gpu_answer_s": 243.52,
+   "idle_before_zero_s": 112.02
+  },
+  "drain": {}
+ },
+ "checks": {
+  "cycle-1: every_admitted_request_finished_where_it_started": true,
+  "cycle-1: no_container_restarted": true,
+  "cycle-1: one_cpu_request_shorter_than_a_scrape_woke_the_pod": true,
+  "cycle-1: not_scaled_down_before_the_cooldown": true,
+  "drain: a_pod_was_draining": true,
+  "drain: every_admitted_request_finished_where_it_started": true,
+  "drain: a_new_pod_took_over": true
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": true
+}
