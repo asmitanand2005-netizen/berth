@@ -1,0 +1,100 @@
+{"n": 1, "tag": "cpu", "at": "2026-12-29T15:55:37.804+00:00"}
+{"n": 1, "sample": {"id": "MCAS_2004_9_10-v1", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "To estimate the number of bundles of shingles needed, we follow these steps:\n\n1. **Convert the roof area to square feet**:  \n   The roof area is 2000 sq. ft.\n\n2. **Determine the size of a square**:  \n   A square is 100 sq. ft.\n\n3. **Calculate the number of squares**:  \n   $ \\frac{2000}{100} = 20 $ squares.\n\n4. **Determine how many bundles are needed**:  \n   Each bundle covers one-third of a square, so:  \n   $ \\frac{20}{1} \\times 3 = 60 $ bundles.\n\n5. **Round to the nearest whole number**:  \n   The closest number of bundles is **63**.\n\n**Answer: C. 63**"}}
+{"n": 2, "tag": "cpu", "at": "2026-12-29T15:55:49.115+00:00"}
+{"n": 2, "sample": {"id": "Mercury_SC_413240", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. 0 degrees Celsius"}}
+{"n": 3, "tag": "cpu", "at": "2026-12-29T15:55:49.914+00:00"}
+{"n": 3, "sample": {"id": "Mercury_7230353", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. terrestrial"}}
+{"n": 4, "tag": "cpu", "at": "2026-12-29T15:55:50.540+00:00"}
+{"n": 4, "sample": {"id": "VASoL_2009_3_22", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. It is soft."}}
+{"n": 5, "tag": "cpu", "at": "2026-12-29T15:55:51.621+00:00"}
+{"n": 5, "sample": {"id": "Mercury_417137", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A"}}
+{"n": 6, "tag": "cpu", "at": "2026-12-29T15:55:52.666+00:00"}
+{"n": 6, "sample": {"id": "Mercury_SC_LBS10597", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **B**. boiling water"}}
+{"n": 7, "tag": "cpu", "at": "2026-12-29T15:55:53.717+00:00"}
+{"n": 7, "sample": {"id": "Mercury_SC_401185", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A, B, C or D.  \n**Answer: B**."}}
+{"n": 8, "tag": "cpu", "at": "2026-12-29T15:55:55.399+00:00"}
+{"n": 8, "sample": {"id": "Mercury_SC_414001", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "D. The sand will settle to the bottom because sand in water is a mixture."}}
+{"n": 9, "tag": "cpu", "at": "2026-12-29T15:55:58.068+00:00"}
+{"n": 9, "sample": {"id": "Mercury_7221988", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. It opens the circuit.  \n**Answer: A**"}}
+{"n": 10, "tag": "cpu", "at": "2026-12-29T15:55:59.195+00:00"}
+{"n": 10, "sample": {"id": "Mercury_7215828", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**"}}
+{"n": 11, "tag": "cpu", "at": "2026-12-29T15:55:59.853+00:00"}
+{"n": 11, "sample": {"id": "ACTAAP_2008_5_10", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **D**. A river used to run through this area."}}
+{"n": 12, "tag": "cpu", "at": "2026-12-29T15:56:01.447+00:00"}
+{"n": 12, "sample": {"id": "TIMSS_1995_8_K18", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. To absorb light energy and manufacture food"}}
+{"n": 13, "tag": "cpu", "at": "2026-12-29T15:56:03.043+00:00"}
+{"n": 13, "sample": {"id": "TIMSS_1995_8_R2", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. It absorbs all the white light and turns most of it into blue light.  \n\n**Answer: A**"}}
+{"n": 14, "tag": "cpu", "at": "2026-12-29T15:56:05.221+00:00"}
+{"n": 14, "sample": {"id": "Mercury_7206430", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A. other lab groups investigating the same question**  \n\n**Explanation:**  \nThe conclusion is most strengthened by similar data from other groups investigating the same question. This is because if other groups have found similar results, it increases the reliability and generalizability of the findings.  \n\n**Correct answer: A**."}}
+{"n": 15, "tag": "cpu", "at": "2026-12-29T15:56:09.559+00:00"}
+{"n": 15, "sample": {"id": "Mercury_SC_407382", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. They both hibernate."}}
+{"n": 16, "tag": "cpu", "at": "2026-12-29T15:56:10.477+00:00"}
+{"n": 16, "sample": {"id": "FCAT_2008_5_2", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. an anchor holding a boat in place\n\n**Correct answer: A**"}}
+{"n": 17, "tag": "cpu", "at": "2026-12-29T15:56:12.312+00:00"}
+{"n": 17, "sample": {"id": "Mercury_7032498", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. D\n\n**Explanation:**  \nDuring and after exercise, perspiration (option D) occurs, which helps in cooling the body. This process releases heat and cools the body. The other options do not directly relate to cooling the body:  \n- A is about thirst, which is unrelated to cooling.  \n- B is about lactic acid production, which is a result of exercise but not the cooling mechanism.  \n- C is about breathing rate increasing, which is a physiological response but not the cooling action."}}
+{"n": 18, "tag": "cpu", "at": "2026-12-29T15:56:19.081+00:00"}
+{"n": 18, "sample": {"id": "Mercury_410807", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **B**. when there is a limited amount of water in their environment.  \n\n**Explanation**:  \nTadpoles undergo metamorphosis, which typically takes place in water. If their environment has limited water, they might need to adapt by shortening the metamorphosis time to conserve water or avoid dehydration. This is most useful when the environment is constrained."}}
+{"n": 19, "tag": "cpu", "at": "2026-12-29T15:56:24.597+00:00"}
+{"n": 19, "sample": {"id": "VASoL_2007_5_21", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A."}}
+{"n": 20, "tag": "cpu", "at": "2026-12-29T15:56:25.184+00:00"}
+{"n": 20, "sample": {"id": "Mercury_412673", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **B**. **flammable**  \n\n**Explanation**:  \nA chemical property is a property that describes the **state of matter** of a substance, such as color, smell, or reactivity.  \nFlammable is a **chemical property** because it describes how ethanol reacts with oxygen (a chemical process).  \n\n**Correct answer: B**."}}
+{"n": 21, "tag": "cpu", "at": "2026-12-29T15:56:29.505+00:00"}
+{"n": 21, "sample": {"id": "MDSA_2009_5_39", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "**A**\n\nThe correct answer is **A**."}}
+{"n": 22, "tag": "cpu", "at": "2026-12-29T15:56:31.896+00:00"}
+{"n": 22, "sample": {"id": "VASoL_2007_5_22", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **B**. The kind of food he gives his dog"}}
+{"n": 23, "tag": "cpu", "at": "2026-12-29T15:56:34.105+00:00"}
+{"n": 23, "sample": {"id": "LEAP_2009_8_10430", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Test three sugar cubes, one each in three different water temperatures."}}
+{"n": 24, "tag": "cpu", "at": "2026-12-29T15:56:36.029+00:00"}
+{"n": 24, "sample": {"id": "MCAS_2009_5_6519", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. its weight"}}
+{"n": 25, "tag": "cpu", "at": "2026-12-29T15:56:37.638+00:00"}
+{"n": 25, "sample": {"id": "MCAS_8_2014_8", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. to create, test, and improve products"}}
+{"n": 26, "tag": "cpu", "at": "2026-12-29T15:56:38.930+00:00"}
+{"n": 26, "sample": {"id": "AKDE&ED_2008_4_19", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. C"}}
+{"n": 27, "tag": "cpu", "at": "2026-12-29T15:56:39.660+00:00"}
+{"n": 27, "sample": {"id": "Mercury_SC_406835", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **B**."}}
+{"n": 28, "tag": "cpu", "at": "2026-12-29T15:56:40.857+00:00"}
+{"n": 28, "sample": {"id": "AIMS_2008_8_6", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. It is insoluble and difficult to clean up.  \n**Answer: A**"}}
+{"n": 29, "tag": "cpu", "at": "2026-12-29T15:56:43.301+00:00"}
+{"n": 29, "sample": {"id": "Mercury_7120873", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Radio waves have a high frequency."}}
+{"n": 30, "tag": "cpu", "at": "2026-12-29T15:56:44.839+00:00"}
+{"n": 30, "sample": {"id": "Mercury_7068635", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A"}}
+{"n": 31, "tag": "cpu", "at": "2026-12-29T15:56:45.356+00:00"}
+{"n": 31, "sample": {"id": "Mercury_7099330", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. C\n\n**Explanation:**  \nThe process of nuclear fusion in a star is enabled by its **surface temperature**. At a sufficiently high temperature, the energy released from nuclear reactions (fusion) can overcome the binding energy of the atomic nuclei, allowing them to combine. This temperature is crucial for the fusion process."}}
+{"n": 32, "tag": "cpu", "at": "2026-12-29T15:56:49.288+00:00"}
+{"n": 32, "sample": {"id": "MSA_2012_5_2", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**. condensation"}}
+{"n": 33, "tag": "cpu", "at": "2026-12-29T15:56:50.163+00:00"}
+{"n": 33, "sample": {"id": "Mercury_415081", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. 0.5 m/s"}}
+{"n": 34, "tag": "cpu", "at": "2026-12-29T15:56:51.389+00:00"}
+{"n": 34, "sample": {"id": "Mercury_7214498", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Pluto"}}
+{"n": 35, "tag": "cpu", "at": "2026-12-29T15:56:52.204+00:00"}
+{"n": 35, "sample": {"id": "Mercury_7133613", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**  \n\n**Explanation:**  \nThe cactus moth was introduced as a biological control for the prickly pear cactus in Australia. Since it has successfully migrated to the Florida Keys and eliminated most of the cacti, it has adapted to eat other plants and grow in number. To reduce its population, the most effective procedure is to **release sterile moths** to limit reproduction. This prevents further population growth and ensures long-term control."}}
+{"n": 36, "tag": "cpu", "at": "2026-12-29T15:56:59.355+00:00"}
+{"n": 36, "sample": {"id": "MCAS_2006_9_44", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **They have each lost kinetic energy.**\n\n**Explanation:**  \nWhen an object falls a distance of 1.0 m vertically, it has both **kinetic energy** and **potential energy**. The kinetic energy decreases as the object falls, and the potential energy increases. Since the total distance fallen is 2.0 m, the object with the **larger mass** (5.0 kg) will have **less kinetic energy** than the 1.0 kg object. Therefore, **they have each lost kinetic energy**.  \n\n**Answer: A**."}}
+{"n": 37, "tag": "cpu", "at": "2026-12-29T15:57:07.647+00:00"}
+{"n": 37, "sample": {"id": "Mercury_407260", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**"}}
+{"n": 38, "tag": "cpu", "at": "2026-12-29T15:57:08.428+00:00"}
+{"n": 38, "sample": {"id": "Mercury_405685", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. They can be measured."}}
+{"n": 39, "tag": "cpu", "at": "2026-12-29T15:57:09.220+00:00"}
+{"n": 39, "sample": {"id": "Mercury_407327", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "D. the independent (manipulated) variable\n\nThe physicist is manipulating the speed of the car, which is the independent variable, and changing it in trials two and three. This is the variable that the physicist is changing to determine the speed the car must reach."}}
+{"n": 40, "tag": "cpu", "at": "2026-12-29T15:57:13.274+00:00"}
+{"n": 40, "sample": {"id": "Mercury_7106960", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. coal"}}
+{"n": 41, "tag": "cpu", "at": "2026-12-29T15:57:14.151+00:00"}
+{"n": 41, "sample": {"id": "Mercury_7139545", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. C\n\n**Explanation:**  \nPrimary succession refers to the establishment of a new community of organisms after a volcano, which is a newly formed environment. This process involves the initial colonization of bare rock by pioneer species. The other terms refer to different types of succession, such as secondary succession (after a disturbance like a fire) or climax succession (after a long-term equilibrium)."}}
+{"n": 42, "tag": "cpu", "at": "2026-12-29T15:57:18.963+00:00"}
+{"n": 42, "sample": {"id": "Mercury_SC_407072", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**"}}
+{"n": 43, "tag": "cpu", "at": "2026-12-29T15:57:19.772+00:00"}
+{"n": 43, "sample": {"id": "Mercury_7189000", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**"}}
+{"n": 44, "tag": "cpu", "at": "2026-12-29T15:57:20.756+00:00"}
+{"n": 44, "sample": {"id": "Mercury_SC_416108", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. flowers and leaves"}}
+{"n": 45, "tag": "cpu", "at": "2026-12-29T15:57:21.740+00:00"}
+{"n": 45, "sample": {"id": "Mercury_SC_409171", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **B**"}}
+{"n": 46, "tag": "cpu", "at": "2026-12-29T15:57:23.410+00:00"}
+{"n": 46, "sample": {"id": "Mercury_175840", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. to protect against disease"}}
+{"n": 47, "tag": "cpu", "at": "2026-12-29T15:57:24.471+00:00"}
+{"n": 47, "sample": {"id": "AKDE&ED_2012_8_20", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. fur and claws"}}
+{"n": 48, "tag": "cpu", "at": "2026-12-29T15:57:25.389+00:00"}
+{"n": 48, "sample": {"id": "Mercury_7171605", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **how each organism died**  \n**Explanation**: Observing fossils provides information about the life stages of organisms, such as how they died. This helps determine the ecological context and the time of death, which is useful for understanding the organism's environment and the time of discovery.  \n\n**Answer: A**."}}
+{"n": 49, "tag": "cpu", "at": "2026-12-29T15:57:29.717+00:00"}
+{"n": 49, "sample": {"id": "Mercury_7282083", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A. a mutation in a parent's body cell**  \n**Explanation**: A mutation in a parent's body cell can lead to a new physical trait in the offspring. Mutations can occur spontaneously in any cell, and if they are not inherited, they can be passed on to the offspring. However, if the mutation is in a sex cell (like an X or Y cell), it would not be passed on to the offspring. Therefore, the correct answer is **A**."}}
+{"n": 50, "tag": "cpu", "at": "2026-12-29T15:57:36.356+00:00"}
+{"n": 50, "sample": {"id": "Mercury_7214008", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **an increase in the time needed for transporting wood.**  \n\n**Reasoning:**  \nThe most likely negative effect of more efficient logging techniques is that it increases the time required for transporting wood, which can negatively impact the forest ecosystem by reducing the availability of timber for other uses."}}
