@@ -55,6 +55,12 @@ spec:
             - {name: VLLM_NO_USAGE_STATS, value: "1"}
             # The node has few CPUs, and llama.cpp needs two of them during a cold start.
             - {name: OMP_NUM_THREADS, value: "1"}
+            # What an earlier pod compiled, deploy/base/compile_cache.py. vLLM and Triton only
+            # write to the private copy.
+            - {name: CACHE_KEPT, value: /compile-cache}
+            - {name: CACHE_PRIVATE, value: /cache}
+            - {name: VLLM_CACHE_ROOT, value: /cache/vllm}
+            - {name: TRITON_CACHE_DIR, value: /cache/triton}
           ports:
             - {name: http, containerPort: 8000}
           resources:
@@ -93,6 +99,8 @@ spec:
             - {name: template, mountPath: /template, readOnly: true}
             - {name: probe, mountPath: /probe, readOnly: true}
             - {name: shm, mountPath: /dev/shm}
+            - {name: compile-cache, mountPath: /compile-cache}
+            - {name: private-cache, mountPath: /cache}
             # This release ships a CUDA 13 build of torchcodec in its CUDA 12.9 image, and
             # vLLM crashes on importing it (vllm issue 63121). It only decodes audio and
             # video, so hide it: vLLM carries on when the package is missing.
@@ -106,6 +114,10 @@ spec:
           configMap: {name: qwen3-chat-template}
         - name: probe
           configMap: {name: gpu-probe}
+        - name: compile-cache
+          hostPath: {path: /compile-cache/vllm, type: Directory}
+        - name: private-cache
+          emptyDir: {}
         # Counts towards the memory limit.
         - name: shm
           emptyDir: {medium: Memory, sizeLimit: 1Gi}
