@@ -1,0 +1,26 @@
+{
+ "piece": "answering",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-29T13:38:06.316+00:00",
+ "cluster": "0931a18dfe5b",
+ "answer_ended_after_s": 74.1,
+ "gone_after_s": 81.2,
+ "summary": {
+  "requests": 1,
+  "admitted": 1,
+  "refused_503": 0,
+  "failed_with_error": 0,
+  "admitted_with_problem": 0,
+  "no_answer": 0,
+  "on_cpu": 0,
+  "on_gpu": 1
+ },
+ "checks": {
+  "the_answer_was_running": true,
+  "the_gpu_answered_in_full": true,
+  "the_pod_waited_for_it": true
+ },
+ "passed": true,
+ "ended": "2026-12-29T13:40:49.995+00:00"
+}
