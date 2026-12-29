@@ -1,0 +1,100 @@
+{"n": 1, "tag": "gpu", "at": "2026-12-29T15:50:01.525+00:00"}
+{"n": 1, "sample": {"id": "Mercury_400877", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "The mass of a carbon atom is approximately the mass of its protons and neutrons, since electrons contribute negligibly to the mass. \n\n- 6 protons\n- 7 neutrons\n\nTotal mass = 6 + 7 = **13**\n\nThus, the correct answer is: **C**."}}
+{"n": 2, "tag": "gpu", "at": "2026-12-29T15:50:02.609+00:00"}
+{"n": 2, "sample": {"id": "MCAS_2006_8_1", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. respiratory"}}
+{"n": 3, "tag": "gpu", "at": "2026-12-29T15:50:02.696+00:00"}
+{"n": 3, "sample": {"id": "Mercury_7081743", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. presented information to the scientific community."}}
+{"n": 4, "tag": "gpu", "at": "2026-12-29T15:50:02.875+00:00"}
+{"n": 4, "sample": {"id": "Mercury_180373", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 5, "tag": "gpu", "at": "2026-12-29T15:50:02.932+00:00"}
+{"n": 5, "sample": {"id": "Mercury_SC_415762", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 6, "tag": "gpu", "at": "2026-12-29T15:50:02.991+00:00"}
+{"n": 6, "sample": {"id": "Mercury_SC_406623", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 7, "tag": "gpu", "at": "2026-12-29T15:50:03.050+00:00"}
+{"n": 7, "sample": {"id": "Mercury_SC_409009", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 8, "tag": "gpu", "at": "2026-12-29T15:50:03.110+00:00"}
+{"n": 8, "sample": {"id": "Mercury_7268048", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 9, "tag": "gpu", "at": "2026-12-29T15:50:03.169+00:00"}
+{"n": 9, "sample": {"id": "Mercury_7009993", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 10, "tag": "gpu", "at": "2026-12-29T15:50:03.227+00:00"}
+{"n": 10, "sample": {"id": "MDSA_2011_5_3", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. evaporation"}}
+{"n": 11, "tag": "gpu", "at": "2026-12-29T15:50:03.334+00:00"}
+{"n": 11, "sample": {"id": "Mercury_SC_414339", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 12, "tag": "gpu", "at": "2026-12-29T15:50:03.393+00:00"}
+{"n": 12, "sample": {"id": "LEAP_2000_8_2", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 13, "tag": "gpu", "at": "2026-12-29T15:50:03.455+00:00"}
+{"n": 13, "sample": {"id": "Mercury_LBS10814", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 14, "tag": "gpu", "at": "2026-12-29T15:50:03.512+00:00"}
+{"n": 14, "sample": {"id": "Mercury_SC_402256", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C. embryo"}}
+{"n": 15, "tag": "gpu", "at": "2026-12-29T15:50:03.599+00:00"}
+{"n": 15, "sample": {"id": "ACTAAP_2008_7_4", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "The student is investigating Newton's second law, which states:\n\n$$\nF = ma\n$$\n\nWhere:\n- $ F $ is the force,\n- $ m $ is the mass,\n- $ a $ is the acceleration.\n\nIf the force is increased four times, the acceleration will also increase four times, assuming the mass remains constant.\n\nTherefore, the acceleration would increase by **4 times**.\n\nThe correct answer is: **B**."}}
+{"n": 16, "tag": "gpu", "at": "2026-12-29T15:50:05.006+00:00"}
+{"n": 16, "sample": {"id": "Mercury_SC_405885", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 17, "tag": "gpu", "at": "2026-12-29T15:50:05.063+00:00"}
+{"n": 17, "sample": {"id": "Mercury_7094308", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 18, "tag": "gpu", "at": "2026-12-29T15:50:05.125+00:00"}
+{"n": 18, "sample": {"id": "Mercury_7030870", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 19, "tag": "gpu", "at": "2026-12-29T15:50:05.185+00:00"}
+{"n": 19, "sample": {"id": "MEA_2011_8_13", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "The correct answer is **A**.\n\n**Explanation:**  \nThe question describes a population of spiders with three sizes: small, medium, and large. Large spiders are easily seen by predators, and small spiders have a difficult time finding food. \n\nOver many generations, **natural selection** will act on these traits. The **large spiders** are more vulnerable to predation, so they are less likely to survive and reproduce. The **small spiders** have a hard time finding food, so they are also less likely to survive and reproduce. \n\nThe **medium spiders** are in the middle ground. They are less vulnerable to predation than small spiders and less so than large spiders. Therefore, they are more likely to survive and reproduce, leading to **medium spiders being the most plentiful**.\n\n**Answer: A**"}}
+{"n": 20, "tag": "gpu", "at": "2026-12-29T15:50:07.789+00:00"}
+{"n": 20, "sample": {"id": "Mercury_7182245", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "The correct answer is: **A**\n\n**Explanation:**  \nWhen mountain lions and wolves are removed from the ecosystem, the deer population increases rapidly because there are no natural predators to control their numbers. However, in the absence of predators, the deer population will eventually **stabilize** when the birth rate equals the death rate. This is because without predation, the population will grow exponentially, but as it grows, the population will eventually reach a point where the birth rate and death rate balance out, leading to a stable population size.\n\n**Why the other options are incorrect:**\n- **B** is incorrect because the population will not continue to increase steadily without predators; it will eventually stabilize.\n- **C** is incorrect because other herbivores are not the primary factor in the deer population's growth in this scenario.\n- **D** is incorrect because overcrowding and food shortage would be consequences of the population increasing rapidly, not the result of the population stabilizing.\n\n**Answer: A**"}}
+{"n": 21, "tag": "gpu", "at": "2026-12-29T15:50:10.994+00:00"}
+{"n": 21, "sample": {"id": "LEAP_2005_8_10404", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 22, "tag": "gpu", "at": "2026-12-29T15:50:11.051+00:00"}
+{"n": 22, "sample": {"id": "AKDE&ED_2008_8_48", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 23, "tag": "gpu", "at": "2026-12-29T15:50:11.113+00:00"}
+{"n": 23, "sample": {"id": "CSZ30169", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "The correct answer is **D. planets, stars, and moons**.\n\n**Explanation:**\n\n- **Planets** shine because they reflect sunlight (they are **reflective**).\n- **Stars** shine because they emit their own light (they are **emitters** of light).\n- **Moons** shine because they reflect sunlight (they are **reflective**).\n\n**Note:** While **comets** can sometimes shine (due to ice sublimation and dust emission), they are not typically considered to shine as a result of **reflected light** in the same way as planets or moons. However, **comets** can sometimes appear bright when they are close to the Sun, but this is not due to reflected light in the traditional sense.\n\nThus, the set that contains only objects that shine as a result of **reflected light** is:\n\n**D. planets, stars, and moons**."}}
+{"n": 24, "tag": "gpu", "at": "2026-12-29T15:50:14.029+00:00"}
+{"n": 24, "sample": {"id": "TIMSS_2003_4_pg82", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 25, "tag": "gpu", "at": "2026-12-29T15:50:14.087+00:00"}
+{"n": 25, "sample": {"id": "ACTAAP_2013_5_8", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. nitrogen\n\n**Explanation:**  \nPhotosynthesis requires **water (A)**, **sunlight (C)**, and **carbon dioxide (D)**. **Nitrogen (B)** is not used in photosynthesis. It is a component of amino acids and proteins, but it is not directly involved in the process of converting light energy into chemical energy."}}
+{"n": 26, "tag": "gpu", "at": "2026-12-29T15:50:15.225+00:00"}
+{"n": 26, "sample": {"id": "Mercury_7268258", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. water\n\n**Explanation:**  \nWhile all cells release water during processes like respiration and osmosis, **water is not released by all cells** in the same way. For example, **sugar** is a nutrient that cells absorb, **energy** is produced by cellular respiration, and **oxygen** is released by cells during cellular respiration. However, **water** is a byproduct of many cellular processes and is released by all cells. \n\nThus, the correct answer is **B**."}}
+{"n": 27, "tag": "gpu", "at": "2026-12-29T15:50:16.885+00:00"}
+{"n": 27, "sample": {"id": "Mercury_7016765", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 28, "tag": "gpu", "at": "2026-12-29T15:50:16.946+00:00"}
+{"n": 28, "sample": {"id": "Mercury_SC_401587", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. metamorphosis\n\n**Explanation:**  \nMetamorphosis is a process that occurs in both the life cycle of a tree and a frog. In the case of a frog, metamorphosis involves a dramatic change from a larval stage to an adult stage (e.g., from tadpole to frog). In a tree, metamorphosis is not a direct process, but the term \"metamorphosis\" is sometimes used metaphorically to describe the growth and development of a tree over time. However, the most accurate and consistent answer is **D. metamorphosis**, as it is a key stage in the life cycle of both a frog and a tree in a more general sense."}}
+{"n": 29, "tag": "gpu", "at": "2026-12-29T15:50:19.170+00:00"}
+{"n": 29, "sample": {"id": "LEAP_2000_8_4", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 30, "tag": "gpu", "at": "2026-12-29T15:50:19.228+00:00"}
+{"n": 30, "sample": {"id": "NYSEDREGENTS_2015_4_26", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 31, "tag": "gpu", "at": "2026-12-29T15:50:19.286+00:00"}
+{"n": 31, "sample": {"id": "Mercury_7024465", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 32, "tag": "gpu", "at": "2026-12-29T15:50:19.342+00:00"}
+{"n": 32, "sample": {"id": "Mercury_SC_402985", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 33, "tag": "gpu", "at": "2026-12-29T15:50:19.401+00:00"}
+{"n": 33, "sample": {"id": "Mercury_SC_416104", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 34, "tag": "gpu", "at": "2026-12-29T15:50:19.454+00:00"}
+{"n": 34, "sample": {"id": "VASoL_2008_5_10", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 35, "tag": "gpu", "at": "2026-12-29T15:50:19.508+00:00"}
+{"n": 35, "sample": {"id": "Mercury_7037555", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 36, "tag": "gpu", "at": "2026-12-29T15:50:19.564+00:00"}
+{"n": 36, "sample": {"id": "Mercury_7215670", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 37, "tag": "gpu", "at": "2026-12-29T15:50:19.625+00:00"}
+{"n": 37, "sample": {"id": "Mercury_7032620", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 38, "tag": "gpu", "at": "2026-12-29T15:50:19.682+00:00"}
+{"n": 38, "sample": {"id": "Mercury_7017973", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. comparing to a control"}}
+{"n": 39, "tag": "gpu", "at": "2026-12-29T15:50:19.817+00:00"}
+{"n": 39, "sample": {"id": "Mercury_SC_407417", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 40, "tag": "gpu", "at": "2026-12-29T15:50:19.873+00:00"}
+{"n": 40, "sample": {"id": "Mercury_7133245", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. electrical energy\n\nThe heating coils in the toaster convert electrical energy into heat energy, which is then used to toast the bread. Since only one form of energy (heat) was used, the electrical energy was wasted. \n\n**Answer: D**"}}
+{"n": 41, "tag": "gpu", "at": "2026-12-29T15:50:20.696+00:00"}
+{"n": 41, "sample": {"id": "AKDE&ED_2008_8_47", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. deposition of material in the stream"}}
+{"n": 42, "tag": "gpu", "at": "2026-12-29T15:50:20.863+00:00"}
+{"n": 42, "sample": {"id": "Mercury_SC_401290", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 43, "tag": "gpu", "at": "2026-12-29T15:50:21.523+00:00"}
+{"n": 43, "sample": {"id": "VASoL_2009_5_37", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 44, "tag": "gpu", "at": "2026-12-29T15:50:21.585+00:00"}
+{"n": 44, "sample": {"id": "MEAP_2005_8_39", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 45, "tag": "gpu", "at": "2026-12-29T15:50:21.649+00:00"}
+{"n": 45, "sample": {"id": "Mercury_415083", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A. 2 m/s\n\nExplanation: Average speed is calculated as total distance divided by total time.  \nAnna ran 100 meters in 20 seconds.  \nAverage speed = 100 meters / 20 seconds = 5 m/s.  \n\nSo the correct answer is **B. 5 m/s**."}}
+{"n": 46, "tag": "gpu", "at": "2026-12-29T15:50:22.812+00:00"}
+{"n": 46, "sample": {"id": "Mercury_7141610", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. weight"}}
+{"n": 47, "tag": "gpu", "at": "2026-12-29T15:50:22.952+00:00"}
+{"n": 47, "sample": {"id": "Mercury_184205", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 48, "tag": "gpu", "at": "2026-12-29T15:50:23.026+00:00"}
+{"n": 48, "sample": {"id": "Mercury_7207550", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 49, "tag": "gpu", "at": "2026-12-29T15:50:23.097+00:00"}
+{"n": 49, "sample": {"id": "Mercury_SC_416529", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 50, "tag": "gpu", "at": "2026-12-29T15:50:23.154+00:00"}
+{"n": 50, "sample": {"id": "Mercury_SC_LBS11009", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C. a suggested meal plan."}}
