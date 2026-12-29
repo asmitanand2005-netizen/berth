@@ -1,0 +1,30 @@
+{
+ "run": "2026-12-29T154828-quality",
+ "left_out": [
+  "Mercury_417137",
+  "Mercury_SC_LBS10597"
+ ],
+ "reason": "answered by the CPU model in the GPU half",
+ "score": {
+  "questions": 198,
+  "correct_share": {
+   "cpu": 0.2828,
+   "gpu": 0.7626
+  },
+  "gpu_minus_cpu": 0.4798,
+  "gpu_minus_cpu_95_percent_interval": [
+   0.3939,
+   0.5657
+  ],
+  "only_cpu_right": 13,
+  "only_gpu_right": 108,
+  "answers_without_a_letter": {
+   "cpu": 0,
+   "gpu": 0
+  },
+  "failed": {
+   "cpu": 0,
+   "gpu": 0
+  }
+ }
+}

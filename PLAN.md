@@ -3,7 +3,7 @@
 Scale-to-zero LLM serving on Kubernetes. A smaller model on the CPU answers
 immediately while the GPU pod wakes from zero.
 
-**Status: M1 to M5 are done (2026-12-28). M6: parts A and B are done, in part C changes 1 and 2 are kept and change 3 is open until `test-stop` passes with it on the T4.** Work through the milestones in order. Do not start
+**Status: M1 to M5 are done (2026-12-28). M6: parts A and B are done, in part C all three changes are kept and both T4 sessions have run. Open: the quality run, which failed its check, and the review.** Work through the milestones in order. Do not start
 one until the previous "Done when" list passes. About 60 hands-on hours, solo.
 
 ## Environment
@@ -258,7 +258,7 @@ Done when:
 
 - [ ] Every published number comes from one `make bench-*` command and a file in `bench/results`
 - [ ] The owner has seen the stages of Part B and chosen the changes of Part C
-- [ ] 20 cold starts have run on the final design
+- [x] 20 cold starts have run on the final design
 - [ ] An independent review has checked the numbers
 
 ### M7: README (3 h)

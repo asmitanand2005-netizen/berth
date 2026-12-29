@@ -1,0 +1,135 @@
+Router log, all but metrics and health checks. Part C, session 2 on the T4, 2026-12-29.
+2026-12-29T13:15:30.964946699Z INFO:     Started server process [1]
+2026-12-29T13:15:30.965033506Z INFO:     Waiting for application startup.
+2026-12-29T13:15:30.978141658Z INFO:     Application startup complete.
+2026-12-29T13:15:30.986935886Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-12-29T13:17:06.424422753Z INFO:berth.router:client left, upstream request cancelled
+2026-12-29T13:19:09.513248114Z INFO:berth.router:GPU backend is ready
+2026-12-29T13:19:49.441852738Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:23:05.932770154Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:23:06.544188204Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:23:07.147287822Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:23:07.147326915Z INFO:berth.router:GPU backend is not ready
+2026-12-29T13:38:04.013776658Z INFO:berth.router:GPU backend is ready
+2026-12-29T13:38:16.765053193Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:38:17.368135296Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:38:17.970296868Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:38:17.970359986Z INFO:berth.router:GPU backend is not ready
+2026-12-29T13:42:42.269940076Z INFO:berth.router:GPU backend is ready
+2026-12-29T13:42:44.786992399Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:42:48.426943530Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:42:52.046021954Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:42:52.649420811Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:42:53.252374304Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:42:53.252409518Z INFO:berth.router:GPU backend is not ready
+2026-12-29T13:46:23.258530337Z INFO:berth.router:GPU backend is ready
+2026-12-29T13:46:31.825130336Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:46:32.427787067Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:46:33.030022386Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:46:33.031715049Z INFO:berth.router:GPU backend is not ready
+2026-12-29T13:50:03.758205616Z INFO:berth.router:GPU backend is ready
+2026-12-29T13:50:12.337868735Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:50:12.940520458Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:50:13.543163347Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:50:13.543211968Z INFO:berth.router:GPU backend is not ready
+2026-12-29T13:53:44.124552719Z INFO:berth.router:GPU backend is ready
+2026-12-29T13:53:52.690520502Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:53:53.293593801Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:53:53.897515642Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:53:53.897658391Z INFO:berth.router:GPU backend is not ready
+2026-12-29T13:57:12.966035233Z INFO:berth.router:GPU backend is ready
+2026-12-29T13:57:21.574567580Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:57:22.177584565Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:57:22.780869694Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T13:57:22.780996482Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:00:52.882972953Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:01:02.474193945Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:01:03.076810948Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:01:03.679834717Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:01:03.679900585Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:04:29.440740359Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:04:37.992159560Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:04:38.595111802Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:04:39.199312836Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:04:39.199701606Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:08:03.768003842Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:08:13.349572532Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:08:13.951726959Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:08:14.553949314Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:08:14.554071792Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:11:44.617314488Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:11:52.223260955Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:11:52.825671184Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:11:53.427843344Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:11:53.428090165Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:15:20.650130823Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:15:28.232356085Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:15:28.835031081Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:15:29.437301288Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:15:29.437441559Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:18:56.773674950Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:19:04.319652815Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:19:04.922129441Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:19:05.525203956Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:19:05.525262553Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:22:32.938597019Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:22:42.509172852Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:22:43.116726016Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.51s ConnectTimeout('')
+2026-12-29T14:22:43.722112744Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:22:43.722152279Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:26:13.785568011Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:26:22.401946621Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:26:23.005317576Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:26:23.607801318Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:26:23.607940416Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:29:54.119957000Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:30:02.696785854Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:30:03.302376710Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:30:03.905501065Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:30:03.905555603Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:33:34.422096766Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:33:42.990090698Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:33:43.592596525Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:33:44.196966389Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:33:44.197007225Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:37:14.328387402Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:37:22.890769782Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:37:23.493303981Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:37:24.095932811Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:37:24.095977573Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:40:49.298041569Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:40:57.850782285Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:40:58.452942040Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:40:59.055675959Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:40:59.055810175Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:44:19.349727843Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:44:27.915912005Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:44:28.518346907Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:44:29.120519245Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:44:29.120567503Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:47:59.096925984Z INFO:berth.router:GPU backend is ready
+2026-12-29T14:48:07.651137706Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:48:08.255626357Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:48:08.857023851Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T14:48:08.857071072Z INFO:berth.router:GPU backend is not ready
+2026-12-29T14:51:38.979536267Z INFO:berth.router:GPU backend is ready
+2026-12-29T15:22:49.337365128Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:22:49.940599086Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:22:50.543562310Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:22:50.543610210Z INFO:berth.router:GPU backend is not ready
+2026-12-29T15:50:00.559773963Z INFO:berth.router:GPU backend is ready
+2026-12-29T15:50:21.369155086Z WARNING:berth.router:GPU connection failed: source=request step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:50:51.497929187Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.51s ConnectTimeout('')
+2026-12-29T15:50:52.099089942Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:50:52.156565117Z WARNING:berth.router:GPU connection failed: source=request step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:50:52.702650828Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:50:52.702694262Z INFO:berth.router:GPU backend is not ready
+2026-12-29T15:50:52.813385841Z WARNING:berth.router:GPU connection failed: source=request step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:50:54.340798578Z INFO:berth.router:GPU backend is ready
+2026-12-29T15:50:54.850504568Z WARNING:berth.router:GPU connection failed: source=request step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:50:55.605471882Z WARNING:berth.router:GPU connection failed: source=request step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:51:23.837066913Z WARNING:berth.router:GPU connection failed: source=request step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:51:39.190420295Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=1/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:51:39.792986115Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=2/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:51:40.395419944Z WARNING:berth.router:GPU connection failed: source=health step=connect attempt=3/3 after=0.50s ConnectTimeout('')
+2026-12-29T15:51:40.395462485Z INFO:berth.router:GPU backend is not ready

@@ -398,8 +398,8 @@ are one line each at the end.
 - **The last stop is now at 70 s** (owner, 2026-12-29). In the 5 cold starts with this change the weights were loaded
   63.3 to 69.3 s after the container started, and the pod was ready after 90.2 to 96.0 s. The checks and limits are
   the same.
-- **Still open:** the change is kept only if a complete `test-stop` passes, with the stop during a running answer,
-  which has not run with this change. It is the first test of session 2.
+- **Kept.** The complete `test-stop` passed in session 2, 6 of 6 pieces, with the stop during a running answer
+  (`2026-12-29T131716-scale-stop`).
 - **Undo:** remove the line.
 
 ## Small choices

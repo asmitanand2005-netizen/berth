@@ -1,6 +1,6 @@
 # Status
 
-Read this first after a restart. Last update: 2026-12-29, after session 1 of M6 part C.
+Read this first after a restart. Last update: 2026-12-29, after session 2 of M6 part C.
 
 - **M1 to M5:** done. Both M5 boxes in PLAN.md are ticked. M5 used about 4.4 of its 8 T4-hours.
 - **M6 part B:** measured, results below. Nothing in the system was changed.
@@ -9,9 +9,33 @@ Read this first after a restart. Last update: 2026-12-29, after session 1 of M6 
   `docs/verification/M6-C-cpu.txt`). All three are on `main` since session 1.
 - **Part C is reviewed:** no blocker, three findings fixed (`docs/verification/M6-C-review.md`). `make test` on `main`
   and on both merged states: `docs/verification/M6-C-make-test.txt`.
-- **M6 part C, session 1:** done except for `test-stop` with change 3, results below.
-- **Next:** session 2, [docs/M6_RUNBOOK.md](docs/M6_RUNBOOK.md), not before the owner's OK. It starts with all 6
-  pieces of `test-stop`, which decide if change 3 is kept.
+- **M6 part C, session 1:** done, results below. Its open point, `test-stop` with change 3, passed in session 2.
+- **M6 part C, session 2:** all steps ran. Change 3 is kept. **The quality run failed its check**, results below.
+  Its T4 hours are not in the total above until the switch back is logged.
+- **Next, on CPU:** log the end of the T4 session, the owner's decision on the quality run, then the independent
+  review of the numbers and the cost.
+
+## Results of M6 part C, session 2
+
+The final design, with changes 1, 2 and 3. 2026-12-29, all files in `bench/results`.
+
+| Step | Result | File |
+| --- | --- | --- |
+| `test-stop` | **passed**, 6 of 6. Stopped 3 to 70 s after the start, the pod was gone after 1.8 to 3.4 s. The running answer arrived in full | `2026-12-29T131716-scale-stop` |
+| 20 cold starts | 20 of 20. **Median 105.53 s, worst 107.15 s** | `2026-12-29T134105-cold` |
+| Throughput | 1,900 of 1,900 good. **Headline: 8 clients, 298.6418 tokens/s, p99 time to first token 0.4073 s** | `2026-12-29T145148-throughput` |
+| CPU fallback, 1 at a time | 200 of 200. p50 2.3762 s, **p95 2.994 s**, max 3.7322 s | `2026-12-29T152245-fallback-256` |
+| Quality, 200 questions | **FAILED its check.** Correct: CPU 28.5%, GPU half 76% | `2026-12-29T154828-quality` |
+
+- **Quality: the CPU model answered 2 of the 200 GPU questions.** From 15:50:51 UTC the router's connections to the GPU
+  pod timed out. Three health checks in a row failed, so it used the CPU for about 1.6 s
+  (`docs/verification/M6-C2-router-log.txt`). Why the connections time out is still not known. Change 1 makes this rarer
+  but does not remove it.
+- Without those 2 questions, calculated afterwards and not part of the plan: CPU 28.28%, GPU 76.26% of 198
+  (`docs/verification/M6-C2-quality-without-2.json`). The run was not repeated. How to publish it is the owner's decision.
+- **The fallback was slower than the baseline** of 2026-12-28 (p95 2.59 s), in all 5 pieces. The cause is not known.
+- The median cold start is higher than in the 5 starts of session 1 (100.67 s). KEDA reacted in a median of 9.41 s,
+  against 4.55 s there.
 
 ## Results of M6 part C, session 1
 
