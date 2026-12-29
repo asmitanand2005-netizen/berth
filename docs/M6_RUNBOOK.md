@@ -63,9 +63,9 @@ numbers stay. Not started with change 3 after 3.75 hours: go to step 11.
 
 | After step | Keep the change if | Compared with |
 | --- | --- | --- |
-| 3 | level 8: `requests` minus `ok` is at most 10 | nothing |
+| 3 | the run says `PASSED`, and level 8 has 1,000 `requests`, of which at most 10 are not `ok` | nothing |
 | 6 | at least 4 of the 5 `every_total_s` are below 207.22 s, the fastest start before | `2026-12-28T124448-cold` |
-| 7 | level 8: `output_tokens_per_s` at least 95% and `ttft_p99_s` at most 110%. Otherwise the owner decides | the run of step 3. Part B has no p99 at 8 clients |
+| 7 | level 8: `output_tokens_per_s` at least 95% and `ttft_p99_s` at most 110%. A `null` p99 (more than 10 failures) misses this. Otherwise the owner decides | the run of step 3. Part B has no p99 at 8 clients |
 | 9 | at least 4 of the 5 are below the fastest counted start before | the run of step 6, or Part B if change 2 was reverted |
 | 10 | as after step 7 | the run of step 7, or of step 3 if change 2 was reverted |
 
