@@ -258,7 +258,17 @@ def combine(_: Path, done: dict[str, dict], names: dict) -> dict:
         "unattributed_s": spread([r["unattributed_s"] for r in good]),
         "phases_s": {p: spread([r["phases_s"][p] for r in good]) for p in PHASES},
         "not_included": "the start-up of the Studio, the cluster and the image import",
-        "checks": {"every_start_succeeded": len(good) == len(done)},
+        "checks": {"every_start_succeeded": len(good) == len(done)}
+        # Otherwise the run would pass, and say nothing, although the cache never worked.
+        | (
+            {
+                "every_counted_start_loaded_the_cache": all(
+                    r.get("compiled_model") == "loaded" for r in done.values()
+                )
+            }
+            if fill
+            else {}
+        ),
     }
 
 

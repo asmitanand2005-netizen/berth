@@ -290,8 +290,11 @@ async def go_to_zero(seconds: float) -> tuple[float, int | None]:
     return await asyncio.to_thread(hold)
 
 
-async def stop_while_starting(attempt: Attempt, after: float) -> dict:
-    """Scale down a pod whose server has run for `after` seconds and never answered."""
+async def stop_while_starting(attempt: Attempt, after: float, loaded: bool = False) -> dict:
+    """Scale down a pod whose server has run for `after` seconds and never answered.
+
+    `loaded`: it must hold GPU memory by then, or the stop came too early to test that.
+    """
     async with Traffic(attempt) as traffic:
         await traffic.ask(4, "wake")
 
@@ -330,7 +333,8 @@ async def stop_while_starting(attempt: Attempt, after: float) -> dict:
             "it_had_never_answered": before["pods"] == 1 and before["ready"] == 0,
             "gone_within_30_s": gone - began <= STOP_LIMIT,
             "the_gpu_memory_is_free": memory["after"] is None or memory["after"] < 100,
-        },
+        }
+        | ({"the_gpu_memory_was_in_use": (memory["before"] or 0) >= 100} if loaded else {}),
     }
 
 
@@ -493,14 +497,16 @@ def main() -> None:
         # vLLM's own 30 s after SIGTERM could also save a short answer. Only one that ends more
         # than about 42 s after the stop shows that preStop waited for it.
         # Real vLLM: before it handles signals, while it starts the engine (where it hung on
-        # the T4), and while it compiles.
-        moments = [3, 45] if mock else [3, 20, 35, 50, 120]
+        # the T4), and with the model on the GPU. The last one was 120 s, but a start that loads
+        # the kept compile cache may have answered by then. In M6 part B the model was on the GPU
+        # after 82 to 96 s, and without compiling and measuring a start may take only about 100 s.
+        moments = [3, 45] if mock else [3, 20, 35, 50, 95]
         config |= {"moments_s": moments, "tokens": 600 if mock else 3800}
 
         def starting(after: float):
             async def go(attempt: Attempt, _: dict) -> dict:
                 if not mock:
-                    return await stop_while_starting(attempt, after)
+                    return await stop_while_starting(attempt, after, loaded=after == moments[-1])
                 with argo_paused("berth"), deaf_mock():
                     return await stop_while_starting(attempt, after)
 

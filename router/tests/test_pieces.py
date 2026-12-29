@@ -282,15 +282,62 @@ def test_a_start_with_a_compiled_model_and_a_fixed_kv_cache_keeps_its_stages():
 
 
 def test_the_start_that_fills_the_cache_is_reported_but_not_counted(tmp_path):
-    def start(total):
+    def start(total, model="loaded"):
         phases = dict.fromkeys(cold.PHASES, 1.0)
-        return {"passed": True, "total_s": total, "unattributed_s": 0, "phases_s": phases}
+        found = {"passed": True, "total_s": total, "unattributed_s": 0, "phases_s": phases}
+        return found | {"compiled_model": model}
 
-    done = {cold.FILL: start(200.0), "start-1": start(100.0), "start-2": start(120.0)}
+    done = {cold.FILL: start(200.0, "compiled"), "start-1": start(100.0), "start-2": start(120.0)}
     found = cold.combine(tmp_path, done, {})
     assert found["total_s"] == {"median": 110.0, "worst": 120.0, "n": 2}
     assert found["starts"] == 2
     assert found["not_counted"][cold.FILL]["total_s"] == 200.0
+    assert all(found["checks"].values())
+    # A start that compiled again still counts, but the run does not pass.
+    found = cold.combine(tmp_path, done | {"start-2": start(120.0, "compiled")}, {})
+    assert found["total_s"]["n"] == 2
+    assert not found["checks"]["every_counted_start_loaded_the_cache"]
+    # Without a fill nothing was promised about the cache.
+    alone = cold.combine(tmp_path, {"start-1": start(200.0, "compiled")}, {})
+    assert alone["checks"] == {"every_start_succeeded": True}
+
+
+@pytest.mark.parametrize(
+    ("ready", "used", "failed"),
+    [
+        (0, 4315, set()),
+        (0, 0, {"the_gpu_memory_was_in_use"}),
+        (1, 4315, {"it_had_never_answered"}),
+    ],
+)
+def test_the_late_stop_must_hit_a_loaded_pod_that_never_answered(ready, used, failed, monkeypatch):
+    class Quiet:
+        gpu = "Qwen3-1.7B"
+
+        def __init__(self, _):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_):
+            pass
+
+        async def ask(self, *_):
+            pass
+
+    async def to_zero(_):
+        return scale.time.time(), 0
+
+    running = {"containerStatuses": [{"state": {"running": {"startedAt": "2026-01-01T00:00:00Z"}}}]}
+    pods = json.dumps({"items": [{"status": running}]})
+    monkeypatch.setattr(scale, "Traffic", Quiet)
+    monkeypatch.setattr(scale, "kubectl", lambda *_: pods)
+    monkeypatch.setattr(scale, "state", lambda: {"pods": 1, "ready": ready})
+    monkeypatch.setattr(scale, "gpu_memory", lambda: used)
+    monkeypatch.setattr(scale, "go_to_zero", to_zero)
+    checks = asyncio.run(scale.stop_while_starting(None, 95, loaded=True))["checks"]
+    assert {name for name, ok in checks.items() if not ok} == failed
 
 
 @pytest.mark.parametrize("cooldown", [300, 420, 500])
