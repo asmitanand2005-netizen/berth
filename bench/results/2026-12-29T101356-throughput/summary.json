@@ -1,0 +1,193 @@
+{
+ "backends": {
+  "cpu_model": "Qwen3-0.6B-Q4_K_M",
+  "gpu_model": "Qwen3-1.7B",
+  "gpu_image": "vllm/vllm-openai:v0.32.0-x86_64-cu129",
+  "gpu": "real vLLM"
+ },
+ "levels": {
+  "8": {
+   "requests": 1000,
+   "ok": 1000,
+   "refused": 0,
+   "answered_by_cpu": 0,
+   "failed": 0,
+   "ttft_p50_s": 0.2456,
+   "ttft_p95_s": 0.3804,
+   "ttft_p99_s": 0.4031,
+   "ttft_max_s": 0.4189,
+   "total_p50_s": 3.3702,
+   "output_tokens_per_s": 298.7556,
+   "duration_s": 428.4438,
+   "complete": true,
+   "piece_errors": [],
+   "requests_cut_off_by_interruptions": 0,
+   "gpu_connections_with_warm_up": {
+    "failures request dns": 0.0,
+    "failures request connect": 0.0,
+    "failures health dns": 0.0,
+    "failures health connect": 0.0,
+    "retries request": 0.0,
+    "retries health": 0.0
+   },
+   "blocks": {
+    "8clients-1": {
+     "summary": {
+      "requests": 125,
+      "ok": 125,
+      "refused": 0,
+      "answered_by_cpu": 0,
+      "failed": 0,
+      "ttft_p50_s": 0.274,
+      "ttft_p95_s": 0.3818,
+      "ttft_p99_s": 0.3848,
+      "ttft_max_s": 0.3859,
+      "total_p50_s": 3.3527,
+      "output_tokens_per_s": 300.4655,
+      "duration_s": 53.2507
+     },
+     "vllm_cpus_used": 0.41,
+     "gpu_use_percent": 97.8
+    },
+    "8clients-2": {
+     "summary": {
+      "requests": 125,
+      "ok": 125,
+      "refused": 0,
+      "answered_by_cpu": 0,
+      "failed": 0,
+      "ttft_p50_s": 0.2405,
+      "ttft_p95_s": 0.3572,
+      "ttft_p99_s": 0.409,
+      "ttft_max_s": 0.4125,
+      "total_p50_s": 3.3697,
+      "output_tokens_per_s": 298.624,
+      "duration_s": 53.5791
+     },
+     "vllm_cpus_used": 0.39,
+     "gpu_use_percent": 98.1
+    },
+    "8clients-3": {
+     "summary": {
+      "requests": 125,
+      "ok": 125,
+      "refused": 0,
+      "answered_by_cpu": 0,
+      "failed": 0,
+      "ttft_p50_s": 0.287,
+      "ttft_p95_s": 0.3789,
+      "ttft_p99_s": 0.4031,
+      "ttft_max_s": 0.4099,
+      "total_p50_s": 3.3743,
+      "output_tokens_per_s": 298.6489,
+      "duration_s": 53.5746
+     },
+     "vllm_cpus_used": 0.39,
+     "gpu_use_percent": 97.4
+    },
+    "8clients-4": {
+     "summary": {
+      "requests": 125,
+      "ok": 125,
+      "refused": 0,
+      "answered_by_cpu": 0,
+      "failed": 0,
+      "ttft_p50_s": 0.2864,
+      "ttft_p95_s": 0.389,
+      "ttft_p99_s": 0.4064,
+      "ttft_max_s": 0.4189,
+      "total_p50_s": 3.3704,
+      "output_tokens_per_s": 298.3723,
+      "duration_s": 53.6243
+     },
+     "vllm_cpus_used": 0.39,
+     "gpu_use_percent": 98.1
+    },
+    "8clients-5": {
+     "summary": {
+      "requests": 125,
+      "ok": 125,
+      "refused": 0,
+      "answered_by_cpu": 0,
+      "failed": 0,
+      "ttft_p50_s": 0.2267,
+      "ttft_p95_s": 0.339,
+      "ttft_p99_s": 0.3999,
+      "ttft_max_s": 0.4008,
+      "total_p50_s": 3.3654,
+      "output_tokens_per_s": 299.1495,
+      "duration_s": 53.485
+     },
+     "vllm_cpus_used": 0.4,
+     "gpu_use_percent": 99.2
+    },
+    "8clients-6": {
+     "summary": {
+      "requests": 125,
+      "ok": 125,
+      "refused": 0,
+      "answered_by_cpu": 0,
+      "failed": 0,
+      "ttft_p50_s": 0.2275,
+      "ttft_p95_s": 0.3748,
+      "ttft_p99_s": 0.3779,
+      "ttft_max_s": 0.3807,
+      "total_p50_s": 3.3854,
+      "output_tokens_per_s": 297.3455,
+      "duration_s": 53.8094
+     },
+     "vllm_cpus_used": 0.4,
+     "gpu_use_percent": 99.2
+    },
+    "8clients-7": {
+     "summary": {
+      "requests": 125,
+      "ok": 125,
+      "refused": 0,
+      "answered_by_cpu": 0,
+      "failed": 0,
+      "ttft_p50_s": 0.2128,
+      "ttft_p95_s": 0.3405,
+      "ttft_p99_s": 0.4121,
+      "ttft_max_s": 0.4139,
+      "total_p50_s": 3.3611,
+      "output_tokens_per_s": 299.3442,
+      "duration_s": 53.4502
+     },
+     "vllm_cpus_used": 0.41,
+     "gpu_use_percent": 98.1
+    },
+    "8clients-8": {
+     "summary": {
+      "requests": 125,
+      "ok": 125,
+      "refused": 0,
+      "answered_by_cpu": 0,
+      "failed": 0,
+      "ttft_p50_s": 0.23,
+      "ttft_p95_s": 0.3867,
+      "ttft_p99_s": 0.3912,
+      "ttft_max_s": 0.4065,
+      "total_p50_s": 3.3758,
+      "output_tokens_per_s": 298.1151,
+      "duration_s": 53.6705
+     },
+     "vllm_cpus_used": 0.4,
+     "gpu_use_percent": 98.2
+    }
+   }
+  }
+ },
+ "headline": {
+  "rule": "most tokens/s with a p99 time to first token of 1.0 s or less",
+  "clients": 8,
+  "output_tokens_per_s": 298.7556
+ },
+ "checks": {
+  "8 clients: every planned request was sent": true
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": true
+}
