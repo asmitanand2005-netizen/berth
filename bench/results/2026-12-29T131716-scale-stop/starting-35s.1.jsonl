@@ -1,0 +1,2 @@
+{"n": 1, "tag": "wake", "at": "2026-12-29T13:28:27.217+00:00"}
+{"n": 1, "sample": {"tag": "wake", "sent": 26.36, "status": 200, "problem": null, "tokens": 4, "chunks": 4, "first_token": 26.46, "ended": 26.59, "backends": ["Qwen3-0.6B-Q4_K_M"], "pods": ["b13681-1d113fe07"]}}
