@@ -88,13 +88,20 @@ In steps 6 and 9, look at `compiled_model`, `memory_peak_bytes`, `times_at_the_m
 | Step | Command | Expected |
 | --- | --- | ---: |
 | 1 | As steps 1 and 2 above | 20 to 35 min |
-| 2 | `make bench-cold ARGS="--count 20"` *(repeat)* | 109 min |
-| 3 | `make bench-throughput` *(repeat)* | 31 min |
-| 4 | `make bench-fallback` *(repeat)* | 22 min |
-| 5 | `make bench-quality` *(repeat)* | 20 min, a guess: it has never run against vLLM |
-| 6 | Hours, commit, push | 5 min |
+| 2 | **Change 3, still open:** `make test-stop` *(repeat, all 6 pieces)* | 26 min |
+| 3 | `make bench-cold ARGS="--count 20"` *(repeat)* | 109 min |
+| 4 | `make bench-throughput` *(repeat)* | 31 min |
+| 5 | `make bench-fallback` *(repeat)* | 22 min |
+| 6 | `make bench-quality` *(repeat)* | 20 min, a guess: it has never run against vLLM |
+| 7 | Hours, commit, push | 5 min |
 
-Expected: **3.5 to 3.7 hours.**
+Expected: **3.9 to 4.1 hours.**
+
+Step 2 decides about change 3. In session 1 it failed at the stop at 95 s (D25), so the last stop is now at 70 s. It
+starts a new run with all 6 pieces. The last one, `answering`, stops the pod during a running answer and must have
+run, so repeat the command until it prints `PASSED` or `FAILED`, even if a `starting-...` piece fails. Only a pod that
+is not gone after its stop ends it early. `PASSED`: change 3 is kept, go on. Anything else: stop before step 3 and
+show the owner, because the 20 starts must run on the final design.
 
 ### Where the times come from
 
@@ -105,7 +112,7 @@ Expected: **3.5 to 3.7 hours.**
 
 | | T4 hours | Credits at 0.55 an hour (unverified) |
 | --- | ---: | ---: |
-| Session 1 | 4.4 to 4.6 | 2.4 to 2.5 |
-| Session 2 | 3.5 to 3.7 | 1.9 to 2.0 |
-| **Part C** | **7.9 to 8.3** | **4.3 to 4.6** |
-| M6 with the 6.5 hours of Part B | 14.4 to 14.8 of 27 | |
+| Session 1, as logged | 4.9 | 2.7 |
+| Session 2, expected | 3.9 to 4.1 | 2.1 to 2.3 |
+| **Part C** | **8.8 to 9.0** | **4.8 to 5.0** |
+| M6 with the 6.5 hours of Part B | 15.3 to 15.5 of 27 | |

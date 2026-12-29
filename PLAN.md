@@ -3,7 +3,7 @@
 Scale-to-zero LLM serving on Kubernetes. A smaller model on the CPU answers
 immediately while the GPU pod wakes from zero.
 
-**Status: M1 to M5 are done (2026-12-28). M6: parts A and B are done, three changes of part C are approved and tested on CPU, not yet on the T4.** Work through the milestones in order. Do not start
+**Status: M1 to M5 are done (2026-12-28). M6: parts A and B are done, in part C changes 1 and 2 are kept and change 3 is open until `test-stop` passes with it on the T4.** Work through the milestones in order. Do not start
 one until the previous "Done when" list passes. About 60 hands-on hours, solo.
 
 ## Environment

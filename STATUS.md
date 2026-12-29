@@ -4,14 +4,14 @@ Read this first after a restart. Last update: 2026-12-29, after session 1 of M6 
 
 - **M1 to M5:** done. Both M5 boxes in PLAN.md are ticked. M5 used about 4.4 of its 8 T4-hours.
 - **M6 part B:** measured, results below. Nothing in the system was changed.
-- **T4 hours so far:** about 10.9, of which 6.5 (estimate) for M6 ([bench/GPU_LOG.md](bench/GPU_LOG.md)).
+- **T4 hours so far:** about 15.8, of which 11.4 for M6 (6.5 of them an estimate) ([bench/GPU_LOG.md](bench/GPU_LOG.md)).
 - **M6 part C, on CPU:** the three approved changes are built and tested with the mock (D23 to D25,
-  `docs/verification/M6-C-cpu.txt`). The vLLM settings of changes 2 and 3 wait on `m6-change-2` and `m6-change-3`.
+  `docs/verification/M6-C-cpu.txt`). All three are on `main` since session 1.
 - **Part C is reviewed:** no blocker, three findings fixed (`docs/verification/M6-C-review.md`). `make test` on `main`
   and on both merged states: `docs/verification/M6-C-make-test.txt`.
 - **M6 part C, session 1:** done except for `test-stop` with change 3, results below.
-- **Next:** the owner decides about the last stop moment of `test-stop`. Then session 2,
-  [docs/M6_RUNBOOK.md](docs/M6_RUNBOOK.md), not before the owner's OK.
+- **Next:** session 2, [docs/M6_RUNBOOK.md](docs/M6_RUNBOOK.md), not before the owner's OK. It starts with all 6
+  pieces of `test-stop`, which decide if change 3 is kept.
 
 ## Results of M6 part C, session 1
 
@@ -42,8 +42,9 @@ Files: `2026-12-29T084623-cold` and `T095558-cold`, `2026-12-29T074741-throughpu
   the stop at 95 s needs a pod that has never answered, and this one already had. It was gone after 17.5 s and the GPU
   memory was free. The stops at 3, 20, 35 and 50 s passed. The stop during an answer did not run, because the session
   stops at a failed test.
-- **So changes 1 and 2 are kept, and change 3 is open.** It stays in Git until the owner decides. Proposed: move the
-  last stop to 70 s, because pods were ready 90.2 to 96.0 s after their container started, and run `test-stop` again.
+- **So changes 1 and 2 are kept, and change 3 is open.** Decided by the owner on 2026-12-29: the last stop moves to
+  70 s, because pods were ready 90.2 to 96.0 s after their container started. `test-stop` runs again at the start of
+  session 2, with the stop during a running answer. The failed run stays on record (D25).
 - 5 starts per change decide if it is kept. The number to publish comes from the 20 starts of session 2.
 
 ## Results of M6 part B

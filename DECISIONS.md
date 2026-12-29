@@ -392,6 +392,14 @@ are one line each at the end.
 - **Alternative, not built:** `VLLM_ENABLE_STARTUP_PLAN=1` saves the same number in the cache of change 2 and
   measures again when less memory is free. Safer, but it depends on change 2 and was not what the owner approved.
 - That plan is off by default in vLLM, so change 2 does not bring change 3 with it.
+- **`test-stop` failed with this change** (`2026-12-29T103619-scale-stop`, 5 of 6 pieces run). The stop at 95 s needs
+  a pod that has never answered, and this one already had. It was gone after 17.5 s and its GPU memory was free. The
+  failed run stays as it is.
+- **The last stop is now at 70 s** (owner, 2026-12-29). In the 5 cold starts with this change the weights were loaded
+  63.3 to 69.3 s after the container started, and the pod was ready after 90.2 to 96.0 s. The checks and limits are
+  the same.
+- **Still open:** the change is kept only if a complete `test-stop` passes, with the stop during a running answer,
+  which has not run with this change. It is the first test of session 2.
 - **Undo:** remove the line.
 
 ## Small choices
