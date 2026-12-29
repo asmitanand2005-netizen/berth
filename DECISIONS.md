@@ -361,7 +361,8 @@ are one line each at the end.
 
 ## D24. Keeping what vLLM compiles (M6, change 2)
 
-- **Context:** compiling takes 54.64 s of a start, and its result was lost with every pod.
+- **Context:** the compile stage takes 54.64 s of a start, and its result was lost with every pod. vLLM's own
+  log puts `torch.compile` at 48.83 s in start 5, so about 6 s of the stage may stay.
 - **Options:** (A) mount a folder of the Studio disk as vLLM's cache. (B) bake the cache into an image.
   (C) a private copy per pod, and one file on the disk.
 - **Choice:** C, `deploy/base/compile_cache.py`. vLLM 0.32.0 writes the model itself safely, but its index
@@ -375,7 +376,12 @@ are one line each at the end.
 - **Triton's kernels are kept too** (`TRITON_CACHE_DIR`), as vLLM's docs ask for when a cache is copied. They
   may also explain part of the 30 s of warm-up that are not graph capture. That is a guess.
 - **Trade-off:** own code in the start of the GPU pod. If it fails, the server starts without a cache. A server
-  that hangs because of its cache, instead of ending, is not covered.
+  that hangs because of its cache, instead of ending, is not covered. Nor is one that the kernel kills with
+  the whole container for memory: the file stays, and the next start loads it again.
+- **The file only grows:** what an older vLLM version or flag compiled stays in it. Saving needs about twice its
+  size in memory. If either hurts, delete `~/berth-cache/compile-cache/vllm/compile-cache`, and the next start
+  compiles.
+- **Independent review on 2026-12-29:** no blocker (`docs/verification/M6-C-review.md`).
 - **Undo:** remove `CACHE_KEPT` from the overlay.
 
 ## D25. A fixed KV cache size (M6, change 3)

@@ -48,7 +48,7 @@ that `main` has only what has been measured or is being measured. The rules are 
 | 3 | **Change 1:** `make bench-throughput ARGS="--levels 8:1000:8"` *(repeat)* | 14 min | |
 | 4 | `make test-stop` *(repeat)*, `make test-scale ARGS="--count 1"` *(repeat)* | 42 min | fails: stop, show the owner |
 | 5 | **Change 2:** `git merge --no-edit m6-change-2 && git push && make studio-up` | 3 min | |
-| 6 | `make bench-cold ARGS="--fill --count 5"` *(repeat)* | 33 min | the start after the fill compiles again, or two failed starts: stop |
+| 6 | `make bench-cold ARGS="--fill --count 5"` *(repeat)* | 33 min | `start-1` does not print `"compiled_model": "loaded"`, or two failed starts: stop |
 | 7 | Steps 3 and 4 again, and `make test-live` | 57 min | |
 | 8 | **Change 3:** `git merge --no-edit m6-change-3 && git push && make studio-up` | 3 min | |
 | 9 | `make bench-cold ARGS="--count 5"` *(repeat)* | 27 min | out of GPU memory: revert, that is the result |
@@ -58,7 +58,28 @@ that `main` has only what has been measured or is being measured. The rules are 
 Expected: **4.4 to 4.6 hours.** A change that misses its rule is reverted in Git before the next one, and its
 numbers stay. Not started with change 3 after 3.75 hours: go to step 11.
 
+**`PASSED` does not mean "keep".** The scripts check that a run measured what it claims. These rules
+(section 5 of the plan) are checked by hand in `summary.json`, before the next change:
+
+| After step | Keep the change if | Compared with |
+| --- | --- | --- |
+| 3 | level 8: `requests` minus `ok` is at most 10 | nothing |
+| 6 | at least 4 of the 5 `every_total_s` are below 207.22 s, the fastest start before | `2026-12-28T124448-cold` |
+| 7 | level 8: `output_tokens_per_s` at least 95% and `ttft_p99_s` at most 110%. Otherwise the owner decides | the run of step 3. Part B has no p99 at 8 clients |
+| 9 | at least 4 of the 5 are below the fastest counted start before | the run of step 6, or Part B if change 2 was reverted |
+| 10 | as after step 7 | the run of step 7, or of step 3 if change 2 was reverted |
+
+Steps 4, 7 and 10 must also pass their tests. To revert change 2 or 3, right after it was measured (a merge
+needs `-m 1`):
+
+```
+git revert -m 1 --no-edit "$(git log --first-parent --merges -1 --format=%H)" && git push && make studio-up
+```
+
+After change 2 is reverted, merging `m6-change-3` adds only the KV cache size.
+
 The start before change 2 is the one of Part B. Its router was older, which matters for less than 2 s of a start.
+After the fill, note the size in the line `saved ... bytes`: saving needs about twice that in memory.
 In steps 6 and 9, look at `compiled_model`, `memory_peak_bytes`, `times_at_the_memory_limit` and
 `killed_for_memory`.
 
