@@ -1,0 +1,20 @@
+{
+ "piece": "starting-20s",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-29T09:26:51.871+00:00",
+ "cluster": "5b0bf9e28120",
+ "server_ran_for_s": 20.1,
+ "gone_after_s": 3.1,
+ "gpu_memory_mib": {
+  "before": 0,
+  "after": 0
+ },
+ "checks": {
+  "it_had_never_answered": true,
+  "gone_within_30_s": true,
+  "the_gpu_memory_is_free": true
+ },
+ "passed": true,
+ "ended": "2026-12-29T09:28:40.752+00:00"
+}
