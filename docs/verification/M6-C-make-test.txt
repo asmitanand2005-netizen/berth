@@ -1,0 +1,161 @@
+make test on the final code of M6 part C, 2026-12-29T06:53:21Z, CPU machine.
+The merged states are the ones of the T4 session, made in a throwaway clone.
+
+=== main at b598cf8 ===
+ok    no nvidia-smi is local
+ok    T4 is gpu
+ok    another GPU is an error
+ok    failing nvidia-smi is an error
+ok    short name
+ok    Docker Hub name
+ok    other registry
+ok    registry with port
+ok    images from a manifest
+ok    config hash is 16 hex digits
+ok    config hash is stable
+ok    node image changes the hash
+ok    GPU request changes the hash
+ok    no placeholder is left
+ok    build arg changes the image tag
+ok    Dockerfile changes the image tag
+ok    chart checksum changes the release hash
+ok    first CPU run pulls, tags and archives
+ok    after a switch the archive is loaded
+ok    a loaded image is left alone
+ok    first T4 run builds and archives
+ok    after a switch the k3s-gpu archive is loaded
+ok    known-good builds separately
+ok    Git names the current source of berth-router
+ok    Git names the current source of mock-gpu
+ok    Argo CD and the image cache agree on the prometheus chart
+ok    Argo CD and the image cache agree on the grafana chart
+ok    Argo CD and the image cache agree on the keda chart
+ok    the root Application has no placeholder left
+ok    Git never sets the GPU replica count
+ok    the local GPU Deployment starts at zero, and nothing else is created
+ok    the gpu GPU Deployment starts at zero, and nothing else is created
+ok    vLLM is deployed to the namespace of the ScaledObject
+ok    Git and versions.env agree on the vLLM image
+ok    vLLM loads the cached model
+ok    BERTH_MACHINE=local wins over a GPU
+ok    BERTH_MACHINE cannot fake a GPU
+ok    fetch keeps a matching file
+ok    fetch rejects a bad checksum
+39 passed, 0 failed
+ShellCheck clean
+All checks passed!
+31 files already formatted
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 41%]
+........................................................................ [ 82%]
+..............................                                           [100%]
+174 passed in 30.48s
+exit code 0
+
+=== the same, then m6-change-2 merged (9727896) ===
+ok    no nvidia-smi is local
+ok    T4 is gpu
+ok    another GPU is an error
+ok    failing nvidia-smi is an error
+ok    short name
+ok    Docker Hub name
+ok    other registry
+ok    registry with port
+ok    images from a manifest
+ok    config hash is 16 hex digits
+ok    config hash is stable
+ok    node image changes the hash
+ok    GPU request changes the hash
+ok    no placeholder is left
+ok    build arg changes the image tag
+ok    Dockerfile changes the image tag
+ok    chart checksum changes the release hash
+ok    first CPU run pulls, tags and archives
+ok    after a switch the archive is loaded
+ok    a loaded image is left alone
+ok    first T4 run builds and archives
+ok    after a switch the k3s-gpu archive is loaded
+ok    known-good builds separately
+ok    Git names the current source of berth-router
+ok    Git names the current source of mock-gpu
+ok    Argo CD and the image cache agree on the prometheus chart
+ok    Argo CD and the image cache agree on the grafana chart
+ok    Argo CD and the image cache agree on the keda chart
+ok    the root Application has no placeholder left
+ok    Git never sets the GPU replica count
+ok    the local GPU Deployment starts at zero, and nothing else is created
+ok    the gpu GPU Deployment starts at zero, and nothing else is created
+ok    vLLM is deployed to the namespace of the ScaledObject
+ok    Git and versions.env agree on the vLLM image
+ok    vLLM loads the cached model
+ok    BERTH_MACHINE=local wins over a GPU
+ok    BERTH_MACHINE cannot fake a GPU
+ok    fetch keeps a matching file
+ok    fetch rejects a bad checksum
+39 passed, 0 failed
+ShellCheck clean
+All checks passed!
+31 files already formatted
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 41%]
+........................................................................ [ 82%]
+..............................                                           [100%]
+174 passed in 28.67s
+exit code 0
+
+=== the same, then m6-change-3 merged (29a1896) ===
+ok    no nvidia-smi is local
+ok    T4 is gpu
+ok    another GPU is an error
+ok    failing nvidia-smi is an error
+ok    short name
+ok    Docker Hub name
+ok    other registry
+ok    registry with port
+ok    images from a manifest
+ok    config hash is 16 hex digits
+ok    config hash is stable
+ok    node image changes the hash
+ok    GPU request changes the hash
+ok    no placeholder is left
+ok    build arg changes the image tag
+ok    Dockerfile changes the image tag
+ok    chart checksum changes the release hash
+ok    first CPU run pulls, tags and archives
+ok    after a switch the archive is loaded
+ok    a loaded image is left alone
+ok    first T4 run builds and archives
+ok    after a switch the k3s-gpu archive is loaded
+ok    known-good builds separately
+ok    Git names the current source of berth-router
+ok    Git names the current source of mock-gpu
+ok    Argo CD and the image cache agree on the prometheus chart
+ok    Argo CD and the image cache agree on the grafana chart
+ok    Argo CD and the image cache agree on the keda chart
+ok    the root Application has no placeholder left
+ok    Git never sets the GPU replica count
+ok    the local GPU Deployment starts at zero, and nothing else is created
+ok    the gpu GPU Deployment starts at zero, and nothing else is created
+ok    vLLM is deployed to the namespace of the ScaledObject
+ok    Git and versions.env agree on the vLLM image
+ok    vLLM loads the cached model
+ok    BERTH_MACHINE=local wins over a GPU
+ok    BERTH_MACHINE cannot fake a GPU
+ok    fetch keeps a matching file
+ok    fetch rejects a bad checksum
+39 passed, 0 failed
+ShellCheck clean
+All checks passed!
+31 files already formatted
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 41%]
+........................................................................ [ 82%]
+..............................                                           [100%]
+174 passed in 29.29s
+exit code 0
