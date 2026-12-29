@@ -1,0 +1,18 @@
+Tue Dec 29 10:35:17 UTC 2026
+$ make test-live
+not streaming: 'The three primary colors are red, yellow and blue.' from Qwen3-0.6B-Q4_K_M
+streaming: 'Three primary colors are **red, blue and yellow**. These are the basic color pigments used in paint and dye. 🎨✨. 🎨. ✨. 🎨', 33 chunks over 2.53 s
+asked for 2000 tokens: 256 length
+600 words: 503, demand +1, {'message': 'the prompt has 613 tokens and only the GPU backend, which is not ready, takes more than 512', 'type': 'server_error', 'param': None, 'code': 'prompt_too_long'}
+5000 words: 400, demand +0, {'message': '5013 prompt tokens plus 1 output tokens exceed the 4096-token context', 'type': 'invalid_request_error', 'param': None, 'code': 'context_exceeded'}
+third request: 503 overloaded 5
+after both left: slots free, next answer in 0.05 s
+LIVE CHECKS PASSED
+GPU replicas / wanted: {'-': '0'}
+GPU replicas / ready: {'-': '0'}
+Requests per second by backend / {{backend}}: {'cpu': '0.26554621848739496', 'gpu': '0.021848739495798318'}
+Time to first token / {{backend}} p50: {'cpu': '0.08704819277108433', 'gpu': '0.04642857142857143'}
+Time to first token / {{backend}} p95: {'cpu': '0.34999999999999953', 'gpu': '2.8375'}
+DASHBOARD CHECKS PASSED
+exit 0
+Tue Dec 29 10:36:02 UTC 2026
