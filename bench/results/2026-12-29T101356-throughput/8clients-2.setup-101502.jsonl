@@ -1,0 +1,2 @@
+{"n": 1, "tag": "waking the GPU", "at": "2026-12-29T10:15:02.935+00:00"}
+{"n": 1, "sample": {"tag": "waking the GPU", "sent": 0.63, "status": 200, "problem": null, "tokens": 4, "chunks": 4, "first_token": 0.69, "ended": 0.75, "backends": ["Qwen3-1.7B"], "pods": ["vllm-7866c7c55b-w7m9h"]}}
