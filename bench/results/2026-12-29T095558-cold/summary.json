@@ -1,0 +1,125 @@
+{
+ "backends": {
+  "cpu_model": "Qwen3-0.6B-Q4_K_M",
+  "gpu_model": "Qwen3-1.7B",
+  "gpu_image": "vllm/vllm-openai:v0.32.0-x86_64-cu129",
+  "gpu": "real vLLM"
+ },
+ "starts": 5,
+ "successful": 5,
+ "total_s": {
+  "median": 100.67,
+  "worst": 101.52,
+  "n": 5
+ },
+ "every_total_s": {
+  "start-1": 100.46,
+  "start-2": 95.7,
+  "start-3": 100.78,
+  "start-4": 100.67,
+  "start-5": 101.52
+ },
+ "compiled_model": {
+  "start-1": "loaded",
+  "start-2": "loaded",
+  "start-3": "loaded",
+  "start-4": "loaded",
+  "start-5": "loaded"
+ },
+ "not_counted": {},
+ "unattributed_s": {
+  "median": -0.01,
+  "worst": 0.01,
+  "n": 5
+ },
+ "phases_s": {
+  "keda_reaction": {
+   "median": 4.55,
+   "worst": 4.67,
+   "n": 5
+  },
+  "scheduling_and_image": {
+   "median": 0.69,
+   "worst": 1.09,
+   "n": 5
+  },
+  "python_imports": {
+   "median": 23.31,
+   "worst": 24.74,
+   "n": 5
+  },
+  "read_config": {
+   "median": 0.02,
+   "worst": 0.03,
+   "n": 5
+  },
+  "start_engine_process": {
+   "median": 17.96,
+   "worst": 18.37,
+   "n": 5
+  },
+  "start_gpu_worker": {
+   "median": 6.81,
+   "worst": 7.21,
+   "n": 5
+  },
+  "build_model": {
+   "median": 6.05,
+   "worst": 7.28,
+   "n": 5
+  },
+  "load_weights": {
+   "median": 12.8,
+   "worst": 14.45,
+   "n": 5
+  },
+  "finish_model": {
+   "median": 5.28,
+   "worst": 5.87,
+   "n": 5
+  },
+  "compile": {
+   "median": 5.08,
+   "worst": 5.26,
+   "n": 5
+  },
+  "measure_memory": {
+   "median": 1.07,
+   "worst": 1.13,
+   "n": 5
+  },
+  "warm_up_and_capture_graphs": {
+   "median": 9.25,
+   "worst": 9.71,
+   "n": 5
+  },
+  "finish_engine": {
+   "median": 2.44,
+   "worst": 2.79,
+   "n": 5
+  },
+  "server_start": {
+   "median": 1.84,
+   "worst": 2.09,
+   "n": 5
+  },
+  "warm_up_and_readiness": {
+   "median": 2.54,
+   "worst": 4.63,
+   "n": 5
+  },
+  "until_the_router_uses_it": {
+   "median": 0.11,
+   "worst": 1.09,
+   "n": 5
+  }
+ },
+ "not_included": "the start-up of the Studio, the cluster and the image import",
+ "checks": {
+  "every_start_succeeded": true
+ },
+ "failed_pieces": [],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": true
+}
