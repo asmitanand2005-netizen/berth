@@ -1,0 +1,100 @@
+{"n": 1, "tag": "gpu", "at": "2026-12-29T15:51:09.505+00:00"}
+{"n": 1, "sample": {"id": "Mercury_SC_401375", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A. fertilization\n\n**Explanation:**  \nFertilization is a necessary process in the life cycle of all plants, as it involves the fusion of male and female gametes. While other options like germination (B) and maturation (C) are important in some plant life cycles, they are not universal across all plant species. Sexual reproduction (D) is also a common feature, but not all plants reproduce sexually. Therefore, **fertilization** is the process that occurs in the life cycles of all plants."}}
+{"n": 2, "tag": "gpu", "at": "2026-12-29T15:51:11.209+00:00"}
+{"n": 2, "sample": {"id": "Mercury_415272", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 3, "tag": "gpu", "at": "2026-12-29T15:51:11.265+00:00"}
+{"n": 3, "sample": {"id": "Mercury_7084665", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 4, "tag": "gpu", "at": "2026-12-29T15:51:11.330+00:00"}
+{"n": 4, "sample": {"id": "MSA_2012_5_12", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A. Earth rotates on its axis."}}
+{"n": 5, "tag": "gpu", "at": "2026-12-29T15:51:11.498+00:00"}
+{"n": 5, "sample": {"id": "Mercury_7081480", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 6, "tag": "gpu", "at": "2026-12-29T15:51:11.557+00:00"}
+{"n": 6, "sample": {"id": "NAEP_2005_4_S13+14", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 7, "tag": "gpu", "at": "2026-12-29T15:51:11.621+00:00"}
+{"n": 7, "sample": {"id": "Mercury_7009555", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 8, "tag": "gpu", "at": "2026-12-29T15:51:11.688+00:00"}
+{"n": 8, "sample": {"id": "Mercury_SC_402164", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. measurement"}}
+{"n": 9, "tag": "gpu", "at": "2026-12-29T15:51:11.812+00:00"}
+{"n": 9, "sample": {"id": "AKDE&ED_2008_8_40", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 10, "tag": "gpu", "at": "2026-12-29T15:51:11.893+00:00"}
+{"n": 10, "sample": {"id": "Mercury_7027248", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 11, "tag": "gpu", "at": "2026-12-29T15:51:11.973+00:00"}
+{"n": 11, "sample": {"id": "AKDE&ED_2008_4_26", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 12, "tag": "gpu", "at": "2026-12-29T15:51:12.041+00:00"}
+{"n": 12, "sample": {"id": "Mercury_SC_400142", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 13, "tag": "gpu", "at": "2026-12-29T15:51:12.104+00:00"}
+{"n": 13, "sample": {"id": "Mercury_402341", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 14, "tag": "gpu", "at": "2026-12-29T15:51:12.160+00:00"}
+{"n": 14, "sample": {"id": "LEAP__7_10348", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 15, "tag": "gpu", "at": "2026-12-29T15:51:12.222+00:00"}
+{"n": 15, "sample": {"id": "Mercury_405804", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 16, "tag": "gpu", "at": "2026-12-29T15:51:12.281+00:00"}
+{"n": 16, "sample": {"id": "Mercury_SC_LBS10902", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 17, "tag": "gpu", "at": "2026-12-29T15:51:12.338+00:00"}
+{"n": 17, "sample": {"id": "Mercury_SC_401783", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 18, "tag": "gpu", "at": "2026-12-29T15:51:12.396+00:00"}
+{"n": 18, "sample": {"id": "TIMSS_2003_8_pg94", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 19, "tag": "gpu", "at": "2026-12-29T15:51:12.451+00:00"}
+{"n": 19, "sample": {"id": "Mercury_7024273", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 20, "tag": "gpu", "at": "2026-12-29T15:51:12.509+00:00"}
+{"n": 20, "sample": {"id": "NCEOGA_2013_8_42", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. rusting iron and baking a cake"}}
+{"n": 21, "tag": "gpu", "at": "2026-12-29T15:51:12.690+00:00"}
+{"n": 21, "sample": {"id": "Mercury_SC_406720", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 22, "tag": "gpu", "at": "2026-12-29T15:51:12.748+00:00"}
+{"n": 22, "sample": {"id": "Mercury_7025060", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. warm and dry"}}
+{"n": 23, "tag": "gpu", "at": "2026-12-29T15:51:12.868+00:00"}
+{"n": 23, "sample": {"id": "NYSEDREGENTS_2012_4_29", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 24, "tag": "gpu", "at": "2026-12-29T15:51:12.936+00:00"}
+{"n": 24, "sample": {"id": "Mercury_SC_400062", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 25, "tag": "gpu", "at": "2026-12-29T15:51:12.991+00:00"}
+{"n": 25, "sample": {"id": "Mercury_7188528", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. sexual recombination"}}
+{"n": 26, "tag": "gpu", "at": "2026-12-29T15:51:13.113+00:00"}
+{"n": 26, "sample": {"id": "MCAS_2005_5_25", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C. a solid."}}
+{"n": 27, "tag": "gpu", "at": "2026-12-29T15:51:13.229+00:00"}
+{"n": 27, "sample": {"id": "Mercury_7142800", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. severity of hurricanes per season\n\n**Explanation:**  \nThe question asks for a limiting factor in mangrove wetlands that is **unrelated to the density of the mangrove wetland**. \n\n- **A. amount of tannin in the bark** \u2013 This is related to the tree's ability to withstand environmental stress, but it is not directly related to the density of the wetland.\n- **B. severity of hurricanes per season** \u2013 This is a **limiting factor** that affects the survival and growth of mangroves, but it is **not related to the density** of the wetland itself.\n- **C. number of days of sunlight per year** \u2013 This affects photosynthesis and growth, but it is not directly related to the density of the wetland.\n- **D. size of stilt-like root systems per tree** \u2013 This is related to the tree's ability to stabilize the wetland, but it is not directly related to the density of the wetland.\n\nHowever, the question specifically asks for a **limiting factor unrelated to the density** of the wetland. The **severity of hurricanes** is a **limiting factor** that affects the wetland's structure and survival, but it is **not related"}}
+{"n": 28, "tag": "gpu", "at": "2026-12-29T15:51:17.277+00:00"}
+{"n": 28, "sample": {"id": "Mercury_189053", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 29, "tag": "gpu", "at": "2026-12-29T15:51:17.341+00:00"}
+{"n": 29, "sample": {"id": "Mercury_7013948", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 30, "tag": "gpu", "at": "2026-12-29T15:51:17.409+00:00"}
+{"n": 30, "sample": {"id": "MCAS_2001_8_4", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. 20 g because no matter is added or removed\n\n**Explanation:**  \nThis is an example of the **law of conservation of mass**, which states that mass is neither created nor destroyed in a chemical reaction. When hydrogen peroxide (H\u2082O\u2082) breaks down into water (H\u2082O) and oxygen gas (O\u2082), the total mass of the products (water + oxygen) will be equal to the mass of the reactant (hydrogen peroxide). Therefore, the total mass of the water and oxygen produced will be **20 g**.\n\n**Correct answer: D**"}}
+{"n": 31, "tag": "gpu", "at": "2026-12-29T15:51:19.367+00:00"}
+{"n": 31, "sample": {"id": "Mercury_7161315", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A. The oceans absorb the energy.  \nB. Clouds reflect the energy into space.  \nC. Plants store the energy as chemicals.  \nD. The atmosphere is heated by the energy.\n\n**Correct answer: B**\n\n**Explanation:**  \nThe question is about how Earth loses energy from the Sun. The key point is that **Earth loses energy** to maintain the balance of the climate system. \n\n- **A** is incorrect because the oceans absorb energy, but this is **not** how Earth loses energy. It's how it **absorbs** energy.\n- **C** is incorrect because plants store energy as chemicals, which is part of the **energy cycle**, not how Earth **loses** energy.\n- **D** is incorrect because the atmosphere is heated by the energy, which is part of the **energy absorption** process, not loss.\n- **B** is correct because **clouds reflect the energy into space** (a process called **albedo effect**) is a primary way Earth loses energy from the Sun.\n\n**Answer: B**"}}
+{"n": 32, "tag": "gpu", "at": "2026-12-29T15:51:22.795+00:00"}
+{"n": 32, "sample": {"id": "MCAS_2013_5_29411", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C. larva"}}
+{"n": 33, "tag": "gpu", "at": "2026-12-29T15:51:22.893+00:00"}
+{"n": 33, "sample": {"id": "Mercury_7168823", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 34, "tag": "gpu", "at": "2026-12-29T15:51:22.953+00:00"}
+{"n": 34, "sample": {"id": "Mercury_7142520", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C. endocrine system"}}
+{"n": 35, "tag": "gpu", "at": "2026-12-29T15:51:23.069+00:00"}
+{"n": 35, "sample": {"id": "Mercury_405462", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 36, "tag": "gpu", "at": "2026-12-29T15:51:23.129+00:00"}
+{"n": 36, "sample": {"id": "Mercury_7075023", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 37, "tag": "gpu", "at": "2026-12-29T15:51:23.186+00:00"}
+{"n": 37, "sample": {"id": "Mercury_400687", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. Wood is buoyant."}}
+{"n": 38, "tag": "gpu", "at": "2026-12-29T15:51:23.332+00:00"}
+{"n": 38, "sample": {"id": "ACTAAP_2013_5_17", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 39, "tag": "gpu", "at": "2026-12-29T15:51:23.989+00:00"}
+{"n": 39, "sample": {"id": "MCAS_1998_4_13", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. wind direction"}}
+{"n": 40, "tag": "gpu", "at": "2026-12-29T15:51:24.092+00:00"}
+{"n": 40, "sample": {"id": "Mercury_7017045", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. sound waves.\n\n**Explanation:**  \nSound waves require a medium (like air) to travel, whereas light, infrared, and ultraviolet waves can travel through a vacuum. Therefore, **sound waves** are the only one that **does not** travel from the Sun to Earth in a vacuum."}}
+{"n": 41, "tag": "gpu", "at": "2026-12-29T15:51:25.065+00:00"}
+{"n": 41, "sample": {"id": "Mercury_SC_407592", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. sunlight"}}
+{"n": 42, "tag": "gpu", "at": "2026-12-29T15:51:25.153+00:00"}
+{"n": 42, "sample": {"id": "Mercury_409115", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "When the chute opens, the person's velocity changes from positive (67 m/s) to negative (3 m/s), meaning she is now moving downward but at a slower speed. However, the acceleration is still in the same direction as before (positive), because the force of air resistance is now opposing the motion, causing a deceleration.\n\nSo, **velocity becomes negative**, and **acceleration remains positive**.\n\nThe correct answer is: **D**."}}
+{"n": 43, "tag": "gpu", "at": "2026-12-29T15:51:26.678+00:00"}
+{"n": 43, "sample": {"id": "NAEP_2000_8_S11+11", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 44, "tag": "gpu", "at": "2026-12-29T15:51:26.747+00:00"}
+{"n": 44, "sample": {"id": "MCAS_1998_4_12", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 45, "tag": "gpu", "at": "2026-12-29T15:51:26.808+00:00"}
+{"n": 45, "sample": {"id": "Mercury_7264093", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C. silver\n\n**Explanation:** Coal is primarily composed of carbon, hydrogen, and other organic compounds. Silver is a metal and is not typically found in coal. Therefore, the element least likely to be found in a sample of coal is **silver**. \n\nAnswer: **C**"}}
+{"n": 46, "tag": "gpu", "at": "2026-12-29T15:51:27.743+00:00"}
+{"n": 46, "sample": {"id": "Mercury_417138", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "The concentration of salt in the estuary water is lowest when **fresh water from the river mixes with salt water from the ocean** in a way that **minimizes the dilution effect**. This happens when **the river flow is high** and **the tide is low**, allowing the river water to flood the estuary and mix with the saltwater, but the tidal action does not push the saltwater back out.\n\nThus, the correct answer is:\n\n**B. when the river flow is high and the tide is low**"}}
+{"n": 47, "tag": "gpu", "at": "2026-12-29T15:51:29.474+00:00"}
+{"n": 47, "sample": {"id": "Mercury_7216248", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "The correct answer is: **B. cell membrane, nucleus, mitochondrion**\n\n**Explanation:**  \n- **Cell membrane** is common to both plant and animal cells.  \n- **Nucleus** is common to both.  \n- **Mitochondrion** is common to both (it is present in both eukaryotic cells, including plant and animal cells).  \n\n**Incorrect options:**  \n- **A. vacuole, chloroplast, nucleus** \u2013 Chloroplast is only found in plant cells.  \n- **C. nucleus, cell wall, cell membrane** \u2013 Cell wall is only found in plant cells.  \n- **D. mitochondrion, vacuole, cell wall** \u2013 Vacuole and cell wall are only found in plant cells.  \n\n**Correct answer: B**"}}
+{"n": 48, "tag": "gpu", "at": "2026-12-29T15:51:32.089+00:00"}
+{"n": 48, "sample": {"id": "MEAP_2005_8_13", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 49, "tag": "gpu", "at": "2026-12-29T15:51:32.150+00:00"}
+{"n": 49, "sample": {"id": "Mercury_7005005", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 50, "tag": "gpu", "at": "2026-12-29T15:51:32.210+00:00"}
+{"n": 50, "sample": {"id": "Mercury_416633", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A. water vapor\n\n**Explanation:**  \nWater vapor is a natural component of air and is not directly controllable by humans. It is part of the natural water cycle and is not a pollutant in the same sense as other components of smog. The other components (sulfur dioxide, ammonia, nitrogen oxides) are primarily pollutants that can be mitigated through industrial controls, emissions regulations, and pollution prevention measures."}}
