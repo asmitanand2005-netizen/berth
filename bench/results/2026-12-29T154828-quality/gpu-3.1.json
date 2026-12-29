@@ -1,0 +1,14 @@
+{
+ "piece": "gpu-3",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-29T15:50:47.658+00:00",
+ "cluster": "0931a18dfe5b",
+ "answered": 50,
+ "checks": {
+  "every_question_was_answered": true,
+  "by_the_planned_model": false
+ },
+ "passed": false,
+ "ended": "2026-12-29T15:51:06.709+00:00"
+}
