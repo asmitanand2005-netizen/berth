@@ -1,0 +1,100 @@
+{"n": 1, "tag": "cpu", "at": "2026-12-29T15:51:57.106+00:00"}
+{"n": 1, "sample": {"id": "Mercury_400877", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. 6"}}
+{"n": 2, "tag": "cpu", "at": "2026-12-29T15:51:58.342+00:00"}
+{"n": 2, "sample": {"id": "MCAS_2006_8_1", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A, B, C or D.  \n**D. respiratory**"}}
+{"n": 3, "tag": "cpu", "at": "2026-12-29T15:51:59.698+00:00"}
+{"n": 3, "sample": {"id": "Mercury_7081743", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "**B. presented information to the scientific community.**\n\nThis option best aligns with the research team's role in advancing scientific knowledge. Sharing findings with the scientific community helps to build upon the research, contribute to the broader scientific discourse, and foster further inquiry."}}
+{"n": 4, "tag": "cpu", "at": "2026-12-29T15:52:03.285+00:00"}
+{"n": 4, "sample": {"id": "Mercury_180373", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Magma or lava is cooled."}}
+{"n": 5, "tag": "cpu", "at": "2026-12-29T15:52:04.122+00:00"}
+{"n": 5, "sample": {"id": "Mercury_SC_415762", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **D**. a force that pushes the opposite of the direction that the car is moving."}}
+{"n": 6, "tag": "cpu", "at": "2026-12-29T15:52:05.869+00:00"}
+{"n": 6, "sample": {"id": "Mercury_SC_406623", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**"}}
+{"n": 7, "tag": "cpu", "at": "2026-12-29T15:52:07.285+00:00"}
+{"n": 7, "sample": {"id": "Mercury_SC_409009", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. They both need energy to survive."}}
+{"n": 8, "tag": "cpu", "at": "2026-12-29T15:52:08.989+00:00"}
+{"n": 8, "sample": {"id": "Mercury_7268048", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **C**."}}
+{"n": 9, "tag": "cpu", "at": "2026-12-29T15:52:10.185+00:00"}
+{"n": 9, "sample": {"id": "Mercury_7009993", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A,"}}
+{"n": 10, "tag": "cpu", "at": "2026-12-29T15:52:10.916+00:00"}
+{"n": 10, "sample": {"id": "MDSA_2011_5_3", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "B. evaporation\n\nThe process that takes place when liquid water changes to a vapor (gas) is **evaporation**."}}
+{"n": 11, "tag": "cpu", "at": "2026-12-29T15:52:13.448+00:00"}
+{"n": 11, "sample": {"id": "Mercury_SC_414339", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A. The water can change from a liquid to a solid.**  \n\n**Explanation:**  \nWhen heat energy is added to water, it undergoes **melting** (from liquid to gas) and **freezing** (from gas to liquid). However, the question asks which change can occur when you add heat energy to water. The correct answer is **A**, because the process of **melting** (liquid to gas) is a change that can occur."}}
+{"n": 12, "tag": "cpu", "at": "2026-12-29T15:52:19.891+00:00"}
+{"n": 12, "sample": {"id": "LEAP_2000_8_2", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**"}}
+{"n": 13, "tag": "cpu", "at": "2026-12-29T15:52:21.054+00:00"}
+{"n": 13, "sample": {"id": "Mercury_LBS10814", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **B**"}}
+{"n": 14, "tag": "cpu", "at": "2026-12-29T15:52:22.253+00:00"}
+{"n": 14, "sample": {"id": "Mercury_SC_402256", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. pupa"}}
+{"n": 15, "tag": "cpu", "at": "2026-12-29T15:52:23.204+00:00"}
+{"n": 15, "sample": {"id": "ACTAAP_2008_7_4", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. 2 times"}}
+{"n": 16, "tag": "cpu", "at": "2026-12-29T15:52:24.101+00:00"}
+{"n": 16, "sample": {"id": "Mercury_SC_405885", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **B**."}}
+{"n": 17, "tag": "cpu", "at": "2026-12-29T15:52:25.062+00:00"}
+{"n": 17, "sample": {"id": "Mercury_7094308", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **C**. Fish need different amounts of oxygen.  \n\n**Explanation**: The observation that the gills of one type of fish move faster than the gills of another fish suggests that the fish require different levels of oxygen. This is a plausible hypothesis because gills are organs responsible for gas exchange, and different species may have varying oxygen needs based on their physiological adaptations."}}
+{"n": 18, "tag": "cpu", "at": "2026-12-29T15:52:31.094+00:00"}
+{"n": 18, "sample": {"id": "Mercury_7030870", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. air"}}
+{"n": 19, "tag": "cpu", "at": "2026-12-29T15:52:31.901+00:00"}
+{"n": 19, "sample": {"id": "MEA_2011_8_13", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Medium spiders will be the most plentiful.  \n\n**Reasoning:**  \nLarge spiders are easily seen by predators, so they are less likely to survive. Small spiders have a hard time finding food, so they are also less likely to survive. Over time, the population of medium-sized spiders will likely grow because they are the most resilient and have a better chance of survival.  \n\n**Answer: A**."}}
+{"n": 20, "tag": "cpu", "at": "2026-12-29T15:52:38.008+00:00"}
+{"n": 20, "sample": {"id": "Mercury_7182245", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A,"}}
+{"n": 21, "tag": "cpu", "at": "2026-12-29T15:52:39.801+00:00"}
+{"n": 21, "sample": {"id": "LEAP_2005_8_10404", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A, B, C or D."}}
+{"n": 22, "tag": "cpu", "at": "2026-12-29T15:52:40.864+00:00"}
+{"n": 22, "sample": {"id": "AKDE&ED_2008_8_48", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **C**"}}
+{"n": 23, "tag": "cpu", "at": "2026-12-29T15:52:42.043+00:00"}
+{"n": 23, "sample": {"id": "CSZ30169", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. moons, planets, and comets\n\n**Answer: A**"}}
+{"n": 24, "tag": "cpu", "at": "2026-12-29T15:52:43.598+00:00"}
+{"n": 24, "sample": {"id": "TIMSS_2003_4_pg82", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. A nail is left outside and it rusts.  \n**B. A glass is dropped and it shatters into small pieces.**  \n**C. A rubber band is stretched until it breaks.**  \n**D. A pencil is sharpened to a point.**\n\n**Answer: B**"}}
+{"n": 25, "tag": "cpu", "at": "2026-12-29T15:52:48.296+00:00"}
+{"n": 25, "sample": {"id": "ACTAAP_2013_5_8", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. water"}}
+{"n": 26, "tag": "cpu", "at": "2026-12-29T15:52:48.999+00:00"}
+{"n": 26, "sample": {"id": "Mercury_7268258", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A."}}
+{"n": 27, "tag": "cpu", "at": "2026-12-29T15:52:49.675+00:00"}
+{"n": 27, "sample": {"id": "Mercury_7016765", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Earth is heated by the Sun."}}
+{"n": 28, "tag": "cpu", "at": "2026-12-29T15:52:50.582+00:00"}
+{"n": 28, "sample": {"id": "Mercury_SC_401587", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. growth"}}
+{"n": 29, "tag": "cpu", "at": "2026-12-29T15:52:51.398+00:00"}
+{"n": 29, "sample": {"id": "LEAP_2000_8_4", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. air friction stopped the ball."}}
+{"n": 30, "tag": "cpu", "at": "2026-12-29T15:52:52.775+00:00"}
+{"n": 30, "sample": {"id": "NYSEDREGENTS_2015_4_26", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A,"}}
+{"n": 31, "tag": "cpu", "at": "2026-12-29T15:52:53.530+00:00"}
+{"n": 31, "sample": {"id": "Mercury_7024465", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A,"}}
+{"n": 32, "tag": "cpu", "at": "2026-12-29T15:52:54.138+00:00"}
+{"n": 32, "sample": {"id": "Mercury_SC_402985", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. B."}}
+{"n": 33, "tag": "cpu", "at": "2026-12-29T15:52:54.818+00:00"}
+{"n": 33, "sample": {"id": "Mercury_SC_416104", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **C**"}}
+{"n": 34, "tag": "cpu", "at": "2026-12-29T15:52:55.604+00:00"}
+{"n": 34, "sample": {"id": "VASoL_2008_5_10", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A."}}
+{"n": 35, "tag": "cpu", "at": "2026-12-29T15:52:56.843+00:00"}
+{"n": 35, "sample": {"id": "Mercury_7037555", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. maintaining an organized table.  \n**Correct answer: A**."}}
+{"n": 36, "tag": "cpu", "at": "2026-12-29T15:52:58.717+00:00"}
+{"n": 36, "sample": {"id": "Mercury_7215670", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Each group has a different feeding preference.  \n\n**Reasoning**:  \nThe best evidence that two separate species developed is based on their ability to adapt to different environments and develop distinct features. This is supported by the observation that each group evolved to become a different species, which is a direct indicator of evolutionary divergence.  \n\n**Answer: A**."}}
+{"n": 37, "tag": "cpu", "at": "2026-12-29T15:53:03.556+00:00"}
+{"n": 37, "sample": {"id": "Mercury_7032620", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A, B, C or D.  \n\n**Answer: A**"}}
+{"n": 38, "tag": "cpu", "at": "2026-12-29T15:53:04.856+00:00"}
+{"n": 38, "sample": {"id": "Mercury_7017973", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. forming a theory"}}
+{"n": 39, "tag": "cpu", "at": "2026-12-29T15:53:05.877+00:00"}
+{"n": 39, "sample": {"id": "Mercury_SC_407417", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. day and night"}}
+{"n": 40, "tag": "cpu", "at": "2026-12-29T15:53:06.995+00:00"}
+{"n": 40, "sample": {"id": "Mercury_7133245", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **D**. electrical energy\n\n**Explanation**:  \nWhen Tonya pushes down the toaster lever, the electrical energy from the power source is converted into heat energy. The heat energy is used to toast the bread, but some of the electrical energy is wasted as heat. Therefore, the form of energy wasted is **electrical energy**."}}
+{"n": 41, "tag": "cpu", "at": "2026-12-29T15:53:11.842+00:00"}
+{"n": 41, "sample": {"id": "AKDE&ED_2008_8_47", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**. erosion of the stream bank  \n\n**Explanation**: As stream velocity decreases, the stream becomes slower and less powerful. This leads to **deposition of material** in the stream, which is a direct result of slower flow. The other options are not correct:  \n- **C** and **D** involve particles being carried downstream, which would increase with higher velocity.  \n- **B** is correct because deposition occurs when the stream slows down."}}
+{"n": 42, "tag": "cpu", "at": "2026-12-29T15:53:17.584+00:00"}
+{"n": 42, "sample": {"id": "Mercury_SC_401290", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. radar"}}
+{"n": 43, "tag": "cpu", "at": "2026-12-29T15:53:18.519+00:00"}
+{"n": 43, "sample": {"id": "VASoL_2009_5_37", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Discuss their observations with other groups in their class."}}
+{"n": 44, "tag": "cpu", "at": "2026-12-29T15:53:20.252+00:00"}
+{"n": 44, "sample": {"id": "MEAP_2005_8_39", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **B**."}}
+{"n": 45, "tag": "cpu", "at": "2026-12-29T15:53:21.231+00:00"}
+{"n": 45, "sample": {"id": "Mercury_415083", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. 2 m/s"}}
+{"n": 46, "tag": "cpu", "at": "2026-12-29T15:53:22.457+00:00"}
+{"n": 46, "sample": {"id": "Mercury_7141610", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **B**. weight\n\n**Explanation**:  \nAt the top of a mountain, the **gravitational force** (which causes weight) is slightly less due to the higher altitude. This means the **weight** would be less at the top of the mountain. The other properties (mass, body density, body temperature) are not affected by the slight change in gravity."}}
+{"n": 47, "tag": "cpu", "at": "2026-12-29T15:53:27.226+00:00"}
+{"n": 47, "sample": {"id": "Mercury_184205", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. the Moon does not rotate on its axis.  \n**Answer: A**"}}
+{"n": 48, "tag": "cpu", "at": "2026-12-29T15:53:29.730+00:00"}
+{"n": 48, "sample": {"id": "Mercury_7207550", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **D**. new fossil evidence is reviewed."}}
+{"n": 49, "tag": "cpu", "at": "2026-12-29T15:53:31.402+00:00"}
+{"n": 49, "sample": {"id": "Mercury_SC_416529", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. to capture sunlight"}}
+{"n": 50, "tag": "cpu", "at": "2026-12-29T15:53:32.321+00:00"}
+{"n": 50, "sample": {"id": "Mercury_SC_LBS11009", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**"}}
