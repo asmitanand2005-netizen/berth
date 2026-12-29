@@ -1,6 +1,6 @@
 # Status
 
-Read this first after a restart. Last update: 2026-12-29, after the independent review of M6 part C.
+Read this first after a restart. Last update: 2026-12-29, after session 1 of M6 part C.
 
 - **M1 to M5:** done. Both M5 boxes in PLAN.md are ticked. M5 used about 4.4 of its 8 T4-hours.
 - **M6 part B:** measured, results below. Nothing in the system was changed.
@@ -9,7 +9,42 @@ Read this first after a restart. Last update: 2026-12-29, after the independent 
   `docs/verification/M6-C-cpu.txt`). The vLLM settings of changes 2 and 3 wait on `m6-change-2` and `m6-change-3`.
 - **Part C is reviewed:** no blocker, three findings fixed (`docs/verification/M6-C-review.md`). `make test` on `main`
   and on both merged states: `docs/verification/M6-C-make-test.txt`.
-- **Next:** session 1 on the T4, [docs/M6_RUNBOOK.md](docs/M6_RUNBOOK.md). Not before the owner's OK.
+- **M6 part C, session 1:** done except for `test-stop` with change 3, results below.
+- **Next:** the owner decides about the last stop moment of `test-stop`. Then session 2,
+  [docs/M6_RUNBOOK.md](docs/M6_RUNBOOK.md), not before the owner's OK.
+
+## Results of M6 part C, session 1
+
+One change at a time, each judged by the rules fixed before (bench/M6_PLAN.md, section 5).
+
+| | Cold starts, median of 5 | 8 clients, good requests | Tokens/s | p99 time to first token |
+| --- | ---: | --- | ---: | ---: |
+| Part B | 208.17 s | 938 of 1,000 | 289.4613 | none |
+| Change 1: connection retry | not measured | 1,000 of 1,000 | 298.7506 | 0.4408 s |
+| Change 2: compile cache | 111.16 s, worst 116.35 s | 1,000 of 1,000 | 298.8294 | 0.4019 s |
+| Change 3: fixed KV cache size | **100.67 s**, worst 101.52 s | 1,000 of 1,000 | 298.7556 | 0.4031 s |
+
+Files: `2026-12-29T084623-cold` and `T095558-cold`, `2026-12-29T074741-throughput`, `T090911-throughput` and
+`T101356-throughput`, in this order.
+
+- **The retry was needed.** With change 1 the router failed to connect 6 times and with change 2 3 times, warm-up
+  included. Each was tried once more and no request was lost. With change 3 there was no failure. The cause is still
+  not known.
+- **About half of change 3's gain is not its own.** KEDA reacted in a median of 4.55 s, against 9.52 s in the run of
+  change 2. Without KEDA's part the medians are 203.58, 101.60 and 96.31 s. All 5 starts of change 3 are still faster
+  than all 5 of change 2.
+- With change 2 one request waited 1.3266 s for its first token. No rule covers the maximum.
+- **The piece `fill-the-cache` did not fill the cache.** The roll-out had already done it
+  (`docs/verification/M6-C-cache-fill.md`). It was a cached start of 106.99 s and is not counted.
+- No start reached the 7 GiB memory limit. The highest peak was 5,548,335,104 bytes, in the pod that filled the cache.
+- **Tests.** `test-stop`, one cycle of `test-scale` with its drain, and `test-live` passed for changes 1 and 2. For
+  change 3 the cycle and `test-live` passed, and **`test-stop` failed** (`2026-12-29T103619-scale-stop`, unfinished):
+  the stop at 95 s needs a pod that has never answered, and this one already had. It was gone after 17.5 s and the GPU
+  memory was free. The stops at 3, 20, 35 and 50 s passed. The stop during an answer did not run, because the session
+  stops at a failed test.
+- **So changes 1 and 2 are kept, and change 3 is open.** It stays in Git until the owner decides. Proposed: move the
+  last stop to 70 s, because pods were ready 90.2 to 96.0 s after their container started, and run `test-stop` again.
+- 5 starts per change decide if it is kept. The number to publish comes from the 20 starts of session 2.
 
 ## Results of M6 part B
 
