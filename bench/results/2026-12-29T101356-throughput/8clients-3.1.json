@@ -1,0 +1,46 @@
+{
+ "piece": "8clients-3",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-29T10:16:08.111+00:00",
+ "cluster": "5b0bf9e28120",
+ "clients": 8,
+ "seed": "3 2026-12-29T101356-throughput 8clients-3.1",
+ "seconds": 53.574609632998545,
+ "summary": {
+  "requests": 125,
+  "ok": 125,
+  "refused": 0,
+  "answered_by_cpu": 0,
+  "failed": 0,
+  "ttft_p50_s": 0.287,
+  "ttft_p95_s": 0.3789,
+  "ttft_p99_s": 0.4031,
+  "ttft_max_s": 0.4099,
+  "total_p50_s": 3.3743,
+  "output_tokens_per_s": 298.6489,
+  "duration_s": 53.5746
+ },
+ "vllm_cpus_used": 0.39,
+ "prefix_cache_tokens": {
+  "queries": 32000.0,
+  "hits": 0.0
+ },
+ "gpu_connections_with_warm_up": {
+  "failures request dns": 0.0,
+  "failures request connect": 0.0,
+  "failures health dns": 0.0,
+  "failures health connect": 0.0,
+  "retries request": 0.0,
+  "retries health": 0.0
+ },
+ "gpu_use_percent": 97.4,
+ "checks": {
+  "every_planned_request_was_sent": true,
+  "every_answer_had_the_planned_size_and_model": true,
+  "prompts_did_not_come_from_the_cache": true,
+  "no_container_restarted": true
+ },
+ "passed": true,
+ "ended": "2026-12-29T10:17:10.943+00:00"
+}
