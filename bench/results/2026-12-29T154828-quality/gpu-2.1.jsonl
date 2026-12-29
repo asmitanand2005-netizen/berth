@@ -1,0 +1,100 @@
+{"n": 1, "tag": "gpu", "at": "2026-12-29T15:50:26.812+00:00"}
+{"n": 1, "sample": {"id": "Mercury_416376", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. pressure"}}
+{"n": 2, "tag": "gpu", "at": "2026-12-29T15:50:26.920+00:00"}
+{"n": 2, "sample": {"id": "Mercury_7159250", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 3, "tag": "gpu", "at": "2026-12-29T15:50:27.000+00:00"}
+{"n": 3, "sample": {"id": "Mercury_7127943", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 4, "tag": "gpu", "at": "2026-12-29T15:50:27.077+00:00"}
+{"n": 4, "sample": {"id": "Mercury_SC_416177", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 5, "tag": "gpu", "at": "2026-12-29T15:50:27.141+00:00"}
+{"n": 5, "sample": {"id": "Mercury_SC_LBS10662", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 6, "tag": "gpu", "at": "2026-12-29T15:50:27.204+00:00"}
+{"n": 6, "sample": {"id": "Mercury_SC_400052", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 7, "tag": "gpu", "at": "2026-12-29T15:50:27.260+00:00"}
+{"n": 7, "sample": {"id": "LEAP__5_10315", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 8, "tag": "gpu", "at": "2026-12-29T15:50:27.322+00:00"}
+{"n": 8, "sample": {"id": "Mercury_SC_413089", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 9, "tag": "gpu", "at": "2026-12-29T15:50:27.383+00:00"}
+{"n": 9, "sample": {"id": "Mercury_7057085", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 10, "tag": "gpu", "at": "2026-12-29T15:50:27.447+00:00"}
+{"n": 10, "sample": {"id": "Mercury_SC_400579", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 11, "tag": "gpu", "at": "2026-12-29T15:50:27.509+00:00"}
+{"n": 11, "sample": {"id": "Mercury_SC_401265", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 12, "tag": "gpu", "at": "2026-12-29T15:50:27.567+00:00"}
+{"n": 12, "sample": {"id": "Mercury_409317", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "The meteor is initially traveling at 35 km/sec. It is slowed by friction with the atmosphere by 0.02 km/sec. This means the speed decreases by 0.02 km/sec.\n\nSo, the final speed is:\n\n$$\n35 \\, \\text{km/sec} - 0.02 \\, \\text{km/sec} = 34.98 \\, \\text{km/sec}\n$$\n\nThe correct answer is: **B**."}}
+{"n": 13, "tag": "gpu", "at": "2026-12-29T15:50:29.186+00:00"}
+{"n": 13, "sample": {"id": "Mercury_7234308", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. Earthquake centers in the region occur at shallow depths."}}
+{"n": 14, "tag": "gpu", "at": "2026-12-29T15:50:29.429+00:00"}
+{"n": 14, "sample": {"id": "TIMSS_2011_8_pg102", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. neutralization\n\n**Explanation:**  \nWhen vinegar (which is acetic acid) reacts with ammonia solution (which is ammonia, a base), they undergo a neutralization reaction. The acetic acid donates a proton (H\u207a), and the ammonia accepts a proton, forming water and a salt (ammonium acetate). This is a classic example of neutralization.\n\n**Correct answer: D**"}}
+{"n": 15, "tag": "gpu", "at": "2026-12-29T15:50:30.750+00:00"}
+{"n": 15, "sample": {"id": "Mercury_7252088", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C. leading to tumors in tissue"}}
+{"n": 16, "tag": "gpu", "at": "2026-12-29T15:50:30.913+00:00"}
+{"n": 16, "sample": {"id": "MDSA_2007_8_30", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 17, "tag": "gpu", "at": "2026-12-29T15:50:30.972+00:00"}
+{"n": 17, "sample": {"id": "Mercury_SC_405019", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 18, "tag": "gpu", "at": "2026-12-29T15:50:31.031+00:00"}
+{"n": 18, "sample": {"id": "NAEP_2000_8_S11+10", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "The correct answer is: **A**\n\n**Explanation:**  \nA magnet is **not** helpful in separating a mixture of sand and salt. Sand is not magnetic, so a magnet cannot attract it. \n\n- **A. A magnet** \u2013 **Not helpful**  \n- **B. A glass cup** \u2013 **Helpful** (for holding the mixture)  \n- **C. A filter paper and funnel** \u2013 **Helpful** (for separating solid and liquid)  \n- **D. Water** \u2013 **Helpful** (to dissolve salt, then filter out sand)\n\nSo, the answer is **A**."}}
+{"n": 19, "tag": "gpu", "at": "2026-12-29T15:50:33.025+00:00"}
+{"n": 19, "sample": {"id": "MEA_2016_8_15", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A. Earth, the Sun, solar system, the Milky Way galaxy\n\nThis list is in the correct order from smallest to largest, where \"Earth\" is the smallest, followed by \"the Sun,\" then the \"solar system,\" and finally the \"Milky Way galaxy.\"\n\n**Correct answer: A**"}}
+{"n": 20, "tag": "gpu", "at": "2026-12-29T15:50:34.034+00:00"}
+{"n": 20, "sample": {"id": "Mercury_406550", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 21, "tag": "gpu", "at": "2026-12-29T15:50:34.093+00:00"}
+{"n": 21, "sample": {"id": "NYSEDREGENTS_2008_4_3", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. mechanical"}}
+{"n": 22, "tag": "gpu", "at": "2026-12-29T15:50:34.178+00:00"}
+{"n": 22, "sample": {"id": "Mercury_7238945", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "The man has the genotype **RR** (dominant allele for the ability to roll the tongue), and the woman has the genotype **rr** (recessive allele for the inability to roll the tongue).\n\nWhen they produce a zygote, the alleles are combined randomly. Since the man is **RR** and the woman is **rr**, the zygote will always have **Rr** (because the R from the man and r from the woman combine to make Rr).\n\nThus, the correct answer is:\n\n**C. Rr**\n\nAnswer: **C**"}}
+{"n": 23, "tag": "gpu", "at": "2026-12-29T15:50:36.016+00:00"}
+{"n": 23, "sample": {"id": "Mercury_SC_415406", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A. a hill and a delta"}}
+{"n": 24, "tag": "gpu", "at": "2026-12-29T15:50:36.168+00:00"}
+{"n": 24, "sample": {"id": "LEAP_2001_8_10379", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
+{"n": 25, "tag": "gpu", "at": "2026-12-29T15:50:36.253+00:00"}
+{"n": 25, "sample": {"id": "Mercury_SC_408657", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 26, "tag": "gpu", "at": "2026-12-29T15:50:36.361+00:00"}
+{"n": 26, "sample": {"id": "MCAS_2000_4_26", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 27, "tag": "gpu", "at": "2026-12-29T15:50:36.445+00:00"}
+{"n": 27, "sample": {"id": "Mercury_7165218", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. trench"}}
+{"n": 28, "tag": "gpu", "at": "2026-12-29T15:50:36.545+00:00"}
+{"n": 28, "sample": {"id": "Mercury_SC_400057", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 29, "tag": "gpu", "at": "2026-12-29T15:50:36.609+00:00"}
+{"n": 29, "sample": {"id": "Mercury_408922", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 30, "tag": "gpu", "at": "2026-12-29T15:50:36.673+00:00"}
+{"n": 30, "sample": {"id": "Mercury_407517", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "The atomic mass of an atom is approximately equal to the sum of the number of protons and neutrons in its nucleus.\n\n- Number of protons = 20\n- Number of neutrons = 21\n\nSo, the atomic mass is $ 20 + 21 = 41 $.\n\n**Answer: C. 41**"}}
+{"n": 31, "tag": "gpu", "at": "2026-12-29T15:50:37.861+00:00"}
+{"n": 31, "sample": {"id": "Mercury_SC_LBS10027", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 32, "tag": "gpu", "at": "2026-12-29T15:50:37.923+00:00"}
+{"n": 32, "sample": {"id": "Mercury_7029558", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C. first-level consumer"}}
+{"n": 33, "tag": "gpu", "at": "2026-12-29T15:50:38.048+00:00"}
+{"n": 33, "sample": {"id": "ACTAAP_2015_7_9", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 34, "tag": "gpu", "at": "2026-12-29T15:50:38.122+00:00"}
+{"n": 34, "sample": {"id": "Mercury_417128", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 35, "tag": "gpu", "at": "2026-12-29T15:50:38.188+00:00"}
+{"n": 35, "sample": {"id": "TIMSS_1995_8_Q15", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A. Boiling water  \nB. Rusting iron  \nC. Burning wood  \nD. Baking bread  \n\n**Answer:** A  \n\n**Explanation:**  \n- **A. Boiling water** is a physical change (state change, water turns from liquid to gas).  \n- **B. Rusting iron** is a chemical change (iron reacts with oxygen to form iron oxide).  \n- **C. Burning wood** is a chemical change (wood reacts with oxygen to form carbon dioxide and water).  \n- **D. Baking bread** is a chemical change (bacteria and enzymes in the bread cause chemical changes in the dough).  \n\n**Thus, the answer is A.**"}}
+{"n": 36, "tag": "gpu", "at": "2026-12-29T15:50:40.383+00:00"}
+{"n": 36, "sample": {"id": "TIMSS_2011_4_pg5", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 37, "tag": "gpu", "at": "2026-12-29T15:50:40.439+00:00"}
+{"n": 37, "sample": {"id": "Mercury_7034808", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 38, "tag": "gpu", "at": "2026-12-29T15:50:40.496+00:00"}
+{"n": 38, "sample": {"id": "Mercury_SC_400582", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C. frying pan."}}
+{"n": 39, "tag": "gpu", "at": "2026-12-29T15:50:40.610+00:00"}
+{"n": 39, "sample": {"id": "NCEOGA_2013_5_9", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B. cloudy conditions"}}
+{"n": 40, "tag": "gpu", "at": "2026-12-29T15:50:40.715+00:00"}
+{"n": 40, "sample": {"id": "Mercury_7214340", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C. latitude"}}
+{"n": 41, "tag": "gpu", "at": "2026-12-29T15:50:40.812+00:00"}
+{"n": 41, "sample": {"id": "Mercury_7218820", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 42, "tag": "gpu", "at": "2026-12-29T15:50:40.876+00:00"}
+{"n": 42, "sample": {"id": "Mercury_SC_407400", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 43, "tag": "gpu", "at": "2026-12-29T15:50:40.941+00:00"}
+{"n": 43, "sample": {"id": "Mercury_7102323", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. number of fruits"}}
+{"n": 44, "tag": "gpu", "at": "2026-12-29T15:50:41.068+00:00"}
+{"n": 44, "sample": {"id": "ACTAAP_2010_7_14", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "C"}}
+{"n": 45, "tag": "gpu", "at": "2026-12-29T15:50:41.139+00:00"}
+{"n": 45, "sample": {"id": "Mercury_7270393", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. an infectious, chronic disease\n\n**Explanation:**  \nDFTD is caused by a parasite that spreads through bites, making it **infectious**. It is also **chronic** because it leads to long-term illness and death in affected animals. Therefore, the best description is **D**."}}
+{"n": 46, "tag": "gpu", "at": "2026-12-29T15:50:42.161+00:00"}
+{"n": 46, "sample": {"id": "NCEOGA_2013_5_19", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D"}}
+{"n": 47, "tag": "gpu", "at": "2026-12-29T15:50:42.223+00:00"}
+{"n": 47, "sample": {"id": "Mercury_400440", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "D. NaCl + H\u2082O"}}
+{"n": 48, "tag": "gpu", "at": "2026-12-29T15:50:42.387+00:00"}
+{"n": 48, "sample": {"id": "NYSEDREGENTS_2008_4_11", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A. shape\n\nWhen a rubber band is stretched, its **shape** changes, but its **shape** (as in the overall form) remains a property that is preserved. However, the question is a bit ambiguous. If the question is asking which property **remains the same**, then:\n\n- **Length** changes when stretched.\n- **Width** changes when stretched.\n- **Mass** remains the same.\n- **Shape** changes when stretched.\n\nSo, the correct answer is **C. mass**, because mass is a property that does not change with stretching.\n\n**Correct answer: C**"}}
+{"n": 49, "tag": "gpu", "at": "2026-12-29T15:50:44.286+00:00"}
+{"n": 49, "sample": {"id": "Mercury_7004953", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "B"}}
+{"n": 50, "tag": "gpu", "at": "2026-12-29T15:50:44.347+00:00"}
+{"n": 50, "sample": {"id": "Mercury_SC_401766", "status": 200, "error": null, "model": "Qwen3-1.7B", "answer": "A"}}
