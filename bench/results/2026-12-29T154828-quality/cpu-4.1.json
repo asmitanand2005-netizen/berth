@@ -1,0 +1,14 @@
+{
+ "piece": "cpu-4",
+ "attempt": 1,
+ "state": "finished",
+ "started": "2026-12-29T15:57:44.160+00:00",
+ "cluster": "0931a18dfe5b",
+ "answered": 50,
+ "checks": {
+  "every_question_was_answered": true,
+  "by_the_planned_model": true
+ },
+ "passed": true,
+ "ended": "2026-12-29T15:59:33.548+00:00"
+}

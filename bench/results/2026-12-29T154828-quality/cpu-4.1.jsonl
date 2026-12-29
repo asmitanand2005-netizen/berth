@@ -1,0 +1,100 @@
+{"n": 1, "tag": "cpu", "at": "2026-12-29T15:57:49.809+00:00"}
+{"n": 1, "sample": {"id": "Mercury_SC_401375", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. fertilization"}}
+{"n": 2, "tag": "cpu", "at": "2026-12-29T15:57:50.454+00:00"}
+{"n": 2, "sample": {"id": "Mercury_415272", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Bacteria and Eukarya"}}
+{"n": 3, "tag": "cpu", "at": "2026-12-29T15:57:52.004+00:00"}
+{"n": 3, "sample": {"id": "Mercury_7084665", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**"}}
+{"n": 4, "tag": "cpu", "at": "2026-12-29T15:57:53.809+00:00"}
+{"n": 4, "sample": {"id": "MSA_2012_5_12", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**. Earth rotates on its axis.  \n\n**Explanation**: As the students enter the building, the Earth rotates on its axis, causing the stars to appear to move in a circular path around the observer. When they leave the building, the Earth continues to rotate, so the stars appear to move in a circular path again, but their apparent position changes due to the Earth's rotation. This is why Scorpio appears to be in a different location."}}
+{"n": 5, "tag": "cpu", "at": "2026-12-29T15:58:00.403+00:00"}
+{"n": 5, "sample": {"id": "Mercury_7081480", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A,"}}
+{"n": 6, "tag": "cpu", "at": "2026-12-29T15:58:01.560+00:00"}
+{"n": 6, "sample": {"id": "NAEP_2005_4_S13+14", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Yes, because there is plenty of ocean water."}}
+{"n": 7, "tag": "cpu", "at": "2026-12-29T15:58:03.567+00:00"}
+{"n": 7, "sample": {"id": "Mercury_7009555", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A,"}}
+{"n": 8, "tag": "cpu", "at": "2026-12-29T15:58:04.482+00:00"}
+{"n": 8, "sample": {"id": "Mercury_SC_402164", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. observation"}}
+{"n": 9, "tag": "cpu", "at": "2026-12-29T15:58:05.203+00:00"}
+{"n": 9, "sample": {"id": "AKDE&ED_2008_8_40", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. one student taking time measurements for one experiment\n\n**Explanation:**  \nTo ensure the most accurate results, multiple students should be involved in the experiment. This allows for consistent measurement of time across different individuals, reducing variability and increasing the reliability of the results.  \n\n**Correct Answer: A**."}}
+{"n": 10, "tag": "cpu", "at": "2026-12-29T15:58:09.550+00:00"}
+{"n": 10, "sample": {"id": "Mercury_7027248", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. space flight"}}
+{"n": 11, "tag": "cpu", "at": "2026-12-29T15:58:10.238+00:00"}
+{"n": 11, "sample": {"id": "AKDE&ED_2008_4_26", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. An insect is food for a salmon."}}
+{"n": 12, "tag": "cpu", "at": "2026-12-29T15:58:11.467+00:00"}
+{"n": 12, "sample": {"id": "Mercury_SC_400142", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "B. wipe up the spill"}}
+{"n": 13, "tag": "cpu", "at": "2026-12-29T15:58:12.824+00:00"}
+{"n": 13, "sample": {"id": "Mercury_402341", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Earth-Moon-Sun"}}
+{"n": 14, "tag": "cpu", "at": "2026-12-29T15:58:14.331+00:00"}
+{"n": 14, "sample": {"id": "LEAP__7_10348", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "The correct answer is: **C. the mode of the number of eggs laid in a year**\n\n**Explanation:**  \nThe scientist found that the most common number of eggs laid in a year is **three**, which is the **mode**. The mode is the number that appears most frequently in a dataset, and it is a statistical measure used to describe the most frequent value."}}
+{"n": 15, "tag": "cpu", "at": "2026-12-29T15:58:19.577+00:00"}
+{"n": 15, "sample": {"id": "Mercury_405804", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. oil"}}
+{"n": 16, "tag": "cpu", "at": "2026-12-29T15:58:20.079+00:00"}
+{"n": 16, "sample": {"id": "Mercury_SC_LBS10902", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **D**"}}
+{"n": 17, "tag": "cpu", "at": "2026-12-29T15:58:20.847+00:00"}
+{"n": 17, "sample": {"id": "Mercury_SC_401783", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. D"}}
+{"n": 18, "tag": "cpu", "at": "2026-12-29T15:58:21.790+00:00"}
+{"n": 18, "sample": {"id": "TIMSS_2003_8_pg94", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A"}}
+{"n": 19, "tag": "cpu", "at": "2026-12-29T15:58:23.550+00:00"}
+{"n": 19, "sample": {"id": "Mercury_7024273", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. talking to someone under the water in a pool  \n**B. hearing a loud whisper from across the room**  \n**C. hearing people talking on the other side of a wall**  \n**D. hearing thunder from a very distant storm**  \n\n**Answer: A**  \n**Reasoning**: Sound waves can travel through both air and water, so option A illustrates that sound waves can travel through two different types of media."}}
+{"n": 20, "tag": "cpu", "at": "2026-12-29T15:58:29.043+00:00"}
+{"n": 20, "sample": {"id": "NCEOGA_2013_8_42", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. boiling water and melting wax  \n**Correct Answer: A**"}}
+{"n": 21, "tag": "cpu", "at": "2026-12-29T15:58:30.229+00:00"}
+{"n": 21, "sample": {"id": "Mercury_SC_406720", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A,"}}
+{"n": 22, "tag": "cpu", "at": "2026-12-29T15:58:30.899+00:00"}
+{"n": 22, "sample": {"id": "Mercury_7025060", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. cool and dry"}}
+{"n": 23, "tag": "cpu", "at": "2026-12-29T15:58:32.090+00:00"}
+{"n": 23, "sample": {"id": "NYSEDREGENTS_2012_4_29", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **C**. How much water will make a plant grow tallest?"}}
+{"n": 24, "tag": "cpu", "at": "2026-12-29T15:58:35.059+00:00"}
+{"n": 24, "sample": {"id": "Mercury_SC_400062", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A,"}}
+{"n": 25, "tag": "cpu", "at": "2026-12-29T15:58:35.971+00:00"}
+{"n": 25, "sample": {"id": "Mercury_7188528", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A, B, C or D.  \n**D. sexual recombination**."}}
+{"n": 26, "tag": "cpu", "at": "2026-12-29T15:58:38.007+00:00"}
+{"n": 26, "sample": {"id": "MCAS_2005_5_25", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. a gas.  \n**B. a liquid.**  \n**C. a solid.**  \n**D. a vapor.**  \n\n**Answer: B**."}}
+{"n": 27, "tag": "cpu", "at": "2026-12-29T15:58:40.071+00:00"}
+{"n": 27, "sample": {"id": "Mercury_7142800", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. amount of tannin in the bark"}}
+{"n": 28, "tag": "cpu", "at": "2026-12-29T15:58:41.543+00:00"}
+{"n": 28, "sample": {"id": "Mercury_189053", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Water is a polar molecule."}}
+{"n": 29, "tag": "cpu", "at": "2026-12-29T15:58:42.939+00:00"}
+{"n": 29, "sample": {"id": "Mercury_7013948", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. increase amount of heating"}}
+{"n": 30, "tag": "cpu", "at": "2026-12-29T15:58:44.275+00:00"}
+{"n": 30, "sample": {"id": "MCAS_2001_8_4", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "D. 20 g because no matter is added or removed.  \n\n**Explanation:**  \nThe reaction of liquid hydrogen peroxide (H\u2082O\u2082) with heat produces water (H\u2082O) and oxygen gas (O\u2082). The total mass of the products should remain the same, as mass is conserved in a chemical reaction. Since the problem states that 20 g of H\u2082O\u2082 is heated completely, the total mass of water and oxygen produced should also be 20 g.  \n\n**Answer: D**."}}
+{"n": 31, "tag": "cpu", "at": "2026-12-29T15:58:51.125+00:00"}
+{"n": 31, "sample": {"id": "Mercury_7161315", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **D**. The atmosphere is heated by the energy."}}
+{"n": 32, "tag": "cpu", "at": "2026-12-29T15:58:52.562+00:00"}
+{"n": 32, "sample": {"id": "MCAS_2013_5_29411", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **C**.  \n**Answer: C**."}}
+{"n": 33, "tag": "cpu", "at": "2026-12-29T15:58:53.589+00:00"}
+{"n": 33, "sample": {"id": "Mercury_7168823", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Nitrogen replaces oxygen in the water.  \n\n**Explanation:**  \nAs the algae decays, it consumes oxygen in the water, which reduces oxygen levels. This can lead to oxygen depletion, which may cause the death of oxygen-dependent organisms, including fish and other aquatic life. Nitrogen, which is a key component of the algae, may be replenished in the water, potentially leading to an increase in nitrogen levels. This could disrupt the balance of the ecosystem, leading to changes in the food chain.  \n\n**Correct answer: A**."}}
+{"n": 34, "tag": "cpu", "at": "2026-12-29T15:59:01.331+00:00"}
+{"n": 34, "sample": {"id": "Mercury_7142520", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A."}}
+{"n": 35, "tag": "cpu", "at": "2026-12-29T15:59:02.170+00:00"}
+{"n": 35, "sample": {"id": "Mercury_405462", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **B**"}}
+{"n": 36, "tag": "cpu", "at": "2026-12-29T15:59:03.434+00:00"}
+{"n": 36, "sample": {"id": "Mercury_7075023", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A,"}}
+{"n": 37, "tag": "cpu", "at": "2026-12-29T15:59:03.973+00:00"}
+{"n": 37, "sample": {"id": "Mercury_400687", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **B**. Wood is buoyant."}}
+{"n": 38, "tag": "cpu", "at": "2026-12-29T15:59:04.890+00:00"}
+{"n": 38, "sample": {"id": "ACTAAP_2013_5_17", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**. breaking an object into smaller pieces by using a hammer."}}
+{"n": 39, "tag": "cpu", "at": "2026-12-29T15:59:06.895+00:00"}
+{"n": 39, "sample": {"id": "MCAS_1998_4_13", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **B**"}}
+{"n": 40, "tag": "cpu", "at": "2026-12-29T15:59:08.360+00:00"}
+{"n": 40, "sample": {"id": "Mercury_7017045", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A, B, C or D."}}
+{"n": 41, "tag": "cpu", "at": "2026-12-29T15:59:09.462+00:00"}
+{"n": 41, "sample": {"id": "Mercury_SC_407592", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. B."}}
+{"n": 42, "tag": "cpu", "at": "2026-12-29T15:59:10.234+00:00"}
+{"n": 42, "sample": {"id": "Mercury_409115", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. Velocity and acceleration both remain positive.\n\n**Explanation:**  \nWhen the person opens the chute, she slows down. Since the velocity is now negative (as she is moving in the opposite direction), and the acceleration is negative (due to deceleration), the velocity becomes negative, and the acceleration becomes negative. However, the question states that **velocity and acceleration are both considered positive before the chute opens**. So, **velocity becomes negative**, and **acceleration becomes negative**. \n\n**Answer: B. Velocity and acceleration both become negative.**"}}
+{"n": 43, "tag": "cpu", "at": "2026-12-29T15:59:17.371+00:00"}
+{"n": 43, "sample": {"id": "NAEP_2000_8_S11+11", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A,"}}
+{"n": 44, "tag": "cpu", "at": "2026-12-29T15:59:18.372+00:00"}
+{"n": 44, "sample": {"id": "MCAS_1998_4_12", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**"}}
+{"n": 45, "tag": "cpu", "at": "2026-12-29T15:59:19.266+00:00"}
+{"n": 45, "sample": {"id": "Mercury_7264093", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**"}}
+{"n": 46, "tag": "cpu", "at": "2026-12-29T15:59:19.938+00:00"}
+{"n": 46, "sample": {"id": "Mercury_417138", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. when the river flow is low and the tide is low\n\n**Explanation:**  \nEstuaries are dynamic ecosystems where fresh water from a river mixes with salt water from the ocean. The concentration of salt in the estuary water is lowest near the mouth of the river because the river water is the primary source of salt. When the river flows into the estuary, it carries salt into the water, and the salinity decreases as the water mixes with the ocean. Therefore, the lowest concentration of salt in the estuary water is near the mouth of the river."}}
+{"n": 47, "tag": "cpu", "at": "2026-12-29T15:59:28.377+00:00"}
+{"n": 47, "sample": {"id": "Mercury_7216248", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. **A**. vacuole, chloroplast, nucleus"}}
+{"n": 48, "tag": "cpu", "at": "2026-12-29T15:59:29.577+00:00"}
+{"n": 48, "sample": {"id": "MEAP_2005_8_13", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. fossils occur only in sedimentary rocks."}}
+{"n": 49, "tag": "cpu", "at": "2026-12-29T15:59:30.652+00:00"}
+{"n": 49, "sample": {"id": "Mercury_7005005", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. There is greater precipitation."}}
+{"n": 50, "tag": "cpu", "at": "2026-12-29T15:59:32.180+00:00"}
+{"n": 50, "sample": {"id": "Mercury_416633", "status": 200, "error": null, "model": "Qwen3-0.6B-Q4_K_M", "answer": "A. water vapor"}}

@@ -1,0 +1,40 @@
+{
+ "backends": {
+  "cpu_model": "Qwen3-0.6B-Q4_K_M",
+  "gpu_model": "Qwen3-1.7B",
+  "gpu_image": "vllm/vllm-openai:v0.32.0-x86_64-cu129",
+  "gpu": "real vLLM"
+ },
+ "score": {
+  "questions": 200,
+  "correct_share": {
+   "cpu": 0.285,
+   "gpu": 0.76
+  },
+  "gpu_minus_cpu": 0.475,
+  "gpu_minus_cpu_95_percent_interval": [
+   0.39,
+   0.555
+  ],
+  "only_cpu_right": 13,
+  "only_gpu_right": 108,
+  "answers_without_a_letter": {
+   "cpu": 0,
+   "gpu": 0
+  },
+  "failed": {
+   "cpu": 0,
+   "gpu": 0
+  }
+ },
+ "checks": {
+  "cpu: every question was asked": true,
+  "gpu: every question was asked": true
+ },
+ "failed_pieces": [
+  "gpu-3"
+ ],
+ "interrupted_attempts": 0,
+ "requests_cut_off_by_interruptions": 0,
+ "passed": false
+}
